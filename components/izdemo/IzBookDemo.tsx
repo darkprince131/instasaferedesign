@@ -6,6 +6,7 @@ import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { izFontVars } from "@/lib/iz-fonts";
 import { IzDemoScene } from "./IzDemoScene";
 import { submitDemoLead } from "./zoho-lead";
+import { getAttributionData } from "@/components/consent/attribution";
 
 /* ============================================================
    /book-a-demo — the access request.
@@ -89,6 +90,44 @@ function Tick() {
   );
 }
 
+/* ============================================================
+   THE CONVERSION SIGNAL.
+
+   The GTM container was written expecting a pageview of
+   /thank-you-demo to mean "lead booked" — the shape the old WordPress
+   form had, where the browser POSTed a real form and Zoho redirected to
+   its returnURL. This form does not navigate: it fetches with
+   `mode: "no-cors"` and swaps to the granted state in place, so that
+   pageview never happens and there is no /thank-you-demo route in this
+   app to happen on. Left alone, generate_lead — the key event the whole
+   funnel report and every future Ads conversion hangs off — would
+   simply never fire.
+
+   So the page says so itself. GTM must fire the GA4 generate_lead tag
+   (and, once Ads are live, the conversion tag) on a CUSTOM EVENT named
+   `demo_lead_submitted`, not on a thank-you pageview.
+
+   No personal data goes into the dataLayer: names, email and phone stay
+   in the CRM POST. This carries only the marketing trail, which the
+   container can also read from window.InstaSafeAttribution, and which
+   is empty by design for a visitor who refused marketing consent.
+   ============================================================ */
+function announceLead() {
+  try {
+    const w = window as Window & { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    const attr = getAttributionData();
+    w.dataLayer.push({
+      event: "demo_lead_submitted",
+      first_utm_source: attr.first_utm_source || "(none)",
+      last_utm_source: attr.last_utm_source || "(none)",
+      first_landing_page: attr.first_landing_page || "(none)",
+    });
+  } catch {
+    // Analytics must never break the confirmation the visitor is owed.
+  }
+}
+
 export function IzBookDemo() {
   const [theme, setTheme] = useState<Theme>("paper");
   useEffect(() => {
@@ -136,8 +175,10 @@ export function IzBookDemo() {
     setSending(true);
     const ok = await submitDemoLead(values);
     setSending(false);
-    if (ok) setSent(true);
-    else setFailed(true);
+    if (ok) {
+      setSent(true);
+      announceLead();
+    } else setFailed(true);
   }
 
   return (

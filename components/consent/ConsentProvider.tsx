@@ -13,17 +13,23 @@ import {
   CONSENT_KEY,
   CONSENT_VERSION,
   allowAllCategories,
+  defaultCategoriesFor,
   defaultDenyCategories,
+  detectRegime,
   type ConsentCategories,
   type ConsentRecord,
+  type ConsentRegime,
 } from "./consent-config";
 import { ConsentBanner } from "./ConsentBanner";
 import { PreferenceCenter } from "./PreferenceCenter";
 import { GatedScripts } from "./GatedScripts";
+import { AttributionCapture } from "./AttributionCapture";
 import "./consent.css";
 
 type ConsentContextValue = {
   categories: ConsentCategories;
+  /** "opt-in" for the EEA/UK/CH, "opt-out" elsewhere. See consent-config. */
+  regime: ConsentRegime;
   /** true once the localStorage read has resolved (client-only, avoids hydration flash). */
   ready: boolean;
   /** true once a valid, current-version consent record exists. */
@@ -32,6 +38,8 @@ type ConsentContextValue = {
   centerOpen: boolean;
   acceptAll: () => void;
   rejectAll: () => void;
+  /** Close the notice without a click on a choice. Only meaningful under opt-out. */
+  dismiss: () => void;
   savePreferences: (categories: ConsentCategories) => void;
   openCenter: () => void;
   closeCenter: () => void;
@@ -56,12 +64,13 @@ function readStoredConsent(): ConsentRecord | null {
   }
 }
 
-function writeStoredConsent(categories: ConsentCategories) {
+function writeStoredConsent(categories: ConsentCategories, implied = false) {
   if (typeof window === "undefined") return;
   const record: ConsentRecord = {
     version: CONSENT_VERSION,
     timestamp: new Date().toISOString(),
     categories,
+    ...(implied ? { implied: true } : null),
   };
   try {
     window.localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
@@ -71,6 +80,10 @@ function writeStoredConsent(categories: ConsentCategories) {
 }
 
 export function ConsentProvider({ children }: { children: ReactNode }) {
+  /* Server render and first paint assume opt-in: the time zone is not
+     readable until the client runs, and guessing the permissive regime
+     would grant for half a second to a visitor who may be in Berlin. */
+  const [regime, setRegime] = useState<ConsentRegime>("opt-in");
   const [categories, setCategories] = useState<ConsentCategories>(defaultDenyCategories());
   const [ready, setReady] = useState(false);
   const [hasConsented, setHasConsented] = useState(false);
@@ -78,13 +91,21 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   const [centerOpen, setCenterOpen] = useState(false);
 
   useEffect(() => {
+    const detected = detectRegime();
+    setRegime(detected);
+
     const stored = readStoredConsent();
     if (stored) {
       setCategories(stored.categories);
       setHasConsented(true);
       setBannerOpen(false);
     } else {
-      setCategories(defaultDenyCategories());
+      /* No record yet. Under opt-out the defaults are already on and the
+         notice says so; under opt-in nothing runs until a click. Either
+         way hasConsented stays false, so nothing is written to storage
+         and no consent update is pushed until the visitor acts — a
+         dismissal must never be recorded as a refusal. */
+      setCategories(defaultCategoriesFor(detected));
       setHasConsented(false);
       setBannerOpen(true);
     }
@@ -105,30 +126,48 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     (next: ConsentCategories) => commit({ ...next, necessary: true }),
     [commit]
   );
+  /* Closing the notice under opt-out confirms the state the visitor has
+     been browsing under all along, so it is stored — flagged `implied`,
+     so an audit can tell a dismissal from a click. Under opt-in a
+     dismissal grants nothing: the notice simply closes and everything
+     stays denied until they choose. */
+  const dismiss = useCallback(() => {
+    setBannerOpen(false);
+    if (regime !== "opt-out") return;
+    const implied = allowAllCategories();
+    setCategories(implied);
+    setHasConsented(true);
+    writeStoredConsent(implied, true);
+  }, [regime]);
+
   const openCenter = useCallback(() => setCenterOpen(true), []);
   const closeCenter = useCallback(() => setCenterOpen(false), []);
 
   const value = useMemo<ConsentContextValue>(
     () => ({
       categories,
+      regime,
       ready,
       hasConsented,
       bannerOpen,
       centerOpen,
       acceptAll,
       rejectAll,
+      dismiss,
       savePreferences,
       openCenter,
       closeCenter,
     }),
     [
       categories,
+      regime,
       ready,
       hasConsented,
       bannerOpen,
       centerOpen,
       acceptAll,
       rejectAll,
+      dismiss,
       savePreferences,
       openCenter,
       closeCenter,
@@ -141,6 +180,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
       <ConsentBanner />
       <PreferenceCenter />
       <GatedScripts />
+      <AttributionCapture />
     </ConsentContext.Provider>
   );
 }

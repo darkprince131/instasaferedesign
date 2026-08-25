@@ -1,3 +1,5 @@
+import { CONSENT_KEY, CONSENT_VERSION, OPT_IN_REGION_CODES } from "./consent-config";
+
 /* ============================================================
    consent-mode — Google Consent Mode v2 wiring.
 
@@ -6,8 +8,22 @@
    1. CONSENT_MODE_DEFAULT_SNIPPET runs as a plain inline <script>
       in <head> (app/layout.tsx, right beside the theme bootstrap),
       unconditionally, for every visitor. It creates window.dataLayer
-      and the global gtag() shim, then records a fully DENIED default
-      before anything Google-owned exists on the page.
+      and the global gtag() shim, then records the default state before
+      anything Google-owned exists on the page.
+
+      That default is REGIONAL, and the reason is the 15 Aug 2026
+      relaunch: a globally denied default cost 87% of GA4's traffic in
+      ten days while Search Console showed organic clicks flat. Denied
+      is now scoped to the EEA, the UK and Switzerland — where the law
+      requires it — via consent mode's own `region` parameter, which
+      Google resolves server-side from the request. Everywhere else the
+      default is granted and the notice offers refusal.
+
+      A stored choice always wins over both defaults. Reading
+      localStorage here rather than waiting for the React update means a
+      returning visitor who refused is never granted for the ~500ms
+      before hydration — there is no window in which their pageview
+      leaks.
 
    2. pushConsentUpdate() runs later, from React, once the visitor's
       stored or freshly-chosen consent is known.
@@ -32,16 +48,46 @@
    denied visitors do send.
    ============================================================ */
 
-/** Injected verbatim into <head>. Must NOT be wrapped in an IIFE — gtag has to land on window. */
+/* The regional default, built from OPT_IN_REGION_CODES so the country
+   list lives in exactly one file. Google reads the visitor's region from
+   the request server-side; a region-scoped default overrides the global
+   one for those countries only. */
+const OPT_IN_REGION_LITERAL = JSON.stringify(OPT_IN_REGION_CODES);
+
+/** Injected verbatim into <head>. gtag must land on window, so it stays at top level. */
 export const CONSENT_MODE_DEFAULT_SNIPPET = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  analytics_storage: 'denied',
-  wait_for_update: 500
-});
+(function(){
+  var stored = null;
+  try {
+    var raw = localStorage.getItem(${JSON.stringify(CONSENT_KEY)});
+    var rec = raw ? JSON.parse(raw) : null;
+    if (rec && rec.version === ${CONSENT_VERSION} && rec.categories) stored = rec.categories;
+  } catch (e) {}
+
+  if (stored) {
+    var a = stored.analytics ? 'granted' : 'denied';
+    var m = stored.marketing ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m
+    });
+  } else {
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted'
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500,
+      region: ${OPT_IN_REGION_LITERAL}
+    });
+  }
+})();
 gtag('set', 'ads_data_redaction', true);
 gtag('set', 'url_passthrough', false);`;
 

@@ -1,0 +1,511 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-08-25 00:00:00",
+  "containerVersion": {
+    "path": "accounts/0/containers/0/versions/0",
+    "accountId": "0",
+    "containerId": "0",
+    "containerVersionId": "0",
+    "container": {
+      "path": "accounts/0/containers/0",
+      "accountId": "0",
+      "containerId": "0",
+      "name": "InstaSafe Attribution & Funnel Events (corrected for the Next.js form)",
+      "publicId": "GTM-WTSSPHW",
+      "usageContext": [
+        "WEB"
+      ]
+    },
+    "builtInVariable": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "PAGE_URL",
+        "name": "Page URL"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "PAGE_PATH",
+        "name": "Page Path"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "CLICK_URL",
+        "name": "Click URL"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "CLICK_ELEMENT",
+        "name": "Click Element"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "CLICK_TEXT",
+        "name": "Click Text"
+      }
+    ],
+    "variable": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "100",
+        "name": "JS - Last UTM Source",
+        "type": "jsm",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "javascript",
+            "value": "function(){ try { return window.InstaSafeAttribution ? (window.InstaSafeAttribution.getData().last_utm_source || '(none)') : '(no-script)'; } catch(e){ return '(err)'; } }"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "101",
+        "name": "JS - First UTM Source",
+        "type": "jsm",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "javascript",
+            "value": "function(){ try { return window.InstaSafeAttribution ? (window.InstaSafeAttribution.getData().first_utm_source || '(none)') : '(no-script)'; } catch(e){ return '(err)'; } }"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "102",
+        "name": "JS - First Landing Page",
+        "type": "jsm",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "javascript",
+            "value": "function(){ try { return window.InstaSafeAttribution ? (window.InstaSafeAttribution.getData().first_landing_page || '(none)') : '(no-script)'; } catch(e){ return '(err)'; } }"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "103",
+        "name": "DLV - first_utm_source",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "true"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "defaultValue",
+            "value": "(none)"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "first_utm_source"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "104",
+        "name": "DLV - last_utm_source",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "true"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "defaultValue",
+            "value": "(none)"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "last_utm_source"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "105",
+        "name": "DLV - first_landing_page",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "true"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "defaultValue",
+            "value": "(none)"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "first_landing_page"
+          }
+        ]
+      }
+    ],
+    "trigger": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "10",
+        "name": "Click - Book a Demo CTA (any page)",
+        "type": "LINK_CLICK",
+        "filter": [
+          {
+            "type": "CONTAINS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Click URL}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "book-a-demo"
+              }
+            ]
+          }
+        ],
+        "waitForTags": {
+          "type": "BOOLEAN",
+          "value": "false"
+        },
+        "checkValidation": {
+          "type": "BOOLEAN",
+          "value": "false"
+        }
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "11",
+        "name": "Click - Demo form field (form_start)",
+        "type": "CLICK",
+        "filter": [
+          {
+            "type": "CONTAINS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Page Path}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "book-a-demo"
+              }
+            ]
+          },
+          {
+            "type": "CSS_SELECTOR",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Click Element}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "#izdm-firstname, #izdm-lastname, #izdm-company, #izdm-email, #izdm-phone, #izdm-notes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "12",
+        "name": "Custom Event - demo_lead_submitted (lead booked)",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "demo_lead_submitted"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "13",
+        "name": "Pageview - Book a Demo page",
+        "type": "PAGEVIEW",
+        "filter": [
+          {
+            "type": "CONTAINS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Page Path}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "book-a-demo"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tag": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "20",
+        "name": "GA4 Event - demo_cta_click",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "G-973B1YXSBD"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "demo_cta_click"
+          },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "cta_page"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Page Path}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "cta_text"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Click Text}}"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": [
+          "10"
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "21",
+        "name": "GA4 Event - form_start_demo",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "G-973B1YXSBD"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "form_start_demo"
+          }
+        ],
+        "firingTriggerId": [
+          "11"
+        ],
+        "tagFiringOption": "ONCE_PER_LOAD"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "22",
+        "name": "GA4 Event - generate_lead (demo booked)",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "G-973B1YXSBD"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "generate_lead"
+          },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "first_utm_source"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - first_utm_source}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "last_utm_source"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - last_utm_source}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "first_landing_page"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - first_landing_page}}"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": [
+          "12"
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "23",
+        "name": "PAUSED - Google Ads Conversion - Demo Booked (add label when Ads live)",
+        "type": "awct",
+        "paused": true,
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "conversionId",
+            "value": "10935602736"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "conversionLabel",
+            "value": "REPLACE_WITH_LABEL_FROM_GOOGLE_ADS"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "enableConversionLinker",
+            "value": "true"
+          }
+        ],
+        "firingTriggerId": [
+          "12"
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "24",
+        "name": "PAUSED - DO NOT UNPAUSE - Attribution Capture (site code owns this)",
+        "type": "html",
+        "paused": true,
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n/* InstaSafe attribution capture v1 (GTM copy). Un-pause ONLY if the dev team\n   has NOT added /public/attribution.js to the site. Duplicate-safe either way. */\n(function(){if(window.InstaSafeAttribution)return;var D=location.hostname.indexOf('instasafe.com')>-1?'.instasafe.com':location.hostname;var Y=63072000;function gc(n){var m=document.cookie.match(new RegExp('(?:^|;\\\\s*)'+n+'=([^;]*)'));if(!m)return null;try{return JSON.parse(decodeURIComponent(m[1]))}catch(e){return null}}function sc(n,o,a){document.cookie=n+'='+encodeURIComponent(JSON.stringify(o))+'; path=/; domain='+D+'; max-age='+a+'; SameSite=Lax; Secure'}function p(k){var m=location.search.match(new RegExp('[?&]'+k+'=([^&#]*)'));return m?decodeURIComponent(m[1].replace(/\\+/g,' ')).slice(0,250):''}function cu(){return (location.origin+location.pathname).slice(0,250)}function er(){if(!document.referrer)return '';try{var h=new URL(document.referrer).hostname;if(h.indexOf('instasafe.com')>-1)return '';return document.referrer.split('?')[0].slice(0,250)}catch(e){return ''}}var u={source:p('utm_source'),medium:p('utm_medium'),campaign:p('utm_campaign'),term:p('utm_term'),content:p('utm_content')};var g=p('gclid');var x=er();function inf(){if(u.source)return null;if(g)return{s:'google',m:'cpc'};if(!x)return null;var h=x.toLowerCase();if(h.indexOf('google.')>-1)return{s:'google',m:'organic'};if(h.indexOf('bing.')>-1)return{s:'bing',m:'organic'};if(h.indexOf('linkedin.')>-1||h.indexOf('lnkd.in')>-1)return{s:'linkedin',m:'social'};if(h.indexOf('youtube.')>-1||h.indexOf('youtu.be')>-1)return{s:'youtube',m:'video'};if(h.indexOf('facebook.')>-1)return{s:'facebook',m:'social'};return{s:x.replace(/^https?:\\/\\//,'').split('/')[0],m:'referral'}}var i=inf();var es=u.source||(i&&i.s)||'';var em=u.medium||(i&&i.m)||'';var f=gc('is_attr_first');if(!f){f={us:es,um:em,uc:u.campaign,lp:cu(),rf:x,ts:Date.now()};sc('is_attr_first',f,Y)}var l=gc('is_attr_last');if(u.source||g||x||!l){l={us:es||(l&&l.us)||'',um:em||(l&&l.um)||'',uc:u.campaign||(u.source?'':(l&&l.uc)||''),ut:u.term||(u.source?'':(l&&l.ut)||''),un:u.content||(u.source?'':(l&&l.un)||''),rf:x||(l&&l.rf)||'',ts:Date.now()};sc('is_attr_last',l,Y)}if(g)sc('is_attr_gclid',{g:g,ts:Date.now()},7776000);var pg=gc('is_attr_pages')||{n:0};pg.n=(pg.n||0)+1;sc('is_attr_pages',pg,Y);window.InstaSafeAttribution={getData:function(){var a=gc('is_attr_first')||{},b=gc('is_attr_last')||{},c=gc('is_attr_gclid')||{},d=gc('is_attr_pages')||{};return{first_utm_source:a.us||'',first_utm_medium:a.um||'',first_utm_campaign:a.uc||'',first_landing_page:a.lp||'',first_referrer:a.rf||'',first_touch_ts:a.ts||null,last_utm_source:b.us||'',last_utm_medium:b.um||'',last_utm_campaign:b.uc||'',last_utm_term:b.ut||'',last_utm_content:b.un||'',last_referrer:b.rf||'',gclid:c.g||'',pages_count:d.n||1,conversion_page:cu()}}}})();\n</script>"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "firingTriggerId": [
+          "2147479553"
+        ]
+      }
+    ]
+  }
+}

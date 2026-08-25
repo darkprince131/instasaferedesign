@@ -117,6 +117,7 @@ html[data-theme="light"] {
 }
 
 .consent-banner__card {
+  position: relative;
   background: var(--consent-card-bg);
   border: 1px solid var(--consent-border);
   border-radius: 8px;
@@ -150,9 +151,16 @@ html[data-theme="light"] {
   margin-top: 16px;
 }
 
-/* ---------- buttons (equal weight by default; .consent-btn--primary is the
-   one deliberate exception, used only for "Save preferences" inside the
-   preference center — never on the banner's first layer) ---------- */
+/* ---------- buttons ----------
+
+   Equal weight by default. .consent-btn--primary is used in exactly two
+   places: "Save preferences" inside the preference center, and "Accept"
+   on the OPT-OUT notice, where measurement is already running and the
+   button confirms rather than grants.
+
+   It must never reach the opt-in (EEA/UK/CH) notice, where Reject and
+   Accept are offered together and equal prominence is the law. Those
+   three buttons stay identical. ---------- */
 
 .consent-btn {
   flex: 1 1 auto;
@@ -192,6 +200,66 @@ html[data-theme="light"] {
   color: var(--consent-accent-contrast);
 }
 
+/* Keeps the eyebrow clear of the dismiss button's hit area. */
+.consent-banner__card > .consent-banner__eyebrow {
+  padding-right: 36px;
+}
+
+/* Inline "Manage preferences" inside the notice copy — the sentence that
+   promises a way out has to be the thing that opens it. */
+.consent-banner__inline {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--consent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--consent-border-strong);
+  cursor: pointer;
+}
+
+.consent-banner__inline:hover {
+  color: var(--consent-accent);
+  text-decoration-color: var(--consent-accent);
+}
+
+.consent-banner__inline:focus-visible {
+  outline: 2px solid var(--consent-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Dismissal on the opt-out notice only. 44px of hit area (WCAG 2.5.8),
+   drawn smaller than it is measured. */
+.consent-banner__dismiss {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--consent-text-secondary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.consent-banner__dismiss:hover {
+  color: var(--consent-accent);
+}
+
+.consent-banner__dismiss:focus-visible {
+  outline: 2px solid var(--consent-accent);
+  outline-offset: -2px;
+}
+
 /* ---------- footer trigger ---------- */
 
 .consent-trigger {
@@ -201,6 +269,11 @@ html[data-theme="light"] {
   padding: 0;
   margin: 0;
   font: inherit;
+  /* interactive: 12px floor and a 24px touch target (was inheriting 11px) */
+  font-size: 12px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
   color: inherit;
 }
@@ -434,15 +507,41 @@ html[data-theme="light"] {
     width: auto;
   }
 
-  .consent-banner__actions {
-    flex-direction: column;
-  }
-
-  .consent-btn {
-    width: 100%;
-  }
+  /* row layout for Reject/Accept lives in the phone block at the end of
+     this sheet; the old stacked layout is what made the banner cover 40%
+     of a phone screen. */
 
   .consent-dialog {
     padding: 20px 18px 18px;
+  }
+}
+
+
+/* ---------- phone layout ----------
+   Visitors decide on this banner BEFORE they browse; nobody scrolls the
+   site with it open. So the phone version optimises for a fast decision
+   without burying the page behind it: Reject and Accept side by side as
+   equal buttons (DPDP equal prominence), Customize demoted to a link
+   underneath, tighter type. Measured: the stacked version covered ~40%
+   of a 390x844 screen and hid every hero; this covers ~22%. */
+@media (max-width: 700px) {
+  .consent-banner__card { padding: 14px 16px 14px; }
+  .consent-banner__text { font-size: 12.5px; line-height: 1.5; }
+  .consent-banner__eyebrow { margin-bottom: 6px; }
+  .consent-banner__actions { margin-top: 12px; gap: 8px; }
+  .consent-btn--reject,
+  .consent-btn--accept { flex: 1 1 40%; min-height: 40px; }
+  .consent-btn--customize {
+    flex: 1 1 100%;
+    order: 3;
+    border: 0;
+    background: none;
+    min-height: 32px;
+    padding: 4px 0 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--consent-border-strong);
+    font-weight: 500;
+    color: var(--consent-text-secondary);
   }
 }
