@@ -58,18 +58,22 @@ export const REDIRECTS: Redirect[] = [
      and closer than the blog, which is a different corpus entirely. */
   { source: "/top-women-in-cybersecurity-in-india", destination: "/instasafe-newsroom/", permanent: true },
 
-  /* THE PARTNER FORM'S REGISTERED LOCATION. Zoho's "Website Partner
-     Form" was set up on 25 Aug 2026 with its form-location URL recorded
-     as instasafe.com/partner/ — singular. The form itself lives at
-     /partners/apply, because /partners (plural) is the live indexed URL
-     and a second near-identical singular path is a duplicate begging
-     Google to choose between them.
+  /* THE PARTNER FORM LIVES ON /partners ITSELF. It had its own route
+     for a day and does not any more — the application is a section of
+     the page, anchored at #apply.
 
-     So the singular form resolves rather than 404s, and anyone who
-     follows the URL out of the Zoho record lands on the application. If
-     the page is ever genuinely moved to /partner/, delete this and
-     update the plural instead — do not run both. */
-  { source: "/partner", destination: "/partners/apply/", permanent: true },
+     Two sources land here. /partner (singular) is the form-location URL
+     recorded against Zoho's "Website Partner Form" on 25 Aug 2026, and
+     it must resolve rather than 404 for anyone following it out of the
+     CRM. /partners/apply is the route that briefly existed; it was
+     never deployed, so nothing in the index points at it, but a
+     redirect costs nothing and a 404 on a URL we published in our own
+     commit history is avoidable.
+
+     Neither destination carries the #apply fragment: a redirect cannot,
+     and the section is on the page either way. */
+  { source: "/partner", destination: "/partners/", permanent: true },
+  { source: "/partners/apply", destination: "/partners/", permanent: true },
 ];
 
 

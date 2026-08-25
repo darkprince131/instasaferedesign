@@ -34,9 +34,47 @@
      sequence and are numbered by the component; nothing else here is.
    ============================================================ */
 
+import type { Icon } from "@phosphor-icons/react";
+import {
+  ArrowsClockwise,
+  ArrowsMerge,
+  Bank,
+  Browsers,
+  Buildings,
+  ChartLineUp,
+  ClipboardText,
+  CloudArrowUp,
+  Code,
+  Factory,
+  FirstAid,
+  Gavel,
+  GraduationCap,
+  Handshake,
+  Headset,
+  ListChecks,
+  Megaphone,
+  MonitorPlay,
+  PuzzlePiece,
+  Scales,
+  ShieldCheck,
+  Stack,
+  Storefront,
+  UserCircle,
+  UsersFour,
+  UsersThree,
+  Warning,
+} from "@phosphor-icons/react";
+
+/* ICONS ARE PART OF THE DATA, not decoration chosen at render time.
+   Each one has to mean the row it sits on — a generic glyph repeated
+   down a list is worse than no glyph, because it reads as a bullet
+   that took up space. Where nothing meant the row, the row has no
+   icon. */
+
 export type Track = {
   id: string;
   name: string;
+  Icon: Icon;
   who: string;
   /** What the partner receives. Rendered as a list. */
   gets: string[];
@@ -47,6 +85,7 @@ export type Track = {
 export const TRACKS: Track[] = [
   {
     id: "reseller",
+    Icon: Storefront,
     name: "Reseller",
     who: "VARs and system integrators who own the customer relationship and the paper.",
     gets: [
@@ -59,6 +98,7 @@ export const TRACKS: Track[] = [
   },
   {
     id: "referral",
+    Icon: Handshake,
     name: "Referral",
     who: "Consultancies, auditors, MSPs and advisors who are in the room when access comes up but do not want delivery obligations.",
     gets: [
@@ -70,6 +110,7 @@ export const TRACKS: Track[] = [
   },
   {
     id: "mssp",
+    Icon: Stack,
     name: "MSSP",
     who: "Managed security providers building Zero Trust access into a recurring service line.",
     gets: [
@@ -81,6 +122,7 @@ export const TRACKS: Track[] = [
   },
   {
     id: "alliance",
+    Icon: PuzzlePiece,
     name: "Technology alliance",
     who: "ISVs, OEMs and cloud platforms whose product sits next to access control.",
     gets: [
@@ -96,16 +138,19 @@ export const TRACKS: Track[] = [
    carrying hard dates, and they are the gazette's own. */
 export const CLOCKS = [
   {
+    Icon: Gavel,
     title: "The compliance clock",
     body: "The DPDP Rules were notified on 13 November 2025. From 13 November 2026 the Data Protection Board can receive complaints, run inquiries and impose penalties. Full substantive compliance — security safeguards, breach reporting, data principal rights — is due 13 May 2027, with penalties reaching ₹250 crore per violation. Access control is in scope, and every regulated account is re-scoping it now.",
     strip: "13 Nov 2026 → enforcement powers · 13 May 2027 → full compliance",
   },
   {
+    Icon: ChartLineUp,
     title: "The service shift",
     body: "Managed security is the fastest-growing part of Indian security spend, outpacing traditional product sales. Buyers have stopped purchasing tools and started purchasing outcomes — which means the vendor that makes multi-tenant delivery easy wins the partner's attention.",
     strip: "Outcomes bought as a service, not tools bought as a licence",
   },
   {
+    Icon: UsersThree,
     title: "The capacity gap",
     body: "India is short of qualified security professionals by a margin no hiring plan closes this year, and a credible in-house SOC is a permanent cost centre. Enterprises that cannot staff Zero Trust internally have exactly one option, and it is you.",
     strip: "CERT-In allows 6 hours to report an incident",
@@ -114,26 +159,32 @@ export const CLOCKS = [
 
 export const ENABLEMENT = [
   {
+    Icon: ClipboardText,
     title: "Deal registration",
     body: "Register the opportunity, get it protected on your name, and know where it stands.",
   },
   {
+    Icon: Browsers,
     title: "Partner portal",
     body: "Deal status, collateral, quotes and co-branding assets in one place. Not an email thread with a partner manager.",
   },
   {
+    Icon: Megaphone,
     title: "MDF and co-marketing",
     body: "Campaign funds, joint webinars, event support, and co-branded material for your own verticals.",
   },
   {
+    Icon: GraduationCap,
     title: "Technical enablement",
     body: "One commercial session and one technical session, both short enough that your team will actually finish them.",
   },
   {
+    Icon: UserCircle,
     title: "A named partner manager",
     body: "One person, reachable, who knows your open deals.",
   },
   {
+    Icon: Headset,
     title: "Pre-sales on live opportunities",
     body: "Our SE joins your customer call. We do not hand you a datasheet and wish you luck.",
   },
@@ -143,24 +194,28 @@ export const ENABLEMENT = [
    deliver: it is what a partner repeats in a room we are not in. */
 export const ARGUMENTS = [
   {
+    Icon: MonitorPlay,
     title: "The demo is the pitch.",
     body: "The console is the product, and it demonstrates in thirty minutes against the customer's own applications — cloud, on-premise or hybrid. Most access deals stall in a six-week technical evaluation. Ours tends to end in the first call, because there is nothing to take on faith.",
     href: "/book-a-demo",
     linkLabel: "See the demo they will see",
   },
   {
+    Icon: ShieldCheck,
     title: "Their traffic never transits us.",
     body: "The architecture is split-plane: the control plane makes decisions, the data plane is theirs, and user traffic goes device to application without passing through our infrastructure. In a DPDP or RBI conversation this closes the data-residency objection outright — and it is not an answer the global SASE platforms can give, because their architecture routes customer traffic through their own edge.",
     href: "/why-instasafe/privacy-first",
     linkLabel: "Take the data path apart",
   },
   {
+    Icon: ListChecks,
     title: "The depth is published.",
     body: "8 authentication profiles. 6 MFA methods. 7 application types. 25 device posture checks, named. 144 rules. 202 event log types. 7 SIEM export formats. All of it public, all of it linkable. When the customer's security architect asks whether it does X, you send a URL instead of booking a discovery call.",
     href: "/platform",
     linkLabel: "The published depth",
   },
   {
+    Icon: Stack,
     title: "One console, one line item.",
     body: "ZTNA, application access, identity, SSO, MFA, device posture, privileged session recording and database access run on the same policy engine. That is one renewal to defend instead of five, a shorter procurement cycle, and more attach per account than a point product gives you.",
     href: "/zero-trust-network-access",
@@ -233,21 +288,21 @@ export const OBJECTIONS: Objection[] = [
 ];
 
 export const SECTORS = [
-  { name: "BFSI", note: "RBI cyber security framework, SEBI CSCRF" },
-  { name: "Government and PSU", note: "Sovereign data handling, tender-driven cycles" },
-  { name: "IT and ITES", note: "Heavy contractor rotation, short access lifespans" },
-  { name: "Manufacturing and logistics", note: "Third-party and plant access" },
-  { name: "Healthcare", note: "Patient data under the same DPDP clock" },
+  { Icon: Bank, name: "BFSI", note: "RBI cyber security framework, SEBI CSCRF" },
+  { Icon: Buildings, name: "Government and PSU", note: "Sovereign data handling, tender-driven cycles" },
+  { Icon: Code, name: "IT and ITES", note: "Heavy contractor rotation, short access lifespans" },
+  { Icon: Factory, name: "Manufacturing and logistics", note: "Third-party and plant access" },
+  { Icon: FirstAid, name: "Healthcare", note: "Patient data under the same DPDP clock" },
 ];
 
 /* Budget does not move on a schedule, it moves on an event. */
 export const TRIGGERS = [
-  "A VPN licence renewal — the cleanest entry point there is",
-  "An audit finding on access control or privileged access",
-  "A DPDP gap assessment that reaches identity and access",
-  "Contractor or BPO onboarding at scale",
-  "Migration of an internal application to cloud",
-  "M&A, where two access estates merge without merging the networks",
+  { Icon: ArrowsClockwise, text: "A VPN licence renewal — the cleanest entry point there is" },
+  { Icon: Warning, text: "An audit finding on access control or privileged access" },
+  { Icon: Scales, text: "A DPDP gap assessment that reaches identity and access" },
+  { Icon: UsersFour, text: "Contractor or BPO onboarding at scale" },
+  { Icon: CloudArrowUp, text: "Migration of an internal application to cloud" },
+  { Icon: ArrowsMerge, text: "M&A, where two access estates merge without merging the networks" },
 ];
 
 /* Only relationships this site has already announced itself, each with a

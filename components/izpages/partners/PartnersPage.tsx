@@ -7,7 +7,9 @@ import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { IzNav } from "@/components/home2/IzNav";
 import { izFontVars } from "@/lib/iz-fonts";
 
+import { PartnerForm } from "./PartnerForm";
 import { PartnerObjections } from "./PartnerObjections";
+import { DpdpRail, RegistrationSlip } from "./PartnerScenes";
 import {
   ARGUMENTS,
   CLOCKS,
@@ -81,8 +83,9 @@ export function PartnersPage() {
 
       {/* ---------- S1 · hero ---------- */}
       <section className="ptr-hero iz-railed">
-        <div className="iz-wrap ptr-herowrap">
-          <p className="ptr-eyebrow">Partner program</p>
+        <div className="iz-wrap ptr-herogrid">
+          <div className="ptr-herowrap">
+            <p className="ptr-eyebrow">Partner program</p>
           <h1 className="ptr-h1">
             The access refresh is a channel cycle. <em>Take it.</em>
           </h1>
@@ -91,19 +94,22 @@ export function PartnersPage() {
             13 May 2027. Four partner tracks, registered deals protected on your name, and a product
             whose demo finishes the technical evaluation in the first call.
           </p>
-          <div className="ptr-herocta">
-            <a className="ptr-btn is-primary" href="/partners/apply">
-              Apply to partner
-            </a>
-            <a className="ptr-btn" href="/book-a-demo">
-              See the demo you would run
-            </a>
+            <div className="ptr-herocta">
+              <a className="ptr-btn is-primary" href="#apply">
+                Apply to partner
+              </a>
+              <a className="ptr-btn" href="/book-a-demo">
+                See the demo you would run
+              </a>
+            </div>
+            <ul className="ptr-stats">
+              {HERO_STATS.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
           </div>
-          <ul className="ptr-stats">
-            {HERO_STATS.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
+
+          <RegistrationSlip />
         </div>
       </section>
 
@@ -122,12 +128,15 @@ export function PartnersPage() {
           <div className="ptr-clockgrid">
             {CLOCKS.map((c) => (
               <article className="ptr-clock" key={c.title}>
+                <c.Icon className="ptr-clockicon" weight="light" aria-hidden="true" />
                 <h3 className="ptr-clockh">{c.title}</h3>
                 <p className="ptr-clockbody">{c.body}</p>
                 <p className="ptr-clockstrip">{c.strip}</p>
               </article>
             ))}
           </div>
+
+          <DpdpRail />
         </div>
       </section>
 
@@ -157,6 +166,7 @@ export function PartnersPage() {
                   className={`ptr-tracktab${t.id === track ? " is-on" : ""}`}
                   onClick={() => setTrack(t.id)}
                 >
+                  <t.Icon weight="light" aria-hidden="true" />
                   {t.name}
                 </button>
               ))}
@@ -168,6 +178,10 @@ export function PartnersPage() {
               role="tabpanel"
               aria-labelledby={`ptr-track-${current.id}`}
             >
+              <p className="ptr-trackhead">
+                <current.Icon weight="light" aria-hidden="true" />
+                {current.name}
+              </p>
               <p className="ptr-trackwho">
                 <span>For</span>
                 {current.who}
@@ -196,6 +210,7 @@ export function PartnersPage() {
           <ul className="ptr-enablegrid">
             {ENABLEMENT.map((e) => (
               <li className="ptr-enablecell" key={e.title}>
+                <e.Icon className="ptr-enableicon" weight="light" aria-hidden="true" />
                 <h3 className="ptr-enableh">{e.title}</h3>
                 <p>{e.body}</p>
               </li>
@@ -214,6 +229,7 @@ export function PartnersPage() {
           <div className="ptr-arggrid">
             {ARGUMENTS.map((a) => (
               <article className="ptr-arg" key={a.title}>
+                <a.Icon className="ptr-argicon" weight="light" aria-hidden="true" />
                 <h3 className="ptr-argh">{a.title}</h3>
                 <p className="ptr-argbody">{a.body}</p>
                 <a className="ptr-arglink" href={a.href}>
@@ -249,14 +265,20 @@ export function PartnersPage() {
             <ul className="ptr-sectors">
               {SECTORS.map((s) => (
                 <li key={s.name}>
-                  <strong>{s.name}</strong>
-                  <span>{s.note}</span>
+                  <s.Icon weight="light" aria-hidden="true" />
+                  <span className="ptr-sectortext">
+                    <strong>{s.name}</strong>
+                    <span>{s.note}</span>
+                  </span>
                 </li>
               ))}
             </ul>
             <ul className="ptr-triggers">
               {TRIGGERS.map((t) => (
-                <li key={t}>{t}</li>
+                <li key={t.text}>
+                  <t.Icon weight="light" aria-hidden="true" />
+                  {t.text}
+                </li>
               ))}
             </ul>
           </div>
@@ -341,7 +363,30 @@ export function PartnersPage() {
         </div>
       </section>
 
-      {/* ---------- S11 · closing ---------- */}
+      {/* ---------- S11 · apply ----------
+          The form sits on the page rather than behind a navigation.
+          It had its own route for a day; a partner convinced by the
+          objection handler is convinced NOW, and spending that on a
+          page load was the wrong trade. */}
+      <section className="ptr-apply iz-railed" id="apply" aria-labelledby="ptr-apply-title">
+        <div className="iz-wrap ptra-split">
+          <div className="ptr-applycopy">
+            <p className="ptr-eyebrow">Apply</p>
+            <h2 id="ptr-apply-title" className="ptr-h2">
+              Tell us what you sell, and to whom.
+            </h2>
+            <p className="ptr-lede">
+              Four fields beyond your details. We read it, and if your customer base fits we
+              book thirty minutes to say so honestly — and if it does not, we say that instead
+              of enrolling you into a portal you will never open.
+            </p>
+          </div>
+
+          <PartnerForm />
+        </div>
+      </section>
+
+      {/* ---------- S12 · closing ---------- */}
       <section className="ptr-close iz-railed">
         <div className="iz-wrap ptr-closewrap">
           <h2 className="ptr-closeh">Bring us a deal you think we cannot win.</h2>
@@ -350,7 +395,7 @@ export function PartnersPage() {
             objection, and we will show you the demo we would run.
           </p>
           <div className="ptr-herocta">
-            <a className="ptr-btn is-primary" href="/partners/apply">
+            <a className="ptr-btn is-primary" href="#apply">
               Apply to partner
             </a>
             <a className="ptr-btn" href="/book-a-demo">

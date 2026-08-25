@@ -30,11 +30,6 @@ export const SHIPPED: ReadonlySet<string> = new Set([
   "/integrations",
   "/zero-trust-features/single-sign-on/login-race",
   "/multifactor-authentication/windows-login",
-  /* The partner application. A form rather than a page anyone searches
-     for, but /partners links to it and an indexable page may only link
-     to indexable paths — see the gate check in
-     lib/scripts/audit-links.mjs. */
-  "/partners/apply",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

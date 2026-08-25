@@ -1071,3 +1071,341 @@
 .ptra-thanks {
   max-width: 46rem;
 }
+
+/* ============================================================
+   THE VISUAL LAYER
+
+   Added after a review that the page was all type and no picture. The
+   rule it follows: every glyph has to mean its row. A generic mark
+   repeated down a list is worse than none, because it reads as a bullet
+   that took up space — so the icons live in partners-data.ts beside the
+   copy they belong to, and a row with no meaningful icon has none.
+
+   One orange focal per artifact (illustration catalogue rule). On the
+   registration slip that is the seal; on the gazette rail it is the
+   compliance deadline, because that is the date the partner's customer
+   is budgeting against.
+   ============================================================ */
+
+/* ---------- hero: copy left, the artifact right ---------- */
+.ptr-herogrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+.ptr-herogrid .ptr-herowrap {
+  max-width: 40rem;
+}
+
+/* ---------- the registration slip ---------- */
+.ptr-slip {
+  margin: 0;
+}
+
+.ptr-slipdoc {
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ptr-slipbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  border-block-end: var(--bw) solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* --tx-mute measured below AA against this surface, so the id uses the
+   same dim as its label and is separated by position instead. */
+.ptr-slipid {
+  color: var(--tx-dim);
+  opacity: 0.75;
+}
+
+.ptr-sliprows {
+  margin: 0;
+  padding: var(--sp-5);
+}
+
+.ptr-sliprow {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: baseline;
+  padding-block: var(--sp-3);
+}
+
+.ptr-sliprow + .ptr-sliprow {
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.ptr-sliprow dt {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ptr-sliprow dd {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--tx);
+}
+
+/* The account is redacted rather than invented — a fake customer name
+   on a partner page is a claim about a deal that does not exist. */
+.ptr-slipredact {
+  display: inline-flex;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.ptr-slipredact i {
+  display: block;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.ptr-slipredact i:nth-child(1) { width: 54px; }
+.ptr-slipredact i:nth-child(2) { width: 30px; }
+.ptr-slipredact i:nth-child(3) { width: 42px; }
+
+/* The one orange element. */
+.ptr-slipseal {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 var(--sp-5) var(--sp-5);
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--bw) solid var(--accent);
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.ptr-slipseal svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.ptr-slipfoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  border-block-start: var(--bw) solid var(--line);
+  background: var(--surface-2);
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+.ptr-slipcap {
+  margin-block-start: var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+/* ---------- the gazette rail ---------- */
+.ptr-rail {
+  position: relative;
+  margin-block-start: var(--sp-12);
+  padding-block-start: var(--sp-6);
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.ptr-railline {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--sp-6) + 5px);
+  height: var(--bw);
+  background: var(--line-strong);
+}
+
+.ptr-railmarks {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ptr-railmark {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.ptr-raildot {
+  width: 11px;
+  height: 11px;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg-2);
+}
+
+.ptr-railmark.is-due .ptr-raildot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.ptr-raildate {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx);
+}
+
+.ptr-railmark.is-due .ptr-raildate {
+  color: var(--accent-text);
+}
+
+.ptr-raillabel {
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+/* ---------- icons in the sections ---------- */
+.ptr-clockicon,
+.ptr-enableicon,
+.ptr-argicon {
+  width: 26px;
+  height: 26px;
+  margin-block-end: var(--sp-4);
+  color: var(--accent-text);
+}
+
+.ptr-argicon {
+  margin-block-end: var(--sp-3);
+}
+
+.ptr-tracktab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.ptr-tracktab svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  opacity: 0.75;
+}
+
+.ptr-tracktab.is-on svg {
+  opacity: 1;
+}
+
+.ptr-trackhead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-5);
+  padding-block-end: var(--sp-4);
+  border-block-end: var(--bw) solid var(--line);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+.ptr-trackhead svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--accent-text);
+}
+
+.ptr-sectors li {
+  display: flex;
+  align-items: start;
+  gap: var(--sp-4);
+}
+
+.ptr-sectors li > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-block-start: 2px;
+  color: var(--accent-text);
+}
+
+.ptr-sectortext {
+  display: block;
+}
+
+/* The triggers were a dash; they are now the event each one names. The
+   ::before rule from the base sheet has to go with it. */
+.ptr-triggers li {
+  display: flex;
+  align-items: start;
+  gap: var(--sp-4);
+  padding-inline-start: 0;
+}
+
+.ptr-triggers li::before {
+  content: none;
+}
+
+.ptr-triggers li svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-block-start: 1px;
+  color: var(--accent-text);
+}
+
+/* ---------- S11 · apply, now a section rather than a route ---------- */
+.ptr-apply {
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.ptr-applycopy .ptr-lede {
+  margin-block-end: var(--sp-8);
+}
+
+@media (max-width: 1060px) {
+  .ptr-herogrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+  .ptr-herogrid .ptr-herowrap {
+    max-width: none;
+  }
+  .ptr-slip {
+    max-width: 26rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .ptr-railmarks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+  /* The line only means anything across three columns. */
+  .ptr-railline {
+    display: none;
+  }
+  .ptr-sliprow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-1);
+  }
+}
