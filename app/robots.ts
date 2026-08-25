@@ -31,7 +31,15 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    /* TWO SITEMAPS, because the corpus lives in two places. sitemap.ts
+       enumerates the Next routes; the 330 blog posts are Ghost's, served
+       through the /blog/* proxy, and Ghost maintains their sitemap
+       itself. That file was reachable but unannounced — Google only knew
+       about the posts because the same sitemap had been submitted by
+       hand in Search Console years ago, which is a dependency on one
+       person's console entry rather than on the site. Naming it here
+       makes the site self-describing again. */
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/blog/sitemap.xml`],
     host: SITE_URL,
   };
 }

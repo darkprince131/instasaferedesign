@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-import { REDIRECTS } from "./lib/redirects";
+import { GLOSSARY_REDIRECTS, REDIRECTS } from "./lib/redirects";
 
 /* THE PRIVATE PREVIEW BUILD. `NEXT_EXPORT=1 npm run build` emits a folder
    of flat HTML instead of a server build, which is the only thing GitLab
@@ -60,8 +60,12 @@ const nextConfig: NextConfig = {
         async redirects() {
           /* Declared in lib/redirects.ts so app/sitemap.ts can exclude the
              same sources. Listing a redirect in the sitemap publishes a 308
-             as if it were a canonical page. */
-          return REDIRECTS;
+             as if it were a canonical page.
+
+             The glossary is a separate export only so the 96 dropped term
+             URLs read as one block with one rationale; both arrays are the
+             same shape and both are served here. */
+          return [...REDIRECTS, ...GLOSSARY_REDIRECTS];
         },
       }),
 };

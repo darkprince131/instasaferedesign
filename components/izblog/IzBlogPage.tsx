@@ -22,6 +22,18 @@ import { IzBlogCard } from "./IzBlogCard";
    Theme boilerplate matches ScaffoldPage / IzSolutionsPage exactly,
    including the shared `is-theme` storage key, so a visitor who picked
    dark elsewhere on the site keeps it here.
+
+   WHY THE FULL LIST AT THE BOTTOM EXISTS. "Load more" is a button with
+   no href, and the chips filter an array in memory. Both are fine for a
+   reader and useless to a crawler: the HTML this route serves contained
+   24 links to 330 posts, so the site passed no internal link equity to
+   306 of them and any new post depended entirely on Ghost's own
+   sitemap being submitted. The index below carries every post as a real
+   anchor, grouped by topic, in the server-rendered markup. It is not a
+   fallback for the grid — it is the part search engines read.
+
+   Keep it out of any client-side filtering. The moment its contents
+   depend on state, it stops being in the HTML.
    ============================================================ */
 
 type Theme = "dark" | "paper";
@@ -58,6 +70,27 @@ export function IzBlogPage({ posts, tags }: BlogIndexData) {
 
   const visible = filtered.slice(0, shown);
   const remaining = filtered.length - visible.length;
+
+  /* Every post, once, under one topic. A post carrying three tags would
+     otherwise appear three times and turn 330 links into 700-odd; the
+     first tag that is a real editorial topic (i.e. one the chip row
+     knows about) wins, and anything left over collects under "More". */
+  const byTopic = useMemo(() => {
+    const known = new Map(tags.map((t) => [t.slug, t.name]));
+    const groups = new Map<string, { name: string; posts: typeof posts }>();
+    for (const post of posts) {
+      const topic = post.tags.find((t) => known.has(t.slug));
+      const slug = topic ? topic.slug : "more";
+      const name = topic ? known.get(topic.slug)! : "More";
+      const group = groups.get(slug) ?? { name, posts: [] };
+      group.posts.push(post);
+      groups.set(slug, group);
+    }
+    /* Chip order, so the two lists agree; "More" always last. */
+    const ordered = tags.map((t) => t.slug).filter((slug) => groups.has(slug));
+    if (groups.has("more")) ordered.push("more");
+    return ordered.map((slug) => ({ slug, ...groups.get(slug)! }));
+  }, [posts, tags]);
 
   return (
     <div className={`iz ${izFontVars}`} data-theme={theme} data-system="orange">
@@ -139,6 +172,34 @@ export function IzBlogPage({ posts, tags }: BlogIndexData) {
               </button>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* ---------- every article, as real links ---------- */}
+      <section className="izbl-all iz-railed" aria-labelledby="izbl-all-title">
+        <div className="iz-wrap">
+          <h2 id="izbl-all-title" className="izbl-alltitle">
+            Every article
+          </h2>
+          <p className="izbl-allsub">
+            All {posts.length} posts, by topic. Each one opens on instasafe.com/blog.
+          </p>
+
+          {byTopic.map((group) => (
+            <div className="izbl-alltopic" key={group.slug}>
+              <h3 className="izbl-alltopich">
+                {group.name}
+                <i>{group.posts.length}</i>
+              </h3>
+              <ul className="izbl-alllist">
+                {group.posts.map((post) => (
+                  <li key={post.slug}>
+                    <a href={post.url}>{post.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 

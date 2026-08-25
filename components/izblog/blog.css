@@ -368,3 +368,85 @@
   .izbl-card:hover .izbl-shot img { transform: none; }
   .izbl-card:hover .izbl-go svg { transform: none; }
 }
+
+/* ---------- every article ----------
+
+   The crawlable half of this page: 330 anchors that exist in the
+   server-rendered HTML, where the card grid only ever shows 24. It is
+   set quiet and dense on purpose — a reader who has scrolled this far
+   wants a table of contents, not another 330 cards — but it is real
+   content, not a hidden link farm, and must never be display:none.
+   ---------------------------------------------------------------- */
+
+.izbl-all {
+  padding: var(--sp-12) 0;
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.izbl-alltitle {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+.izbl-allsub {
+  margin: var(--sp-2) 0 var(--sp-10);
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+.izbl-alltopic + .izbl-alltopic {
+  margin-block-start: var(--sp-10);
+}
+
+.izbl-alltopich {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-4);
+  padding-block-end: var(--sp-3);
+  border-block-end: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.izbl-alltopich i {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+.izbl-alllist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: var(--sp-10);
+}
+
+.izbl-alllist li {
+  break-inside: avoid;
+  margin-block-end: var(--sp-2);
+}
+
+.izbl-alllist a {
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--tx-dim);
+  text-decoration: none;
+  border-block-end: var(--bw) solid transparent;
+}
+
+.izbl-alllist a:hover {
+  color: var(--accent-text);
+  border-block-end-color: var(--accent-text);
+}
+
+@media (max-width: 860px) {
+  .izbl-alllist { columns: 1; }
+}
