@@ -53,6 +53,6 @@
   .cf-pulse { display: none; }
 }
 
-.cf-learn { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font-size: var(--fs-sm); font-weight: 500; color: var(--orange); }
+.cf-learn { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font-size: var(--fs-sm); font-weight: 500; color: var(--orange-text); }
 .cf-learn svg { width: 15px; height: 15px; transition: transform var(--dur-fast) var(--ease-out); }
 .cf-learn:hover svg { transform: translateX(3px); }

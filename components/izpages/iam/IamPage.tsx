@@ -7,6 +7,7 @@ import {
   Compass,
   CursorClick,
   Database,
+  DesktopTower,
   Fingerprint,
   IdentificationCard,
   Key,
@@ -23,10 +24,11 @@ import {
 } from "@phosphor-icons/react";
 
 import { ChatFaq } from "@/components/home2/ChatFaq";
-import { FilterStream } from "@/components/home2/FilterStream";
 import { IzAnswerStrip } from "@/components/home2/IzAnswerStrip";
 import { IzFinalCta } from "@/components/home2/IzFinalCta";
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
+import { ConsoleRow } from "@/components/home2/ConsoleRow";
+import { IzAppWall } from "@/components/home2/IzIntegrationGrid";
 import { IzLogoMarquee } from "@/components/home2/IzLogoMarquee";
 import { IzNav } from "@/components/home2/IzNav";
 import { IzProblemCards } from "@/components/home2/IzProblemCards";
@@ -38,12 +40,16 @@ import { IzStatRibbon } from "@/components/home2/IzStatRibbon";
 import { IzTrustBar } from "@/components/home2/IzTrustBar";
 import { LiveActivity } from "@/components/home2/LiveActivity";
 import { AnswerIam } from "@/components/izanswer/AnswerIam";
+import { IzLogoGrid, type IzLogoGridLogo } from "@/components/izpages/pro/IzLogoGrid";
 import { IzOutcomes } from "@/components/izpages/pro/IzOutcomes";
 import { IamDirectory } from "@/components/izoutcomes/artifacts/IamDirectory";
 import { Magnetic } from "@/components/v2/Magnetic";
 import { izFontVars } from "@/lib/iz-fonts";
 
-import { IamHeroScene, IamPolicyLab, IamSources } from "./IamScenes";
+import { MfaSaasConsole } from "@/components/izpages/mfa/MfaApplies";
+import { IamPlatform } from "./IamPlatform";
+import { IamProtocols } from "./IamProtocols";
+import { IamHeroScene, IamPolicyLab } from "./IamScenes";
 
 /* ============================================================
    /platform/iam — A1 PLATFORM DEEP.
@@ -59,11 +65,42 @@ import { IamHeroScene, IamPolicyLab, IamSources } from "./IamScenes";
    nothing about the URL or the metadata changed.
    ============================================================ */
 
+/* The directory providers, as marks rather than as a sentence. Every
+   one of these is a real product logo already in the integrations
+   folder — which is the point: a reader scanning for "do they do
+   Entra" finds the Entra mark, not the word inside a paragraph.
+   Coordinates are [col, row] on the lattice; the gaps are load-
+   bearing (see IzLogoGrid). */
+const DIRECTORY_LOGOS: IzLogoGridLogo[] = [
+  /* `h` is tuned per mark because this set mixes a 1:1 icon with a
+     7.8:1 wordmark. Capping height alone — the component's default —
+     renders Google Workspace at 265x34 next to OpenLDAP at 45x34, and
+     the OpenLDAP mark reads as an afterthought. These heights put the
+     marks in the same optical band instead of the same line height.
+
+     Azure carries the "Azure AD" claim; there is no second Entra mark
+     beside it, because Entra ID IS Azure AD renamed and two logos for
+     one product reads as padding. */
+  { file: "active-directory", label: "Active Directory", lg: [1, 1], sm: [1, 1], h: 48 },
+  { file: "microsoft-azure-wordmark", label: "Microsoft Azure AD (Entra ID)", lg: [3, 1], sm: [2, 1], span: 2, spanSm: 2, h: 28 },
+  /* the shipped asset was 256x193 with the mark occupying only
+     106x117 of it, so a height cap was sizing the transparent margin
+     rather than the logo — it has been cropped to its ink. */
+  { file: "openldap", ext: "webp", label: "OpenLDAP", lg: [2, 2], sm: [1, 2], h: 50 },
+  { file: "microsoft-365", label: "Microsoft 365", lg: [4, 2], sm: [3, 2], h: 50 },
+  /* the strip owns row 3 */
+  { file: "google-workspace", label: "Google Workspace", lg: [1, 4], sm: [1, 4], span: 2, spanSm: 2, h: 26 },
+  { file: "microsoft-wordmark", label: "Microsoft", lg: [4, 5], sm: null, span: 2, h: 30 },
+];
+
 const ANCHORS = [
   { id: "what", label: "What is IAM", icon: Compass },
   { id: "problem", label: "The problem", icon: Warning },
   { id: "sources", label: "Where identity lives", icon: Database },
+  { id: "idp", label: "As a provider", icon: IdentificationCard },
+  { id: "signin", label: "Signing in", icon: Fingerprint },
   { id: "signature", label: "Policy tracer", icon: CursorClick },
+  { id: "platform", label: "Platform coverage", icon: DesktopTower },
   { id: "prove", label: "Reporting", icon: Path },
   { id: "specs", label: "Quick scan", icon: ListChecks },
   { id: "outcomes", label: "Outcomes", icon: Target },
@@ -225,7 +262,7 @@ export function IamPage() {
       {/* ---------------- THE PROBLEM ---------------- */}
       <div id="problem">
         <IzProblemCards
-          heading="Identity drifts."
+          heading="User lists go stale."
           emphasis="Quietly, and in every direction."
           cards={[
             {
@@ -240,7 +277,7 @@ export function IamPage() {
             },
             {
               icon: Certificate,
-              title: "Access nobody can evidence",
+              title: "Access nobody can prove",
               body: "The audit does not ask whether you have IAM. It asks who could reach the finance system last March, and what proved it was them. That answer has to exist before it is asked for.",
             },
           ]}
@@ -248,20 +285,84 @@ export function IamPage() {
       </div>
 
       {/* ---------------- WHERE IDENTITY LIVES ---------------- */}
-      <section className="iam-sec iam-sec--alt" id="sources">
-        <div className="iz-wrap">
-          <div className="iam-head">
-            <span className="iz-ey">Directory &amp; provider</span>
-            <h2>
-              Consume identity. <em>Then issue it.</em>
-            </h2>
-            <p>
-              Sync users and groups from what you already run — three provider types can coexist — or let InstaSafe be
-              the directory. Either way it also acts as an identity provider downstream, which is how one identity
-              reaches equipment a browser-based IdP never will.
-            </p>
-          </div>
-          <IamSources />
+      {/* IzLogoGrid is a whole section — it brings its own section
+          padding, wrap and ground — so it is mounted bare rather than
+          inside an `iam-sec`, which would pad it twice and fight its
+          background. */}
+      <div id="sources">
+        <IzLogoGrid
+          kicker="Directory services"
+          title={["Bring the accounts", "you already have."]}
+          sub="Sync users and groups from the directory you already run — or let InstaSafe be the directory if you have none. Three provider types can coexist, and group structure carries into policy, so the AD groups you already maintain become your access model."
+          cta={{ label: "How directory sync works", href: "/solutions/idam-directory-sync" }}
+          logos={DIRECTORY_LOGOS}
+          copy={{
+            lead: "Or none of them —",
+            accent: "InstaSafe's own directory",
+            tail: "runs the same policy.",
+          }}
+          dir="integrations"
+          Icon={Database}
+        />
+      </div>
+
+      {/* ---------------- AS A PROVIDER ---------------- */}
+      <div id="idp">
+        <IamProtocols />
+      </div>
+
+      {/* ---------------- SIGNING IN ----------------
+          MFA and SSO are hub entries, not the deep dive: each states
+          its own number once and hands off to the page that carries
+          the list. Alternating console rows, so the pair reads as
+          one idea seen from two sides. */}
+      <section className="iam-sec" id="signin">
+        <div className="iz-wrap iam-signin">
+          <ConsoleRow
+          eyebrow="Multi-factor authentication"
+          title={
+            <>
+              Six ways to prove <em>it is really them</em>.
+            </>
+          }
+          body={[
+            "OTP over SMS or email, time-based OTP, a PIN, biometrics, a push notification, or a hardware token. Which ones apply is decided per user group rather than per company.",
+            "Eight authentication profiles carry that split: stricter factors for administrators, lighter friction for standard roles, without running two systems to do it.",
+          ]}
+          facts={[
+            ["methods", "6"],
+            ["auth profiles", "8"],
+            ["assigned by", "user group"],
+          ]}
+            ctaLabel="Every method in detail"
+            ctaHref="/multifactor-authentication"
+          >
+            {/* the MFA page's own console, not the generic dashboard:
+                a row about six factors should show the factors */}
+            <MfaSaasConsole />
+          </ConsoleRow>
+          <ConsoleRow
+            reverse
+          eyebrow="Single sign-on"
+          title={
+            <>
+              One session, <em>every provisioned app</em>.
+            </>
+          }
+          body="One authenticated session unlocks every app tile the user has been provisioned for. No second password, no shared credentials, and one place to close when the session should end."
+          facts={[
+            ["sign-ins", "1 per session"],
+            ["protocols", "SAML 2.0 · OIDC"],
+            ["ends", "everywhere at once"],
+          ]}
+            ctaLabel="See single sign-on"
+            ctaHref="/zero-trust-features/single-sign-on"
+          >
+            {/* the homepage's drifting application wall, on the left
+                because the row is reversed — one session unlocking a
+                wall of apps is the claim, drawn */}
+            <IzAppWall />
+          </ConsoleRow>
         </div>
       </section>
 
@@ -269,21 +370,26 @@ export function IamPage() {
       <section className="iam-sec" id="signature">
         <div className="iz-wrap">
           <div className="iam-head">
-            <span className="iz-ey">Signature interactive</span>
+            <span className="iz-ey">watch it decide_</span>
             <h2>
               One person. <em>Four contexts.</em> Four answers.
             </h2>
             <p>
               Same user, same entitlements, same password. Only the context around the login changes — and the verdict
-              changes with it. That is what risk-based authentication means in practice, and why a credential on its own
-              stops being a key.
+              changes with it. IP, geolocation, device and time are policy conditions, so a login at three in the
+              morning from a country this user has never worked from can demand a harder factor or be refused outright,
+              without anyone reviewing it by hand. That is what risk-based authentication means in practice, and why a
+              credential on its own stops being a key.
             </p>
           </div>
           <IamPolicyLab />
         </div>
       </section>
 
-      <FilterStream href="/multifactor-authentication" />
+      {/* ---------------- PLATFORM COVERAGE ---------------- */}
+      <div id="platform">
+        <IamPlatform />
+      </div>
 
       {/* ---------------- PROVE EVERYTHING ---------------- */}
       <section className="iam-sec" id="prove">

@@ -32,7 +32,7 @@ import {
 
 /* ---------- the bound-device record ---------- */
 const RECORD: { icon: Icon; k: string; v: string; tone?: "ok" | "mute" }[] = [
-  { icon: Fingerprint, k: "user", v: "arun.k@instasafe.com" },
+  { icon: Fingerprint, k: "user", v: "alen.j@instasafe.com" },
   { icon: Cpu, k: "os", v: "macOS 14.4.1" },
   { icon: ShieldCheck, k: "status", v: "Compliant", tone: "ok" },
   { icon: Clock, k: "last seen", v: "09:41 IST · today" },

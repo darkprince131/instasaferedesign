@@ -116,6 +116,7 @@
   line-height: 1;
   letter-spacing: -0.025em;
   text-transform: uppercase;
+  /* display scale (30-48px): large-text AA is 3:1, bright accent passes */
   color: var(--accent);
   text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent);
 }

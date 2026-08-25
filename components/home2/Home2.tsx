@@ -326,7 +326,7 @@ export function Home2() {
           <div className="iz-reveal">
             <ConsoleRow
               eyebrow="Zero Trust Network Access"
-              title={<>Access at the IP layer, <em>for the applications a browser can&apos;t reach</em>.</>}
+              title={<>For the applications <em>a browser can&apos;t open</em>.</>}
               body={[
                 "Thick-client ERP front-ends. Legacy client-server systems. Custom TCP and UDP protocols. Engineering and design tools. These never worked properly behind a web proxy, so they stayed on the VPN — and kept the VPN alive.",
                 "InstaSafe ZTNA carries them. The gateway runs drop-all with single packet authorization, so it answers nothing until a verified request arrives. Then it opens one tunnel to one resource.",
@@ -451,7 +451,7 @@ export function Home2() {
           <div className="iz-reveal">
             <span className="iz-ey">One console</span>
             <h2 className="iz-h2">
-              Five tools in, <em>one way in</em> out.
+              Five tools go in. <em>One comes out</em>.
             </h2>
           </div>
           <div className="iz-reveal iz-block-top">

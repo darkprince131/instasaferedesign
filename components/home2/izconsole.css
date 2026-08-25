@@ -32,7 +32,7 @@
 .isc-nav { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: var(--r-sm); font-size: var(--fs-mono); color: var(--tx-dim); position: relative; white-space: nowrap; }
 .isc-nav svg { width: 15px; height: 15px; flex: none; color: var(--tx-mute); }
 .isc-nav.on { color: var(--tx); background: color-mix(in srgb, var(--orange) 12%, transparent); }
-.isc-nav.on svg { color: var(--orange); }
+.isc-nav.on svg { color: var(--orange-text); }
 .isc-nav.on::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 2px; height: 17px; border-radius: var(--r-pill); background: var(--orange); }
 .isc-side .sp { flex: 1; }
 .isc-sign { display: flex; align-items: center; gap: 9px; padding: 7px 9px; font-size: var(--fs-mono); color: var(--tx-mute); }
@@ -57,7 +57,7 @@
 .isc-kpi .k { font-family: var(--mono); font-size: var(--fs-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-mute); }
 .isc-kpi .v { font-family: var(--disp); font-weight: 400; font-size: 21px; /* left hardcoded: dashboard KPI numeral, no clean scale step nearby */ color: var(--tx); margin-top: 5px; display: flex; align-items: center; gap: 7px; line-height: 1; }
 .isc-kpi .v .suf { font-size: var(--fs-label); color: var(--tx-mute); }
-.isc-kpi.accent .v { color: var(--orange); }
+.isc-kpi.accent .v { color: var(--orange-text); }
 .isc-kpi .live { position: relative; width: 8px; height: 8px; flex: none; }
 .isc-kpi .live i { position: absolute; inset: 0; border-radius: var(--r-pill); background: var(--allow); }
 .isc-kpi .live i.ping { animation: isc-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
@@ -73,14 +73,14 @@
 .isc-log-row { display: grid; grid-template-columns: 1fr 1.1fr auto auto; gap: 10px; align-items: center; padding: 9px 12px; font-size: var(--fs-mono-xs); border-top: 1px solid var(--line); }
 .isc-log-row:first-child { border-top: 0; }
 .isc-log-row .u { color: var(--tx-dim); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.isc-log-row .ap { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--orange); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.isc-log-row .ap { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--orange-text); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .isc-log-row .t { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--tx-mute); text-align: right; }
 
 .isc-pill { font-family: var(--mono); font-size: var(--fs-micro); font-weight: 600; border-radius: var(--r-pill); padding: 2px 8px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .isc-pill svg { width: 9px; height: 9px; }
 .isc-pill.allow { background: var(--allow-bg); color: var(--allow); }
 .isc-pill.deny { background: var(--deny-bg); color: var(--deny); }
-.isc-pill.warn { background: rgba(229, 160, 42, 0.15); color: #d98a1f; }
+.isc-pill.warn { background: rgba(229, 160, 42, 0.15); color: #8f5d0e /* text amber: was #d98a1f, 2.48:1 on its tint; this is 4.82:1 */; }
 .isc-pill.warn i { width: 6px; height: 6px; border-radius: var(--r-pill); background: #d98a1f; animation: isc-pulse 1.3s var(--ease-out) infinite; }
 
 /* devices table */

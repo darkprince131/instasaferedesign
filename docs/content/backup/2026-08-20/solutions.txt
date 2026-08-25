@@ -1,0 +1,97 @@
+SOURCE: /solutions
+CAPTURED: 2026-08-20 from localhost:3000 (rendered HTML)
+
+@@@@
+@@@@ Solutions — Zero Trust for Every Access Use Case | InstaSafe
+@@@@ Skip to content Platform Solutions Why InstaSafe Resources Log in ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Platform Platform overview Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations → Solutions Why InstaSafe Resources Resources overview Resource Center Blog Awards & Recognition Newsroom Careers Browse all resources → ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo solutions _
+@@@@ Same platform. Fourteen access problems.
+@@@@ Every one of these is the same decision — who, on what device, from where, to which resource. What changes is who's asking and what they're reaching for. Book a demo See the platform 1 Remote Workforce 2 Hybrid Employees 3 Third-Party Access 4 Privileged Access 5 BYOD & Personal Devices 6 Contractors & Vendors 7 Branch Office Users 8 Legacy Applications 9 Databases & Servers 10 Cloud Applications 11 SaaS Applications 12 Internal Applications 13 File Services & Storage 14 Network Devices & Infrastructure InstaSafe ZTNA Platform Same decision. Verified. Authorized. Least Privilege. Always. Solutions / Zero Trust access
+@@@@ One policy engine. Every access case .
+@@@@ Most access projects aren't a platform choice, they're a list of awkward cases: a vendor who needs one system, a contractor on their own laptop, an ERP client that won't go through a browser. InstaSafe handles them with one policy engine instead of one tool each. 1 Policy engine behind every case on this page 7 Application types web, SaaS, thick-client, RDP, SSH, database, VoIP 0 Additional products to license per use case One identity. One policy. Any app. Everywhere. ERP / thick-client ··· Protocol TCP · 1521 Access Allow Web application ··· Protocol HTTPS Access Allow SaaS application ··· Protocol HTTPS Access Allow RDP access ··· Protocol RDP · 3389 Access Allow SSH access ··· Protocol SSH · 22 Access Allow Database access ··· Protocol TCP · 3306 Access Allow VoIP service ··· Protocol SIP · 5060 Access Allow InstaSafe policy engine Policy / 01 7 access types One control plane
+@@@@ You have a tool in place. It works, mostly, and it's the reason a quarter of your budget is a renewal . VPN Alternative Retire the concentrator without a flag day. InstaSafe runs alongside the VPN through migration, one application group at a time. what you run today after VPN concentrator HA pair · annual renewal Jump box patch cycle VDI broker per-seat licences Hypervisor hosts capex refresh Session host pool capacity planning Per-seat VDI licences annual renewal InstaSafe access layer configuration
+@@@@ 6 things to renew → 1 VDI Alternative You bought virtual desktops to keep data off unmanaged machines. That's an access control problem solved with a hardware bill.
+@@@@ Different populations, different risk, same enforcement. Identity + device → application Employee laptop Anywhere InstaSafe
+@@@@ Identity verified
+@@@@ Device checked One application
+@@@@ 25 posture checks
+@@@@ 01
+@@@@ Secure Remote Access
+@@@@ Employees reach exactly one application from anywhere, with the device checked every session — not once at enrolment. 25 device checks per session
+@@@@ 02
+@@@@ Hybrid Work
+@@@@ Office and home stop being different security postures. Location becomes one input among several, not the thing that decides. Same policy in the office and out of it
+@@@@ 03
+@@@@ Third-Party & Vendor Access
+@@@@ A vendor gets one system for one window, with the session recorded. No VPN account, no shared credential, no standing access that outlives the contract. Time-bound access, recorded sessions
+@@@@ 04
+@@@@ Privileged Access
+@@@@ Admins reach production through the same decision as everyone else, with more checks and a recording — not through a jump box with a shared password. Every privileged session attributable to a person
+@@@@ 05
+@@@@ BYOD
+@@@@ Personal laptops and phones get application access without being enrolled into management. The device is checked, not owned.
+@@@@ Secure Remote Access Identity + device → application Employee laptop Anywhere InstaSafe
+@@@@ Hybrid Work Identity + device → application Employee laptop Office InstaSafe
+@@@@ Policy unchanged
+@@@@ Third-Party & Vendor Access Identity + device → application Vendor Anywhere InstaSafe
+@@@@ Device checked One system
+@@@@ Session recorded
+@@@@ Expires in 4h
+@@@@ Privileged Access Identity + device → application Admin Anywhere InstaSafe
+@@@@ Device checked
+@@@@ Approval granted
+@@@@ Step-up challenge Production server
+@@@@ Approval required
+@@@@ BYOD Identity + device → application Personal MacBook Anywhere InstaSafe
+@@@@ MDM enrolment
+@@@@ Posture checked
+@@@@ The applications that kept the VPN alive.
+@@@@ From legacy systems to cloud workloads and voice infrastructure, InstaSafe ZTNA gives you secure, identity-verified access to every application — without opening your network. Legacy Applications Thick-client ERP, client-server systems, custom TCP and UDP. These never worked behind a web proxy, so they stayed on the VPN. InstaSafe carries them at the IP layer. Secure Cloud & Multi-Cloud One access policy across AWS, Azure, GCP and your own data centre — instead of one per cloud console. Database Access Analysts and engineers reach the database without the network it sits on, with the query session logged. DevOps SSH and internal tooling behind identity and device checks, without distributing keys to laptops. Secure VoIP Voice infrastructure and softphones that break behind a standard proxy, carried securely without opening the network.
+@@@@ Legacy Applications
+@@@@ Access thick-client ERP, client-server systems and custom TCP/UDP applications at the IP layer. Identity Verified User InstaSafe ZTNA Gateway Device Checked Legacy Systems Thick-client ERP Client-Server Application Custom TCP / UDP Encrypted Tunnel (L3 / L4)
+@@@@ Access at L3/L4, not just L7. VPN replacement for the real world. Transport Layer _ L3 / L4 (IP Layer) Protocols _ TCP, UDP Access Model _ Per-session tunnel Visibility _ Session recorded VPN Required _ No Works With _ Thick-client, Client-Server, Custom TCP/UDP
+@@@@ The access question asked by a regulator, an acquirer, or an auditor . the regulator asks the acquirer asks Regulator
+@@@@ “ Show me every person who could reach core banking last quarter, and when each one's access was removed. Access review, exporting access_review_Q3.csv 202 event types 7 SIEM formats 11 report types
+@@@@ RBI, IRDAI, SEBI, DPDP, PCI DSS and ISO 27001 all ask the same access questions. The answer is an export, not a project. Compliance & Regulatory
+@@@@ Vendor portal
+@@@@ Jump box
+@@@@ VDI licences
+@@@@ VPN concentrator InstaSafe Access control
+@@@@ Verify
+@@@@ Authorize
+@@@@ Enforce
+@@@@ Monitor
+@@@@ ERP system 10.20.1.15
+@@@@ File server 10.20.2.10
+@@@@ Dev tools 10.20.3.8 What changes
+@@@@ Three outcomes that matter
+@@@@ Replace four answers to one question with a single control plane. Remove access once. Prove every decision.
+@@@@ Fewer tools to renew
+@@@@ Consolidate the vendor portal, jump box, VDI licences and VPN concentrator into one platform.
+@@@@ One offboarding, not four
+@@@@ A leaver is removed once, from everything, including the network paths. Missed systems stop being possible.
+@@@@ An answer the auditor accepts
+@@@@ Every decision is logged with the reason. Access review becomes an export in a format your SIEM already reads.
+@@@@ Footer ZTNA
+@@@@ Security teams trust it every day. Their reviews put these badges here.
+@@@@ Checked before access 25 device checks re-evaluated during the session, not just at login Built to NIST SP 800-207 the Zero Trust architecture standard Platform
+@@@@ Multi-Factor Authentication
+@@@@ Single Sign-On
+@@@@ Device Binding
+@@@@ Device Posture Check
+@@@@ Zero Trust Network Access
+@@@@ Zero Trust Application Access
+@@@@ Endpoint Controls
+@@@@ Platform Overview
+@@@@ Integrations Resources
+@@@@ Resource Center
+@@@@ Blog
+@@@@ Awards
+@@@@ Newsroom Company
+@@@@ Solutions
+@@@@ Why InstaSafe
+@@@@ Careers We're hiring © 2026 InstaSafe Technologies Pvt. Ltd. Bengaluru · USA · Germany Privacy choices
+@@@@ 👋 Hi there! Need help?
+@@@@ Get help with using InstaSafe.
+@@@@ Read the docs ↗
+@@@@ Talk to sales
+@@@@ Contact support ↗ Book a demo

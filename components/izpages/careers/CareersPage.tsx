@@ -101,9 +101,8 @@ export function CareersPage() {
             </h1>
             <span className="czr-rule" aria-hidden="true" />
             <p className="iz-lead">
-              Working at InstaSafe is more than just a Job. It is an opportunity to find solutions to hard problems.
-              It&apos;s about innovating the next generation of cybersecurity. So, if you have a knack for solving deep
-              technological problems and creating new products, then this the place to be for you.
+              We build security products from Bengaluru, and we hire people who like hard problems. If that sounds like
+              your kind of work, the open roles are below.
             </p>
             <div className="czr-hero-cta">
               <Magnetic>

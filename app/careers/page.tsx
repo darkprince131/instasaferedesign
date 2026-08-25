@@ -25,7 +25,7 @@ import "@/components/izpages/careers/careers.css";
 export const metadata: Metadata = {
   title: { absolute: "Instasafe Careers | Instasafe Jobs" },
   description:
-    "Discover InstaSafe: a cybersecurity leader offering innovative solutions for secure access to enterprise applications. Explore our offerings and join our team!",
+    "Open roles at InstaSafe. We build zero trust access for banks, PSUs and regulated industries, from Bengaluru. Engineering, sales and support.",
   alternates: { canonical: "/careers" },
 };
 

@@ -126,7 +126,7 @@
 
 .czr-ic {
   display: block;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 /* `.iz-gridcell h3` already sets the family, size and top margin;
    this only lifts the weight, because these titles are names of
@@ -200,12 +200,12 @@
   color: var(--tx-mute);
 }
 .czr-jb-input:hover {
-  border-color: var(--orange);
+  border-color: var(--orange-text);
 }
 .czr-jb-input:focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 2px;
-  border-color: var(--orange);
+  border-color: var(--orange-text);
 }
 
 .czr-jb-group {
@@ -258,7 +258,7 @@
 }
 .czr-jb-chip[aria-pressed="true"] {
   background: color-mix(in srgb, var(--orange) 12%, var(--surface));
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   color: var(--tx);
   font-weight: 500;
 }
@@ -291,8 +291,8 @@
   transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 .czr-jb-clear:hover {
-  color: var(--orange);
-  border-color: var(--orange);
+  color: var(--orange-text);
+  border-color: var(--orange-text);
 }
 .czr-jb-clear:focus-visible {
   outline: 2px solid var(--orange);
@@ -334,7 +334,7 @@
   color: var(--tx);
 }
 .czr-jb-card:hover {
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   transform: translateY(-2px);
 }
 .czr-jb-card:focus-visible {
@@ -394,7 +394,7 @@
   transition: color var(--dur-fast) var(--ease);
 }
 .czr-jb-card:hover .czr-jb-go {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 /* The lift is decoration; anyone who asked for less motion keeps the
@@ -515,8 +515,8 @@
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .iz .czr-jb-all:hover {
-  color: var(--orange);
-  border-color: var(--orange);
+  color: var(--orange-text);
+  border-color: var(--orange-text);
 }
 
 /* ============================================================

@@ -39,7 +39,7 @@ import { BindingHeroScene, BindingPillars } from "./BindingScenes";
    ============================================================ */
 
 const FAQ = [
-  { q: "What is device binding in simple terms?", a: "It ties a person's access to specific, approved hardware. The password still has to be right — but it now has to be right on a machine an administrator has already reviewed and certificated. Anything else is refused." },
+  { q: "What is device binding in simple terms?", a: "It ties a person's access to specific, approved hardware. The password still has to be right — but it now has to be right on a machine an administrator has already reviewed and approved. Anything else is refused." },
   { q: "What exactly is the access bound to?", a: "Three hardware identifiers: MAC address, serial number and hardware UUID. A certificate is issued against them, so the binding can't be carried off in a cookie or a session token the way browser trust can." },
   { q: "What happens when someone signs in from an unapproved device?", a: "The login is refused at the device gate — before any application is offered. Correct password, correct MFA, still no session, because the machine has no certificate." },
   { q: "How does a new device get approved?", a: "It is submitted, its user verified, its posture checked and its policy evaluated — then a certificate is issued. Nothing self-enrols in the background; every approval is an administrator's decision." },
@@ -89,8 +89,8 @@ export function BindingPage() {
               Credentials say who. Binding says <em>from what.</em>
             </h1>
             <p className="iz-lead">
-              Every device is reviewed, approved and certificated before its first session — and revocable in one
-              click after its last.
+              Every device is reviewed and approved before its first session, and can be cut off in one click after
+              its last.
             </p>
             <div className="dbg-hero-cta">
               <Magnetic>
@@ -184,7 +184,7 @@ export function BindingPage() {
       <section className="dbg-sec" id="signature">
         <div className="iz-wrap">
           <div className="dbg-head">
-            <span className="iz-ey">Signature interactive</span>
+            <span className="iz-ey">watch it decide_</span>
             <h2>
               Approve the laptop. <em>Then try the phone.</em>
             </h2>

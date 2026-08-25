@@ -25,7 +25,7 @@
   color: var(--tx-dim);
 }
 .izte-kick i {
-  color: var(--orange);
+  color: var(--orange-text);
   font-style: normal;
 }
 
@@ -91,7 +91,7 @@
 /* the inputs that differ between runs — the only colour in the row list,
    so "what changed" is answerable without reading either block */
 .izte-row.is-changed {
-  border-left-color: var(--orange);
+  border-left-color: var(--orange-text);
   background: color-mix(in srgb, var(--orange) 9%, transparent);
 }
 /* the key goes to full --tx rather than accent: accent on its own tint
@@ -150,10 +150,10 @@
    the accent we already use for "attend to this", not the deny red. */
 .izte-verdict.is-stepup {
   background: color-mix(in srgb, var(--orange) 10%, transparent);
-  border-left-color: var(--orange);
+  border-left-color: var(--orange-text);
 }
 .izte-verdict.is-stepup .izte-arrow {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 /* narrow columns: the key column stops paying for itself below ~420px,

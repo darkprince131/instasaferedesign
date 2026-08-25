@@ -63,7 +63,7 @@
   text-align: center;
   text-wrap: balance;
 }
-.mfm-tie em { font-style: normal; color: var(--accent); }
+.mfm-tie em { font-style: normal; color: var(--accent-text); }
 
 @media (max-width: 700px) {
   .mfm { gap: var(--sp-8); }

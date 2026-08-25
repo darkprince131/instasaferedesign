@@ -61,8 +61,8 @@
 /* `.iz a` sets its own colour with enough weight to win here, so the
    link colour is stated on the anchor itself rather than inherited. */
 .izns-contact a.izns-mail {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   border-bottom: var(--bw) solid color-mix(in srgb, var(--accent) 45%, transparent);
 }
-.izns-contact a.izns-mail:hover { border-bottom-color: var(--accent); }
+.izns-contact a.izns-mail:hover { border-bottom-color: var(--accent-text); }

@@ -7,12 +7,20 @@
    ============================================================ */
 
 .iz {
+  /* Decorative corner markers (.iz-cross--tr/--br) are CENTRED on section
+     corners, so half of each hangs outside the layout by design. Where the
+     wrap edge meets the viewport edge that half made whole pages 4-5px
+     horizontally scrollable (/integrations, /careers, /single-sign-on,
+     login-race, home at 390px). clip does not create a scroll container,
+     so position: sticky descendants keep working. */
+  overflow-x: clip;
   /* backward-compat alias — 285 refs across the codebase use var(--orange);
      it now just forwards to whatever --accent the active system+theme resolve to.
      (--accent itself, plus all type/spacing/radii/motion tokens, now live in
      iz-system.css — the single source of truth. This file only keeps
      primitives + component styles.) */
   --orange: var(--accent);
+  --orange-text: var(--accent-text);
 
   position: relative;
   min-height: 100vh;
@@ -66,7 +74,7 @@
   font-weight: 500;
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .iz-ey::before {
   content: "";
@@ -95,7 +103,7 @@
   margin: 14px 0 0;
 }
 .iz-h1 em,
-.iz-h2 em { font-style: normal; font-weight: inherit; color: var(--orange); }
+.iz-h2 em { font-style: normal; font-weight: inherit; color: var(--orange); } /* display scale: 3:1 rule, bright orange stays */
 
 .iz-lead {
   color: var(--tx-dim);
@@ -127,7 +135,7 @@
 .iz-btn:active { transform: scale(0.97); }
 .iz-btn-pri { background: var(--orange); color: var(--btn-ink); box-shadow: var(--cta-glow); }
 .iz-btn-ghost { background: transparent; color: var(--tx); border-color: var(--line-strong); }
-.iz-btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+.iz-btn-ghost:hover { border-color: var(--orange-text); color: var(--orange-text); }
 .iz-btn-sm { padding: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); }
 
 /* ---------- nav ---------- */
@@ -162,7 +170,7 @@
    --tx is already pure-ish white on dark and near-black on paper, and the
    theme also selects the plate, so the pairing is always correct. */
 .iz-nav-overlay .iz-links a { color: var(--tx); font-weight: 600; }
-.iz-nav-overlay .iz-links a:hover { color: var(--orange); }
+.iz-nav-overlay .iz-links a:hover { color: var(--orange-text); }
 .iz-nav-overlay .iz-mark { color: var(--tx); }
 .iz-nav-overlay .iz-switch { background: color-mix(in srgb, var(--surface) 45%, transparent); }
 
@@ -212,7 +220,7 @@
   font-size: var(--fs-mono-xs);
   font-weight: 500;
   letter-spacing: var(--ls-mono);
-  color: var(--orange);
+  color: var(--orange-text);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-xs);
   padding: 2px 6px;
@@ -382,7 +390,7 @@
   font-size: var(--fs-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
   padding: var(--sp-1) var(--sp-3);
@@ -476,11 +484,11 @@
 .iz-row:hover > :not(.iz-row-stat) { transform: translateX(8px); }
 .iz-row:hover::before { opacity: 1; }
 .iz-row-i { font-family: var(--mono); font-size: var(--fs-sm); color: var(--tx-mute); transition: color var(--dur-fast) var(--ease-out); }
-.iz-row:hover .iz-row-i { color: var(--orange); }
+.iz-row:hover .iz-row-i { color: var(--orange-text); }
 .iz-row-name { font-family: var(--disp); font-size: var(--fs-h3); font-weight: 400; letter-spacing: -0.01em; }
 .iz-row-desc { color: var(--tx-dim); font-size: var(--fs-body-sm); }
 .iz-row-stat { font-family: var(--mono); font-size: var(--fs-sm); color: var(--tx-mute); text-align: right; }
-.iz-row-stat b { color: var(--orange); font-weight: 600; }
+.iz-row-stat b { color: var(--orange-text); font-weight: 600; }
 
 /* ---------- pastel category grid ---------- */
 .iz-pastel { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-grid); margin-top: var(--sp-head); }
@@ -516,7 +524,7 @@
   border-bottom: 2px solid transparent;
   cursor: pointer;
 }
-.iz-tab.on { color: var(--tx); border-bottom-color: var(--orange); }
+.iz-tab.on { color: var(--tx); border-bottom-color: var(--orange-text); }
 .iz-toolbar { display: flex; gap: var(--sp-2); padding: var(--sp-3) var(--pad-console); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .iz-chip {
   font-family: var(--mono);
@@ -526,7 +534,7 @@
   border-radius: var(--r-pill);
   padding: var(--sp-1) var(--sp-3);
 }
-.iz-chip.count { color: var(--orange); border-color: var(--orange); }
+.iz-chip.count { color: var(--orange-text); border-color: var(--orange-text); }
 .iz-log { font-family: var(--mono); font-size: var(--fs-sm); }
 .iz-log-row {
   display: grid;
@@ -555,10 +563,10 @@
 .c-lg { grid-column: span 3; }
 .c-md { grid-column: span 3; }
 .c-sm { grid-column: span 2; }
-.iz-kicker { font-family: var(--mono); font-size: var(--fs-mono-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); }
+.iz-kicker { font-family: var(--mono); font-size: var(--fs-mono-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-text); }
 .iz-bento-cell h3 { font-family: var(--disp); font-weight: 400; font-size: var(--fs-h3); margin: var(--sp-3) 0 var(--sp-2); letter-spacing: -0.01em; }
 .iz-bento-cell p { color: var(--tx-dim); font-size: var(--fs-body-sm); }
-.iz-bento-stat { font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-num-sm); color: var(--orange); letter-spacing: var(--ls-h2); }
+.iz-bento-stat { font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-num-sm); color: var(--orange-text); letter-spacing: var(--ls-h2); }
 
 /* ---------- comparison ---------- */
 .iz-cmp-toggle { display: inline-flex; gap: var(--sp-2); margin-top: var(--sp-6); }
@@ -573,11 +581,11 @@
   cursor: pointer;
   transition: all var(--dur-fast) var(--ease-out);
 }
-.iz-cmp-toggle button.on { border-color: var(--orange); color: var(--orange); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.iz-cmp-toggle button.on { border-color: var(--orange-text); color: var(--orange-text); background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .iz-cmp { width: 100%; border-collapse: collapse; margin-top: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
 .iz-cmp th, .iz-cmp td { padding: var(--sp-4) 18px; text-align: left; border-bottom: 1px solid var(--line); }
 .iz-cmp th { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--tx-mute); }
-.iz-cmp th.ours, .iz-cmp td.ours { color: var(--orange); background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.iz-cmp th.ours, .iz-cmp td.ours { color: var(--orange-text); background: color-mix(in srgb, var(--accent) 5%, transparent); }
 .iz-cmp td { font-size: var(--fs-body-sm); color: var(--tx-dim); }
 .iz-cmp .yes { font-family: var(--mono); color: var(--allow); }
 .iz-cmp .no { font-family: var(--mono); color: var(--tx-mute); }
@@ -594,7 +602,7 @@
   display: flex;
   flex-direction: column;
 }
-.iz-price-card.feat { border-color: var(--orange); box-shadow: var(--cta-glow); }
+.iz-price-card.feat { border-color: var(--orange-text); box-shadow: var(--cta-glow); }
 .iz-badge {
   position: absolute;
   top: -11px;
@@ -613,10 +621,10 @@
 .iz-price-amt .suf { font-family: var(--mono); font-size: var(--fs-sm); color: var(--tx-mute); letter-spacing: 0; }
 .iz-price-list { list-style: none; margin: var(--sp-5) 0 var(--sp-6); padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
 .iz-price-list li { font-size: var(--fs-body-sm); color: var(--tx-dim); display: flex; gap: 10px; }
-.iz-price-list li::before { content: "+"; font-family: var(--mono); color: var(--orange); }
+.iz-price-list li::before { content: "+"; font-family: var(--mono); color: var(--orange-text); }
 .iz-price-card .iz-btn { margin-top: auto; justify-content: center; }
 .iz-price-card.feat .iz-btn { background: var(--orange); color: var(--btn-ink); }
-.iz-price-card:not(.feat) .iz-btn { background: transparent; color: var(--tx); border-color: var(--orange); }
+.iz-price-card:not(.feat) .iz-btn { background: transparent; color: var(--tx); border-color: var(--orange-text); }
 
 /* ---------- testimonials ---------- */
 .iz-tst { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-grid); margin-top: var(--sp-head); }
@@ -637,14 +645,14 @@
 /* ---------- final cta + footer ---------- */
 .iz-final { padding: var(--sp-section-lg) 0; text-align: center; }
 .iz-final h2 { font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-display); letter-spacing: var(--ls-hero); line-height: var(--lh-hero); }
-.iz-final h2 em { font-style: normal; font-weight: inherit; color: var(--orange); }
+.iz-final h2 em { font-style: normal; font-weight: inherit; color: var(--orange-text); }
 .iz-final .iz-hero-cta { justify-content: center; }
 .iz-foot { border-top: 1px solid var(--line); padding: 54px 0 var(--sp-10); }
 .iz-foot-grid { display: grid; grid-template-columns: 1.6fr repeat(var(--izf-cols, 4), 1fr); gap: 28px; }
-.iz-foot h4 { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-mute); margin: 0 0 14px; }
+.iz-foot h3 { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-mute); margin: 0 0 14px; }
 .iz-foot a { display: block; font-size: var(--fs-body-sm); color: var(--tx-dim); padding: var(--sp-1) 0; transition: color var(--dur-fast) var(--ease-out); }
 .iz-foot a.iz-mark { display: inline-flex; align-items: center; padding: 0; }
-.iz-foot a:hover { color: var(--orange); }
+.iz-foot a:hover { color: var(--orange-text); }
 /* the "We're hiring" pill beside Careers — IzFooterGrid has its own
    (.izfg-hiring in izfootergrid.css); this one is for the plain footer,
    styled from home2.css because that sheet is on every .iz page */
@@ -656,7 +664,7 @@
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.06em;
-  color: var(--orange);
+  color: var(--orange-text);
   white-space: nowrap;
 }
 .iz-foot-badges { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 36px; padding-top: var(--sp-6); border-top: 1px solid var(--line); font-family: var(--mono); font-size: var(--fs-label); color: var(--tx-mute); }
@@ -665,7 +673,7 @@
 /* ---------- stat band ---------- */
 .iz-statband { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); border-top: 1px solid var(--line); padding-top: var(--sp-6); }
 .iz-statcell { text-align: center; }
-.iz-statnum { font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-stat); letter-spacing: var(--ls-h2); color: var(--orange); }
+.iz-statnum { font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-stat); letter-spacing: var(--ls-h2); color: var(--orange-text); }
 .iz-statlbl { font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: 0.04em; color: var(--tx-mute); margin-top: 6px; }
 @media (max-width: 700px) { .iz-statband { grid-template-columns: repeat(2, 1fr); gap: 22px var(--sp-4); } }
 

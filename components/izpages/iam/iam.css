@@ -106,7 +106,7 @@
   border: 1px solid var(--line);
   color: var(--tx-dim);
 }
-.iam-gate-ic.accent { color: var(--orange); border-color: color-mix(in srgb, var(--orange) 40%, var(--line)); }
+.iam-gate-ic.accent { color: var(--orange-text); border-color: color-mix(in srgb, var(--orange) 40%, var(--line)); }
 .iam-gate-t { display: grid; min-width: 0; }
 .iam-gate-t b {
   font-family: var(--mono);
@@ -137,7 +137,7 @@
 .iam-verdict s { width: 6px; height: 6px; border-radius: var(--r-pill); }
 .iam-verdict.ok { color: var(--allow); }
 .iam-verdict.ok s { background: var(--allow); }
-.iam-verdict.accent { color: var(--orange); }
+.iam-verdict.accent { color: var(--orange-text); }
 .iam-verdict.accent s { background: var(--orange); }
 
 /* ---------- the person ---------- */
@@ -212,7 +212,7 @@
   background: color-mix(in srgb, var(--orange) 7%, transparent);
 }
 .iam-prow--result .iam-mono,
-.iam-prow--result b { color: var(--orange); }
+.iam-prow--result b { color: var(--orange-text); }
 
 /* ---------- the fan-out ---------- */
 .iam-fan { display: grid; justify-items: center; gap: var(--sp-4); }
@@ -249,6 +249,26 @@
 .iam-res-c { display: grid; gap: 5px; padding: var(--sp-3) var(--sp-4); }
 .iam-res-h { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
 .iam-res-h svg { flex: none; color: var(--tx-dim); }
+/* Real vendor marks keep their own colour — this is the inside of a
+   depicted console, where AWS orange and SAP blue are what a person
+   would actually see. The greyscale rule governs the page around the
+   mock, not the pixels the mock is claiming to show. The tile is what
+   makes that survivable on dark; see the note in IamScenes.tsx. */
+.iam-res-chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  /* 20, not 23: at 23 the tile pushed "AWS Console" into an ellipsis.
+     Measured against the widest label in the set. */
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+.iz[data-theme="dark"] .iam-res-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.iam-res-chip img { width: 13px; height: 13px; object-fit: contain; display: block; }
+.iam-res-h:has(.iam-res-chip) { gap: 7px; }
 .iam-res-h b {
   flex: 1;
   min-width: 0;
@@ -295,7 +315,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.iam-head h2 em { font-style: normal; color: var(--orange); }
+.iam-head h2 em { font-style: normal; color: var(--orange-text); }
 .iam-head p {
   max-width: 60ch;
   margin: var(--sp-5) 0 0;
@@ -332,6 +352,12 @@
 
 /* ============================================================
    IamPolicyLab — the signature interactive
+
+   Two columns from 900px up: the READING on the left (scenario
+   tabs, the blurb, the six gate cells, the access log) and the
+   DRAWING on the right. The verdict is deliberately not repeated
+   in the left column — it lives once, inside the scene, on the
+   card the illustration already draws.
    ============================================================ */
 .iam-lab {
   border: 1px solid var(--line);
@@ -342,7 +368,37 @@
   display: grid;
   gap: var(--sp-5);
 }
-.iam-lab-pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (min-width: 900px) {
+  .iam-lab {
+    /* the drawing takes the wider half: at 5fr the stage renders
+       below ~560px and the mono callouts inside it stop reading */
+    grid-template-columns: minmax(320px, 5fr) 7fr;
+    gap: var(--sp-6);
+    align-items: stretch;
+  }
+}
+/* the reading column. align-content:start keeps the log from being
+   pushed down when the stage is the taller of the two. */
+.iam-lab-side {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+  min-width: 0;
+}
+/* single column: the drawing leads, the evidence follows. Visual
+   order only — the tablist keeps its place in the focus order. */
+@media (max-width: 899px) {
+  .iam-stage { order: -1; }
+}
+
+/* four scenarios in a column half the page wide: as a flex row they
+   broke 3 + 1, which reads as a mistake. A 2x2 grid is the same four
+   choices deliberately arranged. */
+.iam-lab-pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
 .iam-lab-pick button {
   font-family: var(--body);
   font-size: var(--fs-sm);
@@ -360,13 +416,13 @@
 .iam-lab-pick button.on {
   color: var(--btn-ink);
   background: var(--orange);
-  border-color: var(--orange);
+  border-color: var(--orange-text);
 }
 .iam-lab-pick button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 .iam-lab-blurb {
   margin: 0;
-  max-width: 72ch;
+  max-width: 60ch;
   font-size: var(--fs-body-sm);
   line-height: var(--lh-body);
   color: var(--tx-dim);
@@ -374,7 +430,7 @@
 
 .iam-lab-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -384,25 +440,8 @@
 .iam-lab-gate { display: grid; gap: 5px; padding: var(--sp-4); background: var(--surface); min-width: 0; }
 .iam-lab-gate b { font-size: var(--fs-sm); font-weight: 500; }
 .iam-lab-gate.ok b { color: var(--allow); }
-.iam-lab-gate.warn b { color: var(--orange); }
+.iam-lab-gate.warn b { color: var(--orange-text); }
 .iam-lab-gate.no b { color: var(--deny); }
-
-.iam-lab-out {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  flex-wrap: wrap;
-  padding: var(--sp-4) var(--sp-5);
-  border-radius: var(--r-card);
-  border: 1px solid var(--line);
-}
-.iam-lab-out p { margin: 0; font-size: var(--fs-body-sm); color: var(--tx-dim); }
-.iam-lab-out.allow { background: var(--allow-bg); border-color: color-mix(in srgb, var(--allow) 32%, transparent); }
-.iam-lab-out.allow .iam-mono { color: var(--allow); }
-.iam-lab-out.stepup { background: color-mix(in srgb, var(--orange) 10%, transparent); border-color: color-mix(in srgb, var(--orange) 34%, transparent); }
-.iam-lab-out.stepup .iam-mono { color: var(--orange); }
-.iam-lab-out.deny { background: var(--deny-bg); border-color: color-mix(in srgb, var(--deny) 32%, transparent); }
-.iam-lab-out.deny .iam-mono { color: var(--deny); }
 
 .iam-lab-log { display: grid; gap: 6px; }
 .iam-lab-log code {
@@ -419,7 +458,15 @@
 
 @media (max-width: 720px) {
   .iam-lab { padding: var(--sp-4); }
-  .iam-lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iam-lab-pick button { padding: var(--sp-2) var(--sp-3); }
+}
+/* below ~560px a half-column is ~140px and the two longer scenario
+   names break onto a second line, which makes one row of the 2x2
+   taller than the other. One column, four equal pills, full tap
+   width — the labels are not shortened, because they are the
+   scenario names the rest of the page uses. */
+@media (max-width: 560px) {
+  .iam-lab-pick { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ============================================================
@@ -437,3 +484,467 @@
 @media (prefers-reduced-motion: reduce) {
   .iam-lab-pick button { transition: none; }
 }
+
+/* ============================================================
+   IamContextStage — the right-hand column of the policy lab.
+
+   The drawing is generated (IamStageArt.tsx); everything below is
+   colour, state and choreography.
+
+   COLOUR. The prototype's tonal remap gives every source colour in
+   the isometric artwork its own variable, `--c-<family>-<srchex>`,
+   with a dark value and a paper value. That is what keeps four and
+   five shading steps per object instead of flattening the whole set
+   onto one grey ramp. Literal hex is allowed inside those two
+   blocks and nowhere else: those definitions ARE the tokens. The
+   prototype's own semantic layer (--il-*) is renamed --is-* here so
+   it cannot collide with the site-wide illustration tokens in
+   iz-system.css, and it is mapped onto site tokens wherever the
+   site has an opinion — ink, muted ink, card, line, allow, deny,
+   orange.
+
+   CHOREOGRAPHY. The wrapper carries data-state (the drawing's own
+   four states) and data-phase (where the transition is). State
+   rules come first; phase rules come after them and therefore win
+   on a specificity tie, which is what lets the set stay folded away
+   for the length of a beat that ends in a state that would show it.
+   Transforms and opacity only.
+
+   Approved easings only: (0.34,1.32,0.5,1) and (0.34,1.24,0.5,1).
+   `linear` is used for the dash march and the cloud drift, which
+   are the two things that must not accelerate.
+   ============================================================ */
+.iam-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--bg-2);
+  overflow: hidden;
+
+  /* semantic layer — site tokens where the site has an opinion */
+  --is-ink: var(--tx);
+  --is-ink-soft: var(--tx-mute);
+  --is-chip: var(--surface);
+  --is-chip-line: var(--line-strong);
+  --is-ok: var(--allow);
+  --is-ok-bg: var(--allow-bg);
+  --is-deny: var(--deny);
+  --is-deny-bg: var(--deny-bg);
+  --is-warn: var(--orange);
+  --is-warn-bg: color-mix(in srgb, var(--orange) 15%, transparent);
+}
+.iam-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ---- the drawing's own palette, dark --------------------------
+   The airliner, the clouds and the profile disc are the only parts
+   still on the --is-surface ramp; everything in the desk set is on
+   the tonal --c-* vars below. */
+.iz[data-theme="dark"] .iam-stage {
+  --is-surface: #4a4a54;
+  --is-surface-2: #1e1e22;
+  --is-surface-3: #34343c;
+  --is-screen: #101114;
+  --is-skin: #e5b89e;
+  --is-hair: #2c2119;
+  --is-cloth: #615485;
+  --is-leaf: #55aa7f;
+  --is-pot: #cb876b;
+  --is-ghost: #59617a;
+
+  --c-chair-302665: #323457; --c-chair-3f65ae: #484A7D; --c-chair-443d89: #41426D;
+  --c-cloth-b2323f: #554A72; --c-cloth-d8483d: #615485; --c-cream-e3f6fd: #E7E5E1;
+  --c-cream-ffffff: #ECEBE9; --c-desk-1d1944: #483424; --c-desk-302665: #5B422E;
+  --c-desk-3f65ae: #845F42; --c-desk-443d89: #72533B; --c-desk-5889d6: #A1724D;
+  --c-desk-6db6f2: #B68057; --c-desk-9fd8ff: #C4946F; --c-desk-b8dcf4: #C2997A;
+  --c-desk-d4eff9: #C9A488; --c-hair-302665: #2C2119; --c-indigo-b2c5d8: #7B7DB7;
+  --c-indigo-d2d2d8: #8B8DBA; --c-indigo-ebebed: #9E9FC4; --c-lamp-5889d6: #B4924E;
+  --c-lamp-6db6f2: #C2A15F; --c-lamp-b8dcf4: #CEB685; --c-laptop-e3f6fd: #767A88;
+  --c-laptop-ffffff: #868A97; --c-paper-aae8e3: #DFDDDA; --c-paper-bcbfc9: #DCDBD8;
+  --c-paper-e2e3e8: #E9E8E7; --c-paper-ffffff: #F3F2F2; --c-plant-2c869b: #48956E;
+  --c-plant-32bab6: #50A67B; --c-plant-37b8bf: #53AB7F; --c-plant-41d8d2: #61B58B;
+  --c-plant-608f33: #49916D; --c-plant-7bb83f: #55AA7F; --c-plate-4b7abf: #2E313B;
+  --c-plate-5889d6: #323642; --c-plate-f3fbff: #495065; --c-pot-87444d: #855540;
+  --c-pot-ff8183: #CB876B; --c-pot-ffa4a9: #D1947B; --c-shoe-5e99d0: #313239;
+  --c-skin-ce5555: #CE9675; --c-skin-fd958d: #E5B89E; --c-trouser-2b529e: #424660;
+  --c-trouser-5889d6: #585E81;
+}
+
+/* ---- and paper ------------------------------------------------
+   The prototype's light --il-surface ramp went white-on-white; the
+   aircraft disappeared against the panel. These four are re-cut
+   from the plate family so the plane keeps its shading ladder and
+   still reads on a paper background. */
+.iz[data-theme="paper"] .iam-stage {
+  --is-surface: #9aa0b0;
+  --is-surface-2: #575d6d;
+  --is-surface-3: #7d8394;
+  --is-screen: #23262e;
+  --is-skin: #eed1c1;
+  --is-hair: #32251d;
+  --is-cloth: #72639c;
+  --is-leaf: #61b088;
+  --is-pot: #d9a893;
+  --is-ghost: #f4f5f8;
+
+  --c-chair-302665: #51528B; --c-chair-3f65ae: #696BA8; --c-chair-443d89: #5E609E;
+  --c-cloth-b2323f: #66598A; --c-cloth-d8483d: #72639C; --c-cream-e3f6fd: #F8F7F6;
+  --c-cream-ffffff: #FAFAFA; --c-desk-1d1944: #A37552; --c-desk-302665: #AE8260;
+  --c-desk-3f65ae: #C19E83; --c-desk-443d89: #B89377; --c-desk-5889d6: #CFB099;
+  --c-desk-6db6f2: #DABEA9; --c-desk-9fd8ff: #E5D0C0; --c-desk-b8dcf4: #E6D5C7;
+  --c-desk-d4eff9: #ECDED4; --c-hair-302665: #32251D; --c-indigo-b2c5d8: #ABACD1;
+  --c-indigo-d2d2d8: #B9BAD5; --c-indigo-ebebed: #C9C9DE; --c-lamp-5889d6: #D1BC92;
+  --c-lamp-6db6f2: #DBC8A0; --c-lamp-b8dcf4: #E5D8BD; --c-laptop-e3f6fd: #6F7488;
+  --c-laptop-ffffff: #7F8497; --c-paper-aae8e3: #F7F7F6; --c-paper-bcbfc9: #F6F6F5;
+  --c-paper-e2e3e8: #FBFBFB; --c-paper-ffffff: #FFFFFF; --c-plant-2c869b: #4FA379;
+  --c-plant-32bab6: #5AAF85; --c-plant-37b8bf: #5FB188; --c-plant-41d8d2: #6CBA93;
+  --c-plant-608f33: #509F77; --c-plant-7bb83f: #61B088; --c-plate-4b7abf: #D3D5DD;
+  --c-plate-5889d6: #D7D9E1; --c-plate-f3fbff: #F1F2F5; --c-pot-87444d: #AF7359;
+  --c-pot-ff8183: #D9A893; --c-pot-ffa4a9: #DEB4A1; --c-shoe-5e99d0: #35373F;
+  --c-skin-ce5555: #DBB39B; --c-skin-fd958d: #EED1C1; --c-trouser-2b529e: #3E425A;
+  --c-trouser-5889d6: #505575;
+}
+
+/* ---- type inside the drawing ---------------------------------- */
+.iam-stage text {
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+.iam-sv-word { font-size: 27px; font-weight: 600; letter-spacing: 1.4px; }
+/* the longest note is HARDWARE KEY REQUIRED at 21 characters; at
+   0.6em advance plus 1.6 tracking that lands 22 units short of the
+   card's right edge */
+.iam-sv-note { font-size: 18px; letter-spacing: 1.6px; fill: var(--tx-mute); }
+.iam-sv-lab { font-size: 19px; letter-spacing: 2.2px; fill: var(--tx-mute); }
+.iam-sv-chip { font-size: 21px; letter-spacing: 2px; fill: var(--tx); }
+
+/* ---- STATE: which world is on -------------------------------- */
+.iam-stage .iam-sv-card { opacity: 0; }
+.iam-stage[data-state="office"] #v-allow,
+.iam-stage[data-state="travel"] #v-step,
+.iam-stage[data-state="device"] #v-deny-dev,
+.iam-stage[data-state="offboard"] #v-deny-id { opacity: 1; }
+
+/* office is the default: the managed-laptop LED is lit, the desk
+   lamp is off, the laptop is graphite */
+.iam-stage #lamp-glow,
+.iam-stage #stickers { opacity: 0; }
+
+/* device: a personal machine, late, on home broadband */
+.iam-stage[data-state="device"] #led { opacity: 0; }
+.iam-stage[data-state="device"] #stickers,
+.iam-stage[data-state="device"] #lamp-glow { opacity: 1; }
+.iam-stage[data-state="device"] #laptop [fill="var(--c-laptop-e3f6fd)"] { fill: var(--c-cream-e3f6fd); }
+.iam-stage[data-state="device"] #laptop [fill="var(--c-laptop-ffffff)"] { fill: var(--c-cream-ffffff); }
+
+/* offboard: the same shapes become a dashed perimeter. The chair
+   stays — the absence is the point. */
+.iam-stage #person-ghost { opacity: 0; }
+.iam-stage[data-state="offboard"] #person { opacity: 0; }
+.iam-stage[data-state="offboard"] #person-ghost { opacity: 1; }
+/* the ghost is the same shapes filled in the plate's own lightest
+   tone so only the dashed perimeter reads. On paper that lands
+   white-on-grey and is obvious; on dark it was the plate colour
+   filled with the plate colour, so the absence disappeared. One
+   step off the plate, and a brighter dash. */
+.iam-stage #ghost-fill [fill="var(--c-plate-f3fbff)"] { fill: var(--is-ghost); }
+.iam-stage #ghost-stroke { stroke: var(--tx-dim); }
+.iam-stage[data-state="offboard"] #led { opacity: 0.3; }
+.iam-stage #lock-badge { opacity: 0; transform: scale(0.6); }
+.iam-stage[data-state="offboard"] #lock-badge { opacity: 1; transform: none; }
+
+/* in transit. None of this is an END state any more: the aircraft,
+   the route, the clouds and the riding portrait exist only for the
+   length of the flight beat, which is why they are driven entirely
+   from the phase block below. */
+.iam-stage #plane,
+.iam-stage #clouds,
+.iam-stage #route,
+.iam-stage #avatar { opacity: 0; }
+.iam-stage #route { stroke-dasharray: 12 12; }
+
+@keyframes iamCloudDrift {
+  from { transform: translateX(-30px); }
+  to { transform: translateX(30px); }
+}
+@keyframes iamRouteDash {
+  to { stroke-dashoffset: -48; }
+}
+
+/* ---- PHASE: the swap ------------------------------------------
+   All four contexts are the same composition. Nothing folds away
+   and nothing is rebuilt: the person leaves, the machine on the desk
+   is exchanged while the chair is empty, and the next person — or,
+   for the leaver, the dashed absence of one — arrives. He leaves
+   toward the viewer and arrives from behind the chair, so the two
+   halves read as two different movements rather than one rewind.
+
+   These rules come after the state rules on purpose. Both sets are
+   (0,2,1), so source order decides, and the phase has to win: the
+   person must stay off-stage through a beat that ends in a state
+   which would otherwise show him.
+
+   Approved easings only. `linear` is used for the flight, the dash
+   march and the cloud drift — the three things that must hold a
+   constant speed. */
+.iam-stage #person,
+.iam-stage #person-ghost,
+.iam-stage #laptop,
+.iam-stage #lock-badge,
+.iam-stage #iam-set,
+.iam-stage #iam-verdicts,
+.iam-stage #iam-labels,
+.iam-stage .iam-flyer,
+.iam-stage #plane,
+.iam-stage #clouds,
+.iam-stage #route,
+.iam-stage #avatar,
+.iam-stage #led,
+.iam-stage #stickers,
+.iam-stage #lamp-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.iam-stage #person,
+.iam-stage #person-ghost,
+.iam-stage #laptop,
+.iam-stage #iam-set,
+.iam-stage #iam-verdicts,
+.iam-stage #iam-labels {
+  transition:
+    opacity 260ms cubic-bezier(0.34, 1.24, 0.5, 1),
+    transform 340ms cubic-bezier(0.34, 1.24, 0.5, 1);
+}
+.iam-stage #led,
+.iam-stage #stickers,
+.iam-stage #lamp-glow,
+.iam-stage #plane,
+.iam-stage #clouds,
+.iam-stage #route,
+.iam-stage #avatar {
+  transition: opacity 240ms cubic-bezier(0.34, 1.24, 0.5, 1);
+}
+
+/* WHO MOVES depends on what actually changed, which the wrapper
+   states in data-move. A laptop being exchanged under a man is not a
+   reason to animate the man, and an identity being switched off is a
+   disappearance, not a departure.
+
+   fly — he leaves the chair toward the viewer, is away for the
+   length of the flight, and walks back in from behind it. */
+.iam-stage[data-move="fly"][data-phase="exit"] #person,
+.iam-stage[data-move="fly"][data-phase="swap"] #person,
+.iam-stage[data-move="fly"][data-phase="flight"] #person,
+.iam-stage[data-move="fly"][data-phase="exit"] #person-ghost,
+.iam-stage[data-move="fly"][data-phase="swap"] #person-ghost,
+.iam-stage[data-move="fly"][data-phase="flight"] #person-ghost {
+  opacity: 0;
+  transform: translate(-16px, 32px) scale(0.94);
+}
+.iam-stage[data-move="fly"][data-phase="enter"] #person,
+.iam-stage[data-move="fly"][data-phase="enter"] #person-ghost {
+  animation: iamPersonIn 420ms cubic-bezier(0.34, 1.32, 0.5, 1) both;
+}
+
+/* vanish — he does not leave, he stops being there. The outline is
+   revealed for the length of the fade, so he dissolves INTO it
+   rather than walking off and an outline arriving afterwards. */
+.iam-stage[data-move="vanish"][data-phase="exit"] #person { opacity: 0; }
+.iam-stage[data-move="vanish"][data-phase="exit"] #person-ghost { opacity: 1; }
+
+/* return — the outline goes and he is back in the chair. Nothing
+   travels: he was never anywhere else. */
+.iam-stage[data-move="return"][data-phase="exit"] #person-ghost { opacity: 0; }
+
+/* the answer and the context always go, whoever is in the chair */
+.iam-stage[data-phase="exit"] #iam-verdicts,
+.iam-stage[data-phase="swap"] #iam-verdicts,
+.iam-stage[data-phase="flight"] #iam-verdicts,
+.iam-stage[data-phase="exit"] #iam-labels,
+.iam-stage[data-phase="swap"] #iam-labels,
+.iam-stage[data-phase="flight"] #iam-labels { opacity: 0; transform: scale(0.94); }
+
+/* the machine is only exchanged when the next context uses a
+   different one — an office-to-Frankfurt move is the SAME laptop and
+   must not pretend otherwise */
+.iam-stage[data-swap="1"][data-phase="exit"] #laptop,
+.iam-stage[data-swap="1"][data-phase="swap"] #laptop,
+.iam-stage[data-swap="1"][data-phase="flight"] #laptop {
+  opacity: 0;
+  transform: translateY(-9px) scale(0.96);
+}
+
+/* the badge is always the last thing to land */
+.iam-stage #lock-badge {
+  transition:
+    opacity 240ms cubic-bezier(0.34, 1.32, 0.5, 1),
+    transform 300ms cubic-bezier(0.34, 1.32, 0.5, 1);
+}
+.iam-stage[data-phase="exit"] #lock-badge,
+.iam-stage[data-phase="swap"] #lock-badge,
+.iam-stage[data-phase="flight"] #lock-badge { opacity: 0; transform: scale(0.6); }
+.iam-stage[data-phase="enter"] #lock-badge { transition-delay: 300ms; }
+
+/* ---- arrival --------------------------------------------------
+   The laptop comes back down onto the desk. The person's own arrival
+   is handled per-move above. */
+.iam-stage[data-swap="1"][data-phase="enter"] #laptop {
+  animation: iamDeviceIn 420ms cubic-bezier(0.34, 1.32, 0.5, 1) both;
+}
+.iam-stage[data-phase="enter"] #iam-verdicts,
+.iam-stage[data-phase="enter"] #iam-labels { transition-delay: 170ms; }
+
+@keyframes iamPersonIn {
+  from { opacity: 0; transform: translate(20px, -26px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes iamDeviceIn {
+  from { opacity: 0; transform: translateY(-9px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- the flight -----------------------------------------------
+   The one beat where the drawing genuinely travels. The aircraft and
+   his portrait are one group, so the profile rides the plane instead
+   of watching it go past, and the group crosses the entire frame at
+   a constant horizontal speed — the keyframes are the dashed route
+   sampled at even intervals of x, which is what keeps the path
+   smooth rather than stepped. The set stays exactly where it is and
+   simply recedes: the composition is the argument, so it must not
+   fold away. */
+.iam-stage[data-phase="flight"] #iam-set { opacity: 0.24; }
+.iam-stage[data-phase="flight"] #plane,
+.iam-stage[data-phase="flight"] #avatar,
+.iam-stage[data-phase="flight"] #clouds,
+.iam-stage[data-phase="flight"] #route { opacity: 1; }
+.iam-stage[data-phase="flight"] #route { animation: iamRouteDash 900ms linear infinite; }
+.iam-stage[data-phase="flight"] #cloud-a { animation: iamCloudDrift 9s linear infinite; }
+.iam-stage[data-phase="flight"] #cloud-b { animation: iamCloudDrift 12s linear infinite reverse; }
+.iam-stage[data-phase="flight"] .iam-flyer {
+  animation: iamFly 1350ms linear both;
+}
+/* the aircraft has left the frame by the time the set comes back, so
+   it is held off-screen for the arrival rather than snapping home */
+.iam-stage[data-phase="enter"] .iam-flyer { transform: translate(640px, -52px); }
+
+@keyframes iamFly {
+  0% { transform: translate(-750px, -22px); }
+  10% { transform: translate(-611px, -22px); }
+  20% { transform: translate(-472px, -22px); }
+  30% { transform: translate(-333px, 45px); }
+  40% { transform: translate(-194px, 75px); }
+  50% { transform: translate(-55px, 48px); }
+  60% { transform: translate(84px, -29px); }
+  70% { transform: translate(223px, -67px); }
+  80% { transform: translate(362px, -52px); }
+  90% { transform: translate(501px, -52px); }
+  100% { transform: translate(640px, -52px); }
+}
+
+.iam-stage-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- narrow ---------------------------------------------------
+   One column, so the stage is only ~350px wide and 19px mono
+   inside a 1000-unit viewBox lands at 7px. The box grows downward
+   and the verdict card is re-laid into the new room at 1.9x, which
+   is the size at which the answer is still the loudest thing on a
+   phone screen. The context labels drop: the gate cells directly
+   below say the same thing at a readable size, and the verdict is
+   the part that has to stay inside the picture.
+
+   transform-origin 0 0 with transform-box:fill-box puts the origin
+   on the card's own top-left, so the scale is anchored and the
+   translate is a plain move from (616,26) to (162,640). */
+@media (max-width: 720px) {
+  .iam-stage #iam-labels { display: none; }
+  .iam-stage .iam-sv-shift {
+    transform-box: fill-box;
+    transform-origin: 0 0;
+    transform: translate(-454px, 614px) scale(1.9);
+  }
+  .iam-sv-chip { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iam-stage,
+  .iam-stage * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   IamProtocols — the seven-protocol grid.
+
+   Everything structural comes from the shared `izug-*` chassis in
+   izpages/pro/sections.css. Only the type inside a cell is local:
+   the protocol NAME has to be the loudest thing in the cell,
+   because the name is the claim. A use-case cell is 260px tall for
+   an illustration; these carry three lines, so they are shorter.
+   ============================================================ */
+/* --sp-7 DOES NOT EXIST. The scale is 1 2 3 4 5 6 8 10 12, and a
+   var() that resolves to nothing makes the whole padding declaration
+   invalid — which is how these cells ended up with no padding at all
+   and every line jammed against a border. Only tokens on the scale. */
+.iamp .izug-cell {
+  min-height: 172px;
+  gap: var(--sp-2);
+  padding: var(--sp-8);
+  justify-content: center;
+}
+.iamp-tag {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs, 11px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.iamp-name {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.1;
+  letter-spacing: var(--ls-h3, -0.01em);
+  color: var(--tx);
+}
+.iamp .izug-cell.is-live .iamp-name { color: var(--orange-text); }
+.iamp-reach {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+  max-width: 34ch;
+}
+/* the copy cell reads as prose, so it gets the body rhythm rather
+   than the cells' centred stack */
+.iamp .izug-copy { padding: var(--sp-8); }
+.iamp .izug-head { padding: var(--sp-10) var(--sp-8); }
+
+@media (max-width: 760px) {
+  .iamp .izug-grid { grid-template-columns: minmax(0, 1fr); }
+  .iamp .izug-cell { min-height: 0; padding: var(--sp-6); }
+  .iamp .izug-copy,
+  .iamp .izug-head { padding: var(--sp-6); }
+}
+
+/* the MFA / SSO pair — two console rows, alternating, with the
+   section's own rhythm between them rather than against them */
+.iam-signin { display: grid; gap: var(--sp-section); }

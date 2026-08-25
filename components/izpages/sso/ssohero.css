@@ -197,7 +197,7 @@
 .ssoh-cells {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
+  gap: 0;
   /* `.iz-wrap` is `min(100%, --wrap-max)` centred with `--wrap-gutter`
      of padding, so its CONTENT edge is `(100% - wrap-max)/2` clamped at
      zero, plus the gutter. Subtracting the cell's own padding lands the
@@ -205,11 +205,18 @@
      `max(gutter, 50% - wrap-max/2)` is the wrap's BOX edge, one gutter
      short of this — using it is what left the text 28px out. */
   padding-inline: calc(max(0px, (100% - var(--wrap-max)) / 2) + var(--wrap-gutter) - var(--sp-6));
-  background: var(--line);
+  /* The hairlines BETWEEN cells used to come from `gap: 1px` over a
+     `--line` background. That paints the whole strip, so the side
+     padding either side of the four cells rendered as two grey slabs
+     running off both edges - the only strip on the page with a filled
+     background. The separators are drawn by the cells instead now, so
+     the strip's ground matches every other band. */
+  background: var(--bg);
   border-block: 1px solid var(--line);
 }
 .ssoh-cell { display: grid; gap: 7px; padding: var(--sp-8) var(--sp-6); background: var(--bg); min-width: 0; }
-.ssoh-cell svg { color: var(--orange); }
+.ssoh-cell + .ssoh-cell { border-left: 1px solid var(--line); }
+.ssoh-cell svg { color: var(--orange-text); }
 .ssoh-cell b { font-size: var(--fs-body-sm); font-weight: 600; letter-spacing: -0.01em; }
 .ssoh-cell span { font-size: var(--fs-sm); line-height: 1.55; color: var(--tx-dim); }
 

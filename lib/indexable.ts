@@ -29,6 +29,7 @@ export const SHIPPED: ReadonlySet<string> = new Set([
   "/platform/trust-engine",
   "/integrations",
   "/zero-trust-features/single-sign-on/login-race",
+  "/multifactor-authentication/windows-login",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

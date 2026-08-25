@@ -1,0 +1,125 @@
+SOURCE: /zero-trust-network-access
+CAPTURED: 2026-08-20 from localhost:3000 (rendered HTML)
+
+@@@@
+@@@@ Zero Trust Network Access (ZTNA) — InstaSafe | InstaSafe
+@@@@ Skip to content Platform Solutions Why InstaSafe Resources Log in ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Platform Platform overview Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations → Solutions Why InstaSafe Resources Resources overview Resource Center Blog Awards & Recognition Newsroom Careers Browse all resources → ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Zero Trust Network Access
+@@@@ Network access that assumes nothing and verifies everything .
+@@@@ Connect users to IP-layer resources — thick clients, legacy systems, network protocols — without putting your network on the internet. Book a demo Spot the threat ↓ InstaSafe ZTNA IS InstaSafe
+@@@@ Dashboard
+@@@@ Users
+@@@@ Applications
+@@@@ Devices
+@@@@ Access Logs
+@@@@ Policies Alen Joseph Admin Dashboard 4,847 Active users +12% today 34 Protected apps stable 127 Blocked today ↑ 23 vs. yesterday 94% Device health +2pp this week Access events · last 12h Live Recent access events View all → alen.joseph prod-bastion 09:41:22 build-svc code-server 09:41:18 contractor-07 admin-panel 09:41:05 sophia.s erp-frontend 09:40:58 ops-22 finance-rdp 09:40:44 Users 5 Add user Name Email Role Status Last seen A Alen Joseph alen.joseph@veno.co.in Admin Active 2 min ago S Sophia S sophia.s@veno.co.in Developer Active 1h ago O Olive Ketta olive.ketta@veno.co.in Analyst Active 3h ago c contractor-07 ext-07@vendor.com Contractor Inactive 2d ago R Rohan Das rohan.d@veno.co.in Developer Active 5 min ago Applications 6 Add app Billing Portal Web 1,247 users Protected Code Server SSH/Dev 847 users Protected Finance RDP RDP 312 users Restricted HR System Web 2,103 users Protected Reports DB Database 156 users Restricted DevOps Cloud Cloud 634 users Protected Devices 5 Hostname OS User Health Posture DESKTOP-16MTL6M Windows 11 Pro Alen Joseph Healthy · 95 Disk encryption OS patches up to date Antivirus DESKTOP-7EJKLOP Windows 11 Pro Sophia S Healthy · 88 Disk encryption OS patches up to date Antivirus WIN-CTR-07 Windows 10 contractor-07 Warning · 62 Disk encryption OS patches up to date Antivirus MacBook-OK-03 macOS 14.5 Olive Ketta Healthy · 91 Disk encryption OS patches up to date Antivirus (N/A on this platform) MacBook-RD-05 macOS 14.5 Rohan Das Healthy · 97 Disk encryption OS patches up to date Antivirus Access Logs 10 All events Allowed only Blocked only 10 events Export User Application Status Time Source IP alen.joseph prod-bastion allowed 09:41:22 10.0.1.42 build-svc code-server allowed 09:41:18 10.0.1.88 contractor-07 admin-panel blocked 09:41:05 192.168.3.7 sophia.s erp-frontend allowed 09:40:58 10.0.1.55 ops-22 finance-rdp blocked 09:40:44 10.0.2.19 rohan.d code-server allowed 09:40:31 10.0.1.73 olive.ketta asset-store allowed 09:40:12 10.0.1.61 contractor-07 billing-portal blocked 09:39:55 192.168.3.7 alen.joseph build-farm allowed 09:39:33 10.0.1.42 sophia.s reports-db allowed 09:39:01 10.0.1.55 Policies 4 New policy Finance Apps — Employees Only Active finance-team · 34 users billing-portal finance-rdp Device posture ≥ 80 MFA required India locations only Code Access — Developers Active dev-team · 18 users code-server Corporate device only Working hours 07:00–22:00 IST All Staff — HR & Internal Active all-users · 4,847 hr-system billing-portal MFA required Vendor — Limited Access Draft contractors · 7 users devops-cloud Posture ≥ 70 Session recording ON No lateral movement
+@@@@ 4.5 94 reviews ↗
+@@@@ 4.4 38 ratings ↗
+@@@@ 4.6 57 reviews ↗ On this page What is ZTNA The problem Threat radar How it works Quick scan Outcomes FAQ 1 / 7 What is ZTNA What is ZTNA The problem Threat radar How it works Quick scan Outcomes FAQ
+@@@@ 25 device check types _
+@@@@ 21 policy combinations _
+@@@@ 0 ports answering a scan _
+@@@@ 202 event log types _
+@@@@ What is ZTNA?
+@@@@ >_ Zero Trust Network Access
+@@@@ Your identity is the network perimeter.
+@@@@ Zero Trust Network Access is the replacement architecture for the corporate VPN. Both solve the same surface problem — letting someone outside the office reach something inside it — but they solve it in opposite ways.
+@@@@ No network to move across A tunnel is scoped to one resource. Two apps means two tunnels, each policy-checked on its own. Compromising a session yields exactly that session.
+@@@@ Nothing answers a scan Gateways run drop-all with Single Packet Authorization. Port scans return nothing at all, so there is no version to fingerprint ahead of patch day.
+@@@@ The device is checked, every time 25 posture check types across 144 named rules and 1,500+ OS combinations, evaluated before the tunnel opens and re-evaluated during the session.
+@@@@ Built for what a browser cannot reach Thick-client ERP front-ends, legacy client-server systems, custom TCP/UDP protocols, engineering tools. ZTAA is the application-layer sibling. the long version + Book a demo What is Zero Trust 1 resource reachable 0 network visible 202 event types logged
+@@@@ A stolen password should cost you one session, not the estate behind it.
+@@@@ The problem is not the login. It is everything after it.
+@@@@ Lateral movement
+@@@@ One phished credential on a VPN is a foothold on the whole segment. Attackers routinely pivot from an unimportant entry point to crown-jewel systems. ZTNA removes the network between them.
+@@@@ Visible attack surface
+@@@@ Every internet-facing IP is scanned within minutes of going live. VPN concentrators are among the most exploited devices on the internet — each CVE is a race against your patch window.
+@@@@ Scale and cost
+@@@@ Concentrator hardware sized for peak load, licensed per box, refreshed every few years. Remote workforce doubled? Buy more boxes. ZTNA is software: scaling is a configuration change. Anonymous visitor detection
+@@@@ Spot the threat. Make the call.
+@@@@ Hover the activity field — 5 threats are hiding among the dots. Find them, let InstaSafe lay out the evidence, then you decide what happens next. hover to reveal threats · 0 of 5 resolved Feature depth
+@@@@ How InstaSafe ZTNA actually works .
+@@@@ Seven mechanisms. Each one runs on every request — not a setting you enable once. Server blackening
+@@@@ To the internet, your infrastructure does not exist .
+@@@@ Your gateways run a drop-all policy: any unauthorised packet is silently discarded. Port scans return nothing. Authorised users reach it through Single Packet Authorization — the gateway only answers callers that have already proven who they are. nmap -sS 10.20.0.0/16 _ Gateway off Gateway on : 22 no response : 80 no response : 443 no response : 3389 no response : 1433 no response : 8080 no response : 5432 no response : 9000 no response
+@@@@ 0 hosts up · 0 ports answered. Drop-all plus Single Packet Authorization — the gateway only ever replies to a caller that has already proven who it is. Per-session tunnels
+@@@@ One session in, one session out .
+@@@@ Each authorised session gets its own encrypted tunnel scoped to one resource. Two apps means two tunnels, each independently policy-checked. Compromising one session yields exactly one session.
+@@@@ Your applications.
+@@@@ Your tunnels.
+@@@@ One session never becomes another. Each authorised session gets its own encrypted tunnel scoped to a single resource. Two apps means two tunnels, each policy-checked on its own — so losing one loses exactly one. Case 1 · Dedicated tunnel Case 2 · Independent tunnels Case 3 · Session isolation Device binding
+@@@@ Credentials say who. Binding says from what.
+@@@@ Sessions are tied to an approved device certificate. A valid password on an unapproved laptop fails at the device gate. Administrators review and approve devices before first use, and can revoke instantly. Device Binding InstaSafe console / device binding InstaSafe Dashboard Asset Inventory Graph Controllers Authentication Users & Groups Devices & Checks Access Rules Logs & Reports IDAM Sign out
+@@@@ Device Binding Search --:--:-- IS Users · 5 MR Maya Rao Sales · 1 / 2 bound DK Devon Kim DevOps · 2 / 3 bound SM Sana Mehta Finance · 1 / 2 bound EW Eli Wong Support · 2 / 3 bound NA Noor Ali Field Ops · 1 / 2 bound Maya Rao 's bound devices admin approval MacBook Pro 16 macOS 14 · MAC ··:··:4F:2A · SN ····3081 Approved Approve Pixel 8 — field Android 15 · IMEI ······· 7740 Pending Approve Device posture enforcement
+@@@@ The user checked out. Is the laptop lying?
+@@@@ 25 check types — OS version and patch level, antivirus presence and state, firewall status, disk encryption and more — evaluated against 144 named rules covering 1,500+ OS and device combinations. Posture drift mid-session can trigger risk actions. Device Posture InstaSafe console / device checks InstaSafe Dashboard Asset Inventory Graph Controllers Authentication Users & Groups Devices & Checks Access Rules Logs & Reports IDAM Sign out
+@@@@ Device Checks Search --:--:-- IS Posture check · workstation-02 AntiVirus active Firewall enabled BitLocker encryption OS version ≥ Win 11 Domain joined MDM enrolled (Intune) Screen lock policy No risky processes Device compliant · access granted Always-On mode
+@@@@ Protected from the moment it boots .
+@@@@ The tunnel establishes at device boot, silently, via certificate. Users never forget to connect; security teams never depend on user behaviour. Always-On Starting Windows…
+@@@@ This PC
+@@@@ ERP Client
+@@@@ Reports
+@@@@ Recycle Bin InstaSafe Connected 09:41
+@@@@ No login prompt, no “connect” step — the certificate brings the tunnel up while the desktop is still painting. Context controls
+@@@@ Valid here, now, and for this contract .
+@@@@ Geolocation, IP-range and time-window conditions per user group. A contractor's access can be valid 9–6 IST from India only, and expire with the contract. Conditions per user group_
+@@@@ Four conditions, one decision .
+@@@@ Every condition below is evaluated together, per session, before a packet reaches the app. Geolocation IP range Time window Contract expiry See all capabilities ↗ {} policy.geo INSTASAFE.IO InstaSafe This PC Notepad Chrome AnyDesk 10:42 19-07-2026 Full audit pipeline
+@@@@ Every decision, answerable months later .
+@@@@ 202 event types logged, 11 built-in report types, export in 7 SIEM formats. Who reached what, from which device, when, and what policy decided — for every session ever.
+@@@@ Every login, request and block streams to one live feed — and straight to your SIEM. When a user trips repeated failures, InstaSafe spots the pattern and locks the account before it becomes a breach.
+@@@@ Live audit of every allow and deny
+@@@@ Anomaly detection on failed-login bursts
+@@@@ Device approvals and access requests in one queue Explore the dashboard Access analytics Live 6 allowed 1 blocked 2 pending Allowed Blocked Pending Live activity 0 Waiting for events… 0 events streamed · drag me Quick scan
+@@@@ ZTNA specs, at a glance .
+@@@@ Layer IP (L3/L4) — thick clients, protocols, legacy apps
+@@@@ Gateway model Software gateway, drop-all + SPA
+@@@@ Tunnels Per-session, per-resource, encrypted
+@@@@ Device trust Binding + posture 25 checks / 144 rules
+@@@@ Auth Directory sync or built-in IdP · 6 MFA methods
+@@@@ Companion ZTAA for application-layer access
+@@@@ Context policy Geo, IP, time, risk — 21 combinations
+@@@@ Risk engine 12 triggers, 4 auto-actions
+@@@@ Visibility 202 events · 7 SIEM formats · 11 reports
+@@@@ Client Windows, macOS, Linux · Always-On optional
+@@@@ 144 named rules _
+@@@@ 202 event log types _ ZTNA architecture
+@@@@ Access, not access to everything.
+@@@@ InstaSafe ZTNA creates secure, per-session tunnels to the apps you choose. Nothing is exposed. Nothing is reachable by default.
+@@@@ Breach containment by architecture
+@@@@ No lateral surface to cross. One session compromised is one session lost.
+@@@@ Zero internet footprint
+@@@@ Blackened servers cannot be scanned or fingerprinted ahead of patch day.
+@@@@ VPN retirement without re-architecture
+@@@@ Runs alongside your VPN. Same apps, same AD groups, staged cutover, rollback intact. FAQ
+@@@@ ZTNA, answered .
+@@@@ Tap a question — or open them all and read straight through. Talk to us Show all answers + What is ZTNA in simple terms? How is ZTNA different from a VPN? When do I need ZTNA vs ZTAA? Does ZTNA work for on-premise apps or only cloud? What happens if a user's device fails a posture check mid-session? Is ZTNA suitable long term or a stopgap? Can attackers scan our gateways?
+@@@@ >_ so what does this replace
+@@@@ You already have a VPN. What exactly stops working? nothing — it runs alongside yours through the migration ↓
+@@@@ related _ platform ZTAA → The application-layer sibling. For anything a browser can reach. platform Device Posture → The 25 checks and 144 rules, in full detail. solution VPN Alternative → What changes in week 1, week 4, week 12. resource What is Zero Trust → The architecture NIST SP 800-207 describes, plainly.
+@@@@ // Ready when you are //
+@@@@ Ditch the VPN. Keep your apps invisible.
+@@@@ Runs alongside the VPN you have, app by app, until there is nothing left to switch off. Nothing to rack, no network to re-architect. Book a demo See pricing Regulated, air-gapped, or on-premise? See deployment options
+@@@@ Footer ZTNA
+@@@@ Security teams trust it every day. Their reviews put these badges here.
+@@@@ Checked before access 25 device checks re-evaluated during the session, not just at login Built to NIST SP 800-207 the Zero Trust architecture standard Platform
+@@@@ Multi-Factor Authentication
+@@@@ Single Sign-On
+@@@@ Device Binding
+@@@@ Device Posture Check
+@@@@ Zero Trust Network Access
+@@@@ Zero Trust Application Access
+@@@@ Endpoint Controls
+@@@@ Platform Overview
+@@@@ Integrations Resources
+@@@@ Resource Center
+@@@@ Blog
+@@@@ Awards
+@@@@ Newsroom Company
+@@@@ Solutions
+@@@@ Why InstaSafe
+@@@@ Careers We're hiring © 2026 InstaSafe Technologies Pvt. Ltd. Bengaluru · USA · Germany Privacy choices
+@@@@ 👋 Hi there! Need help?
+@@@@ Get help with using InstaSafe.
+@@@@ Read the docs ↗
+@@@@ Talk to sales
+@@@@ Contact support ↗ Book a demo

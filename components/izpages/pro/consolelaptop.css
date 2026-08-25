@@ -44,7 +44,7 @@
   color: var(--tx-dim);
   white-space: nowrap;
 }
-.izcl-kick i { font-style: normal; color: var(--orange); }
+.izcl-kick i { font-style: normal; color: var(--orange-text); }
 
 /* a dashed run the width of the gutter — drawn as background, so it
    costs no layout and cannot wrap */
@@ -198,7 +198,7 @@
   color: var(--tx-dim);
 }
 .izcl-side span.on {
-  color: var(--orange);
+  color: var(--orange-text);
   background: color-mix(in srgb, var(--orange) 12%, transparent);
 }
 

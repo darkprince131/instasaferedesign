@@ -28,15 +28,26 @@ const SECTIONS: NavSection[] = [
 ];
 
 /* ---- data ---- */
-interface IUser { name: string; email: string; role: string; status: "Active"|"Inactive"; seen: string; }
-/* The first three are the site-wide cast (see izUsers.tsx); the rest
-   exist only to make the table look like a real tenant. */
+interface IUser { name: string; email: string; role: string; status: "Active"|"Inactive"; seen: string;
+  /** registry id, where this row is one of the site's cast — see izUsers.tsx */
+  who?: string; }
+/* FOUR OF THE FIVE ARE THE SITE-WIDE CAST (izUsers.tsx), and the rows
+   that are now carry `who` so the table shows their photograph instead
+   of a monogram disc. The fifth is `contractor-07`, and it keeps the
+   monogram deliberately: it is a shared vendor ACCOUNT rather than a
+   person, which is exactly why it is the row that is Inactive and the
+   one the access log shows being denied twice. A face on it would
+   argue the opposite of what the row is there to say.
+
+   "Rohan Das" became Neha V here and in the two tables below, so the
+   console stops inventing a sixth person the registry has never heard
+   of. */
 const USERS_INIT: IUser[] = [
-  { name: "Alen Joseph",   email: "alen.joseph@veno.co.in", role: "Admin",      status: "Active",   seen: "2 min ago" },
-  { name: "Sophia S",       email: "sophia.s@veno.co.in",     role: "Developer",  status: "Active",   seen: "1h ago"    },
-  { name: "Olive Ketta",   email: "olive.ketta@veno.co.in", role: "Analyst",    status: "Active",   seen: "3h ago"    },
-  { name: "contractor-07", email: "ext-07@vendor.com",      role: "Contractor", status: "Inactive", seen: "2d ago"    },
-  { name: "Rohan Das",     email: "rohan.d@veno.co.in",     role: "Developer",  status: "Active",   seen: "5 min ago" },
+  { who: "alen",  name: "Alen Joseph",   email: "alen.joseph@veno.co.in", role: "Admin",      status: "Active",   seen: "2 min ago" },
+  { who: "sophia", name: "Sophia S",      email: "sophia.s@veno.co.in",    role: "Developer",  status: "Active",   seen: "1h ago"    },
+  { who: "olive", name: "Olive Ketta",   email: "olive.ketta@veno.co.in", role: "Designer",   status: "Active",   seen: "3h ago"    },
+  {               name: "contractor-07", email: "ext-07@vendor.com",      role: "Contractor", status: "Inactive", seen: "2d ago"    },
+  { who: "neha",  name: "Neha V",        email: "neha.v@veno.co.in",      role: "Analyst",    status: "Active",   seen: "5 min ago" },
 ];
 
 interface IApp { name: string; type: string; icon: Icon; users: number; status: "Protected"|"Restricted"; }
@@ -55,7 +66,7 @@ const DEVICES: IDevice[] = [
   { host: "DESKTOP-7EJKLOP", os: "Windows 11 Pro", user: "Sophia S",       score: 88, enc: true,  patch: true,  av: true  },
   { host: "WIN-CTR-07",      os: "Windows 10",     user: "contractor-07", score: 62, enc: true,  patch: false, av: true  },
   { host: "MacBook-OK-03",   os: "macOS 14.5",     user: "Olive Ketta",   score: 91, enc: true,  patch: true,  av: null  },
-  { host: "MacBook-RD-05",   os: "macOS 14.5",     user: "Rohan Das",     score: 97, enc: true,  patch: true,  av: true  },
+  { host: "DESKTOP-9QRT31",  os: "Windows 11 Pro", user: "Neha V",        score: 97, enc: true,  patch: true,  av: true  },
 ];
 
 interface ILog { u: string; a: string; ok: boolean; t: string; ip: string; }
@@ -65,7 +76,7 @@ const LOGS_DATA: ILog[] = [
   { u: "contractor-07",a: "admin-panel",    ok: false, t: "09:41:05", ip: "192.168.3.7"  },
   { u: "sophia.s",      a: "erp-frontend",   ok: true,  t: "09:40:58", ip: "10.0.1.55"   },
   { u: "ops-22",       a: "finance-rdp",    ok: false, t: "09:40:44", ip: "10.0.2.19"   },
-  { u: "rohan.d",      a: "code-server",    ok: true,  t: "09:40:31", ip: "10.0.1.73"   },
+  { u: "neha.v",       a: "reports-db",     ok: true,  t: "09:40:31", ip: "10.0.1.73"   },
   { u: "olive.ketta",  a: "asset-store",    ok: true,  t: "09:40:12", ip: "10.0.1.61"   },
   { u: "contractor-07",a: "billing-portal", ok: false, t: "09:39:55", ip: "192.168.3.7"  },
   { u: "alen.joseph",  a: "build-farm",     ok: true,  t: "09:39:33", ip: "10.0.1.42"   },
@@ -115,8 +126,25 @@ function SecH({ title, count, action, onAction }: { title: string; count?: numbe
   );
 }
 
-/* ---- avatar ---- */
-function Av({ ch, lg }: { ch: string; lg?: boolean }) {
+/* ---- avatar ----
+   A row that belongs to somebody in the cast registry shows that
+   person's photograph; everything else keeps the monogram disc. Same
+   plate, same 28px, so a photographed row and a monogram row still sit
+   in one table without one of them looking like a different product. */
+function Av({ ch, who, lg }: { ch: string; who?: string; lg?: boolean }) {
+  const photo = who ? IZ_USER_BY_ID[who]?.photo : undefined;
+  if (photo) {
+    return (
+      <span className={`iaw-avatar photo${lg ? " lg" : ""}`}>
+        {/* NOT lazy: this table lives inside the console's own scrolling
+            body, where a lazy image below the inner scroll position
+            never enters the viewport and stays a blank disc. Same trap
+            IzAvatar documents. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo} alt="" width={256} height={256} decoding="async" />
+      </span>
+    );
+  }
   return <span className={`iaw-avatar${lg ? " lg" : ""}`}>{ch}</span>;
 }
 
@@ -184,7 +212,7 @@ function UsersSection() {
         <div className="iaw-tr iaw-thead"><span>Name</span><span>Email</span><span>Role</span><span>Status</span><span>Last seen</span></div>
         {rows.map((u,i) => (
           <div className="iaw-tr" key={i}>
-            <span className="iaw-user-cell"><Av ch={u.name[0]} />{u.name}</span>
+            <span className="iaw-user-cell"><Av ch={u.name[0]} who={u.who} />{u.name}</span>
             <span className="iaw-mono iaw-mute">{u.email}</span>
             <span>{u.role}</span>
             <span><span className={`iaw-pill ${u.status === "Active" ? "ok" : "off"}`}>{u.status}</span></span>

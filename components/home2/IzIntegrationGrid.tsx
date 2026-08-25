@@ -178,6 +178,22 @@ export function IzIntegrationGrid({
       )}
       </div>
 
+      <IzAppWall />
+    </div>
+  );
+}
+
+/* ============================================================
+   THE WALL ON ITS OWN (2026-08-24).
+
+   The drifting application wall is the useful half of this section
+   for anyone who already has their own copy — the IAM hub wants it
+   as the visual beside a ConsoleRow, not as a whole section with a
+   second SSO pitch attached. Exporting it keeps one wall on the
+   site instead of a near-copy per page.
+   ============================================================ */
+export function IzAppWall() {
+  return (
       <div className="izig-wall" aria-label="Applications InstaSafe signs users into">
         {DEALT.map((col, c) => (
           <div
@@ -199,6 +215,5 @@ export function IzIntegrationGrid({
           </div>
         ))}
       </div>
-    </div>
   );
 }

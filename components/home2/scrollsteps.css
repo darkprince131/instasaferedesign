@@ -47,7 +47,7 @@
 .sw-node.on {
   width: 64px; height: 64px; margin: -32px 0 0 -32px;
   font-size: var(--fs-h3); font-weight: 600; color: var(--btn-ink);
-  background: var(--orange); border-color: var(--orange);
+  background: var(--orange); border-color: var(--orange-text);
   box-shadow: 0 0 0 8px color-mix(in srgb, var(--orange) 12%, transparent), 0 12px 30px -10px color-mix(in srgb, var(--orange) 60%, transparent);
 }
 
@@ -73,7 +73,7 @@
 .sw-ico {
   width: 56px; height: 56px; border-radius: var(--r-lg); display: grid; place-items: center; margin-top: 2px;
   background: color-mix(in srgb, var(--orange) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--orange) 32%, var(--line));
-  color: var(--orange); box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--orange) 50%, transparent);
+  color: var(--orange-text); box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--orange) 50%, transparent);
   animation: sw-icin 0.45s var(--ease);
 }
 .sw-ico svg { width: 27px; height: 27px; }
@@ -95,8 +95,8 @@
 .sw-static .sw-head { position: static; max-width: 46ch; }
 .sw-list { list-style: none; padding: 0; margin: var(--sp-8) 0 0; display: flex; flex-direction: column; gap: 0; counter-reset: none; }
 .sw-list li { display: grid; grid-template-columns: auto auto 1fr; gap: var(--sp-4); align-items: start; padding: 22px 0; border-top: 1px solid var(--line); }
-.sw-li-n { font-family: var(--mono); font-size: var(--fs-sm); color: var(--orange); padding-top: 3px; }
-.sw-li-ic { width: 40px; height: 40px; border-radius: var(--r-card); display: grid; place-items: center; background: color-mix(in srgb, var(--orange) 10%, var(--surface)); border: 1px solid var(--line); color: var(--orange); }
+.sw-li-n { font-family: var(--mono); font-size: var(--fs-sm); color: var(--orange-text); padding-top: 3px; }
+.sw-li-ic { width: 40px; height: 40px; border-radius: var(--r-card); display: grid; place-items: center; background: color-mix(in srgb, var(--orange) 10%, var(--surface)); border: 1px solid var(--line); color: var(--orange-text); }
 .sw-li-ic svg { width: 20px; height: 20px; }
 .sw-li-t { display: block; font-family: var(--disp); font-weight: 500; font-size: 19px; /* left hardcoded: exact tie between --fs-lead(18) and --fs-h3 min(20); intentionally not reusing --fs-mark (reserved for the wordmark) */ color: var(--tx); }
 .sw-li-b { display: block; font-size: var(--fs-body-sm); line-height: 1.6; color: var(--tx-dim); margin-top: 6px; max-width: 60ch; }

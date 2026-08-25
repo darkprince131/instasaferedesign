@@ -71,7 +71,7 @@
   flex: none;
 }
 .zph-rail-plain li { justify-content: flex-start; color: var(--tx-dim); }
-.zph-rail-plain li.on { color: var(--accent); font-weight: 500; }
+.zph-rail-plain li.on { color: var(--accent-text); font-weight: 500; }
 .zph-rail-note {
   display: block;
   margin-top: var(--sp-3);
@@ -145,7 +145,7 @@
   white-space: nowrap;
 }
 .zph-tag.is-allow { color: var(--allow); background: var(--allow-bg); }
-.zph-tag.is-accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.zph-tag.is-accent { color: var(--accent-text); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .zph-tag.is-mute { color: var(--tx-dim); background: color-mix(in srgb, var(--tx) 7%, transparent); }
 
 /* ---------- report stats ---------- */
@@ -208,7 +208,7 @@
   background: var(--surface);
   text-align: center;
 }
-.zph-engine-mark { display: grid; place-items: center; color: var(--accent); }
+.zph-engine-mark { display: grid; place-items: center; color: var(--accent-text); }
 .zph-engine-mark svg { width: 26px; height: 26px; }
 .zph-engine-t {
   font-family: var(--mono);
@@ -261,7 +261,7 @@
    without reading them. */
 .zph-target-ic b { display: grid; place-items: center; }
 .zph-target-ic b svg { width: 20px; height: 20px; }
-.zph-target-ic b.is-accent { color: var(--accent); }
+.zph-target-ic b.is-accent { color: var(--accent-text); }
 .zph-target-ic b.is-allow { color: var(--allow); }
 .zph-target-ic b.is-info { color: color-mix(in srgb, var(--allow) 70%, var(--tx)); }
 .zph-target-n { color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -317,7 +317,7 @@
 
 .zph-kic.is-allow, .zph-ric.is-allow { color: var(--allow); }
 .zph-kic.is-deny, .zph-ric.is-deny { color: var(--deny); }
-.zph-kic.is-accent, .zph-ric.is-accent { color: var(--accent); }
+.zph-kic.is-accent, .zph-ric.is-accent { color: var(--accent-text); }
 .zph-kic.is-mute, .zph-ric.is-mute { color: var(--tx-mute); }
 /* Two more tones for the report rail — five list items in one grey read
    as the same report five times, which undercuts the "11 types" claim.

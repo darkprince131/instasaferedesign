@@ -1,0 +1,116 @@
+SOURCE: /zero-trust-application-access
+CAPTURED: 2026-08-20 from localhost:3000 (rendered HTML)
+
+@@@@
+@@@@ Zero Trust Application Access (ZTAA) — Agentless Access | InstaSafe
+@@@@ Skip to content Platform Solutions Why InstaSafe Resources Log in ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Platform Platform overview Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations → Solutions Why InstaSafe Resources Resources overview Resource Center Blog Awards & Recognition Newsroom Careers Browse all resources → ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Zero Trust Application Access
+@@@@ One portal. Every app. No network exposed.
+@@@@ Web apps, remote desktops, SSH, databases, file servers — opened from a browser, governed per session, invisible to everyone else. Book a demo Try the portal ↓ InstaSafe Home Applications Access Requests Sessions Devices Policies Logs Settings DK Daniel K. IT Admin Good morning, Daniel Here's what's happening across your environment. Active Sessions 128 ↑ 12% vs yesterday Policy Evaluations 3,842 ↑ 18% vs yesterday Blocked Requests 24 ↓ 8% vs yesterday Recent Access Activity 10:24:31 Web App app.crm.internal jane.doe@acme.com ALLOWED 10:24:29 SSH Connection srv-22.internal arun.dev@acme.com ALLOWED 10:24:28 Database prod-db.internal:5432 data.team@acme.com ALLOWED 10:24:26 File Server files.acme.internal john.ops@acme.com ALLOWED 10:24:24 RDP Connection win-10.internal jane.doe@acme.com BLOCKED Policy Status Compliant 312 Non-compliant 18 Unknown 7 Top Applications app.crm.internal 842 git.internal 612 dashboard.internal 521
+@@@@ 4.5 94 reviews ↗
+@@@@ 4.4 38 ratings ↗
+@@@@ 4.6 57 reviews ↗ On this page What is ZTAA Seven app types Portal simulator In-session control Quick scan Outcomes FAQ 1 / 7 What is ZTAA What is ZTAA Seven app types Portal simulator In-session control Quick scan Outcomes FAQ
+@@@@ 7 application types _
+@@@@ 202 event log types _
+@@@@ 11 built-in reports _
+@@@@ 0 network joined _
+@@@@ What is ZTAA?
+@@@@ >_ Zero Trust Application Access
+@@@@ Applications, not networks.
+@@@@ Zero Trust Application Access delivers applications instead of networks. Where ZTNA opens a narrow tunnel at the network layer, ZTAA goes one step further up: the user never touches the network at all.
+@@@@ One sign-in, then a page of tiles They open a browser, sign in once, and see only the applications they have been provisioned. Click a tile and it opens — internal web app, Windows remote desktop, SSH terminal, database console or file share.
+@@@@ Seven ways in, one door FQDN, WEB, RDP, SSH, VNC, DB and WFS all arrive through the same portal under the same identity. The engineer's shell and the finance team's ERP are one URL and one login apart.
+@@@@ The session is governed, not just started Because access is brokered at the application layer, policy can act inside the session: recording the screen for privileged work, watermarking content, blocking copy-paste out of a sensitive app, controlling downloads.
+@@@@ Everything that happened is on the record 202 event types, 11 built-in reports and 7 SIEM export formats. Who opened what, from which device, and what they did once inside it. the long version + Book a demo What is Zero Trust 7 application types 1 portal to provision 0 agents for web apps
+@@@@ Granting access is easy. Proving what happened next is the job.
+@@@@ The tools are scattered. So is the evidence.
+@@@@ A toolkit held together by bookmarks
+@@@@ Jump servers for SSH, a VDI farm for desktops, a vault for database credentials, a VPN for the rest. Every one is provisioned separately, logged separately, and forgotten separately when someone leaves.
+@@@@ Access granted, then unobserved
+@@@@ Most access products can tell you a session started. Far fewer can tell you what happened inside it — which is the exact question an auditor asks about privileged and vendor work.
+@@@@ The people you don't manage
+@@@@ Contractors, vendors and BYOD users arrive on devices you cannot install anything on. Handing them a VPN client is how third-party access becomes your incident. Connect anyone
+@@@@ Seven application types. One portal.
+@@@@ The engineer's SSH session, the finance team's ERP, the auditor's read-only web view — one URL, one login, per-user tiles. Web, RDP, SSH and VNC open straight from the browser; a lightweight agent handles thick-client and certificate-based device identity where it is needed. FQDN Domain-based WEB Browser apps RDP Remote desktop SSH Shell VNC Remote GUI DB Database WFS Windows file share One portal Per-user tiles, one sign-in
+@@@@ Database access covers PostgreSQL, MSSQL and SQL Server (generally available), Oracle and Elasticsearch (beta), ClickHouse and MongoDB (alpha) — brokered through the portal with the same identity, posture and logging as every other session. Signature interactive
+@@@@ Change the person. Watch the portal change.
+@@@@ This is what the person signing in actually sees. Switch between an infrastructure engineer, a finance systems lead and a designer — the applications, the network resources, the device and the history all change with them, because entitlements are the portal. InstaSafe Access Portal 02:58:57 Veno
+@@@@ Dashboard
+@@@@ Applications
+@@@@ Downloads Alen Joseph it-operations signed in as Alen Joseph Sophia S OK Olive Ketta Your applications 8 granted by group · it-operations Amazon Web Services SAML Microsoft Azure SAML GitHub OIDC Jenkins SAML Docker Hub OIDC ServiceNow SAML Slack OIDC Microsoft 365 SAML Network resources 3 prod-bastion SSH · 22 tunnel on demand build-farm RDP · 3389 tunnel on demand metrics-db TCP · 5432 tunnel on demand This device DESKTOP-16MTL6M Dell Inc. Latitude 7490 · Windows 11 Pro enrolled · posture pass Recently opened prod-bastion 18:51:04 IST Amazon Web Services 18:50:14 IST GitHub 18:42:37 IST In-session controls_
+@@@@ Access opens the app. Control stays inside it.
+@@@@ Getting into an application is the first decision, not the last. Eight controls run for the life of the session — over the tunnel, the clipboard, the screen and the keyboard. Per-app encrypted tunnel Session recording Clipboard control Session watermark Inactivity timeout Screenshot block Browser chrome controls Anti-keylogging See all capabilities ↗ {} fig · per-app tunnel INSTASAFE.IO Prove everything
+@@@@ Every signal, visible and verifiable .
+@@@@ Logs, reports and exports — built in. No add-ons. No gaps. 202 event log types
+@@@@ Logins 34
+@@@@ Failures 28
+@@@@ Posture results 26
+@@@@ Policy decisions 31
+@@@@ Session starts / ends 24
+@@@@ In-session actions 59 Live event stream Live
+@@@@ 10:24:31 Login success alen.joseph Browser Allowed
+@@@@ 10:24:18 Posture check Device compliant Windows 11 Passed
+@@@@ 10:24:07 Policy decision erp-core access Zero Trust Allowed
+@@@@ 10:23:58 Session started finance dashboard Web app Active
+@@@@ 10:23:41 File download Q4_report.xlsx In-session Logged
+@@@@ 10:23:12 Logout alen.joseph Browser Ended 202 event log types
+@@@@ Logins, failures, posture results, policy decisions, session starts/ends, in-session actions. Learn more 11 built-in report types
+@@@@ Access summaries, device reports, user activity, authentication summaries. Learn more 7 SIEM export formats
+@@@@ Feed Splunk-class tooling in the shape it already reads. Learn more Where ZTAA lands
+@@@@ Same portal. Very different people.
+@@@@ Employees get their whole toolkit behind one login. Contractors get two systems, recorded, until the contract ends. Neither of them gets a network. Workforce access Third-party / vendor access DevOps tooling Privileged sessions BYOD
+@@@@ Workforce access
+@@@@ Employees get their full toolkit in one portal, on managed or personal devices, with MFA and posture invisible until something is wrong. Your people Managed device posture 25/25 Personal device posture checked InstaSafe ZTNA gateway Every request, every time Identity Device Posture Policy My workspace Mail Files CRM HR Docs Tickets Wiki MFA + device posture Their toolkit Single sign-on Web apps Files & resources Internal tools
+@@@@ One portal. Every app their role lists. No network behind any of it. One portal. All apps. Full toolkit, zero friction. Secure by default. MFA and posture always on. Access when it matters. Invisible until there's a risk. Any device, anywhere. Managed or personal. Always protected. Always connected. Seamless access, productive people. Quick scan
+@@@@ ZTAA specs, at a glance .
+@@@@ Access model Application-layer brokering — browser portal + agent
+@@@@ App types FQDN, WEB, RDP, SSH, VNC, DB, WFS
+@@@@ DB engines PostgreSQL / MSSQL / SQL Server GA Oracle, Elasticsearch beta · ClickHouse, MongoDB alpha
+@@@@ Clientless WEB, RDP, SSH and VNC open from the browser
+@@@@ Session controls Recording, watermark, clipboard, download, timeout
+@@@@ Identity SSO — SAML 2.0, OAuth, OIDC · 6 MFA methods · 8 auth profiles
+@@@@ Device Binding + 25 posture checks when agented Session controls compensate in clientless mode
+@@@@ Policy 21 context combinations · 12 risk triggers · 4 auto-actions
+@@@@ Logging 202 event types · 11 reports · 7 SIEM formats
+@@@@ Companion ZTNA for anything a browser cannot deliver
+@@@@ 21 policy combinations _
+@@@@ 202 event log types _ ZTAA outcomes
+@@@@ One record. Every session it opens.
+@@@@ One provisioning surface across all seven application types. What a person may reach, what they may do inside it, and what they did — all decided from the same record.
+@@@@ The network stops being the product
+@@@@ Users consume applications. The network disappears from their world — and from the attacker's.
+@@@@ In-session governance
+@@@@ Recording, watermarking and clipboard policy turn “we granted access” into “we can prove what happened”.
+@@@@ One door to close
+@@@@ Joiner, mover and leaver become a single provisioning action across all seven application types. FAQ
+@@@@ ZTAA, answered .
+@@@@ Tap a question — or open them all and read straight through. Talk to us Show all answers + What's the difference between ZTAA and ZTNA? Do users need to install anything? Can we record what a vendor does on our server? How granular can app provisioning get? What stops data leaving through a session we allowed? Which databases can we broker access to? Does ZTAA cover our virtual desktop use cases?
+@@@@ >_ what about the apps a browser cannot open
+@@@@ Thick clients, legacy protocols, engineering tools. What carries those? ZTNA — the same platform, one layer down ↓
+@@@@ related _ platform ZTNA → The network-layer sibling, for anything a browser cannot reach. solution Third-Party Access → Clientless, time-boxed and recorded access for people you don't employ. solution DevOps Access → Governed SSH, RDP and repository paths without changing how developers work. platform Secure Enterprise Browser → Where the data controls live once the app is open.
+@@@@ // Ready when you are //
+@@@@ Ditch the VPN. Keep your apps invisible.
+@@@@ Runs alongside the VPN you have, app by app, until there is nothing left to switch off. Nothing to rack, no network to re-architect. Book a demo See pricing Regulated, air-gapped, or on-premise? See deployment options
+@@@@ Footer ZTNA
+@@@@ Security teams trust it every day. Their reviews put these badges here.
+@@@@ Checked before access 25 device checks re-evaluated during the session, not just at login Built to NIST SP 800-207 the Zero Trust architecture standard Platform
+@@@@ Multi-Factor Authentication
+@@@@ Single Sign-On
+@@@@ Device Binding
+@@@@ Device Posture Check
+@@@@ Zero Trust Network Access
+@@@@ Zero Trust Application Access
+@@@@ Endpoint Controls
+@@@@ Platform Overview
+@@@@ Integrations Resources
+@@@@ Resource Center
+@@@@ Blog
+@@@@ Awards
+@@@@ Newsroom Company
+@@@@ Solutions
+@@@@ Why InstaSafe
+@@@@ Careers We're hiring © 2026 InstaSafe Technologies Pvt. Ltd. Bengaluru · USA · Germany Privacy choices
+@@@@ 👋 Hi there! Need help?
+@@@@ Get help with using InstaSafe.
+@@@@ Read the docs ↗
+@@@@ Talk to sales
+@@@@ Contact support ↗ Book a demo

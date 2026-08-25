@@ -32,7 +32,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Platform",
     title: "Behavioural Authentication",
     h1: "Behavioural Authentication",
-    sub: "Impersonation detection from behaviour patterns — because a stolen credential can't steal habits.",
+    sub: "Impersonation detection from behaviour patterns, because a stolen credential can't steal habits.",
   }),
   P({
     path: "/platform/clientless-access",
@@ -40,7 +40,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Platform",
     title: "Clientless Remote Access",
     h1: "Clientless / Agentless Access",
-    sub: "Browser-only secure access to web apps — no agent, any OS, any device. Built for third parties, BYOD, and instant scale.",
+    sub: "Browser-only secure access to web apps, with no agent, on any OS and any device. Built for third parties, BYOD, and instant scale.",
   }),
   P({
     path: "/platform/contextual-access",
@@ -48,7 +48,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Platform",
     title: "Contextual Access Control",
     h1: "Contextual Access",
-    sub: "Access decisions from context — IP, geolocation, time, device, role. The same credentials mean different things at 3 a.m. from a new country.",
+    sub: "Access decisions from context: IP, geolocation, time, device, role. The same credentials mean different things at 3 a.m. from a new country.",
   }),
   P({
     path: "/platform/device-binding",
@@ -64,7 +64,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Platform",
     title: "Device Posture Check",
     h1: "Device Posture Check",
-    sub: "25 posture check types, 144 named rules, 1,500+ OS/device combinations. Only compliant devices connect — evaluated at login and continuously.",
+    sub: "25 posture check types, 144 named rules, 1,500+ OS/device combinations. Only compliant devices connect, and the check repeats during the session.",
   }),
   P({
     path: "/platform/domain-joining",
@@ -72,7 +72,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Platform",
     title: "Remote Domain Joining",
     h1: "Domain Joining",
-    sub: "Join remote devices to your corporate AD domain over ZTNA — push GPO, enforce compliance, no VPN and no office visit.",
+    sub: "Join remote devices to your corporate AD domain over ZTNA. Push GPO and enforce compliance, with no VPN and no office visit.",
   }),
   /* /platform/endpoint-controls is BESPOKE — app/platform/endpoint-controls. */
   P({
@@ -81,7 +81,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Platform",
     title: "Geofencing Access Control",
     h1: "Geofencing",
-    sub: "Draw the map your access respects. Country, region, and radius conditions on every session — with drag-the-pin live demo.",
+    sub: "Draw the map your access respects. Country, region, and radius conditions on every session, with a drag-the-pin live demo.",
   }),
   P({
     path: "/platform/integrations",
@@ -89,7 +89,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Platform",
     title: "Integrations",
     h1: "Integrations & Ecosystem",
-    sub: "Directories, identity providers, SIEM, and the app stack — where InstaSafe plugs into what you already run.",
+    sub: "Directories, identity providers, SIEM, and the app stack: where InstaSafe plugs into what you already run.",
   }),
   P({
     path: "/platform/mfa",
@@ -121,7 +121,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Platform",
     title: "The InstaSafe Trust Engine",
     h1: "The Trust Engine (deep-dive)",
-    sub: "21 policy combinations, 12 risk triggers, 4 automatic responses. The decision layer behind every InstaSafe session, explained.",
+    sub: "21 rule combinations, 12 risk triggers, 4 automatic responses. The decision-maker behind every InstaSafe session, explained.",
   }),
   P({
     path: "/platform/ztaa",
@@ -153,7 +153,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Solutions",
     title: "Compliance-Driven Access Control",
     h1: "Compliance & Regulatory",
-    sub: "DPDP, RBI, SEBI, IRDAI, PCI DSS, HIPAA, ISO 27001 — the access-control evidence layer, built in.",
+    sub: "DPDP, RBI, SEBI, IRDAI, PCI DSS, HIPAA, ISO 27001. The access-control evidence they ask for, built in.",
   }),
   P({
     path: "/solutions/database-access",
@@ -161,7 +161,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Solutions",
     title: "Secure Database Access",
     h1: "Secure Database Access",
-    sub: "DBAs and analysts connect through identity-bound, logged sessions — not shared connection strings. PostgreSQL, MSSQL, SQL Server GA.",
+    sub: "DBAs and analysts connect through identity-bound, logged sessions rather than shared connection strings. PostgreSQL, MSSQL, SQL Server GA.",
   }),
   P({
     path: "/solutions/devops-security",
@@ -169,7 +169,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Solutions",
     title: "DevOps Security | Zero Trust for Dev Teams",
     h1: "DevOps Security",
-    sub: "SSH, Git, Jenkins, Jira, staging — governed and invisible to the internet, without changing how developers work.",
+    sub: "SSH, Git, Jenkins, Jira and staging: governed and invisible to the internet, without changing how developers work.",
   }),
   P({
     path: "/solutions/hybrid-work",
@@ -201,7 +201,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Solutions",
     title: "Privileged Access Controls",
     h1: "Privileged Access",
-    sub: "Recorded, step-up-gated, time-boxed admin access to servers and consoles — the practical core of PAM through Zero Trust.",
+    sub: "Recorded, step-up-gated, time-boxed admin access to servers and consoles. The practical core of PAM, through Zero Trust.",
   }),
   P({
     path: "/solutions/secure-cloud-access",
@@ -217,7 +217,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Solutions",
     title: "Secure Remote Access",
     h1: "Secure Remote Access",
-    sub: "One access model for employees, contractors, and BYOD — office, home, or field. Every app type, every device class, one policy engine.",
+    sub: "One access model for employees, contractors, and BYOD, whether they are in the office, at home, or in the field. Every app type, every device class, one set of rules.",
   }),
   P({
     path: "/solutions/secure-voip",
@@ -225,7 +225,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Solutions",
     title: "Secure VoIP Access",
     h1: "Secure VoIP Access",
-    sub: "Zero Trust for voice — remote VoIP without VPN latency, jitter, or exposure. Privacy-first by architecture.",
+    sub: "Zero Trust for voice: remote VoIP without VPN latency, jitter, or exposure. Private by architecture.",
   }),
   P({
     path: "/solutions/third-party-access",
@@ -233,7 +233,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Solutions",
     title: "Third-Party & Vendor Access",
     h1: "Third-Party & Vendor Access",
-    sub: "Contractors reach exactly the systems in scope — clientless, time-boxed, recorded. Access ends when the contract does.",
+    sub: "Contractors reach exactly the systems in scope, clientless, time-boxed and recorded. Access ends when the contract does.",
   }),
   P({
     path: "/solutions/vdi-alternative",
@@ -241,7 +241,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Solutions",
     title: "VDI Alternative",
     h1: "VDI Alternative",
-    sub: "Most VDI exists to solve an access problem. Solve the access problem directly — RDP/apps through a governed portal at a fraction of the operational weight.",
+    sub: "Most VDI exists to solve an access problem. Solve the access problem directly: RDP and apps through a governed portal, at a fraction of the operational weight.",
   }),
   P({
     path: "/solutions/vpn-alternative",
@@ -257,7 +257,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Banking & Financial Services",
     h1: "Banking & Financial Services",
-    sub: "RBI-aligned access control — MFA everywhere, vendor session recording, geofenced admin access, complete audit trails.",
+    sub: "RBI-aligned access control: MFA everywhere, vendor session recording, geofenced admin access, and complete audit trails.",
   }),
   P({
     path: "/industries/bpo",
@@ -265,7 +265,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for BPO & Contact Centres",
     h1: "BPO / KPO / Contact Centres",
-    sub: "Work-from-home seats with floor-grade controls — VoIP-friendly access, watermarking, per-seat attribution, and client-auditable evidence.",
+    sub: "Work-from-home seats with floor-grade controls: VoIP-friendly access, watermarking, per-seat attribution, and client-auditable evidence.",
   }),
   P({
     path: "/industries/education",
@@ -273,7 +273,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Education",
     h1: "Education",
-    sub: "Campus systems, research data, and a population that turns over every year — access control built for churn, BYOD, and lean IT.",
+    sub: "Campus systems, research data, and a population that turns over every year. Access control built for churn, BYOD, and lean IT.",
   }),
   P({
     path: "/industries/energy-utilities",
@@ -281,7 +281,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Energy & Utilities",
     h1: "Energy & Utilities",
-    sub: "Critical-infrastructure operators under CEA/CERT-In expectations — governed access to enterprise and plant-adjacent applications, vendor channels with replay, honest OT scope.",
+    sub: "Critical-infrastructure operators under CEA/CERT-In expectations: governed access to enterprise and plant-adjacent applications, vendor channels with replay, and an honest account of OT scope.",
   }),
   P({
     path: "/industries/fintech",
@@ -289,7 +289,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Fintech",
     h1: "Fintech",
-    sub: "Move fast without exposed staging servers. Developer-speed Zero Trust — SSH, CI/CD, and production access governed, invisible, and audit-ready for partner due diligence.",
+    sub: "Move fast without exposed staging servers. SSH, CI/CD, and production access stay governed, invisible, and audit-ready for partner due diligence.",
   }),
   P({
     path: "/industries/government-psu",
@@ -297,7 +297,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Government & PSUs",
     h1: "Government & PSU",
-    sub: "NIST SP 800-207-aligned access for departments and public enterprises — vendor oversight, data sovereignty posture, and audit evidence at institutional scale.",
+    sub: "NIST SP 800-207-aligned access for departments and public enterprises: vendor oversight, data sovereignty posture, and audit evidence at institutional scale.",
   }),
   P({
     path: "/industries/healthcare-pharma",
@@ -305,7 +305,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Healthcare & Pharma",
     h1: "Healthcare & Pharma",
-    sub: "Patient data, research IP, and third-party ecosystems under least-privilege access — DPDP/HIPAA-supporting evidence built in.",
+    sub: "Patient data, research IP, and third-party ecosystems under least-privilege access, with DPDP and HIPAA evidence built in.",
   }),
   P({
     path: "/industries/insurance",
@@ -313,7 +313,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Insurance",
     h1: "Insurance",
-    sub: "IRDAI-aligned access control for insurers, brokers, and corporate agents — agent networks, TPAs, and policyholder data under one governed access model.",
+    sub: "IRDAI-aligned access control for insurers, brokers, and corporate agents. Agent networks, TPAs, and policyholder data under one governed access model.",
   }),
   P({
     path: "/industries/it-ites",
@@ -321,7 +321,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for IT Services & ITES",
     h1: "IT / ITES",
-    sub: "Client-auditable access control for delivery centres — project-scoped access, ODC-equivalent controls without the physical ODC, clean evidence for every client audit.",
+    sub: "Client-auditable access control for delivery centres: project-scoped access, ODC-equivalent controls without the physical ODC, and clean evidence for every client audit.",
   }),
   P({
     path: "/industries/manufacturing",
@@ -329,7 +329,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Manufacturing",
     h1: "Manufacturing",
-    sub: "Plant systems, OEM support access, design IP, and a multi-site workforce — governed remote access for the shop-floor era of connectivity.",
+    sub: "Plant systems, OEM support access, design IP, and a multi-site workforce. Governed remote access for a connected shop floor.",
   }),
   P({
     path: "/industries/nbfc",
@@ -337,7 +337,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for NBFCs",
     h1: "NBFCs",
-    sub: "RBI's NBFC cyber norms with a lean IT team — MFA, vendor control, and audit evidence without enterprise-scale overhead.",
+    sub: "RBI's NBFC cyber norms with a lean IT team: MFA, vendor control, and audit evidence without enterprise-scale overhead.",
   }),
   P({
     path: "/resources/glossary",
@@ -353,7 +353,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Resources",
     title: "What is IAM?",
     h1: "What is IAM?",
-    sub: "Identity & Access Management explained: directories, authentication, authorization and lifecycle — and how IAM feeds every zero trust access decision in InstaSafe.",
+    sub: "Identity & Access Management explained: directories, authentication, authorization and lifecycle, and how IAM feeds every zero trust access decision in InstaSafe.",
   }),
   P({
     path: "/resources/what-is-mfa",
@@ -369,7 +369,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Resources",
     title: "What is SDP?",
     h1: "What is SDP?",
-    sub: "The Software-Defined Perimeter explained: dark infrastructure, single packet authorization and verify-then-connect — and how the SDP pattern relates to ZTNA products like InstaSafe.",
+    sub: "The Software-Defined Perimeter explained: dark infrastructure, single packet authorization and verify-then-connect, and how the SDP pattern relates to ZTNA products like InstaSafe.",
   }),
   P({
     path: "/resources/what-is-sso",
@@ -385,7 +385,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Resources",
     title: "What is Zero Trust? The Complete Guide",
     h1: "What is Zero Trust?",
-    sub: "Zero Trust explained from first principles — the model, the architecture (NIST SP 800-207), ZTNA vs ZTAA vs SDP, and how to actually start. No jargon required to begin.",
+    sub: "Zero Trust explained from first principles: the model, the architecture (NIST SP 800-207), ZTNA vs ZTAA vs SDP, and how to actually start. No jargon required to begin.",
   }),
   P({
     path: "/resources/what-is-ztna",
@@ -393,7 +393,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Resources",
     title: "What is ZTNA?",
     h1: "What is ZTNA?",
-    sub: "Zero Trust Network Access explained: verify-then-connect access to single applications instead of network-wide VPN trust — how it works, how it differs from a VPN, and where InstaSafe fits.",
+    sub: "Zero Trust Network Access explained: verify-then-connect access to single applications instead of network-wide VPN trust. How it works, how it differs from a VPN, and where InstaSafe fits.",
   }),
   P({
     path: "/compare",
@@ -401,7 +401,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Company",
     title: "Compare InstaSafe | vs VPN, SASE, and Access Vendors",
     h1: "Comparison Hub",
-    sub: "Honest comparisons with the criteria that matter — architecture, depth, deployment, and what happens to your data.",
+    sub: "Honest comparisons on the criteria that matter: architecture, depth, deployment, and what happens to your data.",
   }),
   P({
     path: "/about",
@@ -409,7 +409,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Company",
     title: "About InstaSafe | Zero Trust Since 2012",
     h1: "About InstaSafe",
-    sub: "Making enterprise security simple, scalable, and honest — from Bengaluru to five continents.",
+    sub: "Making enterprise security simple, scalable, and honest, from Bengaluru to five continents.",
   }),
   P({
     path: "/customers",
@@ -425,7 +425,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Company",
     title: "InstaSafe Pricing | Per-User, No Hardware",
     h1: "Pricing",
-    sub: "Modular per-user pricing — SSO, MFA, or the full Zero Trust platform. No appliances, no hidden tiers.",
+    sub: "Modular per-user pricing: SSO, MFA, or the full Zero Trust platform. No appliances and no hidden tiers.",
   }),
   P({
     path: "/trust-center",
@@ -441,7 +441,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Company",
     title: "Why InstaSafe | Zero Trust Without the Vendor in Your Data Path",
     h1: "Why InstaSafe",
-    sub: "Split-plane privacy, published console-level depth, Gartner recognition, and 13+ years of Zero Trust — the case in one page.",
+    sub: "Split-plane privacy, published console-level depth, Gartner recognition, and 13+ years of Zero Trust. The case in one page.",
   }),
   P({
     path: "/why-instasafe/privacy-first",
@@ -449,6 +449,6 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Company",
     title: "Privacy-First Architecture | Split-Plane Zero Trust",
     h1: "Privacy First (deep-dive)",
-    sub: "Does your ZTNA vendor see your traffic? Ours can't. Control plane and data plane, separated by design — with an honest table of what we can and cannot see.",
+    sub: "Does your ZTNA vendor see your traffic? Ours can't. Decisions and traffic travel separately by design, and there is an honest table of what we can and cannot see.",
   }),
 ];

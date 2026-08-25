@@ -1,0 +1,297 @@
+/* ============================================================
+   mfaphotos.css — photographed factors, mounted in drawn frames.
+
+   Two ideas, and everything here is one of them.
+
+   1. THE MOUNT. A photograph dropped onto a paper page is fine; the
+      same photograph on the dark theme is a hole, because nothing
+      separates a lit object from the page behind it. Every photo here
+      sits in `.mfo` / `.mfp`: a hairline, a radius, and on dark a
+      `--line-strong` edge with a neutral shadow, so it reads as a
+      print pinned to the page rather than a gap in it.
+
+   2. THE COMPOSITE. `.mfp-frame` holds the phone photograph at its
+      natural aspect and is then scaled and offset inside `.mfp` to
+      show only the crop we want. `.mfp-screen` is positioned in
+      percentages of that FRAME, so the composited UI travels with the
+      image and the same overlay serves every crop. Its numbers were
+      measured off the asset — see MfaPhotos.tsx for the fit.
+   ============================================================ */
+
+/* ---------- the plain object photos ---------- */
+.mfo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  aspect-ratio: 16 / 10;
+}
+.mfo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- the phone ---------- */
+.mfp {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  aspect-ratio: var(--mfp-ratio);
+}
+.mfp-frame {
+  position: absolute;
+  left: var(--mfp-x);
+  top: var(--mfp-y);
+  width: var(--mfp-w);
+  /* definite height, so the screen box's percentage height and its
+     size container both resolve without depending on image load */
+  aspect-ratio: 1200 / 800;
+}
+.mfp-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* On dark the photo is the brightest thing on the page and needs an
+   edge to stop against; on paper the hairline is enough. */
+.iz[data-theme="dark"] .mfo,
+.iz[data-theme="dark"] .mfp {
+  border-color: var(--line-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* ============================================================
+   The composited screen.
+
+   ▸ THE UNIT ▸ `--u` is one percent of the screen's own width, and it
+   is arithmetic rather than a container query. `container-type: size`
+   was tried first and came back wrong — the screen is a
+   percentage-sized, skewed, absolutely positioned box, and `cqw`
+   resolved to 58% of its measured width. `--u` is derived instead:
+   the crop knows the screen's fraction of the outer box (`--mfp-u`),
+   so `--u = 1% of the outer box x that fraction`. Everything inside is
+   `calc(var(--u) * n)`, which does not compound the way `em` would.
+
+   ▸ THE SELECTORS ▸ every rule is prefixed with `.mfp-screen` and
+   every element is a classed span. The card this drops into styles
+   bare `b` and `i`; a composited screen that changes size depending on
+   where it is composited is not a composite.
+
+   ▸ THE COLOURS ▸ literal, not tokens. This is the inside of a
+   depicted phone, and a phone does not repaint itself when the
+   marketing page changes theme.
+   ============================================================ */
+.mfp { container-type: inline-size; }
+
+.mfp-screen {
+  position: absolute;
+  /* left / top / width / height come from the component — they are
+     measured percentages of the source image and belong with the
+     measurement, not here */
+  --u: calc(1cqw * var(--mfp-u));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* the phone's own screen radius: ~48 source px on a 291 x 680 quad */
+  border-radius: 16% / 6.8%;
+  /* the tilt is in depth, not in the plane — see MfaPhotos.tsx */
+  transform: skewX(3.03deg);
+  background: #fff;
+  color: #1b1a18;
+  font-family: var(--sans, system-ui), system-ui, sans-serif;
+  padding: calc(var(--u) * 3) calc(var(--u) * 5) 0;
+  line-height: 1.25;
+}
+
+.mfp-screen .mfp-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--u) * 2);
+  height: calc(var(--u) * 6);
+}
+.mfp-screen .mfp-clock {
+  font-size: calc(var(--u) * 4.4);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mfp-screen .mfp-pill {
+  width: calc(var(--u) * 9);
+  height: calc(var(--u) * 2.4);
+  border-radius: 999px;
+  background: #cfcac2;
+}
+
+.mfp-screen .mfp-appbar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2.4);
+  margin-top: calc(var(--u) * 3);
+  padding: 0 calc(var(--u) * 1);
+}
+.mfp-screen .mfp-appbar img {
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 6);
+  flex: none;
+}
+.mfp-screen .mfp-appname {
+  font-size: calc(var(--u) * 4.4);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #22221f;
+  white-space: nowrap;
+}
+
+/* ---------- the request ---------- */
+.mfp-screen .mfp-push {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--u) * 5);
+  padding: calc(var(--u) * 5);
+  border: calc(var(--u) * 0.7) solid #f0e7df;
+  border-left: calc(var(--u) * 2) solid #f2621a;
+  border-radius: calc(var(--u) * 5);
+  background: #fffaf6;
+}
+.mfp-screen .mfp-kicker {
+  font-family: var(--mono, ui-monospace), ui-monospace, monospace;
+  font-size: calc(var(--u) * 3.6);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a24a17;
+}
+.mfp-screen .mfp-ask {
+  margin-top: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 8);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+.mfp-screen .mfp-who {
+  margin-top: calc(var(--u) * 2.5);
+  font-size: calc(var(--u) * 4.6);
+  font-weight: 500;
+  color: #3b3934;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mfp-screen .mfp-meta {
+  margin-top: calc(var(--u) * 0.8);
+  font-size: calc(var(--u) * 4);
+  color: #6e6a63;
+}
+.mfp-screen .mfp-btns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: calc(var(--u) * 3);
+  margin-top: calc(var(--u) * 4.5);
+}
+.mfp-screen .mfp-btn {
+  display: grid;
+  place-items: center;
+  height: calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 4.6);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mfp-screen .mfp-btn.ok {
+  background: #f2621a;
+  color: #fff;
+}
+.mfp-screen .mfp-btn.no {
+  border: calc(var(--u) * 0.7) solid #ddd6cd;
+  color: #4a4842;
+}
+
+.mfp-screen .mfp-wait {
+  margin-top: calc(var(--u) * 4);
+  text-align: center;
+  font-size: calc(var(--u) * 3.8);
+  color: #8a857d;
+}
+
+/* ---------- the rest of the app ---------- */
+.mfp-screen .mfp-recent {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+  margin-top: calc(var(--u) * 6);
+  padding-top: calc(var(--u) * 4);
+  border-top: calc(var(--u) * 0.6) solid #eee8e0;
+}
+.mfp-screen .mfp-recent .mfp-kicker { color: #8a857d; }
+.mfp-screen .mfp-rrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+}
+.mfp-screen .mfp-rapp {
+  font-size: calc(var(--u) * 4.2);
+  font-weight: 500;
+  color: #22221f;
+  white-space: nowrap;
+}
+.mfp-screen .mfp-rat {
+  font-size: calc(var(--u) * 3.4);
+  color: #4e7a58;
+  white-space: nowrap;
+}
+.mfp-screen .no .mfp-rat { color: #a5564e; }
+
+.mfp-screen .mfp-home {
+  width: 34%;
+  height: calc(var(--u) * 1.4);
+  margin: auto auto calc(var(--u) * 3);
+  border-radius: 999px;
+  background: #d8d2ca;
+}
+
+/* ============================================================
+   The drawn card top — the same frame, a glyph instead of a photo.
+
+   Sized and framed exactly like `.mfo` so the six card tops read as
+   one rank. The faint dashed field behind the glyph is the site's own
+   grid at card scale: it stops an empty plate from reading as a
+   loading state, and it is the visual difference between "we chose
+   not to photograph this" and "the image failed".
+   ============================================================ */
+.mfd {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  aspect-ratio: 16 / 10;
+}
+.iz[data-theme="dark"] .mfd { border-color: var(--line-strong); }
+.mfd-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, var(--line-strong) 1px, transparent 0);
+  background-size: 14px 14px;
+  opacity: 0.5;
+}
+.mfd-glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--tx-dim);
+}
+.mfd-glyph .mfic { width: 34px; height: 34px; stroke-width: 1.25; }

@@ -1,0 +1,81 @@
+SOURCE: /why-instasafe-zero-trust
+CAPTURED: 2026-08-20 from localhost:3000 (rendered HTML)
+
+@@@@
+@@@@ Why InstaSafe — More Than Zero Trust | InstaSafe
+@@@@ Skip to content Platform Solutions Why InstaSafe Resources Log in ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Platform Platform overview Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations → Solutions Why InstaSafe Resources Resources overview Resource Center Blog Awards & Recognition Newsroom Careers Browse all resources → ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Why InstaSafe
+@@@@ Security that doesn't route through the vendor.
+@@@@ Most Zero Trust vendors inspect your traffic on their infrastructure. We architected ourselves out of your data path — and publish the numbers others keep vague. Book a demo See the architecture ↓ The old way Most Zero Trust vendors User Vendor infrastructure Inspection · Decryption · Routing Your applications VS The InstaSafe way Your data never touches our infrastructure User InstaSafe Control plane Policy · Auth · Telemetry No traffic. No access. Your applications Direct & private connection Deployed across regulated India Built in India for the world Privacy by architecture No backhaul. No inspection. No vendor in the middle. You stay in control of your data, your performance and your compliance. 0 ms Added latency Direct to resource. No detours. 0 GB Data proxied Your data stays in your environment. 0 Traffic hops Straight to where you need to be. 100 % Encrypted end-to-end End-to-end encryption you own. 160 + Countries served Global coverage. Local performance. 100 % Transparency We publish what others won't. On this page Not in your data path Numbers we publish Track record India and global Line by line The architecture VPN comparison FAQ 1 / 8 Not in your data path Not in your data path Numbers we publish Track record India and global Line by line The architecture VPN comparison FAQ The data path
+@@@@ We are not in it.
+@@@@ Most Zero Trust vendors terminate your sessions on their own infrastructure — which means decrypting your traffic to inspect it, then re-encrypting it and sending it on. That is the usual premise. Ours splits the two planes apart and only ever holds one of them. The usual premise Vendor cloud Policy · auth · telemetry …and your traffic, decrypted One plane. Theirs. The split plane Control plane Policy · auth · telemetry Data plane Your traffic, your environment Two planes. One of them is ours. What converges
+@@@@ The decisions meet here. Your traffic never does .
+@@@@ Identity, device posture, location and risk are evaluated in one place, on every request. What comes out is a verdict — the session it authorises runs straight from your people to your applications. Take the data path apart “ We can't leak what we never carry.
+@@@@ What that buys you
+@@@@ A vendor breach is not your breach. The numbers
+@@@@ Every figure here has a page behind it.
+@@@@ Enumerable controls are the difference between a security posture and a security story. Each cluster below links to the page that proves it — because a number nobody can check is marketing. Device posture 25 health-check types 1,500+ OS and device combinations See every check Policy 144 named rules 21 context combinations See how policy resolves Risk response 12 risk triggers 4 automatic actions See risk-based access Logging & reporting 202 event types 11 built-in reports 7 SIEM export formats See the audit trail Checkable, not quotable _
+@@@@ Every number here is something you can query
+@@@@ Controls you can enumerate are only worth anything if you can pull the evidence yourself. Every decision the platform makes is logged as a typed event, exportable to the tooling you already run. The full spec sheet Device checks in detail Control mappings Book a demo 7 SIEM formats to export to 11 report types out of the box Windows macOS Linux Android iOS Entra ID Okta Google AD LDAP SAML OIDC When a vendor won't give you numbers, ask why.
+@@@@ 144 named policy rules _
+@@@@ 25 device check types _
+@@@@ 202 event log types _ The record
+@@@@ Not new here, and not new at this.
+@@@@ Zero Trust became a category around us rather than the other way round. The dates matter because architecture decisions taken early are the ones that are expensive to reverse later.
+@@@@ 2012 Founded in Bengaluru Built for Indian enterprises before Zero Trust was a category anyone was buying.
+@@@@ 2018 A platform, not a VPN swap Identity, device trust and application access converge into one control plane rather than three products.
+@@@@ 2020 Remote work, at once Workforces moved home in weeks. The architecture scaled by configuration, because there was no hardware in the path to size.
+@@@@ Today One console, six products ZTNA, ZTAA, identity, MFA, privileged access and endpoint control, governed from a single policy engine. Recognition _
+@@@@ Judged by people who had no stake in it.
+@@@@ Analyst houses, industry bodies and the review sites where the scores come from customers rather than from us. Each one is an outside read of the same product this page describes. See every award and recognition
+@@@@ Recognised since 2018 — by the analysts, and by the people who actually run it.
+@@@@ Indian regulators and global standards, from one platform. Most vendors are strong in one column and thin in the other — the combination is the part the market lacks. India The regulators your auditor cites
+@@@@ DPDP Digital Personal Data Protection Act Data stays in your environment, so the processing boundary stays yours. Controls map; obligations remain yours
+@@@@ RBI Reserve Bank of India Access control and audit trail evidence for regulated banking estates.
+@@@@ SEBI Securities and Exchange Board of India Session recording and privileged-access oversight for market infrastructure.
+@@@@ IRDAI Insurance Regulatory and Development Authority Policy and logging evidence for insurer access reviews.
+@@@@ NPCI National Payments Corporation of India Segregated, recorded access paths for payment operations. Global The standards your board cites
+@@@@ NIST SP 800-207 Zero Trust Architecture The architecture the standard describes, implemented rather than approximated.
+@@@@ CSA SDP Software-Defined Perimeter Drop-all gateways with single-packet authorisation.
+@@@@ ISO 27001 Information Security Management Access control clauses evidenced from the platform's own logs.
+@@@@ PCI DSS Payment Card Industry Data Security Standard Segmentation and privileged-session evidence for cardholder estates.
+@@@@ HIPAA Health Insurance Portability and Accountability Act Least-privilege access to systems holding patient data.
+@@@@ GDPR General Data Protection Regulation No vendor-side copy of the data in transit. Controls map; obligations remain yours
+@@@@ SOX Sarbanes-Oxley Act Change and access evidence for financial reporting systems. Control-by-control mappings in the Trust Center Line by line
+@@@@ The same questions, asked of every option .
+@@@@ Categories rather than company names — the differences below are architectural, and they hold across every vendor in each column. Global SASE VPN incumbent Workspace suite What matters InstaSafe Global SASE VPN incumbent Workspace suite ▸ Data transits vendor cloud Never Always Via appliance Varies Published product depth Yes, with numbers Rarely No Partial Deploy time Days Weeks Weeks Weeks ▸ Device posture depth 25 types · 144 rules Varies Minimal Varies Clientless third-party path Yes Yes No Partial DPDP and India regulatory fluency Yes Partial No Partial App types in one portal 7 n/a n/a Varies
+@@@@ ▸ marks the rows where the difference is architectural rather than a matter of degree — the two you cannot configure your way out of. The architecture
+@@@@ Your data never travels through us.
+@@@@ Decisions come from us. Traffic never does. Everything above is a consequence of this one drawing. Reachability _
+@@@@ A VPN lets people onto the network. InstaSafe lets them into one app .
+@@@@ Same people, same devices, same day. The only thing that changes is what a session can reach once it is connected. With a VPN With InstaSafe
+@@@@ With InstaSafe: identity, device and posture are checked, then the gateway resolves exactly one host for this session — payroll.internal . The other six are not denied at the door; they never appear. With InstaSafe: checks pass, then one host resolves — payroll.internal . The other six never appear. Incoming sessions 03 Sophia R. — Finance managed laptop · corporate IdP · in-domain Arjun M. — Contractor unmanaged laptop · guest IdP · BYOD build-agent-04 — Service account CI runner · certificate · headless InstaSafe gateway Identity Managed device Posture: 25 checks Role: Finance Application estate 07 CRM crm.internal Payroll payroll.internal Source repos git.internal Wiki wiki.internal Build server ci.internal File share files.internal Database console db.internal
+@@@@ 10.0.0.0/8 — no route offered, nothing to discover Routed for this session Reachable because the network is reachable Does not resolve FAQ
+@@@@ The questions that decide it .
+@@@@ Tap a question — or open them all and read straight through. Talk to us Show all answers + What does “we're not in your data path” actually mean? If you never see the traffic, how do you enforce anything? How is that different from a global vendor's PoP model? Can we run this entirely on our own infrastructure? What do we give up by not having inspection in the middle? Why should we believe the numbers on this page?
+@@@@ // Ready when you are //
+@@@@ Ditch the VPN. Keep your apps invisible.
+@@@@ Runs alongside the VPN you have, app by app, until there is nothing left to switch off. Nothing to rack, no network to re-architect. Book a demo See pricing Regulated, air-gapped, or on-premise? See deployment options
+@@@@ Footer ZTNA
+@@@@ Security teams trust it every day. Their reviews put these badges here.
+@@@@ Checked before access 25 device checks re-evaluated during the session, not just at login Built to NIST SP 800-207 the Zero Trust architecture standard Platform
+@@@@ Multi-Factor Authentication
+@@@@ Single Sign-On
+@@@@ Device Binding
+@@@@ Device Posture Check
+@@@@ Zero Trust Network Access
+@@@@ Zero Trust Application Access
+@@@@ Endpoint Controls
+@@@@ Platform Overview
+@@@@ Integrations Resources
+@@@@ Resource Center
+@@@@ Blog
+@@@@ Awards
+@@@@ Newsroom Company
+@@@@ Solutions
+@@@@ Why InstaSafe
+@@@@ Careers We're hiring © 2026 InstaSafe Technologies Pvt. Ltd. Bengaluru · USA · Germany Privacy choices
+@@@@ 👋 Hi there! Need help?
+@@@@ Get help with using InstaSafe.
+@@@@ Read the docs ↗
+@@@@ Talk to sales
+@@@@ Contact support ↗ Book a demo

@@ -51,7 +51,7 @@
   font-weight: var(--fw-disp);
   font-size: var(--fs-h3);
   line-height: 1;
-  color: var(--orange);
+  color: var(--orange-text);
   white-space: nowrap;
 }
 
@@ -59,7 +59,7 @@
   display: inline-flex; align-items: center; gap: var(--sp-2);
   margin-top: var(--sp-6);
   font-size: var(--fs-body-sm); font-weight: 500;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .izig-cta svg { width: 16px; height: 16px; transition: transform var(--dur) var(--ease-out); }
 .izig-cta:hover svg { transform: translateX(4px); }

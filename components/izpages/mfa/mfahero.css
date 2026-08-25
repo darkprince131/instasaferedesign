@@ -159,22 +159,17 @@
   box-shadow: var(--panel-sh);
   text-align: center;
 }
-.mfah-scan { position: relative; width: 132px; height: 128px; }
-.mfah-mesh { width: 100%; height: 100%; }
-.mfah-mesh circle { fill: var(--tx-mute); }
-.mfah-mesh .mfah-mesh-key { fill: var(--tx); }
-.mfah-mesh .mfah-mesh-line { fill: none; stroke: var(--tx); stroke-width: 1.6; stroke-linecap: round; }
-/* the four framing brackets — the one orange element in the card */
-.mfah-bracket {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--orange);
-}
-.mfah-bracket.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 3px 0 0 0; }
-.mfah-bracket.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 3px 0 0; }
-.mfah-bracket.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 3px; }
-.mfah-bracket.br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 3px 0; }
+/* The face-mesh scanner that used to live here is gone: the trace
+   beside it says the second factor is a push approval, and a liveness
+   card illustrated a factor the scene was not running. What sits here
+   now is a photograph — see mfaphotos.css.
+
+   The phone is capped rather than filling the card. At the column's
+   full 291px the crop is 250px tall, and the side column has 125px of
+   slack against the auth panel; anything wider and the hero grows past
+   the panel it is supposed to sit level with. Re-measure if the hero
+   grid changes. */
+.mfah-verify .mfp { width: 100%; }
 
 .mfah-verify b { font-size: var(--fs-sm); font-weight: 600; letter-spacing: -0.01em; margin-top: 4px; }
 .mfah-verify-sub { font-size: var(--fs-3xs); color: var(--tx-dim); }
@@ -219,7 +214,7 @@
   overflow: hidden;
 }
 .mfah-way { display: grid; gap: 7px; align-content: start; padding: var(--sp-5); background: var(--bg); min-width: 0; }
-.mfah-way svg { color: var(--orange); }
+.mfah-way svg { color: var(--orange-text); }
 .mfah-way b {
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);

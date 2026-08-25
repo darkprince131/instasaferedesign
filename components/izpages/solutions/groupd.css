@@ -7,7 +7,7 @@
 
 .gd-head { max-width: 62ch; margin-bottom: var(--sp-8); }
 .gd-head h2 { margin-top: var(--sp-4); }
-.gd-head h2 em { font-style: normal; color: var(--orange); }
+.gd-head h2 em { font-style: normal; color: var(--orange-text); }
 
 /* ---------- the two-position switch ---------- */
 .gd-switch {
@@ -51,7 +51,7 @@
   font-weight: 500;
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .gd-q p {
   position: relative;
@@ -65,7 +65,7 @@
   letter-spacing: -0.01em;
   text-wrap: pretty;
 }
-.gd-q-mark { color: var(--orange); }
+.gd-q-mark { color: var(--orange-text); }
 
 /* the evidence — the artefact, not a claim about one */
 .gd-ev {
@@ -98,7 +98,7 @@
   border-radius: var(--r-sm);
   background: var(--bg-2);
   border: 1px solid var(--line);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .gd-ev-file { display: grid; gap: var(--sp-3); }
 .gd-ev-file code {
@@ -146,7 +146,7 @@
   font-size: var(--fs-body-sm);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .gd-fact-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* the child that has not shipped: same weight, no arrow, no promise */

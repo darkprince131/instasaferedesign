@@ -1,0 +1,99 @@
+SOURCE: /multifactor-authentication
+CAPTURED: 2026-08-20 from localhost:3000 (rendered HTML)
+
+@@@@
+@@@@ Multi-Factor Authentication (MFA) — InstaSafe | InstaSafe
+@@@@ Skip to content Platform Solutions Why InstaSafe Resources Log in ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Platform Platform overview Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations → Solutions Why InstaSafe Resources Resources overview Resource Center Blog Awards & Recognition Newsroom Careers Browse all resources → ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Multi-factor authentication
+@@@@ A password is a guess. Prove it's really them .
+@@@@ Six authentication methods across web apps, desktops, servers and network equipment — from SMS OTP to continuous facial verification. Book a demo Try the simulator ↓ Authentication in progress User arun.k@instasafe.com Device MacBook Pro 14" · macOS 14.4 Bangalore, India · 08:42 AM IST Password Verified against the directory Device trust This device is enrolled Location Bangalore, India Risk assessment Risk score is low Second factor Waiting for approval Access decision Finalising Access request Finance App SAML application Verify it's you Look at the camera Scanning… Six ways to verify SMS OTP One-time codes delivered to your mobile. Works on any handset, with no rollout friction. Authenticator app Time-based codes generated on the device, in InstaSafe Authenticator or any standard TOTP app. Email OTP One-time codes sent to your registered email — the fallback when a handset is not to hand. Security key Hardware tokens using FIDO2 and WebAuthn, for the roles that need the highest assurance. Facial recognition Verify with your face, with liveness detection so that a photograph is not a face. Continuous auth Verification that keeps running after login, on user behaviour and device signals.
+@@@@ On this page What is MFA The six methods Where it applies Quick scan Try the simulator Outcomes 1 / 6 What is MFA What is MFA The six methods Where it applies Quick scan Try the simulator Outcomes
+@@@@ What is MFA?
+@@@@ >_ Multi-factor authentication
+@@@@ Two kinds of proof, not two secrets.
+@@@@ Multi-Factor Authentication asks for two or more different kinds of proof before letting someone in. The kinds are what matter: something you know, something you have, something you are.
+@@@@ Something you know A password or a PIN. On its own it fails silently — a stolen credential works perfectly for the thief, and nothing about the login looks wrong.
+@@@@ Something you have Your phone or a hardware key. The attacker may know the secret, but they are not holding the object, and that is where the attack stops.
+@@@@ Something you are Your fingerprint or your face. The highest-convenience strong factor, because the person carries it without carrying anything.
+@@@@ MFA vs 2FA — the most-asked question 2FA is exactly two factors. MFA is two or more, and in practice means a system that is flexible about which factors, per user and per risk level. Every 2FA is MFA; not every MFA stops at two. the long version + Book a demo Identity & Access 6 authentication methods 8 auth profiles 3 kinds of proof Six methods
+@@@@ Which one is yours ?
+@@@@ Not a ranking. Two groups of three, split by the problem each one actually solves — getting the code to the person, and making the approval hard to fake. Pick the situation that is yours, or let it run and meet all six. Most organisations need one from each column. Getting the code to the person TOTP A code generated on the phone, with no network of any kind. SMS OTP Nothing on the handset — no app, no smartphone, no enrolment. Email OTP Authenticates against an address you already hold — no device to issue. IT IT Manager 10:06 AM
+@@@@ Our plant runs out of a location where mobile signal drops for hours at a stretch. If the OTP is an SMS, my shift supervisors simply cannot log in. InstaSafe APP 10:06 AM
+@@@@ The code is generated on the phone itself, not sent to it. The InstaSafe Authenticator produces a fresh time-based code every 30 seconds with no network of any kind — no SMS, no data, no Wi-Fi.
+@@@@ The phone and the server agree on the time, and that is the entire dependency. new code every 30s · works fully offline Ask your access layer… Making the approval hard to fake Push approval No code at all. A notification, and one tap to approve. Biometric The one factor that cannot be lent to a colleague. Hardware token · FIDO Origin-bound. A convincing fake login page gets nothing.
+@@@@ Six methods, and no requirement to pick one . Auth profiles are set globally and then overridden per user or per group — so the field team can be on SMS while treasury is on hardware keys, inside the same policy. Coverage
+@@@@ Where MFA applies .
+@@@@ Most MFA stops at the browser. These are the two surfaces that matter, and the second one is the one that usually gets left out. Web and SaaS apps
+@@@@ Every app behind the login, whatever it speaks .
+@@@@ Anything that talks SAML 2.0, OAuth or OpenID Connect sits behind the same challenge — the SaaS suite, the internal web app, the vendor portal nobody remembers buying.
+@@@@ The factor is not configured in the application. It is a property of the group the person is in, which is why adding an app never means teaching it what MFA is. Protocols SAML 2.0 · OAuth 2.0 · OpenID Connect Applied by Auth profile on the user group Coverage 800+ business applications See the SSO layer InstaSafe console / applications InstaSafe Dashboard Applications Users Policies Reports Applications Search 8 of 800+ shown Application Protocol Factors required Microsoft 365 SAML 2.0 Push TOTP Salesforce SAML 2.0 Push Workday SAML 2.0 FIDO TOTP SAP SAML 2.0 FIDO GitLab OpenID Connect TOTP ServiceNow SAML 2.0 Push Slack OAuth 2.0 Push Zoom SAML 2.0 SMS Every application above is behind the same login. The factor comes from the group, not the app. Desktop login
+@@@@ The second factor at the Windows sign-in .
+@@@@ Not a browser pretending to be a login screen — the OS logon itself. The InstaSafe agent brings the tunnel up before anyone has signed in, which is what lets a domain login work on a laptop sitting in a hotel.
+@@@@ Then the machine asks for the second factor the same way the browser would: SMS, an authenticator code, or the fingerprint reader that is already in the palm rest. Runs Before sign-in, not after Factors here SMS OTP · TOTP · Fingerprint Covers Windows domain and local logon How always-on works InstaSafe agent starting… before anyone has signed in 08:58 Tuesday, 14 August AJ Alen Joseph CORP\alen.joseph Password Second factor required SMS OTP TOTP Fingerprint Code sent to ••••• 43210 Welcome, Alen Windows sign-in · not a browser Network equipment
+@@@@ The switch console asks the same question .
+@@@@ Routers, switches, firewalls and VPN concentrators do not hold their own MFA — they ask something else. InstaSafe answers on RADIUS and TACACS+, which is the language that gear has spoken for thirty years.
+@@@@ So the engineer who opens a privileged CLI at 2am gets the same challenge as the person opening a SaaS app at 10am, and the same line in the same log. Protocols RADIUS · TACACS+ Reaches Router · switch · firewall · VPN Granularity Per-command authorisation on TACACS+ Talk to us about your estate
+@@@@ Firewall RADIUS Admin console logins
+@@@@ Router TACACS+ Privileged CLI access
+@@@@ VPN client RADIUS Remote user logins
+@@@@ Switch TACACS+ Per-command authorisation InstaSafe RADIUS · TACACS+ Kerberos 3 apps Active Directory SAP ServiceNow Desktop SSO carries into the portal LDAP 3 apps OpenLDAP Oracle VMware Groups read from the directory of record ADFS 3 apps Microsoft 365 Teams Azure Federate to the trust you already run ADFS / LDAP apps
+@@@@ The apps that authenticate against your directory .
+@@@@ Not everything speaks SAML. Applications wired straight into Active Directory or an LDAP server get the second factor at the directory — without being modified to understand what a factor is. Learn more Compliance supported
+@@@@ The frameworks this evidence is asked for by .
+@@@@ MFA on every surface, with a login record per attempt, is what these three ask for in different words. The trail exports in the format your auditor already reads.
+@@@@ GDPR Data-protection obligations supported
+@@@@ ISO 27001 Information security management
+@@@@ SOC 2 AICPA trust services criteria Signature interactive
+@@@@ Pick a factor. Run the login.
+@@@@ A real challenge flow for each method — the code, the push approval, the biometric prompt — with the decision at the end. No account needed, and nothing here talks to a live directory. secure.instasafe.com/login MFA
+@@@@ Choose a verification method. DM Welcome back deb•••@instasafe.com Password OK Step 2 · Verify identity Try one OTP via SMS Code to your phone OTP via Email Code to your inbox Authenticator Rotating TOTP code Push Approval Approve on your phone Biometric Fingerprint scan Hardware Token Tap a security key
+@@@@ Pick a method on the left to watch the second factor play out — live. no real account needed Quick scan
+@@@@ Every number on this page, as a checklist .
+@@@@ Tick what your evaluation actually needs and copy the shortlist straight into your ticket. Filtering hides rows; it never clears a tick. All 12 Methods 4 Coverage 4 Policy 2 Audit 2 Nothing ticked yet
+@@@@ Factors 6 — SMS OTP, Email OTP, TOTP, push, biometric, FIDO hardware key Methods
+@@@@ Offline capable TOTP — a fresh code every 30s with no SMS, data or Wi-Fi Methods
+@@@@ Push platforms Windows, Android, iOS; macOS and Linux get the OTP field directly Methods
+@@@@ Biometric enrolment All ten fingers; face where the device supports it Methods
+@@@@ Web and SaaS SAML 2.0, OAuth 2.0, OpenID Connect — 800+ business applications Coverage
+@@@@ Desktop login Windows domain and local logon, before sign-in rather than after Coverage
+@@@@ Network equipment RADIUS and TACACS+ — router, switch, firewall, VPN concentrator Coverage
+@@@@ Directory apps ADFS, LDAP and Kerberos, without modifying the application Coverage
+@@@@ Auth profiles 8 — set globally, overridden per user or per group Policy
+@@@@ Device binding Optional per profile: an approved device even with valid credentials Policy
+@@@@ Record One login event per attempt — time, result, method, device, location Audit
+@@@@ Frameworks GDPR, ISO 27001, SOC 2 Audit
+@@@@ 12 specs · none selected MFA outcomes
+@@@@ Every entry point. Friction sized to the risk.
+@@@@ The same six methods reach the SaaS suite, the OS logon, the switch console and the legacy app — and each role gets the factor its risk actually justifies.
+@@@@ Stolen passwords stop working
+@@@@ The phish succeeds and the login still fails. The attacker holds the secret and not the second kind of proof.
+@@@@ MFA everywhere, not just the web
+@@@@ The OS logon, the switch console and the directory-integrated legacy app get the same protection as the SaaS suite.
+@@@@ Friction proportional to risk
+@@@@ Push-to-approve for daily work; hardware keys and continuous facial verification for the crown jewels.
+@@@@ // Ready when you are //
+@@@@ Ditch the VPN. Keep your apps invisible.
+@@@@ Runs alongside the VPN you have, app by app, until there is nothing left to switch off. Nothing to rack, no network to re-architect. Book a demo See pricing Regulated, air-gapped, or on-premise? See deployment options
+@@@@ Footer ZTNA
+@@@@ Security teams trust it every day. Their reviews put these badges here.
+@@@@ Checked before access 25 device checks re-evaluated during the session, not just at login Built to NIST SP 800-207 the Zero Trust architecture standard Platform
+@@@@ Multi-Factor Authentication
+@@@@ Single Sign-On
+@@@@ Device Binding
+@@@@ Device Posture Check
+@@@@ Zero Trust Network Access
+@@@@ Zero Trust Application Access
+@@@@ Endpoint Controls
+@@@@ Platform Overview
+@@@@ Integrations Resources
+@@@@ Resource Center
+@@@@ Blog
+@@@@ Awards
+@@@@ Newsroom Company
+@@@@ Solutions
+@@@@ Why InstaSafe
+@@@@ Careers We're hiring © 2026 InstaSafe Technologies Pvt. Ltd. Bengaluru · USA · Germany Privacy choices
+@@@@ 👋 Hi there! Need help?
+@@@@ Get help with using InstaSafe.
+@@@@ Read the docs ↗
+@@@@ Talk to sales
+@@@@ Contact support ↗ Book a demo

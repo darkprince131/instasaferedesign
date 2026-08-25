@@ -106,7 +106,7 @@
   font-size: var(--fs-mono);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izdm-eyebrow::before {
   content: "";
@@ -125,7 +125,7 @@
   letter-spacing: var(--ls-hero);
   color: var(--tx);
 }
-.izdm-h1 em { font-style: normal; font-weight: inherit; color: var(--accent); }
+.izdm-h1 em { font-style: normal; font-weight: inherit; color: var(--accent-text); }
 
 .izdm-lede {
   margin: var(--sp-6) 0 0;
@@ -293,7 +293,7 @@
 .izdm-field textarea::placeholder { color: var(--tx-mute); }
 .izdm-field input:focus-visible,
 .izdm-field textarea:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .izdm-field textarea { resize: vertical; min-height: 84px; }
@@ -322,7 +322,7 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.izdm-consent a.izdm-link:hover { color: var(--accent); }
+.izdm-consent a.izdm-link:hover { color: var(--accent-text); }
 
 .izdm-submit {
   display: inline-flex;
@@ -374,7 +374,7 @@
   font-size: var(--fs-mono-xs);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izdm-granted p {

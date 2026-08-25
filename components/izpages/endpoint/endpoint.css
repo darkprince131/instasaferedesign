@@ -153,7 +153,7 @@
 /* the chapter currently playing */
 .ep-pill.is-live {
   color: var(--tx);
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   background: var(--surface);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent), var(--panel-sh);
 }
@@ -163,7 +163,7 @@
 }
 .ep-pill.is-live .ep-chip {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .ep-pill.is-live .ep-chip.deny {
@@ -530,7 +530,7 @@
   font-family: var(--mono);
   font-size: var(--fs-micro);
   letter-spacing: 0.11em;
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
   transition: color var(--dur) var(--ease);
 }
@@ -676,7 +676,7 @@
   font-family: var(--mono);
   font-size: var(--fs-micro);
   letter-spacing: 0.16em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 @keyframes ep-pulse {
   0%,
@@ -843,8 +843,8 @@
    span, so the first span-of-type is not a button. The export button
    carries its own class instead. */
 .ep-tool.try .ep-tbtn--x {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 @keyframes ep-tap {
   0%,
@@ -1350,7 +1350,7 @@
 }
 .ep-ap-chip.work {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 .ep-ap-chip.done {
@@ -1762,7 +1762,7 @@
   letter-spacing: -0.02em;
 }
 .ep-score-big b {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -1797,7 +1797,7 @@
   color: var(--tx-dim);
 }
 .ep-score-cred b {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 400;
 }
 .ep-rewind {
@@ -1898,7 +1898,7 @@
   opacity: 0.45;
 }
 .ep-log li b {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 400;
 }
 .ep-log li em {
@@ -2150,7 +2150,7 @@
 }
 .ep-head h2 em {
   font-style: normal;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .ep-head p {
   max-width: 60ch;

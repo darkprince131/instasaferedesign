@@ -123,7 +123,7 @@
   margin-left: var(--sp-1);
   font-family: var(--mono);
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izts-title {
@@ -138,7 +138,7 @@
 }
 .izts-title mark {
   background: none;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izts--resource .izts-title {
   max-width: 14ch;
@@ -175,8 +175,8 @@
   height: 12px;
 }
 .izts-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 .izts-btn--primary {
   background: var(--surface);
@@ -212,7 +212,7 @@
 }
 .izts-copytitle mark {
   background: none;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izts-copybody {
   margin: 0;
@@ -225,7 +225,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--fs-body-sm);
   text-decoration: none;
 }
@@ -282,7 +282,7 @@
   color: var(--tx);
 }
 .izts-tab.on svg {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izts-tab:focus-visible {
   outline: 2px solid var(--accent);

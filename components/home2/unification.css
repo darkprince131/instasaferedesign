@@ -22,12 +22,12 @@
 .uni-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
 .uni-leg { display: inline-flex; align-items: center; gap: var(--sp-2); font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: 0.03em; color: var(--tx-dim); }
 .uni-leg .sw { width: 12px; height: 12px; border-radius: var(--r-2xs); border: 1px solid; }
-.uni-leg.is .sw { background: color-mix(in srgb, var(--orange) 22%, transparent); border-color: var(--orange); }
-.uni-leg.is { color: var(--orange); font-weight: 500; }
+.uni-leg.is .sw { background: color-mix(in srgb, var(--orange) 22%, transparent); border-color: var(--orange-text); }
+.uni-leg.is { color: var(--orange-text); font-weight: 500; }
 
 .uni-caption { display: flex; justify-content: space-between; gap: var(--sp-4); margin-bottom: 10px; font-family: var(--mono); font-size: var(--fs-mono-xs); letter-spacing: 0.08em; text-transform: uppercase; }
 .uni-caption .before { color: var(--tx-mute); }
-.uni-caption .after { color: var(--orange); }
+.uni-caption .after { color: var(--orange-text); }
 
 /* ---- the reveal stage ---- */
 .uni-slider {
@@ -89,6 +89,7 @@
 .uni-box .nm { font-family: var(--disp); font-size: var(--fs-sm); font-weight: 400; color: var(--tx); letter-spacing: -0.01em; }
 .uni-box .tag { display: flex; align-items: center; gap: 5px; margin-top: auto; font-family: var(--mono); font-size: var(--fs-3xs); letter-spacing: 0.03em; color: var(--c); }
 .uni-box .tag .ck { width: 11px; height: 11px; }
+.uni-box .tag .ck.mk { width: 12px; height: 12px; flex: none; object-fit: contain; display: block; }
 
 /* top layer override: every box becomes "available in InstaSafe" (orange) */
 .uni-after .uni-box { --c: var(--orange); }
@@ -115,7 +116,7 @@
 
 /* ---- stat + table below ---- */
 .uni-stat { display: flex; align-items: baseline; gap: 14px; justify-content: center; margin: 30px 0 6px; flex-wrap: wrap; }
-.uni-stat .big { font-family: var(--disp); font-weight: var(--fw-disp); font-size: clamp(40px, 6vw, 60px); /* left hardcoded: intentionally larger than --fs-hero(42-68), a standalone stat display */ letter-spacing: var(--ls-hero); color: var(--orange); }
+.uni-stat .big { font-family: var(--disp); font-weight: var(--fw-disp); font-size: clamp(40px, 6vw, 60px); /* left hardcoded: intentionally larger than --fs-hero(42-68), a standalone stat display */ letter-spacing: var(--ls-hero); color: var(--orange-text); }
 .uni-stat .lbl { font-size: var(--fs-body-sm); color: var(--tx-dim); max-width: 24ch; }
 
 @media (max-width: 720px) {

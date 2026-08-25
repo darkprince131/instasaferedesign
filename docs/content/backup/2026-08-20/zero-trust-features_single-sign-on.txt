@@ -1,0 +1,112 @@
+SOURCE: /zero-trust-features/single-sign-on
+CAPTURED: 2026-08-20 from localhost:3000 (rendered HTML)
+
+@@@@
+@@@@ Single Sign-On (SSO) — InstaSafe ZTNA | InstaSafe
+@@@@ Skip to content Platform Solutions Why InstaSafe Resources Log in ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Platform Platform overview Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations → Solutions Why InstaSafe Resources Resources overview Resource Center Blog Awards & Recognition Newsroom Careers Browse all resources → ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Single sign-on
+@@@@ Log in once. Get everything you're allowed .
+@@@@ One set of credentials, one dashboard, every provisioned application — with MFA and device checks built into that single login. Book a demo Watch the race ↓ Welcome back arun.k@instasafe.com •••••••••• Sign in Authentication Password Verified MFA Approved Device Trusted Location Bangalore, India Risk Low Access granted AWS Console Google Workspace GitHub Salesforce Slack Microsoft 365 HR Portal One identity One username and password for everything you're allowed to access. Built-in security MFA, device trust and risk checks protect every login by default. Zero friction Users get to their work faster. IT stays in control. Nothing extra No shared passwords. No excess access. No exceptions.
+@@@@ What is SSO?
+@@@@ >_ Single sign-on
+@@@@ One login session, honoured by many applications.
+@@@@ Instead of a password per app — remembered, reused, written down, phished — the user authenticates once to an identity provider, which then vouches for them to each application using a cryptographic assertion, most commonly SAML.
+@@@@ Security One strongly-defended login, with MFA on it, replaces dozens of weak ones. Password reuse stops mattering because there is only one password left to reuse.
+@@@@ Operations Onboarding is “add to group”. Offboarding is “disable user” — not a checklist of fifteen admin consoles, each of which someone has to remember exists.
+@@@@ Experience People stop burning minutes and helpdesk tickets on forgotten passwords. The security improvement and the convenience improvement are the same change.
+@@@@ Visibility When every login flows through one point, “who accessed what, when, from where” becomes a report instead of an investigation. the long version + Book a demo Identity & Access 1 login to defend 1 action to offboard 3 protocols — SAML, OAuth, OIDC The password problem
+@@@@ Password sprawl, felt .
+@@@@ Sign in to a few apps the old way — watch the mood drop. Slack Salesforce Zoom GitHub Notion Gmail Drive Password fatigue 0 % 0 logins 0 resets
+@@@@ Sign in to a few apps — watch the mood drop. 01
+@@@@ One reused password = many breached apps
+@@@@ Users reuse; attackers know. One leaked password becomes access attempts everywhere. 02
+@@@@ Offboarding by checklist
+@@@@ Every leaver means manual revocation across every app. One missed console is a live account owned by someone who no longer works for you. 03
+@@@@ Invisible access
+@@@@ Without a central login point, nobody can answer “which apps did this user reach last quarter?” — an audit question that will be asked. How it flows
+@@@@ From your directory to every app — in one token . 1 login → your whole app estate Your directory _ InstaSafe decides _ Your apps _ Active Directory Google Workspace Okta / your IdP SaaS apps Internal apps Legacy apps Authenticate Issue SSO token Apply policy SAML assertion NameID: you@company.com AuthnContext: MFA Session token device: trusted · mfa: passed ttl: 8h Access decision grant: your app estate revoke: one click Your directory _
+@@@@ Active Directory
+@@@@ Google Workspace
+@@@@ Okta / your IdP InstaSafe decides _
+@@@@ Authenticate NameID: you@company.com
+@@@@ Issue SSO token device: trusted · mfa: passed
+@@@@ Apply policy grant: your app estate Your apps _
+@@@@ SaaS apps
+@@@@ Internal apps
+@@@@ Legacy apps See it, don't just read it
+@@@@ One login beats six, every time.
+@@@@ Six app logins, timed side by side — with a password-reset detour thrown in for realism. Without SSO 01:47 vs With InstaSafe 0:09 Watch it run What you get
+@@@@ What SSO includes.
+@@@@ One login is the surface. Underneath it are the protocols your estate already speaks, the checks that login carries, and the record it leaves behind. 8 protocols · one login Web SSO
+@@@@ SAML 2.0
+@@@@ The assertion most business SaaS speaks. InstaSafe runs it in both directions — as your identity provider, or as a service provider federating to the one you already have. IdP and SP initiated Delegated access
+@@@@ OAuth 2.0
+@@@@ Authorises an application to act with a scoped token instead of handing it a password. The scope is the point: an integration gets what it needs and nothing adjacent. Scoped tokens Identity layer
+@@@@ OpenID Connect
+@@@@ OAuth with an identity claim on top, which is what modern applications actually ask for. Same single login, expressed in the format the newer half of your estate expects. ID tokens on OAuth Network access
+@@@@ RADIUS
+@@@@ The protocol your switches, wireless controllers and older VPN concentrators already talk. It means the network gear can ask the same identity a browser does. Network device auth Device administration
+@@@@ TACACS+
+@@@@ Separates authentication from authorisation and accounting, which is why network teams keep it for administrative logins to routers and firewalls. Per-command control Desktop SSO
+@@@@ Kerberos
+@@@@ The Windows domain login your people already completed this morning. Desktop SSO means that ticket carries into the portal — no second prompt at the start of the day. Domain ticket reuse Phishing-resistant
+@@@@ FIDO2 / WebAuthn
+@@@@ Hardware keys and platform biometrics, bound to the origin. A credential that cannot be replayed on a lookalike domain, because the browser refuses to offer it there. Hardware-backed factor Directory
+@@@@ LDAP
+@@@@ Reads the groups you already maintain in Active Directory or an LDAP server, so entitlement stays where your joiners-movers-leavers process already lives. Group source of truth
+@@@@ The single login carries the strong factors .
+@@@@ Hover any card to watch it happen. Nothing here needs a second portal, a second password, or a ticket queue.
+@@@@ MFA at the door, not a second door
+@@@@ The single login carries the strong factors — 6 methods, and which ones are required is decided by the group. app.acme.in/sign-in Sign in •••••••••• Sign in Group: Finance · profile 2 of 5 TOTP Push Biometric Hardware key SMS OTP Email OTP not required for this group Signed in — one screen, two factors
+@@@@ The password was right. The laptop was not.
+@@@@ Optionally require an approved device even with perfect credentials. app.acme.in/sign-in Sign in •••••••••• credentials valid Sign in MacBook-Air-7F2A not bound Bound devices for this user (2) DESKTOP-4471 LAPTOP-9930 device not bound
+@@@@ One revoke, everything goes dark
+@@@@ One action removes a leaver from every application, every device and every session already open. admin.acme.in/people A Anita R. Finance Active Revoked CRM Payroll Wiki Repos 2 1 0 live sessions Revoke access 13:42:07 · access removed from 4 applications, 2 sessions closed Full trail
+@@@@ Login time, result, device, location — written down .
+@@@@ Every authentication through the portal is an event, and every event rolls up. Reportable in the console, exportable to your SIEM in the format it already ingests.
+@@@@ Who signed in, from which device, in which country
+@@@@ What was allowed, what was refused, and on which rule
+@@@@ Which applications a person actually opened last quarter Locations 12 India 71% Singapore 14% Users 940 Finance 212 Engineering 186 Devices 1.2K Windows 58% macOS 27% Top apps 1.8K billing-portal 642 finance-rdp 318 analytics-db 204 202 event types
+@@@@ Aggregate access data .
+@@@@ Top apps, devices, users and locations rolled up from every access event — and exportable to your SIEM. Learn more One dashboard
+@@@@ Every door your role opens — behind one of them.
+@@@@ Flip the switch to watch the same person work without it: three apps, three sign-ins, and a reset link somewhere in every one of them. See without InstaSafe Salesforce login.salesforce.com Sign in to Salesforce Work email alen.joseph@acme.in Password •••••••••• Sign in That password didn't work Forgot password? Reset link sent — check your inbox Microsoft 365 login.microsoftonline.com Sign in to Microsoft 365 Work email alen.joseph@acme.in Password •••••••••• Sign in That password didn't work Forgot password? Reset link sent — check your inbox GitLab gitlab.acme.in/users/sign_in Sign in to GitLab Work email alen.joseph@acme.in Password •••••••••• Sign in That password didn't work Forgot password? Reset link sent — check your inbox InstaSafe portal.acme.in AJ Search apps Alen Joseph Signed in once · 08:59 Salesforce Microsoft 365 GitLab Slack Zoom Workday Notion Dropbox One login, every app Work email alen.joseph@acme.in Continue MFA + device posture Salesforce opened without a password Microsoft 365 opened without a password GitLab opened without a password
+@@@@ With InstaSafe: one login at 08:59. Everything after it is work, not authentication. Which applications
+@@@@ If it speaks SAML, it is already on the list .
+@@@@ The logos moving alongside are the ones we are asked about most, not the limit of what we support. Support is a protocol question: anything speaking SAML 2.0, OAuth or OpenID Connect can sit behind this login, which in practice is over 800 business applications.
+@@@@ The ones with their own integration page are simply the ones where setup has a wrinkle worth writing down — a non-standard assertion, a desktop client, a legacy console that never learned SAML at all.
+@@@@ 800+ SAML, OAuth and OIDC applications
+@@@@ 3 protocols cover almost all of them
+@@@@ 1 login in front of every one Every supported application Microsoft 365 Productivity & Collaboration Microsoft Teams Productivity & Collaboration Dropbox Productivity & Collaboration Salesforce CRM & Sales Pipedrive CRM & Sales CO Confluence ITSM & Support Workday HR & Identity BambooHR HR & Identity GitLab Developer & DevOps Docker Hub Developer & DevOps Google Cloud Cloud Platforms Figma Design & Productivity SAP Business Applications DocuSign Business Applications Microsoft 365 Productivity & Collaboration Microsoft Teams Productivity & Collaboration Dropbox Productivity & Collaboration Salesforce CRM & Sales Pipedrive CRM & Sales CO Confluence ITSM & Support Workday HR & Identity BambooHR HR & Identity GitLab Developer & DevOps Docker Hub Developer & DevOps Google Cloud Cloud Platforms Figma Design & Productivity SAP Business Applications DocuSign Business Applications Google Workspace Productivity & Collaboration Zoom Productivity & Collaboration BO Box Productivity & Collaboration HubSpot CRM & Sales ServiceNow ITSM & Support Zendesk ITSM & Support SAP SuccessFactors HR & Identity Oracle HCM Cloud HR & Identity Bitbucket Developer & DevOps Amazon Web Services Cloud Platforms VMware Cloud Platforms Canva Design & Productivity Oracle Business Applications Monday.com Business Applications Google Workspace Productivity & Collaboration Zoom Productivity & Collaboration BO Box Productivity & Collaboration HubSpot CRM & Sales ServiceNow ITSM & Support Zendesk ITSM & Support SAP SuccessFactors HR & Identity Oracle HCM Cloud HR & Identity Bitbucket Developer & DevOps Amazon Web Services Cloud Platforms VMware Cloud Platforms Canva Design & Productivity Oracle Business Applications Monday.com Business Applications Slack Productivity & Collaboration CW Cisco Webex Productivity & Collaboration Notion Productivity & Collaboration ZC Zoho CRM CRM & Sales JI Jira ITSM & Support FR Freshdesk ITSM & Support DA Darwinbox HR & Identity GitHub Developer & DevOps Jenkins Developer & DevOps Microsoft Azure Cloud Platforms Adobe Design & Productivity Miro Design & Productivity QuickBooks Business Applications Slack Productivity & Collaboration CW Cisco Webex Productivity & Collaboration Notion Productivity & Collaboration ZC Zoho CRM CRM & Sales JI Jira ITSM & Support FR Freshdesk ITSM & Support DA Darwinbox HR & Identity GitHub Developer & DevOps Jenkins Developer & DevOps Microsoft Azure Cloud Platforms Adobe Design & Productivity Miro Design & Productivity QuickBooks Business Applications SSO outcomes
+@@@@ One door. Everything behind it.
+@@@@ Fifty logins collapse into one, and that one is the login you can afford to defend properly.
+@@@@ The password problem shrinks to one
+@@@@ Defend one login properly instead of fifty badly. Reuse stops mattering when there is nothing left to reuse it across.
+@@@@ Joiner-leaver in minutes
+@@@@ Group membership is provisioning. Disabling the user is offboarding — for every application at once.
+@@@@ Access becomes auditable
+@@@@ Every application login is one line in one log, so the audit question is a report rather than an investigation. Quick scan
+@@@@ Single sign-on, as a checklist .
+@@@@ Tick what your evaluation actually needs and copy the shortlist straight into your ticket. Filtering hides rows; it never clears a tick. All 11 Protocols 3 Identity 3 Security 3 Audit 2 Nothing ticked yet
+@@@@ Protocols SAML 2.0, OAuth 2.0, OpenID Connect — IdP- and SP-initiated Protocols
+@@@@ Applications 800+ SAML, OAuth and OIDC business applications Protocols
+@@@@ Legacy estate RADIUS and TACACS+ for consoles that never learned SAML Protocols
+@@@@ IdP role Native IdP, or SP behind the identity provider you already run Identity
+@@@@ Directory sync AD, LDAP, Azure AD, Google Workspace, O365 Identity
+@@@@ Provisioning Group membership is provisioning; disable the user to offboard everywhere Identity
+@@@@ MFA Built into the login — 6 methods, required set chosen per group Security
+@@@@ Device trust Optional binding and posture check at the same login Security
+@@@@ Revocation One action ends every application and every open session Security
+@@@@ Logging Who, what, when and from where — one line per application login Audit
+@@@@ Export Reportable in the console; SIEM export in 7 formats Audit
+@@@@ 11 specs · none selected FAQ
+@@@@ Single sign-on, answered .
+@@@@ Tap a question — our assistant answers on the spot. Still curious? A real human is one click away. Talk to us Show all answers + What is SSO in one sentence? Isn't one login a single point of failure? Which apps work with it? Can InstaSafe federate with our existing IdP? What happens when someone leaves?
+@@@@ // Ready when you are //
+@@@@ Give your team one door.
+@@@@ SSO with MFA and device trust layered into the login itself. See it running on your own applications in 30 minutes. Book a demo Identity & Access Already have an IdP? InstaSafe runs as SP behind it ZTNA
+@@@@ Unified Zero Trust access for the modern enterprise. Platform Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations Resources Resource Center Blog Awards Newsroom Company Solutions Why InstaSafe Careers We're hiring Gartner Deloitte Fast 50 DSCI G2 High Performer NIST 800-207 © 2026 InstaSafe Technologies Pvt. Ltd. · Bengaluru · USA · Germany · Privacy choices
+@@@@ 👋 Hi there! Need help?
+@@@@ Get help with using InstaSafe.
+@@@@ Read the docs ↗
+@@@@ Talk to sales
+@@@@ Contact support ↗ Book a demo

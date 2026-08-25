@@ -83,7 +83,7 @@
   color: var(--tx-mute);
 }
 .izqs-chip.on i {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .izqs-chip:focus-visible,
 .izqs-copy:focus-visible,
@@ -113,8 +113,8 @@
   height: 15px;
 }
 .izqs-copy:hover:not(:disabled) {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: var(--orange-text);
+  color: var(--orange-text);
 }
 /* Disabled, not hidden: the button has to stay visible so its label
    can explain WHY it is unavailable. */
@@ -170,7 +170,7 @@
 }
 .izqs-row.on .izqs-tick {
   background: var(--orange);
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   color: var(--btn-ink);
 }
 

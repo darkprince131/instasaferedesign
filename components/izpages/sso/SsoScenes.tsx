@@ -63,7 +63,7 @@ export function SsoHeroScene() {
       <div className="ssoh-login">
         <LogoMark size={26} />
         <b>Welcome back</b>
-        <span className="ssoh-field">arun.k@instasafe.com</span>
+        <span className="ssoh-field">alen.j@instasafe.com</span>
         <span className="ssoh-field ssoh-field--pw">
           ••••••••••
           <EyeSlash size={13} weight="regular" />

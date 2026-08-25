@@ -43,7 +43,7 @@
   width: 15px;
   height: 15px;
   flex: none;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izsc-h1 {
@@ -62,7 +62,7 @@
 }
 .izsc-hl {
   font-style: normal;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izsc-sub {
@@ -102,7 +102,7 @@
   flex: none;
 }
 .izsc-btn:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   transform: translateY(-1px);
 }
 .izsc-btn--primary {
@@ -135,7 +135,7 @@
   font-size: var(--fs-mono);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izsc-h2 {
   max-width: 100%;
@@ -150,7 +150,7 @@
 }
 .izsc-h2 em {
   font-style: normal;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izsc-grid {
@@ -168,7 +168,7 @@
 .izsc-point-ic {
   display: block;
   margin-bottom: var(--sp-4);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izsc-point-ic svg {
   width: 22px;
@@ -259,7 +259,7 @@
   gap: var(--sp-2);
   font-size: var(--fs-body-sm);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
 }
 .izsc-tile-cta svg { width: 14px; height: 14px; transition: transform var(--dur-fast) var(--ease); }

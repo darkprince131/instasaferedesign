@@ -65,12 +65,47 @@ const rowY = (i: number) => 84 + i * 50;
 
 const STRIP = ["aws", "slack", "sap", "salesforce", "github"];
 
-const Person = () => (
-  <>
-    <circle cx="10" cy="6" r="3.4" className="z-glyph" />
-    <path d="M3.5 16c0-3.6 2.9-5.4 6.5-5.4s6.5 1.8 6.5 5.4" className="z-glyph" />
-  </>
-);
+/* ---------- the cast, inside the drawing ----------
+   The record at the centre is a record OF somebody, and the first
+   build drew that somebody as a line-art person glyph — the one thing
+   in an otherwise real diagram (real vendor marks, real app names)
+   that was still a wireframe. These are the site's own cast photos
+   from izUsers.tsx, clipped round and ringed so they read as part of
+   the drawing rather than as three snapshots pasted onto it.
+
+   The clip is in objectBoundingBox units, so one definition rounds a
+   face at any size — 28 units in the ring, 18 in the lifecycle rows. */
+const FACE_CLIP = "iam-dir-face-clip";
+
+const RING_CAST = [
+  { src: "/people/alen-joseph-256.webp", accent: true },
+  { src: "/people/neha-v-256.webp", accent: false },
+  { src: "/people/sophia-s-256.webp", accent: false },
+];
+
+function Face({ x, y, s, src, accent }: { x: number; y: number; s: number; src: string; accent?: boolean }) {
+  const r = s / 2;
+  return (
+    <g>
+      {/* `a-photo` keeps the dark-theme mark inversion off a face */}
+      <image
+        className="a-photo"
+        href={src}
+        x={x}
+        y={y}
+        width={s}
+        height={s}
+        clipPath={`url(#${FACE_CLIP})`}
+        preserveAspectRatio="xMidYMid slice"
+      />
+      <circle cx={x + r} cy={y + r} r={r - 0.5} className={accent ? "iam-face-ring on" : "iam-face-ring"} />
+    </g>
+  );
+}
+
+/* The person glyph that used to stand in for the cast is gone — every
+   place it appeared now carries a face. Shield stays: an adaptive-MFA
+   policy is not a person and should not wear one. */
 const Shield = () => (
   <path d="M10 2.5l6.5 2.4v4.8c0 3.7-2.8 6.1-6.5 7.4-3.7-1.3-6.5-3.7-6.5-7.4V4.9z" className="z-glyph" />
 );
@@ -95,8 +130,14 @@ export function IamDirectory({ highlightIndex }: ArtifactProps) {
       viewBox="0 0 980 620"
       className="iz-art iz-art--iam"
       role="img"
-      aria-label="Five identity sources resolving into one directory record that grants and revokes access across the whole application estate, driven by a single lifecycle event"
+      aria-label="Five identity sources resolving into one directory record — three named people — that grants and revokes access across the whole application estate, driven by a single lifecycle event"
     >
+      <defs>
+        <clipPath id={FACE_CLIP} clipPathUnits="objectBoundingBox">
+          <circle cx="0.5" cy="0.5" r="0.5" />
+        </clipPath>
+      </defs>
+
       {/* ================= sources ================= */}
       <g data-part={0} data-on={on(0)}>
         <text x={206} y={16} className="a-text a-mute iam-label">
@@ -133,14 +174,15 @@ export function IamDirectory({ highlightIndex }: ArtifactProps) {
         </text>
         <line x1={16} y1={326} x2={208} y2={326} className="a-line" data-draw pathLength={1} />
 
-        <G x={34} y={344} s={0.9}>
-          <Person />
-        </G>
+        {/* the two events are the two ends of a person's time here, so
+            they carry the two people it actually happens to: Neha is
+            hired, Arjun's contract ends */}
+        <Face x={34} y={344} s={18} src="/people/neha-v-256.webp" />
         <text x={62} y={358} className="a-text iam-ok iam-src">
           NEW USER
         </text>
         <text x={34} y={376} className="a-text a-mute iam-strap">
-          User created
+          Neha V created
         </text>
         <text x={34} y={396} className="a-text a-mute iam-strap">
           in directory
@@ -148,14 +190,12 @@ export function IamDirectory({ highlightIndex }: ArtifactProps) {
 
         <line x1={34} y1={406} x2={190} y2={406} className="a-line" />
 
-        <G x={34} y={418} s={0.9}>
-          <Person />
-        </G>
+        <Face x={34} y={418} s={18} src="/people/arjun-m-256.webp" />
         <text x={62} y={432} className="a-text iam-no iam-src">
           DISABLE USER
         </text>
         <text x={34} y={450} className="a-text a-mute iam-strap">
-          User disabled
+          Arjun M disabled
         </text>
         <text x={34} y={470} className="a-text a-mute iam-strap">
           in directory
@@ -172,9 +212,13 @@ export function IamDirectory({ highlightIndex }: ArtifactProps) {
         <circle cx={CX} cy={CY} r={R} className="iam-core" />
         <circle cx={CX} cy={CY} r={R} className="iam-core-ring" />
 
-        <G x={CX - 11} y={228} s={1.1}>
-          <Person />
-        </G>
+        {/* the record, wearing the faces it is a record of. Three at 28
+            units sit on the chord at y=236, which is 92 units of
+            half-chord — the row spans 96 and clears the ring on both
+            sides without crowding the title beneath it. */}
+        {RING_CAST.map((p, i) => (
+          <Face key={p.src} x={CX - 48 + i * 34} y={222} s={28} src={p.src} accent={p.accent} />
+        ))}
         <text x={CX} y={282} textAnchor="middle" className="a-text a-accent iam-title">
           IDENTITY DIRECTORY
         </text>
@@ -274,9 +318,9 @@ export function IamDirectory({ highlightIndex }: ArtifactProps) {
           ONE ACTION. EVERYWHERE.
         </text>
 
-        <G x={278} y={568} s={1}>
-          <Person />
-        </G>
+        {/* the same Arjun the DISABLE USER row just named — one action,
+            one person, every app */}
+        <Face x={278} y={566} s={22} src="/people/arjun-m-256.webp" />
         <path d="M312 578 H344" className="z-dash-deny" style={{ ["--seg" as string]: 16 } as React.CSSProperties} />
         <circle cx={362} cy={578} r={11} className="z-no-ring" />
         <path d="M357 573 l10 10 M367 573 l-10 10" className="z-no-x" />

@@ -185,7 +185,7 @@ export function PosturePage() {
       <section className="pos-sec pos-sec--alt" id="signature">
         <div className="iz-wrap">
           <div className="pos-head">
-            <span className="iz-ey">Signature interactive</span>
+            <span className="iz-ey">watch it decide_</span>
             <h2>
               Break the device. <em>Watch the verdict move.</em>
             </h2>

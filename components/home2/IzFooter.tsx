@@ -30,7 +30,7 @@ export function IzFooter() {
           </div>
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.head}>
-              <h4>{col.head}</h4>
+              <h3>{col.head}</h3>
               {col.links.map((l) => (
                 <a key={l.href} href={l.href}>
                   {l.label}

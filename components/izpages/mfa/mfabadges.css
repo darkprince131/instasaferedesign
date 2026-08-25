@@ -118,7 +118,7 @@
   font-size: var(--fs-2xs);
   letter-spacing: var(--ls-mono);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mfb-count {
   font-family: var(--mono);
@@ -168,7 +168,7 @@
   gap: 9px;
   text-align: center;
 }
-.mfb-sealart { display: grid; place-items: center; color: var(--accent); }
+.mfb-sealart { display: grid; place-items: center; color: var(--accent-text); }
 .mfb-svg { width: 62px; height: 62px; display: block; overflow: visible; }
 .mfb-arc { stroke-dasharray: 3.5 4; opacity: 0.75; }
 /* the three exceptions to stroke-only — see the header */
@@ -226,7 +226,7 @@
   place-items: center;
   width: 66px;
   height: 66px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 /* the seal is bigger in the list than on a deck screen — it is the
    thing being looked at here rather than a mark printed on a card */
@@ -287,7 +287,7 @@
   color: var(--tx);
   text-wrap: pretty;
 }
-.mfb-h em { font-style: normal; color: var(--accent); }
+.mfb-h em { font-style: normal; color: var(--accent-text); }
 .mfb-b {
   margin: 0;
   font-size: var(--fs-body-sm);
@@ -302,7 +302,7 @@
   margin-top: var(--sp-2);
   font-size: var(--fs-body-sm);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mfb-learn svg { width: 15px; height: 15px; transition: transform var(--dur-fast) var(--ease-out); }
 .mfb-learn:hover svg { transform: translateX(3px); }

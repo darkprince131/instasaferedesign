@@ -25,7 +25,7 @@
   display: flex; align-items: center; gap: 7px;
   font-family: var(--disp); font-weight: 600; font-size: var(--fs-sm); color: var(--tx); margin-left: 4px; flex: none;
 }
-.iaw-win-title svg { color: var(--orange); width: 14px; height: 14px; }
+.iaw-win-title svg { color: var(--orange-text); width: 14px; height: 14px; }
 .iaw-search {
   flex: 1; max-width: 260px; display: flex; align-items: center; gap: 6px;
   background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm);
@@ -62,7 +62,7 @@
 }
 .iaw-nav-item svg { width: 16px; height: 16px; flex: none; }
 .iaw-nav-item:hover { background: var(--bg-2); color: var(--tx); }
-.iaw-nav-item.on { background: color-mix(in srgb, var(--orange) 12%, var(--surface)); color: var(--orange); }
+.iaw-nav-item.on { background: color-mix(in srgb, var(--orange) 12%, var(--surface)); color: var(--orange-text); }
 .iaw-sidebar-foot {
   display: flex; align-items: center; gap: 9px; padding: 12px 14px;
   border-top: 1px solid var(--line); flex: none;
@@ -87,7 +87,7 @@
   margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
   font-size: var(--fs-label); font-weight: 500;
   background: color-mix(in srgb, var(--orange) 12%, var(--surface));
-  color: var(--orange); border: 1px solid color-mix(in srgb, var(--orange) 35%, var(--line));
+  color: var(--orange-text); border: 1px solid color-mix(in srgb, var(--orange) 35%, var(--line));
   border-radius: var(--r-sm); padding: 5px 12px; cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out);
 }
@@ -112,13 +112,13 @@
 /* ---- recent events (dashboard) ---- */
 .iaw-recent-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-2); }
 .iaw-sec-lbl { font-size: var(--fs-2xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tx-mute); font-family: var(--mono); }
-.iaw-link { font-size: var(--fs-label); color: var(--orange); cursor: pointer; }
+.iaw-link { font-size: var(--fs-label); color: var(--orange-text); cursor: pointer; }
 .iaw-mini-row { display: grid; grid-template-columns: 18px 1fr 1.4fr auto; gap: 10px; align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-label); }
 .iaw-mini-row:last-child { border-bottom: none; }
 .iaw-lic { display: grid; place-items: center; }
 .iaw-lic svg { width: 14px; height: 14px; }
 .iaw-lu { color: var(--tx-dim); }
-.iaw-la { color: var(--orange); font-family: var(--mono); font-size: var(--fs-mono); }
+.iaw-la { color: var(--orange-text); font-family: var(--mono); font-size: var(--fs-mono); }
 .iaw-lt { font-family: var(--mono); font-size: var(--fs-mono-xs); color: var(--tx-mute); text-align: right; }
 
 /* ---- inline form ---- */
@@ -129,7 +129,7 @@
   border-radius: var(--r-sm); padding: 7px 10px; font-size: var(--fs-label); color: var(--tx);
   outline: none; font-family: inherit; transition: border-color var(--dur-fast) var(--ease-out);
 }
-.iaw-input:focus { border-color: var(--orange); }
+.iaw-input:focus { border-color: var(--orange-text); }
 .iaw-input::placeholder { color: var(--tx-mute); }
 .iaw-input.sm { flex: 0 1 150px; }
 .iaw-select {
@@ -138,7 +138,7 @@
 }
 .iaw-select.sm { padding: 6px 8px; font-size: var(--fs-label); }
 .iaw-btn-submit {
-  background-color: var(--orange); color: var(--btn-ink); border: none;
+  background-color: var(--orange-text); color: var(--btn-ink); border: none;
   border-radius: var(--r-sm); padding: 7px 14px; font-size: var(--fs-label); font-weight: 600;
   cursor: pointer; white-space: nowrap; transition: opacity var(--dur-fast) var(--ease-out); flex: none;
 }
@@ -175,7 +175,7 @@
 .iaw-user-cell { display: flex; align-items: center; gap: var(--sp-2); font-weight: 500; overflow: hidden; }
 .iaw-mono { font-family: var(--mono); font-size: var(--fs-mono); }
 .iaw-mute { color: var(--tx-mute); }
-.iaw-orange { color: var(--orange); font-family: var(--mono); font-size: var(--fs-mono); }
+.iaw-orange { color: var(--orange-text); font-family: var(--mono); font-size: var(--fs-mono); }
 .iaw-fw { font-weight: 500; }
 .iaw-empty { padding: var(--sp-6); text-align: center; color: var(--tx-mute); font-size: var(--fs-sm); }
 
@@ -185,13 +185,17 @@
 .iaw-logs-table .iaw-tr    { grid-template-columns: 18px 0.9fr 1.1fr 0.8fr 1fr 0.9fr; }
 
 /* ---- avatar ---- */
-.iaw-avatar { width: 28px; height: 28px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--orange) 18%, var(--surface)); color: var(--orange); display: grid; place-items: center; font-family: var(--disp); font-weight: 600; font-size: var(--fs-label); flex: none; }
+.iaw-avatar { width: 28px; height: 28px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--orange) 18%, var(--surface)); color: var(--orange-text); display: grid; place-items: center; font-family: var(--disp); font-weight: 600; font-size: var(--fs-label); flex: none; }
 .iaw-avatar.lg { width: 32px; height: 32px; font-size: var(--fs-body-sm); }
+/* a cast row wears the photograph in the same disc — no tint behind it,
+   or the face picks up an orange cast at 28px */
+.iaw-avatar.photo { background: var(--bg-2); overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong) inset; }
+.iaw-avatar.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---- pills ---- */
 .iaw-pill { font-family: var(--mono); font-size: var(--fs-2xs); font-weight: 600; border-radius: var(--r-pill); padding: 2px 9px; white-space: nowrap; display: inline-block; }
 .iaw-pill.ok   { background: var(--allow-bg); color: var(--allow); }
-.iaw-pill.warn { background: rgba(229,160,42,0.14); color: #d98a1f; }
+.iaw-pill.warn { background: rgba(229,160,42,0.14); color: #8f5d0e /* text amber: was #d98a1f, 2.48:1 on its tint; this is 4.82:1 */; }
 .iaw-pill.off  { background: var(--bg-2); color: var(--tx-mute); }
 .iaw-pill.deny { background: var(--deny-bg); color: var(--deny); }
 
@@ -199,7 +203,7 @@
 .iaw-app-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
 .iaw-app-card { border: 1px solid var(--line); border-radius: var(--r-card); padding: 13px 14px; background: var(--surface); display: flex; flex-direction: column; gap: 3px; transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
 .iaw-app-card:hover { border-color: color-mix(in srgb, var(--orange) 45%, var(--line)); box-shadow: 0 4px 14px -6px rgba(0,0,0,0.2); }
-.iaw-app-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--orange) 10%, var(--bg-2)); border: 1px solid var(--line); display: grid; place-items: center; color: var(--orange); margin-bottom: 5px; }
+.iaw-app-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--orange) 10%, var(--bg-2)); border: 1px solid var(--line); display: grid; place-items: center; color: var(--orange-text); margin-bottom: 5px; }
 .iaw-app-icon svg { width: 16px; height: 16px; }
 .iaw-app-name { font-weight: 500; font-size: var(--fs-sm); color: var(--tx); }
 .iaw-app-type { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--tx-mute); }
@@ -251,22 +255,22 @@
 .iaw-filter-icon svg { width: 14px; height: 14px; }
 .iaw-filter-count { font-family: var(--mono); font-size: var(--fs-mono-xs); color: var(--tx-mute); margin-left: auto; }
 .iaw-btn-sm { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-mono); font-weight: 500; background: none; color: var(--tx-dim); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 5px 10px; cursor: pointer; transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
-.iaw-btn-sm:hover { color: var(--orange); border-color: color-mix(in srgb, var(--orange) 40%, var(--line)); }
+.iaw-btn-sm:hover { color: var(--orange-text); border-color: color-mix(in srgb, var(--orange) 40%, var(--line)); }
 .iaw-btn-sm svg { width: 12px; height: 12px; }
 
 /* ---- policies ---- */
-.iaw-toast { background: color-mix(in srgb, var(--orange) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--orange) 40%, var(--line)); border-radius: var(--r-sm); padding: 10px 14px; font-size: var(--fs-label); color: var(--orange); margin-bottom: var(--sp-3); animation: iaw-tin var(--dur) var(--ease-out); }
+.iaw-toast { background: color-mix(in srgb, var(--orange) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--orange) 40%, var(--line)); border-radius: var(--r-sm); padding: 10px 14px; font-size: var(--fs-label); color: var(--orange-text); margin-bottom: var(--sp-3); animation: iaw-tin var(--dur) var(--ease-out); }
 @keyframes iaw-tin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .iaw-policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
 .iaw-policy { border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; background: var(--surface); display: flex; flex-direction: column; gap: var(--sp-2); transition: border-color var(--dur-fast) var(--ease-out); }
 .iaw-policy:hover { border-color: color-mix(in srgb, var(--orange) 35%, var(--line)); }
 .iaw-policy-h { display: flex; align-items: center; gap: var(--sp-2); }
-.iaw-policy-h svg { width: 14px; height: 14px; color: var(--orange); flex: none; }
+.iaw-policy-h svg { width: 14px; height: 14px; color: var(--orange-text); flex: none; }
 .iaw-policy-name { font-weight: 500; font-size: var(--fs-label); color: var(--tx); flex: 1; }
 .iaw-policy-who { display: flex; align-items: center; gap: 6px; font-size: var(--fs-mono); color: var(--tx-dim); }
 .iaw-policy-who svg { width: 13px; height: 13px; color: var(--tx-mute); flex: none; }
 .iaw-policy-apps { display: flex; flex-wrap: wrap; gap: 5px; }
-.iaw-policy-app { font-family: var(--mono); font-size: var(--fs-2xs); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-xs); padding: 2px 8px; color: var(--orange); }
+.iaw-policy-app { font-family: var(--mono); font-size: var(--fs-2xs); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-xs); padding: 2px 8px; color: var(--orange-text); }
 .iaw-policy-conds { display: flex; flex-direction: column; gap: 3px; }
 .iaw-cond { display: flex; align-items: center; gap: 6px; font-size: var(--fs-mono); color: var(--tx-dim); }
 .iaw-cond svg { width: 12px; height: 12px; color: var(--allow); flex: none; }

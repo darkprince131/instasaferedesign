@@ -42,7 +42,7 @@
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 .olr-replay svg { width: 11px; height: 11px; }
-.olr-replay:hover { color: var(--accent); border-color: var(--accent); }
+.olr-replay:hover { color: var(--accent-text); border-color: var(--accent-text); }
 
 .olr-body {
   display: grid;
@@ -75,7 +75,7 @@
   letter-spacing: 0.02em;
   color: var(--tx-dim);
 }
-.olr-timer.accent { color: var(--accent); }
+.olr-timer.accent { color: var(--accent-text); }
 
 /* ---------- queue (left) ---------- */
 .olr-queue { display: flex; flex-direction: column; gap: 8px; }
@@ -146,7 +146,7 @@
 .olr-status.dim { color: var(--tx-mute); background: var(--surface-2); }
 .olr-status.allow { color: var(--allow); background: var(--allow-bg); }
 .olr-status.deny { color: var(--deny); background: var(--deny-bg); animation: olr-pulse 1s ease-in-out infinite; }
-.olr-status.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); animation: olr-pulse 1s ease-in-out infinite; }
+.olr-status.accent { color: var(--accent-text); background: color-mix(in srgb, var(--accent) 14%, transparent); animation: olr-pulse 1s ease-in-out infinite; }
 
 /* ---------- right: single login + cascade ---------- */
 .olr-single {
@@ -215,7 +215,7 @@
   opacity: 0;
   animation: olr-pop 0.4s var(--ease-out) forwards;
 }
-.olr-stat em { font-style: normal; color: var(--accent); }
+.olr-stat em { font-style: normal; color: var(--accent-text); }
 
 @keyframes olr-pop { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @keyframes olr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
@@ -314,7 +314,7 @@
   height: 22px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 9px;
   font-weight: 700;
   flex: none;

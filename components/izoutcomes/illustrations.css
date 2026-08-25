@@ -286,6 +286,21 @@
   stroke: var(--accent);
   stroke-width: 1.5;
 }
+/* ---------- cast photos inside the drawing ----------
+   A photograph dropped into a line drawing reads as a hole unless it
+   is mounted. The ring is that mount: a hairline in paper, a stronger
+   one in dark where the face is the brightest thing on the plate and
+   needs an edge to stop against. One of the three takes the accent
+   ring — the person the trace and the app rows are about. */
+.iz-art .iam-face-ring {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.iz-art .iam-face-ring.on {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
 .iz-art .iam-chip {
   fill: color-mix(in srgb, var(--accent) 10%, var(--surface));
   stroke: color-mix(in srgb, var(--accent) 55%, transparent);
@@ -500,6 +515,64 @@
   fill: var(--deny);
 }
 
+/* ---------- Session stream: every request in one session, re-decided ----------
+   Renders at ~0.68 scale in the visual column (1010 units in a ~690px
+   slot), so these are viewBox units chosen to land near 10–12px
+   actual. Check the EFFECTIVE size on screen, not the number here. */
+
+.iz-art--ss .a-text {
+  font-size: 15px;
+}
+.iz-art--ss .ss-label,
+.iz-art--ss .ss-col {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.iz-art--ss .ss-time,
+.iz-art--ss .ss-res,
+.iz-art--ss .ss-sig {
+  font-size: 15px;
+}
+.iz-art--ss .ss-sub,
+.iz-art--ss .ss-note {
+  font-size: 12.5px;
+}
+.iz-art--ss .ss-verdict {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.iz-art--ss .ss-total {
+  font-size: 14px;
+}
+.iz-art--ss .ss-closed-h {
+  font-size: 17px;
+}
+
+.iz-art .ss-card {
+  stroke: var(--line-strong);
+}
+.iz-art .ss-pill-ok {
+  fill: var(--allow-bg);
+  stroke: color-mix(in srgb, var(--allow) 45%, transparent);
+  stroke-width: 1;
+}
+.iz-art .ss-pill-no {
+  fill: var(--deny-bg);
+  stroke: color-mix(in srgb, var(--deny) 55%, transparent);
+  stroke-width: 1;
+}
+.iz-art .ss-ok {
+  fill: var(--allow);
+}
+.iz-art .ss-no {
+  fill: var(--deny);
+}
+.iz-art .ss-closed {
+  fill: var(--deny-bg);
+  stroke: color-mix(in srgb, var(--deny) 40%, transparent);
+}
+
 /* ---------- MFA: every entry point, one engine, sized friction ----------
    Row labels run 14px because "Privileged Access" and "Authenticator
    App" both measure ~145 units against 200/210-wide panels; at 16px
@@ -692,8 +765,12 @@
 /* brand colour on paper, white on dark — the same treatment the live
    homepage integration grid uses, and the GitHub/AWS marks are
    near-black source files that vanish on dark tiles without it */
-.iz[data-theme="dark"] .iz-art image,
-.iz .iz-inverted .iz-art image {
+/* `.a-photo` opts out: this treatment is for flat vendor marks, and a
+   photograph run through brightness(0) invert(1) comes out a solid
+   white disc. Measured — the three faces in the IAM directory were
+   three blank circles on dark until this exception existed. */
+.iz[data-theme="dark"] .iz-art image:not(.a-photo),
+.iz .iz-inverted .iz-art image:not(.a-photo) {
   filter: brightness(0) invert(1);
 }
 
@@ -763,7 +840,7 @@
   color: var(--tx-mute);
 }
 .iz-art .a-ic--accent {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .iz-art .a-ic--allow {
   color: var(--allow);

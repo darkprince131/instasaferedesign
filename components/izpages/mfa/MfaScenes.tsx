@@ -17,6 +17,7 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 import { LogoMark } from "@/components/brand/Logo";
+import { PhonePush } from "./MfaPhotos";
 import "./mfahero.css";
 
 /* ============================================================
@@ -58,7 +59,7 @@ export function MfaHeroScene() {
         <div className="mfah-who">
           <div>
             <span className="mfah-mono mfah-dim">User</span>
-            <b>arun.k@instasafe.com</b>
+            <b>alen.j@instasafe.com</b>
           </div>
           <div>
             <span className="mfah-mono mfah-dim">Device</span>
@@ -104,19 +105,20 @@ export function MfaHeroScene() {
           </div>
         </div>
 
+        {/* THE SECOND FACTOR, AS AN OBJECT.
+            The trace on the left says "Second factor · waiting for
+            approval", and this is the thing that is being waited on: a
+            real photograph of a phone with the InstaSafe Authenticator
+            composited onto its screen. It replaces a drawn face-mesh
+            liveness card, which illustrated a different factor from the
+            one the trace was actually running. */}
         <div className="mfah-verify">
-          <div className="mfah-scan">
-            <span className="mfah-bracket tl" />
-            <span className="mfah-bracket tr" />
-            <span className="mfah-bracket bl" />
-            <span className="mfah-bracket br" />
-            <FaceMesh />
-          </div>
-          <b>Verify it&apos;s you</b>
-          <span className="mfah-verify-sub">Look at the camera</span>
+          <PhonePush crop="hero" eager />
+          <b>Approve on your phone</b>
+          <span className="mfah-verify-sub">InstaSafe Authenticator · enrolled device</span>
           <div className="mfah-prog-row">
             <span className="mfah-live" />
-            Scanning…
+            Waiting for approval…
           </div>
           <span className="mfah-prog">
             <i />
@@ -124,41 +126,6 @@ export function MfaHeroScene() {
         </div>
       </div>
     </div>
-  );
-}
-
-/* The face is a point cloud, not a photograph and not a smiley — what
-   a liveness check actually works on is a mesh of sampled points, and
-   drawing it that way is both more honest and free of the uncanny
-   clip-art face the reference sketch used. */
-function FaceMesh() {
-  const pts: { x: number; y: number; r: number }[] = [];
-  const cx = 60;
-  const cy = 58;
-  /* Rounded, and not for tidiness: the raw trig values serialise with
-     one more digit on the server than in the browser
-     (29.421161675113535 vs 29.42116167511353), which React reports as
-     a hydration mismatch on every point in the mesh. */
-  const round = (v: number) => Math.round(v * 100) / 100;
-  for (let ring = 1; ring <= 5; ring++) {
-    const rx = ring * 9.5;
-    const ry = ring * 11;
-    const n = 6 + ring * 5;
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      pts.push({ x: round(cx + Math.cos(a) * rx), y: round(cy + Math.sin(a) * ry), r: ring > 3 ? 0.7 : 1 });
-    }
-  }
-  return (
-    <svg viewBox="0 0 120 116" className="mfah-mesh">
-      {pts.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r={p.r} />
-      ))}
-      {/* the two features a liveness model actually anchors on */}
-      <circle cx={46} cy={48} r={2.6} className="mfah-mesh-key" />
-      <circle cx={74} cy={48} r={2.6} className="mfah-mesh-key" />
-      <path d="M46 76 q14 10 28 0" className="mfah-mesh-line" />
-    </svg>
   );
 }
 

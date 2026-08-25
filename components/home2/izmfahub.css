@@ -117,7 +117,7 @@
 .izmfa-ex-arrow { color: var(--tx-mute); text-align: center; }
 .izmfa-ex-out { font-family: var(--mono); font-size: var(--fs-mono); }
 .izmfa-ex.allow .lic, .izmfa-ex.allow .izmfa-ex-out { color: var(--allow); }
-.izmfa-ex.step .lic, .izmfa-ex.step .izmfa-ex-out { color: var(--orange); }
+.izmfa-ex.step .lic, .izmfa-ex.step .izmfa-ex-out { color: var(--orange-text); }
 .izmfa-ex.deny .lic, .izmfa-ex.deny .izmfa-ex-out { color: var(--deny); }
 
 .izmfa-log-f {
@@ -132,7 +132,7 @@
   letter-spacing: 0.04em;
   color: var(--tx-mute);
 }
-.izmfa-log-f b { color: var(--orange); font-size: var(--fs-mono); font-weight: 500; }
+.izmfa-log-f b { color: var(--orange-text); font-size: var(--fs-mono); font-weight: 500; }
 
 /* ---- progress bar runs for TAB_MS (6s here, 5.5s in FeatureHub) ---- */
 .izmfa-prog { animation-duration: 6s; }
@@ -219,7 +219,7 @@
   text-transform: uppercase;
   color: var(--tx-dim);
 }
-.izmfa-card-ey svg { width: 15px; height: 15px; color: var(--orange); }
+.izmfa-card-ey svg { width: 15px; height: 15px; color: var(--orange-text); }
 
 /* Matches `.fh-group.on .learn` — this is the same link, just no longer
    dependent on which tab happens to be selected. */
@@ -229,7 +229,7 @@
   gap: 7px;
   font-size: var(--fs-sm);
   font-weight: 500;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .izmfa-card .learn svg { width: 15px; height: 15px; }
 

@@ -283,8 +283,8 @@ export function IzHeroPortal({ theme }: { theme: Theme }) {
               Secure access without slowing <em>work.</em>
             </h1>
             <p className="ihp-sub">
-              InstaSafe checks identity, device and policy on every request — and logs the decision in a format your
-              auditor can read.
+              InstaSafe checks who is asking, what device they are on, and what the rules allow. Every request, every
+              time. Each decision goes into a log your auditor can actually read.
             </p>
             <div className="ihp-ctas">
               <a href="/book-a-demo" className="ihp-btn ihp-btn-pri">

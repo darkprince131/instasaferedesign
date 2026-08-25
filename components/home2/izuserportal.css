@@ -34,7 +34,7 @@
   font-family: var(--disp); font-weight: var(--fw-disp);
   font-size: var(--fs-sm); color: var(--tx);
 }
-.iup-win-title svg { width: 14px; height: 14px; color: var(--orange); }
+.iup-win-title svg { width: 14px; height: 14px; color: var(--orange-text); }
 .iup-session {
   margin-left: auto;
   display: inline-flex; align-items: center; gap: 5px;
@@ -68,7 +68,7 @@
   color: var(--tx-dim); font-size: var(--fs-label);
 }
 .iup-nav svg { width: 14px; height: 14px; }
-.iup-nav.on { background: color-mix(in srgb, var(--orange) 12%, transparent); color: var(--orange); font-weight: 500; }
+.iup-nav.on { background: color-mix(in srgb, var(--orange) 12%, transparent); color: var(--orange-text); font-weight: 500; }
 
 .iup-me {
   display: flex; align-items: center; gap: var(--sp-2);
@@ -170,7 +170,7 @@
 .iup-app-kind { font-family: var(--mono); font-size: var(--fs-micro); color: var(--tx-mute); }
 .iup-app-go { margin-left: auto; color: var(--tx-mute); display: grid; place-items: center; }
 .iup-app-go svg { width: 12px; height: 12px; transition: transform var(--dur) var(--ease-out); }
-.iup-app:hover .iup-app-go { color: var(--orange); }
+.iup-app:hover .iup-app-go { color: var(--orange-text); }
 .iup-app:hover .iup-app-go svg { transform: translateX(3px); }
 
 /* Brand marks keep their own colour on paper — that is the point of a

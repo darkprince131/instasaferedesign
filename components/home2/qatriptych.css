@@ -18,7 +18,7 @@
   font-family: var(--disp); font-weight: 400; font-size: clamp(40px, 6.5vw, 76px); /* left hardcoded: intentionally larger than --fs-hero(42-68), the biggest display size in the system */ line-height: 0.96;
   letter-spacing: var(--ls-hero); text-transform: uppercase; margin: var(--sp-4) 0 0; color: var(--tx);
 }
-.qa-h1 em { font-style: normal; color: var(--orange); text-shadow: 0 0 32px color-mix(in srgb, var(--orange) 55%, transparent); }
+.qa-h1 em { font-style: normal; color: var(--orange-text); text-shadow: 0 0 32px color-mix(in srgb, var(--orange) 55%, transparent); }
 .qa-demo {
   display: inline-flex; align-items: center; gap: var(--sp-2); background: var(--orange); color: var(--btn-ink);
   font-family: var(--body); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.04em; text-transform: uppercase;
@@ -53,10 +53,45 @@
    well below 3:1. The resting state is now separated from the active
    one by opacity alone, which stays readable either way. */
 .qa-feat .desc { display: block; font-size: var(--fs-sm); line-height: 1.5; color: var(--tx-dim); margin-top: var(--sp-2); transition: color var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out); opacity: 0.92; }
+/* ---- the photographed feature (opt-in per item) ----
+   The photo is the card top and the title under it is its caption, so
+   the two are one object: no gap between the frame and the band, and
+   the band takes the frame's bottom corners. The rail and the 29px
+   icon are untouched, which is what keeps a photographed feature and
+   a drawn one in the same column. */
+.qa-feat-b { display: block; min-width: 0; }
+.qa-feat-photo { display: block; position: relative; margin-bottom: var(--sp-3); }
+.qa-feat-photo .mfo,
+.qa-feat-photo .mfp { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.qa-feat-cap {
+  display: block;
+  padding: 7px var(--sp-3);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 var(--r-sm) var(--r-sm);
+  background: var(--bg-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+.iz[data-theme="dark"] .qa-feat-cap { border-color: var(--line-strong); }
+/* the mount shadow belongs to the photo AND its band, or it lands as a
+   dark seam across the join */
+.iz[data-theme="dark"] .qa-feat-photo .mfo,
+.iz[data-theme="dark"] .qa-feat-photo .mfp { box-shadow: none; }
+.iz[data-theme="dark"] .qa-feat-photo {
+  border-radius: var(--r-sm);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+}
+.qa-feat.on .qa-feat-cap { color: var(--tx); }
+
 .qa-feat:hover .ttl { color: var(--tx); }
 .qa-feat:hover .desc { opacity: 1; }
 .qa-feat:hover .ic { border-color: var(--tx-mute); color: var(--tx-dim); }
-.qa-feat.on .ic { border-color: var(--orange); color: var(--orange); background: color-mix(in srgb, var(--orange) 12%, var(--surface)); }
+.qa-feat.on .ic { border-color: var(--orange-text); color: var(--orange-text); background: color-mix(in srgb, var(--orange) 12%, var(--surface)); }
 .qa-feat.on .ttl { color: var(--tx); }
 .qa-feat.on .desc { color: var(--tx); opacity: 1; }
 
@@ -77,7 +112,7 @@
 .qa-av.app svg { width: 18px; height: 18px; }
 .qa-mhead { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: 5px; }
 .qa-mhead .nm { font-size: var(--fs-sm); font-weight: 600; color: var(--tx); }
-.qa-mhead .badge { font-family: var(--mono); font-size: 8.5px; /* left hardcoded: below --fs-micro(9px), deliberate micro badge label */ font-weight: 600; letter-spacing: 0.08em; color: var(--orange); border: 1px solid color-mix(in srgb, var(--orange) 40%, var(--line-strong)); border-radius: var(--r-2xs); padding: 1px 4px; }
+.qa-mhead .badge { font-family: var(--mono); font-size: 8.5px; /* left hardcoded: below --fs-micro(9px), deliberate micro badge label */ font-weight: 600; letter-spacing: 0.08em; color: var(--orange-text); border: 1px solid color-mix(in srgb, var(--orange) 40%, var(--line-strong)); border-radius: var(--r-2xs); padding: 1px 4px; }
 .qa-mhead .tm { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--tx-mute); }
 .qa-mbody { font-size: var(--fs-sm); line-height: 1.55; color: var(--tx-dim); }
 .qa-mbody b { color: var(--tx); font-weight: 600; }
@@ -86,7 +121,7 @@
 .qa-code { font-family: var(--mono); font-size: var(--fs-label); color: var(--tx); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-xs); padding: 0 5px; }
 .qa-allow { color: var(--allow); font-weight: 600; }
 .qa-deny { color: var(--deny); font-weight: 600; }
-.qa-link { color: var(--orange); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+.qa-link { color: var(--orange-text); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
 
 /* reveal on switch */
 .qa-msg { opacity: 0; transform: translateY(8px); animation: qa-in 0.4s var(--ease-out) forwards; }
@@ -107,7 +142,7 @@
 }
 .qa-navi svg { width: 17px; height: 17px; }
 .qa-navi:hover { color: var(--tx-dim); border-color: var(--line-strong); }
-.qa-navi.on { color: var(--orange); border-color: color-mix(in srgb, var(--orange) 45%, var(--line-strong)); background: color-mix(in srgb, var(--orange) 8%, var(--surface)); }
+.qa-navi.on { color: var(--orange-text); border-color: color-mix(in srgb, var(--orange) 45%, var(--line-strong)); background: color-mix(in srgb, var(--orange) 8%, var(--surface)); }
 
 /* autoplay progress: active icon underline fills over the dwell time */
 .navi-prog { position: absolute; left: 16%; right: 16%; bottom: -1px; height: 2.5px; border-radius: var(--r-pill); overflow: hidden; background: color-mix(in srgb, var(--orange) 22%, transparent); }

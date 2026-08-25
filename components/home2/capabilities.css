@@ -35,7 +35,7 @@
 .cap-tab:hover { color: var(--tx-dim); }
 .cap-tab.on { color: var(--tx); }
 .cap-tab .ic { width: 22px; height: 22px; color: var(--tx-mute); transition: color var(--dur-fast) var(--ease-out); }
-.cap-tab.on .ic { color: var(--orange); }
+.cap-tab.on .ic { color: var(--orange-text); }
 .cap-tab .lb { display: flex; flex-direction: column; line-height: 1.15; font-size: var(--fs-body-sm); }
 .cap-tab .lb .lb1 { font-family: var(--disp); font-weight: 400; }
 .cap-tab .lb .lb2 { font-family: var(--mono); font-size: var(--fs-mono-xs); letter-spacing: 0.04em; color: var(--tx-mute); }
@@ -91,12 +91,12 @@
 .cap-right { padding: 36px 34px; }
 
 .cap-title { font-family: var(--disp); font-weight: var(--fw-disp); font-size: clamp(24px, 3vw, 32px); /* left hardcoded: sits between --fs-h3(20-24) and --fs-h2(30-44), load-bearing for this split-panel layout */ letter-spacing: var(--ls-h2); line-height: var(--lh-h2); margin: var(--sp-3) 0 0; }
-.cap-title em { font-style: normal; font-weight: 400; color: var(--orange); }
+.cap-title em { font-style: normal; font-weight: 400; color: var(--orange-text); }
 .cap-sub { color: var(--tx-dim); font-size: var(--fs-body-sm); line-height: 1.55; margin: var(--sp-3) 0 0; max-width: 44ch; }
 
 .cap-bullets { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .cap-bullet { display: grid; grid-template-columns: 22px 1fr; gap: var(--sp-3); }
-.cap-bullet .bi { width: 18px; height: 18px; margin-top: 2px; color: var(--orange); }
+.cap-bullet .bi { width: 18px; height: 18px; margin-top: 2px; color: var(--orange-text); }
 .cap-bullet .bt { font-size: var(--fs-body-sm); line-height: 1.5; color: var(--tx-dim); }
 .cap-bullet .bt b { color: var(--tx); font-weight: 600; font-family: var(--body); }
 .cap-foot-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: 22px; }
@@ -129,7 +129,7 @@
   z-index: 5;
   transition: all var(--dur-fast) var(--ease-out);
 }
-.cap-arrow:hover { color: var(--orange); border-color: var(--orange); }
+.cap-arrow:hover { color: var(--orange-text); border-color: var(--orange-text); }
 .cap-arrow svg { width: 18px; height: 18px; }
 .cap-arrow.prev { left: 12px; }
 .cap-arrow.next { right: 12px; }
@@ -226,7 +226,7 @@
   font-weight: 500;
   border-radius: var(--r-pill);
   border: 1px solid var(--orange);
-  color: var(--orange);
+  color: var(--orange-text);
   background: transparent;
   padding: var(--sp-2) var(--sp-4);
   cursor: pointer;

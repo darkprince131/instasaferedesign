@@ -133,7 +133,7 @@
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .ihp-h1 {
   margin: 0.7em 0 0;
@@ -145,7 +145,7 @@
   color: var(--tx);
   text-wrap: balance;
 }
-.ihp-h1 em { font-style: normal; color: var(--accent); }
+.ihp-h1 em { font-style: normal; color: var(--accent-text); }
 
 /* Measured against the real plates. On the dark plate full --accent
    clears AA (eyebrow 6.96, "work." 6.84). On the light plate the pale
@@ -199,8 +199,8 @@
   background: color-mix(in srgb, var(--surface) 74%, transparent);
 }
 .ihp-btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
   background: color-mix(in srgb, var(--surface) 86%, transparent);
 }
 
@@ -223,7 +223,7 @@
     background-color var(--dur-fast) var(--ease-out);
 }
 .ihp-ghost:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   background: color-mix(in srgb, var(--surface) 86%, transparent);
 }
@@ -268,7 +268,7 @@
   transform: translate(-50%, -50%);
   width: 62%;
   aspect-ratio: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   display: grid;
   place-items: center;
   pointer-events: none;

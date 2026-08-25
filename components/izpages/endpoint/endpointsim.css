@@ -75,7 +75,7 @@
   color: var(--tx-dim);
 }
 .eps-railttl svg {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .eps-count {
   padding: 3px var(--sp-2);
@@ -88,7 +88,7 @@
   color: var(--tx-mute);
 }
 .eps-count.live {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
@@ -151,7 +151,7 @@ span.eps-ctl {
   transition: color var(--dur) var(--ease);
 }
 .eps-ctl.on .eps-ctl-ic {
-  color: var(--accent);
+  color: var(--accent-text);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .eps-ctl-tx {
@@ -195,7 +195,7 @@ span.eps-ctl {
 }
 .eps-ctl.on .eps-sw {
   background: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--accent-text);
 }
 .eps-ctl.on .eps-sw i {
   translate: 14px 0;
@@ -421,7 +421,7 @@ button.eps-di:hover {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .eps-idlechip em {
   font-style: normal;
@@ -1129,7 +1129,7 @@ button.eps-crm-nb:hover {
 }
 .eps-hintchip svg {
   flex: none;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 @keyframes eps-hint-in {
   from {
@@ -1240,7 +1240,7 @@ span.eps-tbtn {
   color: var(--scr-mute);
 }
 .eps-trayi.on {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .eps-clock {
   display: grid;
@@ -1348,7 +1348,7 @@ span.eps-tbtn {
   transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 .eps-restart:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   background: rgba(243, 241, 239, 0.16);
 }
 .eps-restart:focus-visible {

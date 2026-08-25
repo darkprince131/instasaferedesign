@@ -37,7 +37,7 @@
 }
 .izas-kicker i {
   font-style: normal;
-  color: var(--accent);
+  color: var(--accent-text);
   animation: izas-blink 1.1s steps(1) infinite;
 }
 @keyframes izas-blink {
@@ -57,7 +57,7 @@
 }
 .izas-title mark {
   background: none;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izas-sub {
@@ -81,8 +81,8 @@
   transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .izas-cta:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 /* ---------- stage ---------- */
@@ -256,7 +256,7 @@
   flex: none;
   border-radius: var(--r-hair);
   background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izas-fav svg {
   width: 8px;
@@ -374,7 +374,7 @@
   color: var(--allow);
 }
 .izas-sumrow.t-warn b {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izas-sumrow.t-deny b {
   color: var(--deny);
@@ -397,7 +397,7 @@
   color: var(--allow);
 }
 .izas-sumtotal.t-warn b {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izas-sumtotal.t-deny b {
   color: var(--deny);
@@ -490,7 +490,7 @@
 }
 .izas-marker.t-warn .izas-tag svg,
 .izas-li.t-warn svg {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izas-marker.t-allow .izas-cursor {
   fill: var(--allow);

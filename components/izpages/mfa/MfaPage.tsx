@@ -19,6 +19,7 @@ import { MfaBadges } from "./MfaBadges";
 import { IzQuickScan } from "@/components/izpages/pro/IzQuickScan";
 import { MFA_SPECS } from "@/components/izpages/pro/quickscan.data";
 import { ConsoleRow } from "@/components/home2/ConsoleRow";
+import { ExplodedLaptopStatic } from "@/components/iz-fx/ExplodedLaptop";
 import { MfaSimulator } from "@/components/v3/MfaSimulator";
 import { Magnetic } from "@/components/v2/Magnetic";
 import { izFontVars } from "@/lib/iz-fonts";
@@ -44,6 +45,7 @@ const ANCHORS = [
   { id: "what", label: "What is MFA", icon: Fingerprint },
   { id: "methods", label: "The six methods", icon: Fingerprint },
   { id: "applies", label: "Where it applies", icon: SlidersHorizontal },
+  { id: "windows-login", label: "The Windows logon", icon: Fingerprint },
   { id: "quickscan", label: "Quick scan", icon: Certificate },
   { id: "signature", label: "Try the simulator", icon: SlidersHorizontal },
   { id: "outcomes", label: "Outcomes", icon: Prohibit },
@@ -288,11 +290,49 @@ export function MfaPage() {
         </div>
       </section>
 
+      {/* ---------------- TRY IT · THE WINDOWS LOGON ----------------
+          Follows the coverage section because the desktop-login row
+          above is the claim this teaser makes good on: the OS logon
+          is the surface most MFA never reaches, and there is now a
+          page where you can stand in front of one.
+
+          The interactive itself is NOT embedded. One signature
+          interactive per page, and this page already has the
+          simulator directly below — two would be two demos arguing
+          over the same reader. */}
+      <section className="mfa-sec" id="windows-login">
+        <div className="iz-wrap">
+          <div className="mfa-wl">
+            <div className="mfa-wl-copy">
+              <span className="iz-ey">Try it</span>
+              <h2>
+                Open the laptop and <em>sign in as Alen</em>.
+              </h2>
+              <p>
+                A full-page demonstration of the second factor at the Windows sign-in. The laptop opens as you scroll,
+                the password goes in, and then the OS asks for one of the six factors — pick whichever you want to
+                watch. Nothing here talks to a live directory, and no account is needed.
+              </p>
+              <a className="iz-btn iz-btn-pri" href="/multifactor-authentication/windows-login">
+                Run the Windows login &rarr;
+              </a>
+            </div>
+            {/* The drawing the demonstration opens with, held at the
+                frame where the lid is most of the way up: assembled,
+                un-annotated, mid-hinge. `--progress` is the same
+                single input the scrubbed version runs on. */}
+            <div className="mfa-wl-fig-wrap" aria-hidden="true">
+              <ExplodedLaptopStatic className="mfa-wl-fig" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ---------------- SIGNATURE ---------------- */}
       <section className="mfa-sec mfa-sec--alt" id="signature">
         <div className="iz-wrap">
           <div className="mfa-head">
-            <span className="iz-ey">Signature interactive</span>
+            <span className="iz-ey">watch it decide_</span>
             <h2>
               Pick a factor. <em>Run the login.</em>
             </h2>

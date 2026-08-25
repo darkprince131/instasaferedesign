@@ -7,7 +7,7 @@
 
 .ga-head { max-width: 62ch; margin-bottom: var(--sp-10); }
 .ga-head h2 { margin-top: var(--sp-4); }
-.ga-head h2 em { font-style: normal; color: var(--orange); }
+.ga-head h2 em { font-style: normal; color: var(--orange-text); }
 
 .ga-stage {
   display: grid;
@@ -29,8 +29,8 @@
   min-width: 0;
   transition: border-color var(--dur-fast) var(--ease-out);
 }
-a.ga-card:hover { border-color: var(--orange); }
-a.ga-card:hover .ga-card-t { color: var(--orange); }
+a.ga-card:hover { border-color: var(--orange-text); }
+a.ga-card:hover .ga-card-t { color: var(--orange-text); }
 .ga-card:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 /* the unreleased child: same card, no arrow, no hover promise */
 .ga-card.is-flat { background: var(--bg-2); box-shadow: none; }
@@ -128,7 +128,7 @@ a.ga-card:hover .ga-card-t { color: var(--orange); }
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
   pointer-events: none;
 }
-.ga-after .ga-layer-t { color: var(--orange); }
+.ga-after .ga-layer-t { color: var(--orange-text); }
 .ga-stage.is-on .ga-after {
   opacity: 1;
   transform: none;
@@ -150,7 +150,7 @@ a.ga-card:hover .ga-card-t { color: var(--orange); }
 }
 .ga-count b { font-family: var(--disp); font-size: 26px; font-weight: var(--fw-disp); letter-spacing: -0.02em; color: var(--tx); }
 .ga-count b.is-after { color: var(--tx-mute); transition: color var(--dur) var(--ease) 560ms; }
-.ga-stage.is-on .ga-count b.is-after { color: var(--orange); }
+.ga-stage.is-on .ga-count b.is-after { color: var(--orange-text); }
 .ga-stage.is-on .ga-count b:first-of-type { color: var(--tx-mute); }
 .ga-count-arrow { color: var(--tx-mute); }
 

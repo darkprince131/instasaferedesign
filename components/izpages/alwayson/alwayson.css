@@ -1,0 +1,352 @@
+/* ============================================================
+   alwayson.css — /zero-trust-features/always-on
+
+   Page rhythm, the static hero scene and the five-signal grid. The
+   signature demo has its own sheet (alwaysondemo.css) because it is
+   the only part that paints a screen rather than a page.
+
+   Spacing tokens only, and only the real steps: 1 2 3 4 5 6 8 10 12.
+   There is no --sp-7 or --sp-9 — an undefined var() invalidates the
+   whole declaration rather than falling back.
+   ============================================================ */
+
+.iz {
+  --zt-nav: 66px;
+}
+
+/* ---------- hero ---------- */
+
+.ao-hero {
+  padding: var(--sp-12) 0 var(--sp-10);
+}
+/* Same reasoning as the posture, IAM and SSO heroes: the scene carries
+   two full request cards side by side and needs the extra 140px before
+   they drop to a stack. Nothing else on the page is widened. */
+.ao-hero .iz-wrap {
+  max-width: 1340px;
+}
+.ao-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.ao-hero h1 {
+  max-width: 12ch;
+}
+.ao-hero .iz-lead {
+  max-width: 42ch;
+}
+.ao-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+@media (max-width: 1200px) {
+  .ao-hero-in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+  .ao-hero h1 {
+    max-width: 18ch;
+  }
+}
+
+/* ---------- the standing claim under the hero ---------- */
+
+.ao-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  /* `margin-block`, NOT `margin: 0` — this element also carries
+     `.iz-wrap`, whose `margin: 0 auto` centres the content column. */
+  margin-block: 0;
+  padding-block: var(--sp-6);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+}
+.ao-kicker svg {
+  color: var(--orange-text);
+  flex: none;
+}
+@media (min-width: 768px) {
+  .ao-kicker {
+    justify-content: center;
+  }
+}
+
+/* ---------- section rhythm ---------- */
+
+.ao-sec {
+  padding: var(--sp-section) 0;
+}
+.ao-sec--alt {
+  background: var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+.ao-sec--tight {
+  padding: var(--sp-section) 0 0;
+}
+/* The signature section only. The laptop shell and the decision rail
+   need the same 1340 the hero takes, or the screen lands at 480px and
+   a draggable window inside it stops being legible. */
+.ao-sec--sig .iz-wrap {
+  max-width: 1340px;
+}
+
+.ao-head {
+  margin-bottom: var(--sp-10);
+  max-width: 60ch;
+}
+.ao-head h2 {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.ao-head h2 em {
+  font-style: normal;
+  color: var(--orange-text);
+}
+.ao-head p {
+  max-width: 60ch;
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   The hero scene — one session, two verdicts.
+   ============================================================ */
+
+.ao-mono {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+.ao-dim {
+  color: var(--tx-mute);
+}
+
+.ao-scene {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+/* the re-check ribbon: the session as a run of decisions, with the
+   single orange mark being the moment the machine changes hands —
+   the one accent element in this composition */
+.ao-ribbon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+}
+.ao-ticks {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 0;
+  height: 22px;
+}
+.ao-tick {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 1px;
+}
+.ao-tick.ok {
+  height: 11px;
+  background: color-mix(in srgb, var(--allow) 58%, transparent);
+}
+.ao-tick.no {
+  height: 15px;
+  background: var(--deny);
+}
+.ao-tick.now {
+  height: 22px;
+  background: var(--orange);
+}
+@media (max-width: 620px) {
+  .ao-ribbon {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+}
+
+.ao-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+@media (max-width: 720px) {
+  .ao-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ao-req {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  overflow: hidden;
+}
+.ao-req-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+}
+.ao-req-rows {
+  padding: var(--sp-2) var(--sp-5);
+}
+.ao-req-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.ao-req-row:last-child {
+  border-bottom: 0;
+}
+.ao-req-row .ao-mono {
+  font-size: var(--fs-3xs);
+  letter-spacing: 0.06em;
+}
+.ao-req-v {
+  min-width: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--tx);
+}
+.ao-mark {
+  display: inline-flex;
+  flex: none;
+}
+.ao-mark.ok {
+  color: var(--allow);
+}
+.ao-mark.no {
+  color: var(--deny);
+}
+
+.ao-req-f {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.ao-req-verdict {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: var(--ls-h3);
+  color: var(--allow);
+}
+.ao-req.is-no .ao-req-verdict {
+  color: var(--deny);
+}
+.ao-req.is-no .ao-req-h {
+  color: var(--deny);
+}
+
+/* ============================================================
+   The five signals — the shared izug four-grid, only the type
+   inside a cell is local. See IamProtocols for the same reuse.
+   ============================================================ */
+
+.aos .izug-cell {
+  min-height: 208px;
+  gap: var(--sp-3);
+  padding: var(--sp-8);
+  justify-content: center;
+}
+.aos-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--tx-mute);
+  transition: color var(--dur) var(--ease);
+}
+.aos-top svg {
+  flex: none;
+}
+.aos-tag {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.aos .izug-cell.is-live .aos-top {
+  color: var(--orange-text);
+}
+.aos-name {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1.12;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+  transition: color var(--dur) var(--ease);
+}
+.aos .izug-cell.is-live .aos-name {
+  color: var(--orange-text);
+}
+.aos-body {
+  margin-top: var(--sp-1);
+  max-width: 36ch;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+}
+.aos .izug-copy,
+.aos .izug-head {
+  padding: var(--sp-8);
+}
+.aos .izug-head {
+  padding-block: var(--sp-10);
+}
+
+@media (max-width: 760px) {
+  .aos .izug-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aos .izug-cell {
+    min-height: 0;
+    padding: var(--sp-6);
+  }
+  .aos .izug-copy,
+  .aos .izug-head {
+    padding: var(--sp-6);
+  }
+}

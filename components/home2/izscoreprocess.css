@@ -42,7 +42,7 @@
 }
 .izsp-kicker i {
   font-style: normal;
-  color: var(--accent);
+  color: var(--accent-text);
   animation: izsp-blink 1.1s steps(1) infinite;
 }
 @keyframes izsp-blink {
@@ -62,7 +62,7 @@
 }
 .izsp-title mark {
   background: none;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izsp-cta {
   display: inline-flex;
@@ -77,8 +77,8 @@
   transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .izsp-cta:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 /* ---------- body: panel + cards ---------- */
@@ -152,7 +152,7 @@
   color: var(--tx-dim);
 }
 .izsp-tab.is-live .izsp-tablabel i {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izsp-track {
@@ -277,7 +277,7 @@
 }
 .izsp-droptitle b {
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izsp-drophint {
   font-size: var(--fs-2xs);
@@ -304,7 +304,7 @@
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 @keyframes izsp-drag {
@@ -412,7 +412,7 @@
 .izsp-recshead svg {
   width: 12px;
   height: 12px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izsp-rec {
   display: grid;
@@ -457,7 +457,7 @@
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 

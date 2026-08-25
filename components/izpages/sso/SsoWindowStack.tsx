@@ -156,7 +156,14 @@ function PortalWin() {
       <Chrome app="InstaSafe" host="portal.acme.in" />
       <div className="ssws-portal">
         <div className="ssws-side" aria-hidden="true">
-          <span className="ssws-side-me">AJ</span>
+          {/* the portal's signed-in avatar is the cast photograph, not a
+              monogram: the whole scene is about ONE person's day, and an
+              initials disc is the placeholder a real portal replaces the
+              moment somebody uploads a picture */}
+          <span className="ssws-side-me">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/people/alen-joseph-256.webp" alt="" width={256} height={256} loading="lazy" decoding="async" />
+          </span>
           <i />
           <i />
           <i />

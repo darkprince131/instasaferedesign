@@ -39,6 +39,16 @@ export interface Query {
   readMs: number; // dwell ≈ time to read this point
   /** optional monospace line pinned under the answer — a proof detail */
   foot?: string;
+  /* OPTIONAL PHOTOGRAPH ON THE FEATURE (2026-08-20).
+     Some feature lists are about physical objects — the MFA page's six
+     factors include a phone, a hardware key and a fingerprint sensor —
+     and a line icon is the weakest possible drawing of a thing you
+     could photograph. Where a photo is supplied it becomes the card
+     top, with a drawn caption band naming the object; the icon stays
+     in the rail so a photographed feature and a drawn one still read
+     as one column. Every existing caller passes nothing and renders
+     exactly as before. */
+  photo?: { node: ReactNode; caption: string };
 }
 
 /** who is asking, when the questioner is not the site's standing cast member */
@@ -167,7 +177,13 @@ function Feature({ q, on, onClick }: { q: Query; on: boolean; onClick: () => voi
       <span className="ic">
         <q.icon weight={on ? "fill" : "regular"} />
       </span>
-      <span>
+      <span className="qa-feat-b">
+        {q.photo && (
+          <span className="qa-feat-photo">
+            {q.photo.node}
+            <span className="qa-feat-cap">{q.photo.caption}</span>
+          </span>
+        )}
         <span className="ttl">{q.title}</span>
         <span className="desc">{q.desc}</span>
       </span>

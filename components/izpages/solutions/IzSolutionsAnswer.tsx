@@ -66,7 +66,7 @@ export function IzSolutionsAnswer() {
           </span>
 
           <h2 className="sa-h">
-            One policy engine. Every access case<em>.</em>
+            One set of rules. Every access case<em>.</em>
           </h2>
 
           <p className="sa-lead">

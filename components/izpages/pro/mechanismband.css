@@ -49,7 +49,7 @@
   text-transform: uppercase;
   color: var(--tx-dim);
 }
-.izmb-ey i { font-style: normal; color: var(--orange); }
+.izmb-ey i { font-style: normal; color: var(--orange-text); }
 
 .izmb-h {
   margin: 0 0 var(--sp-5);
@@ -60,7 +60,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.izmb-h em { font-style: italic; color: var(--orange); }
+.izmb-h em { font-style: italic; color: var(--orange-text); }
 
 .izmb-sub {
   margin: 0 0 var(--sp-6);
@@ -90,7 +90,7 @@
 .izmb-meta span:not(:last-child)::after {
   content: "·";
   margin-left: var(--sp-4);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 /* one ghost link, no button: the demand for the demo is made once,
@@ -107,8 +107,8 @@
   color: var(--tx);
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.izmb .izmb-link i { font-style: normal; color: var(--orange); transition: transform var(--dur-fast) var(--ease-out); }
-.izmb .izmb-link:hover { color: var(--orange); border-bottom-color: var(--orange); }
+.izmb .izmb-link i { font-style: normal; color: var(--orange-text); transition: transform var(--dur-fast) var(--ease-out); }
+.izmb .izmb-link:hover { color: var(--orange-text); border-bottom-color: var(--orange-text); }
 .izmb .izmb-link:hover i { transform: translateX(3px); }
 .izmb .izmb-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 

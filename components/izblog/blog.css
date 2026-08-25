@@ -39,7 +39,7 @@
   text-transform: uppercase;
   color: var(--tx-dim);
 }
-.izbl-eyebrow svg { width: 14px; height: 14px; color: var(--accent); }
+.izbl-eyebrow svg { width: 14px; height: 14px; color: var(--accent-text); }
 
 .izbl-h1 {
   margin: var(--sp-6) 0 0;
@@ -51,7 +51,7 @@
   letter-spacing: var(--ls-hero);
   color: var(--tx);
 }
-.izbl-h1 em { font-style: normal; font-weight: inherit; color: var(--accent); }
+.izbl-h1 em { font-style: normal; font-weight: inherit; color: var(--accent-text); }
 
 .izbl-sub {
   margin: var(--sp-6) 0 0;
@@ -78,7 +78,7 @@
   text-transform: uppercase;
   color: var(--tx-dim);
 }
-.izbl-note svg { width: 11px; height: 11px; color: var(--accent); }
+.izbl-note svg { width: 11px; height: 11px; color: var(--accent-text); }
 
 /* ---------- filter row ---------- */
 
@@ -139,7 +139,7 @@
    on the control and puts the label back on --tx at 14:1. */
 .izbl-chip[aria-pressed="true"] {
   background: color-mix(in srgb, var(--accent) 12%, var(--surface));
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   color: var(--tx);
   font-weight: 500;
 }
@@ -249,7 +249,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.izbl-card:hover .izbl-title { color: var(--accent); }
+.izbl-card:hover .izbl-title { color: var(--accent-text); }
 
 .izbl-excerpt {
   margin: 0 0 var(--sp-5);
@@ -278,7 +278,7 @@
   transition: color var(--dur-fast) var(--ease);
 }
 .izbl-go svg { width: 12px; height: 12px; transition: transform var(--dur-fast) var(--ease); }
-.izbl-card:hover .izbl-go { color: var(--accent); }
+.izbl-card:hover .izbl-go { color: var(--accent-text); }
 .izbl-card:hover .izbl-go svg { transform: translate(2px, -2px); }
 
 /* ---------- empty + load more ---------- */
@@ -319,7 +319,7 @@
   text-transform: uppercase;
   color: var(--tx-dim);
 }
-.izbl-morebtn:hover { color: var(--accent); border-color: var(--accent); }
+.izbl-morebtn:hover { color: var(--accent-text); border-color: var(--accent-text); }
 .izbl-morebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- responsive ---------- */

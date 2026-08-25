@@ -59,12 +59,6 @@ const Code = () => (
     <path d="m9 8-4 4 4 4M15 8l4 4-4 4" />
   </svg>
 );
-const Tick = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 6 9 17l-5-5" />
-  </svg>
-);
-
 function Grid({ variant }: { variant: "mess" | "one" }) {
   return (
     <div className="uni-grid">
@@ -74,7 +68,11 @@ function Grid({ variant }: { variant: "mess" | "one" }) {
           <span className="tag">
             {variant === "one" ? (
               <>
-                <Tick className="ck" />
+                {/* the mark, not a tick. A tick says "yes"; the mark says
+                    WHO — and the whole claim of this side of the slider
+                    is that all five rows are now one product. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="ck mk" src="/brand/instasafe-mark-color.svg" alt="" width={24} height={24} />
                 Available in InstaSafe
               </>
             ) : (

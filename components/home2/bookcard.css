@@ -53,7 +53,7 @@
 .bc-head { padding: 30px 20px 24px; }
 .bc-title { margin: 0; font-family: var(--disp); font-weight: 400; font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -0.4px; }
 .bc-title span { display: block; }
-.bc-title em { font-style: normal; color: var(--orange); }
+.bc-title em { font-style: normal; color: var(--orange-text); }
 
 .bc-divider { height: 1px; margin: 0 var(--sp-5); }
 .bc-sub { padding: 0 var(--sp-5); margin-top: 10px; font-family: var(--mono); font-size: 8.5px; /* left hardcoded: below --fs-micro(9px), deliberate book-spine micro-label */ font-weight: 500; letter-spacing: var(--ls-mono); text-transform: uppercase; }
@@ -83,7 +83,7 @@
   font-weight: 500;
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   text-shadow: none;
   margin-bottom: var(--sp-3);
 }

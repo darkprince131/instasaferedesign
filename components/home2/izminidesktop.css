@@ -73,9 +73,14 @@
 .izmd-di-i svg { width: 14px; height: 14px; }
 /* the brand tile is solid white so the mark reads as itself against a
    dark wallpaper, instead of sitting in the same translucent chip as
-   Notepad and Chrome */
-.izmd-di-i:has(img) { background: #fff; border-color: rgba(255, 255, 255, 0.9); }
-.izmd-di-i img { width: 17px; height: 17px; }
+   the shell items */
+.izmd-di-i.brand { background: #fff; border-color: rgba(255, 255, 255, 0.9); }
+/* a real product icon has its own artwork and its own alpha, so it
+   gets no chip at all — that is what a Windows desktop icon is. The
+   chip was the placeholder the artwork replaces. */
+.izmd-di-i.app { background: none; border-color: transparent; }
+.izmd-di-i.app img { width: 22px; height: 22px; }
+.izmd-di-i img { width: 17px; height: 17px; object-fit: contain; }
 .izmd-di-l { font-size: 8px; line-height: 1.2; text-align: center; color: var(--izmd-dim); }
 .izmd-di.active .izmd-di-i {
   border-color: color-mix(in srgb, var(--orange) 62%, transparent);
@@ -113,6 +118,7 @@
   font-size: 8.5px; color: var(--izmd-dim);
 }
 .izmd-winbar > svg { width: 10px; height: 10px; }
+.izmd-winbar > img { width: 11px; height: 11px; object-fit: contain; display: block; flex: none; }
 .izmd-winbtns { margin-left: auto; display: flex; gap: 4px; }
 .izmd-winbtns i { width: 6px; height: 6px; border-radius: 50%; background: rgba(243, 241, 239, 0.22); }
 .izmd-winbtns i.x { background: rgba(255, 107, 127, 0.7); }
@@ -252,7 +258,7 @@
   color: var(--izmd-dim);
 }
 .izmd-tb-btn svg { width: 11px; height: 11px; }
-.izmd-tb-btn.start { color: var(--orange); }
+.izmd-tb-btn.start { color: var(--orange-text); }
 .izmd-tb-btn.run { background: rgba(243, 241, 239, 0.1); }
 .izmd-tb-btn.hot { background: rgba(255, 107, 127, 0.2); color: var(--izmd-danger); }
 /* pinned agent — white tile with a running dot, always present */
@@ -267,7 +273,8 @@
   background: rgba(243, 241, 239, 0.4);
 }
 .izmd-tb-btn.agent img { width: 12px; height: 12px; }
-.izmd-tb-btn.agent.on { color: var(--orange); }
+.izmd-tb-btn.pin img { width: 13px; height: 13px; object-fit: contain; display: block; }
+.izmd-tb-btn.agent.on { color: var(--orange-text); }
 .izmd-tb-btn.agent.on::after { background: var(--orange); }
 
 .izmd-tray { position: absolute; right: 58px; display: flex; gap: 3px; }

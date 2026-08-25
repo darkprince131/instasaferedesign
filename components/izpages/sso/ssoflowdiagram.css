@@ -28,7 +28,7 @@
   font-family: var(--mono);
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.02em;
   margin-bottom: var(--sp-4);
 }
@@ -66,7 +66,7 @@
   color: var(--tx-dim);
   white-space: nowrap;
 }
-.sfd-col i { font-style: normal; color: var(--accent); }
+.sfd-col i { font-style: normal; color: var(--accent-text); }
 
 /* ---- nodes ---- */
 .sfd-node {
@@ -87,7 +87,7 @@
   box-shadow: var(--inset);
   transition: border-color 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), background 0.5s var(--ease-out);
 }
-.sfd-node svg { flex: none; color: var(--accent); }
+.sfd-node svg { flex: none; color: var(--accent-text); }
 .sfd-node.dim { color: var(--tx-dim); }
 .sfd-node.dim svg { color: var(--tx-dim); }
 .sfd-node.glow {
@@ -121,7 +121,7 @@
   border: 1px solid var(--line-strong);
 }
 .sfd-detail.on { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-.sfd-detail.on::before { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.sfd-detail.on::before { border-color: var(--accent-text); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
 .sfd-detail-title {
   font-family: var(--mono);
   font-size: var(--fs-2xs);
@@ -188,7 +188,7 @@
     text-transform: uppercase;
     color: var(--tx-dim);
   }
-  .sfd-m-lab i { font-style: normal; color: var(--accent); }
+  .sfd-m-lab i { font-style: normal; color: var(--accent-text); }
 
   .sfd-m-group ul,
   .sfd-m-group ol {
@@ -211,7 +211,7 @@
     font-weight: 500;
     color: var(--tx);
   }
-  .sfd-m-group li svg { flex: none; color: var(--accent); }
+  .sfd-m-group li svg { flex: none; color: var(--accent-text); }
   .sfd-m-group:not(.sfd-m-group--mid) li { color: var(--tx-dim); }
   .sfd-m-group:not(.sfd-m-group--mid) li svg { color: var(--tx-dim); }
 
@@ -233,7 +233,7 @@
   .sfd-m-arrow {
     display: grid;
     place-items: center;
-    color: var(--accent);
+    color: var(--accent-text);
     padding: var(--sp-1) 0;
   }
 }

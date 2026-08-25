@@ -63,9 +63,9 @@
 .ztuc-tab:last-child { border-bottom: 0; }
 .ztuc-tab:hover { color: var(--tx); background: var(--bg-2); }
 .ztuc-tab.on {
-  border-left-color: var(--accent);
+  border-left-color: var(--accent-text);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
 }
 .ztuc-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -83,11 +83,11 @@
 .ztuc-tab.on .ztuc-tab-ic {
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .ztuc-tab-t { min-width: 0; }
 .ztuc-tab-go { width: 13px; height: 13px; color: var(--tx-mute); flex: none; }
-.ztuc-tab.on .ztuc-tab-go { color: var(--accent); }
+.ztuc-tab.on .ztuc-tab-go { color: var(--accent-text); }
 
 /* ---------- middle: the scene ---------- */
 .ztuc-stage { min-width: 0; padding-inline: var(--sp-3); }
@@ -273,7 +273,7 @@
 }
 /* Four tile tones so a workspace looks like a workspace. Orange is one
    of four, not the whole grid — the accent belongs to the gateway. */
-.ztuc-tile.is-a i { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.ztuc-tile.is-a i { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
 .ztuc-tile.is-b i { background: color-mix(in srgb, var(--ztuc-blue) 14%, transparent); color: var(--ztuc-blue); }
 .ztuc-tile.is-c i { background: color-mix(in srgb, var(--allow) 14%, transparent); color: var(--allow); }
 .ztuc-tile.is-d i { background: color-mix(in srgb, var(--tx) 10%, transparent); color: var(--tx-dim); }
@@ -373,7 +373,7 @@
   height: 26px;
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   flex: none;
 }
 .ztuc-gate-mark svg { width: 15px; height: 15px; }
@@ -408,7 +408,7 @@
 /* The signal is accent; the VERDICT on it is green. Four orange ticks
    in a 2x2 grid made the gateway read as one flat orange block — the
    two-colour split is what makes it read as checks that passed. */
-.ztuc-check svg { width: 16px; height: 16px; color: var(--accent); }
+.ztuc-check svg { width: 16px; height: 16px; color: var(--accent-text); }
 .ztuc-check > svg { width: 11px; height: 11px; color: var(--allow); }
 
 /* ---------- the strip + closing note ---------- */
@@ -437,7 +437,7 @@
   font-size: var(--fs-sm);
   color: var(--tx);
 }
-.ztuc-strip-i svg { width: 16px; height: 16px; color: var(--accent); }
+.ztuc-strip-i svg { width: 16px; height: 16px; color: var(--accent-text); }
 
 .ztuc-note {
   display: flex;
@@ -450,7 +450,7 @@
   font-size: var(--fs-body-sm);
   color: var(--tx);
 }
-.ztuc-note svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
+.ztuc-note svg { width: 17px; height: 17px; color: var(--accent-text); flex: none; }
 
 /* ---------- right: what they get ---------- */
 .ztuc-benefits {
@@ -472,15 +472,15 @@
 .ztuc-benefit-ic svg { width: 17px; height: 17px; }
 /* four tints, so five stacked bullets do not read as one grey list.
    Every one is a token mix — no literal colours. */
-.ztuc-benefit-ic.is-accent { background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--accent); }
+.ztuc-benefit-ic.is-accent { background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--accent-text); }
 .ztuc-benefit-ic.is-allow { background: var(--allow-bg); color: var(--allow); }
 .ztuc-benefit-ic.is-info { background: color-mix(in srgb, var(--tx) 9%, transparent); color: var(--tx-dim); }
-.ztuc-benefit-ic.is-violet { background: color-mix(in srgb, var(--accent) 9%, var(--bg-2)); color: var(--accent); }
+.ztuc-benefit-ic.is-violet { background: color-mix(in srgb, var(--accent) 9%, var(--bg-2)); color: var(--accent-text); }
 
 .ztuc-benefit-t { display: grid; gap: 3px; min-width: 0; font-size: var(--fs-sm); line-height: 1.5; }
 .ztuc-benefit-t b { color: var(--tx); font-weight: 600; }
 .ztuc-benefit-t span { color: var(--tx-dim); }
-.ztuc-benefit-t em { font-style: normal; color: var(--accent); }
+.ztuc-benefit-t em { font-style: normal; color: var(--accent-text); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
@@ -528,7 +528,7 @@
   color: var(--tx);
 }
 .ztuc-acc.on .ztuc-acc-h {
-  border-left-color: var(--accent);
+  border-left-color: var(--accent-text);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
 .ztuc-acc-ic {
@@ -540,7 +540,7 @@
   background: var(--bg-2);
   color: var(--tx-dim);
 }
-.ztuc-acc.on .ztuc-acc-ic { color: var(--accent); }
+.ztuc-acc.on .ztuc-acc-ic { color: var(--accent-text); }
 .ztuc-acc-ic svg { width: 16px; height: 16px; }
 .ztuc-acc-go {
   width: 14px;
@@ -548,7 +548,7 @@
   color: var(--tx-mute);
   transition: transform var(--dur-fast) var(--ease-out);
 }
-.ztuc-acc.on .ztuc-acc-go { transform: rotate(90deg); color: var(--accent); }
+.ztuc-acc.on .ztuc-acc-go { transform: rotate(90deg); color: var(--accent-text); }
 .ztuc-acc-b {
   padding: 0 var(--sp-4) var(--sp-5) calc(var(--sp-4) + 30px + var(--sp-3));
 }
@@ -607,7 +607,7 @@
     border-radius: var(--r-pill);
     white-space: nowrap;
   }
-  .ztuc-tab.on { border-color: var(--accent); }
+  .ztuc-tab.on { border-color: var(--accent-text); }
   .ztuc-tab-ic,
   .ztuc-tab-go { display: none; }
 

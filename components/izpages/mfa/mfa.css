@@ -50,7 +50,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.mfa-head h2 em { font-style: normal; color: var(--orange); }
+.mfa-head h2 em { font-style: normal; color: var(--orange-text); }
 .mfa-head p {
   max-width: 60ch;
   margin: var(--sp-5) 0 0;
@@ -95,4 +95,66 @@
 
 @media (max-width: 900px) {
   .mfa-applies { gap: var(--sp-10); }
+}
+
+/* ============================================================
+   TRY IT · THE WINDOWS LOGON — the teaser for
+   /multifactor-authentication/windows-login.
+
+   Copy left, drawing right. The figure is ExplodedLaptopStatic held
+   at --progress 0.16, which is the one frame worth teasing: the lid
+   about eighty degrees up, every layer still assembled, no callouts
+   and no stamp. Past ~0.18 the base starts coming apart, which would
+   promise a disassembly this link does not lead to.
+   ============================================================ */
+.mfa-wl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: var(--sp-10);
+  padding: var(--sp-10);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+}
+.mfa-wl-copy h2 {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.mfa-wl-copy h2 em { font-style: normal; color: var(--orange-text); }
+.mfa-wl-copy p {
+  max-width: 52ch;
+  margin: var(--sp-5) 0 var(--sp-6);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.mfa-wl-fig-wrap { min-width: 0; }
+/* The generator's sheet is 1600x1520 with wide callout gutters this
+   teaser has no use for, and the figure landed as a thumbnail in the
+   middle of them. The viewBox belongs to the shared component, so the
+   crop is done here: the drawing is scaled up inside a clipped box and
+   nudged down to sit on the window's centre. Same trick the sheet's
+   own phone breakpoint uses (width: 205%), one level out. */
+.xl-static.mfa-wl-fig { overflow: hidden; }
+.xl-static.mfa-wl-fig .xl { transform: scale(2.2) translateY(12.9%); }
+/* Higher specificity than `.xl-static { --progress: 1 }`, and
+   !important so the sheet's reduced-motion override — written for a
+   pinned scrub that does not exist here — cannot explode the teaser. */
+.xl-static.mfa-wl-fig { --progress: 0.16 !important; }
+.xl-static.mfa-wl-fig .xl { max-height: 340px; }
+
+@media (max-width: 900px) {
+  .mfa-wl {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+    padding: var(--sp-6);
+  }
+  .xl-static.mfa-wl-fig .xl { max-height: 240px; }
 }

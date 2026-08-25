@@ -283,7 +283,7 @@ export function ZtaaPage() {
       <section className="ztaa-sec" id="signature">
         <div className="iz-wrap">
           <div className="ztaa-head">
-            <span className="iz-ey">Signature interactive</span>
+            <span className="iz-ey">watch it decide_</span>
             <h2>
               Change the person. <em>Watch the portal change.</em>
             </h2>

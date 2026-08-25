@@ -78,7 +78,7 @@
 /* the full stop is the accent's only job in the headline */
 .izto-title b {
   font-weight: inherit;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izto-sub {
@@ -114,7 +114,7 @@
   font-family: var(--mono);
   font-size: var(--fs-sm);
   letter-spacing: var(--ls-mono);
-  color: var(--accent);
+  color: var(--accent-text);
   /* optical align with the 15px cap-height of the title beside it */
   padding-top: 2px;
 }
@@ -352,7 +352,7 @@
   border: var(--bw-thick) solid var(--accent);
   border-radius: var(--r-2xs);
   background: var(--surface);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izto-hub-badge svg {
   width: 18px;
@@ -374,7 +374,7 @@
   font-size: var(--fs-h3);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izto-hub-verbs {
   display: flex;
@@ -655,7 +655,7 @@
     border-left: var(--bw) solid color-mix(in srgb, var(--tx) 55%, transparent);
   }
   .izto-wire--out::before {
-    border-color: var(--accent);
+    border-color: var(--accent-text);
   }
 
   /* the table is the one thing that cannot usefully shrink — let it

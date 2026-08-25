@@ -76,7 +76,7 @@
 }
 .mfap-nav.on {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -170,7 +170,7 @@
   padding: 2px 7px;
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--accent) 11%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--mono);
   font-size: var(--fs-3xs);
   font-weight: 500;
@@ -397,7 +397,7 @@
   text-transform: uppercase;
   color: var(--s-dim);
 }
-.mfap-mfa-h svg { width: 11px; height: 11px; color: var(--accent); }
+.mfap-mfa-h svg { width: 11px; height: 11px; color: var(--accent-text); }
 
 .mfap-methods { display: flex; gap: 5px; width: 100%; }
 .mfap-m {

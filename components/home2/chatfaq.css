@@ -11,18 +11,18 @@
 .cf-left { max-width: 38ch; }
 .cf-pill {
   display: inline-flex; align-items: center; gap: var(--sp-2); font-family: var(--mono); font-size: var(--fs-mono-xs);
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange);
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange-text);
   border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 5px 13px;
 }
 .cf-pill i { width: 6px; height: 6px; border-radius: var(--r-pill); background: var(--orange); }
 .cf-left .iz-h2 { margin-top: 18px; }
 .cf-sub { color: var(--tx-dim); font-size: var(--fs-body); line-height: 1.6; margin: var(--sp-4) 0 0; }
-.cf-cta { display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: 22px; font-size: var(--fs-body-sm); font-weight: 500; color: var(--orange); text-decoration: none; }
+.cf-cta { display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: 22px; font-size: var(--fs-body-sm); font-weight: 500; color: var(--orange-text); text-decoration: none; }
 .cf-cta svg { width: 14px; height: 14px; transition: transform var(--dur-fast) var(--ease-out); }
 .cf-cta:hover svg { transform: translateX(4px); }
 
 /* ---- avatar ---- */
-.cf-ava { width: 34px; height: 34px; border-radius: var(--r-pill); flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--orange) 16%, var(--surface)); color: var(--orange); border: 1px solid color-mix(in srgb, var(--orange) 30%, var(--line)); }
+.cf-ava { width: 34px; height: 34px; border-radius: var(--r-pill); flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--orange) 16%, var(--surface)); color: var(--orange-text); border: 1px solid color-mix(in srgb, var(--orange) 30%, var(--line)); }
 .cf-ava svg { width: 18px; height: 18px; }
 .cf-ava.sm { width: 28px; height: 28px; align-self: flex-end; }
 .cf-ava.sm svg { width: 15px; height: 15px; }
@@ -46,8 +46,8 @@
   color: var(--tx-dim);
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.cf-all i { font-style: normal; color: var(--orange); font-size: var(--fs-body); }
-.cf-all:hover { color: var(--tx); border-bottom-color: var(--orange); }
+.cf-all i { font-style: normal; color: var(--orange-text); font-size: var(--fs-body); }
+.cf-all:hover { color: var(--tx); border-bottom-color: var(--orange-text); }
 .cf-all:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 .cf-thread { display: flex; flex-direction: column; gap: var(--sp-4); }
@@ -68,9 +68,9 @@
   box-shadow: 0 6px 18px -10px rgba(0,0,0,0.4);
   transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
-.cf-q:hover { transform: translateY(-1px); border-color: var(--orange); background: color-mix(in srgb, var(--orange) 18%, var(--surface)); box-shadow: 0 10px 22px -10px rgba(0,0,0,0.45); }
+.cf-q:hover { transform: translateY(-1px); border-color: var(--orange-text); background: color-mix(in srgb, var(--orange) 18%, var(--surface)); box-shadow: 0 10px 22px -10px rgba(0,0,0,0.45); }
 .cf-q:active { transform: translateY(0) scale(0.99); }
-.cf-q.on { border-color: var(--orange); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 16%, transparent), 0 8px 20px -10px rgba(0,0,0,0.4); }
+.cf-q.on { border-color: var(--orange-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 16%, transparent), 0 8px 20px -10px rgba(0,0,0,0.4); }
 .cf-q:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 /* answer (assistant / left) */

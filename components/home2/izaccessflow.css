@@ -80,7 +80,7 @@
   border-radius: var(--r-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .izf-seg-ic svg { width: 15px; height: 15px; display: block; }
 .izf-seg.on .izf-seg-ic { border-color: color-mix(in srgb, var(--orange) 45%, var(--line-strong)); }
@@ -170,19 +170,19 @@
   letter-spacing: -0.01em;
 }
 .izf-node.off { opacity: 0.3; }
-.izf-node.on { border-color: var(--orange); }
-.izf-node.focus { border-color: var(--orange); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 18%, transparent); }
+.izf-node.on { border-color: var(--orange-text); }
+.izf-node.focus { border-color: var(--orange-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 18%, transparent); }
 .izf-allow .izf-node.on { border-color: var(--allow); }
 .izf-allow .izf-node.focus { border-color: var(--allow); box-shadow: 0 0 0 3px color-mix(in srgb, var(--allow) 18%, transparent); }
 
-.izf-ic { width: clamp(16px, 2cqw, 24px); height: clamp(16px, 2cqw, 24px); flex: none; color: var(--orange); }
+.izf-ic { width: clamp(16px, 2cqw, 24px); height: clamp(16px, 2cqw, 24px); flex: none; color: var(--orange-text); }
 .izf-ic svg { width: 100%; height: 100%; display: block; }
 .izf-mark { width: clamp(18px, 2.3cqw, 28px); height: clamp(18px, 2.3cqw, 28px); flex: none; }
 .izf-allow .izf-ic { color: var(--allow); }
 
 /* gateway is the one filled node — where the decision lands */
 .izf-gateway.on,
-.izf-gateway.focus { background: var(--orange); color: var(--btn-ink); border-color: var(--orange); }
+.izf-gateway.focus { background: var(--orange); color: var(--btn-ink); border-color: var(--orange-text); }
 .izf-gateway.on .izf-ic,
 .izf-gateway.focus .izf-ic { color: var(--btn-ink); }
 .izf-allow .izf-gateway.on,
@@ -223,7 +223,7 @@
   font-size: var(--fs-mono-xs);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .izf-allow .izf-tag { color: var(--allow); }
 .izf-narr h3 {
@@ -258,7 +258,7 @@
 }
 .izf-step-i svg { width: 11px; height: 11px; }
 .izf-step.cur { color: var(--tx); }
-.izf-step.cur .izf-step-i { background: var(--orange); border-color: var(--orange); color: var(--btn-ink); }
+.izf-step.cur .izf-step-i { background: var(--orange); border-color: var(--orange-text); color: var(--btn-ink); }
 .izf-step.past { color: var(--tx-dim); }
 .izf-step.past .izf-step-i { border-color: var(--allow); color: var(--allow); }
 .izf-allow .izf-step.cur .izf-step-i { background: var(--allow); border-color: var(--allow); }
@@ -280,8 +280,8 @@
   transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .izf-btn svg { width: 14px; height: 14px; }
-.izf-btn:hover { border-color: var(--orange); color: var(--orange); }
-.izf-btn.pri { background: var(--orange); border-color: var(--orange); color: var(--btn-ink); }
+.izf-btn:hover { border-color: var(--orange-text); color: var(--orange-text); }
+.izf-btn.pri { background: var(--orange); border-color: var(--orange-text); color: var(--btn-ink); }
 .izf-btn.pri:hover { color: var(--btn-ink); filter: brightness(1.06); }
 .izf-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 

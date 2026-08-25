@@ -27,7 +27,7 @@
   color: var(--tx-dim);
 }
 .sa-eyebrow i { font-style: normal; color: var(--tx-mute); margin: 0 4px; }
-.sa-eyebrow b { font-weight: 500; color: var(--orange); }
+.sa-eyebrow b { font-weight: 500; color: var(--orange-text); }
 
 .sa-h {
   margin: var(--sp-5) 0 0;
@@ -41,7 +41,7 @@
 }
 /* the full stop carries the accent, not a word — the sentence is two
    flat statements and emphasising either one unbalances it */
-.sa-h em { font-style: normal; color: var(--orange); }
+.sa-h em { font-style: normal; color: var(--orange-text); }
 
 .sa-lead {
   margin: var(--sp-6) 0 0;
@@ -68,7 +68,7 @@
   font-weight: var(--fw-disp);
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .sa-fact-l {
   font-family: var(--mono);
@@ -163,7 +163,7 @@
   font-size: var(--fs-3xs);
   letter-spacing: 0.04em;
 }
-.sa-card dd.is-allow { color: var(--orange); }
+.sa-card dd.is-allow { color: var(--orange-text); }
 
 /* ---------------- connectors ----------------
    Each card points at the centre. Orthogonal neighbours get one
@@ -237,7 +237,7 @@
   font-weight: 500;
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .sa-core-t i { font-style: normal; color: var(--tx-dim); }
 

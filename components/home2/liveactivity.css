@@ -18,7 +18,7 @@
 .lf-dot.ok { background: var(--allow); }
 .lf-dot.warn { background: #d98a1f; }
 .lf-dot.pending { background: #d98a1f; }
-.lf-cta { display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); font-size: var(--fs-body-sm); font-weight: 500; color: var(--orange); text-decoration: none; }
+.lf-cta { display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); font-size: var(--fs-body-sm); font-weight: 500; color: var(--orange-text); text-decoration: none; }
 .lf-cta svg { width: 15px; height: 15px; transition: transform var(--dur-fast) var(--ease-out); }
 .lf-cta:hover svg { transform: translateX(4px); }
 
@@ -48,7 +48,7 @@
 .lf-stat { font-family: var(--mono); font-size: var(--fs-label); color: var(--tx-mute); }
 .lf-stat b { font-family: var(--disp); font-weight: 600; font-size: 19px; /* left hardcoded: exact tie between --fs-lead(18) and --fs-h3 min(20) */ color: var(--allow); margin-right: 5px; letter-spacing: -0.01em; }
 .lf-stat.deny b { color: var(--deny); }
-.lf-stat.warn b { color: #d98a1f; }
+.lf-stat.warn b { color: #8f5d0e /* text amber: was #d98a1f, 2.48:1 on its tint; this is 4.82:1 */; }
 
 /* chart */
 .lf-chart { display: block; width: 100%; height: auto; }
@@ -82,7 +82,7 @@
 .lf-grip { flex: none; width: 14px; height: 11px; opacity: 0.4; background-image: radial-gradient(circle, var(--tx-dim) 1.3px, transparent 1.3px); background-size: 5px 5px; }
 .lf-live-lbl { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: var(--fs-mono-xs); letter-spacing: 0.05em; text-transform: uppercase; color: var(--tx-dim); }
 .lf-live-lbl i { width: 7px; height: 7px; border-radius: var(--r-pill); background: var(--allow); animation: lf-blink 1.4s var(--ease-out) infinite; }
-.lf-count { margin-left: auto; font-family: var(--mono); font-size: var(--fs-mono-xs); color: var(--orange); background: color-mix(in srgb, var(--orange) 12%, var(--surface)); border-radius: var(--r-pill); padding: 2px 9px; }
+.lf-count { margin-left: auto; font-family: var(--mono); font-size: var(--fs-mono-xs); color: var(--orange-text); background: color-mix(in srgb, var(--orange) 12%, var(--surface)); border-radius: var(--r-pill); padding: 2px 9px; }
 
 .lf-feed { padding: 6px 6px; min-height: 232px; display: flex; flex-direction: column; -webkit-mask: linear-gradient(180deg, #000 78%, transparent 100%); mask: linear-gradient(180deg, #000 78%, transparent 100%); }
 .lf-feed-wait { padding: 24px 10px; text-align: center; color: var(--tx-mute); font-size: var(--fs-label); font-family: var(--mono); }
@@ -93,13 +93,13 @@
 .lf-txt { font-size: var(--fs-label); line-height: 1.4; color: var(--tx-dim); padding-top: 2px; }
 .lf-actor { color: var(--tx); font-weight: 600; }
 .lf-mono { font-family: var(--mono); font-size: var(--fs-mono); }
-.lf-app { color: var(--orange); }
+.lf-app { color: var(--orange-text); }
 
 /* tone tints on the icon chip */
 .tone-ok .lf-ic { background: var(--allow-bg); color: var(--allow); }
-.tone-info .lf-ic { background: color-mix(in srgb, var(--orange) 14%, var(--surface)); color: var(--orange); }
-.tone-pending .lf-ic { background: rgba(229,160,42,0.16); color: #d98a1f; }
-.tone-warn .lf-ic { background: rgba(229,160,42,0.16); color: #d98a1f; }
+.tone-info .lf-ic { background: color-mix(in srgb, var(--orange) 14%, var(--surface)); color: var(--orange-text); }
+.tone-pending .lf-ic { background: rgba(229,160,42,0.16); color: #8f5d0e /* text amber: was #d98a1f, 2.48:1 on its tint; this is 4.82:1 */; }
+.tone-warn .lf-ic { background: rgba(229,160,42,0.16); color: #8f5d0e /* text amber: was #d98a1f, 2.48:1 on its tint; this is 4.82:1 */; }
 .tone-deny .lf-ic { background: var(--deny-bg); color: var(--deny); }
 /* blocked/denied rows get a faint red wash so anomalies pop */
 .tone-deny { background: color-mix(in srgb, var(--deny) 6%, transparent); }

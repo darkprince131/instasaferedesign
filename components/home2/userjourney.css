@@ -60,7 +60,7 @@
 .uj-line.big { font-size: var(--fs-body-sm); }
 .uj-sub { display: block; font-family: var(--mono); font-size: var(--fs-2xs); color: var(--tx-mute); margin-top: 5px; }
 .uj-mono-sub { display: block; font-family: var(--mono); font-size: var(--fs-mono); color: var(--tx-dim); margin-top: 4px; }
-.uj-hl-static { color: var(--orange); font-weight: 500; }
+.uj-hl-static { color: var(--orange-text); font-weight: 500; }
 
 /* event (ghost) cards */
 .uj-ev-l { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -138,7 +138,7 @@
   border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 4px 9px;
 }
 .uj-id-ad { color: var(--tx-dim); }
-.uj-id-ad svg { width: 12px; height: 12px; color: var(--orange); }
+.uj-id-ad svg { width: 12px; height: 12px; color: var(--orange-text); }
 .uj-id-off { color: var(--tx-mute); background: var(--bg-2); }
 .uj-id-off i { width: 6px; height: 6px; border-radius: var(--r-pill); background: var(--tx-mute); }
 
@@ -166,13 +166,13 @@
 
 /* ---------------- highlighted triggers ---------------- */
 .uj-hl, .lp-link {
-  color: var(--orange);
+  color: var(--orange-text);
   cursor: pointer;
   border-bottom: 1px dashed color-mix(in srgb, var(--orange) 55%, transparent);
 }
 .uj-app-name, .uj-dev-trig {
   display: inline-flex; align-items: center; gap: 6px;
-  color: var(--orange); font-family: var(--mono); font-weight: 500;
+  color: var(--orange-text); font-family: var(--mono); font-weight: 500;
   border-bottom: 1px dotted color-mix(in srgb, var(--orange) 55%, transparent);
 }
 .uj-app-name { font-size: var(--fs-body-sm); }
@@ -189,8 +189,8 @@
   border-radius: var(--r-pill); padding: 5px 12px; color: var(--tx-dim); font-size: var(--fs-mono-xs); transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .lp.rule .lp-link svg { width: 12px; height: 12px; color: var(--tx-mute); }
-.lp.rule:hover .lp-link { border-color: var(--orange); color: var(--tx); }
-.lp.rule:hover .lp-link svg { color: var(--orange); }
+.lp.rule:hover .lp-link { border-color: var(--orange-text); color: var(--tx); }
+.lp.rule:hover .lp-link svg { color: var(--orange-text); }
 .lp-pop { position: absolute; left: 50%; bottom: calc(100% + 12px); margin-left: -120px; z-index: 40; width: 240px; pointer-events: none; }
 
 /* recording mock */
@@ -210,9 +210,9 @@
 /* rule explainer preview */
 .uj-rulep { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--inset), 0 24px 50px -18px rgba(0, 0, 0, 0.6); }
 .uj-rulep-h { display: inline-flex; align-items: center; gap: 7px; font-family: var(--disp); font-weight: 500; font-size: var(--fs-sm); color: var(--tx); }
-.uj-rulep-h svg { width: 14px; height: 14px; color: var(--orange); }
+.uj-rulep-h svg { width: 14px; height: 14px; color: var(--orange-text); }
 .uj-rulep-b { font-size: var(--fs-label); line-height: 1.5; color: var(--tx-dim); }
-.uj-rulep-f { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--orange); }
+.uj-rulep-f { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--orange-text); }
 
 /* ---------------- InfoTip ---------------- */
 .uj-hl.tip { position: relative; outline: none; }

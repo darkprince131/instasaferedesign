@@ -88,7 +88,7 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.ztc-brand svg { color: var(--orange); }
+.ztc-brand svg { color: var(--orange-text); }
 .ztc-nav { display: flex; flex-direction: column; gap: 1px; flex: 1; }
 .ztc-nav-i {
   display: flex;
@@ -102,7 +102,7 @@
   color: var(--tx);
   font-weight: 500;
   background: var(--surface);
-  border-left-color: var(--orange);
+  border-left-color: var(--orange-text);
 }
 .ztc-me {
   display: flex;
@@ -281,7 +281,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.ztaa-head h2 em { font-style: normal; color: var(--orange); }
+.ztaa-head h2 em { font-style: normal; color: var(--orange-text); }
 .ztaa-head p {
   max-width: 60ch;
   margin: var(--sp-5) 0 0;
@@ -301,7 +301,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.ztaa-mech-h h3 em { font-style: normal; color: var(--orange); }
+.ztaa-mech-h h3 em { font-style: normal; color: var(--orange-text); }
 .ztaa-mech-h p {
   margin: var(--sp-5) 0 0;
   font-size: var(--fs-lead);
@@ -344,7 +344,7 @@
    one accent in the grid */
 .ztaa-type--note { background: var(--bg-2); }
 .ztaa-type--note svg,
-.ztaa-type--note b { color: var(--orange); }
+.ztaa-type--note b { color: var(--orange-text); }
 
 @media (max-width: 900px) {
   .ztaa-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -376,8 +376,8 @@
    across seven items, which is enough to break the grey wall without
    implying seven separate meanings.
    ============================================================ */
-.ztaa-type svg { color: var(--accent); }
-.ztaa-type.is-a svg { color: var(--accent); }
+.ztaa-type svg { color: var(--accent-text); }
+.ztaa-type.is-a svg { color: var(--accent-text); }
 .ztaa-type.is-b svg { color: var(--allow); }
 .ztaa-type.is-c svg { color: color-mix(in srgb, var(--accent) 55%, var(--tx)); }
 .ztaa-type.is-d svg { color: var(--tx-dim); }

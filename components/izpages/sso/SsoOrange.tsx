@@ -243,7 +243,7 @@ export function SsoOrange() {
             question="One login session,"
             emphasis="honoured"
             questionTail="by many applications."
-            answer="Instead of a password per app — remembered, reused, written down, phished — the user authenticates once to an identity provider, which then vouches for them to each application using a cryptographic assertion, most commonly SAML."
+            answer="Instead of a password per app — remembered, reused, written down, phished — the user signs in once, and that one login then vouches for them to every app with a signed pass the apps trust. The standard behind the pass is called SAML."
             points={[
               {
                 title: "Security",

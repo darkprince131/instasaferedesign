@@ -60,7 +60,7 @@
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
 }
 .iw-chip.on {
-  color: var(--orange);
+  color: var(--orange-text);
   border-color: color-mix(in srgb, var(--orange) 45%, var(--line));
   background: color-mix(in srgb, var(--orange) 8%, transparent);
 }

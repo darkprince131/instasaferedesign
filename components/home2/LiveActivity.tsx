@@ -30,7 +30,7 @@ interface Evt { type: EvtType; actor?: string; mfa?: string; app?: string; devic
 const EVENTS: Evt[] = [
   { type: "login",   actor: "arjun.m",       mfa: "Push" },
   { type: "access",  actor: "sophia.s",       app: "Billing Portal" },
-  { type: "request", actor: "rohan.d",       app: "DevOps Cloud" },
+  { type: "request", actor: "neha.v",        app: "DevOps Cloud" },
   { type: "failed",  actor: "dave.k" },
   { type: "device",  device: "MacBook-RD-05" },
   { type: "access",  actor: "neha.r",        app: "Reports DB" },
@@ -39,7 +39,7 @@ const EVENTS: Evt[] = [
   { type: "blocked", actor: "dave.k" },
   { type: "access",  actor: "arjun.m",       app: "Code Server" },
   { type: "request", actor: "sophia.s",       app: "HR System" },
-  { type: "login",   actor: "rohan.d",       mfa: "Biometric" },
+  { type: "login",   actor: "neha.v",        mfa: "Biometric" },
   { type: "denied",  actor: "dave.k",        app: "Billing Portal" },
   { type: "device",  device: "WIN-NEH-09" },
   { type: "access",  actor: "sara.l",        app: "DevOps Cloud" },

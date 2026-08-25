@@ -32,7 +32,7 @@
   font-size: var(--fs-h2);
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .itg-stats em {
   font-style: normal;
@@ -86,7 +86,7 @@
 }
 .itg-rail a:hover { color: var(--tx); background: var(--bg-2); }
 .itg-rail a.on {
-  border-left-color: var(--accent);
+  border-left-color: var(--accent-text);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
   color: var(--tx);
   font-weight: 600;
@@ -231,7 +231,7 @@
     white-space: nowrap;
     font-size: var(--fs-2xs);
   }
-  .itg-rail a.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  .itg-rail a.on { border-color: var(--accent-text); background: color-mix(in srgb, var(--accent) 9%, transparent); }
   .itg-cats { gap: var(--sp-10); }
 }
 

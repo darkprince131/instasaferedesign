@@ -25,7 +25,7 @@ import type { Metadata } from "next";
    ============================================================ */
 
 export const metadata: Metadata = {
-  title: "One login beats six — the SSO login race | InstaSafe",
+  title: "One login beats six: the SSO login race",
   description:
     "Six application logins timed side by side against one, password-reset detour included. Watch the race and read exactly how the two numbers were arrived at.",
   alternates: { canonical: "/zero-trust-features/single-sign-on/login-race" },

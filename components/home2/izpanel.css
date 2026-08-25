@@ -112,7 +112,7 @@
   place-items: center;
   border-radius: var(--r-pill);
   background: var(--surface);
-  color: var(--accent);
+  color: var(--accent-text);
   transition: transform var(--dur) var(--ease);
 }
 .izp-toggle.on .izp-knob {
@@ -135,7 +135,7 @@
   transition: color var(--dur) var(--ease);
 }
 .izp-toggle-label.on {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---------- body ---------- */
@@ -178,7 +178,7 @@
   color: var(--tx);
 }
 .izp-j-s {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izp-j-n {
   color: var(--tx-dim);

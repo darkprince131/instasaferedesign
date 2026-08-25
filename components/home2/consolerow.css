@@ -41,7 +41,7 @@
 }
 .cr-fact dd { margin: 0; font-size: var(--fs-body-sm); color: var(--tx); }
 
-.cr-cta { display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); font-size: var(--fs-body-sm); font-weight: 500; color: var(--orange); }
+.cr-cta { display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); font-size: var(--fs-body-sm); font-weight: 500; color: var(--orange-text); }
 .cr-cta svg { width: 16px; height: 16px; transition: transform var(--dur) var(--ease-out); }
 .cr-cta:hover svg { transform: translateX(4px); }
 

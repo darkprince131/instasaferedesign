@@ -7,7 +7,7 @@
 import "./izavatar.css";
 
 /* ============================================================
-   IzUsers — the three people the whole site talks about.
+   IzUsers — the people the whole site talks about.
 
    One registry, imported everywhere a person appears: the end-user
    portal, the admin console, access logs, MFA examples. Before this,
@@ -51,6 +51,11 @@ export type IzUser = {
       monogram mark is unchanged, so the cast can be photographed one
       person at a time. */
   photo?: string;
+  /** Kept out of the end-user portal's "signed in as" switcher. The
+      switcher is a three-tab row that already fits a phone; these two
+      exist so scenes that need a contractor, a leaver or a fourth face
+      can pull a real person instead of inventing one. */
+  extra?: boolean;
   device: { host: string; os: string; make: string; model: string; registered: string };
   webApps: IzUserApp[];
   netApps: { name: string; kind: string }[];
@@ -146,6 +151,70 @@ export const IZ_USERS: IzUser[] = [
       { app: "Figma", at: "18:44:31 IST" },
       { app: "asset-store", at: "18:12:05 IST" },
       { app: "Adobe", at: "16:20:48 IST" },
+    ],
+  },
+  /* ---------- the two people the cast was missing ----------
+     Every scene about offboarding, contractors or step-up needed a
+     person who is NOT staff, and every scene about a directory needed
+     a fourth face so a ring of three did not read as the whole
+     company. Arjun is the contractor: an external domain, a narrow app
+     list, and the identity that gets disabled in the lifecycle
+     examples. Neha is the analyst who reads what the others do. */
+  {
+    id: "arjun",
+    name: "Arjun M",
+    initials: "AM",
+    handle: "arjun.m",
+    email: "arjun.m@ext.veno.co.in",
+    role: "Contractor · Integrations",
+    group: "contractors",
+    tint: "mute",
+    photo: "/people/arjun-m-256.webp",
+    extra: true,
+    device: { host: "LAPTOP-EXT-4K2", os: "Windows 11 Pro", make: "HP Inc.", model: "ProBook 450 G9", registered: "2026-07-14 10:12 IST" },
+    webApps: [
+      { logo: "jira", name: "Jira", kind: "SAML" },
+      { logo: "slack", name: "Slack", kind: "OIDC" },
+      { logo: "bitbucket", name: "Bitbucket", kind: "OIDC" },
+      { logo: "zoom", name: "Zoom", kind: "SAML" },
+      { logo: "notion", name: "Notion", kind: "OIDC" },
+      { logo: "dropbox", name: "Dropbox", kind: "SAML" },
+    ],
+    netApps: [{ name: "staging-api", kind: "TCP · 8080" }],
+    recent: [
+      { app: "Jira", at: "18:39:12 IST" },
+      { app: "staging-api", at: "18:20:47 IST" },
+      { app: "Slack", at: "17:44:03 IST" },
+    ],
+  },
+  {
+    id: "neha",
+    name: "Neha V",
+    initials: "NV",
+    handle: "neha.v",
+    email: "neha.v@veno.co.in",
+    role: "Security Analyst",
+    group: "analysts",
+    tint: "ink",
+    photo: "/people/neha-v-256.webp",
+    extra: true,
+    device: { host: "DESKTOP-9QRT31", os: "Windows 11 Pro", make: "Dell Inc.", model: "Latitude 7440", registered: "2026-07-02 09:18 IST" },
+    webApps: [
+      { logo: "splunk", name: "Splunk", kind: "SAML" },
+      { logo: "crowdstrike", name: "CrowdStrike", kind: "SAML" },
+      { logo: "elastic", name: "Elastic", kind: "OIDC" },
+      { logo: "servicenow", name: "ServiceNow", kind: "SAML" },
+      { logo: "jira", name: "Jira", kind: "SAML" },
+      { logo: "microsoft-365", name: "Microsoft 365", kind: "SAML" },
+    ],
+    netApps: [
+      { name: "siem-console", kind: "TCP · 8089" },
+      { name: "log-archive", kind: "SMB · 445" },
+    ],
+    recent: [
+      { app: "Splunk", at: "18:52:39 IST" },
+      { app: "siem-console", at: "18:48:11 IST" },
+      { app: "CrowdStrike", at: "18:31:26 IST" },
     ],
   },
 ];

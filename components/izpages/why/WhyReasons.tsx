@@ -163,7 +163,7 @@ function ReasonNumbers() {
     <section className="whyr-sec" id="reason-numbers">
       <Head kicker="The numbers" title="Every figure here has a page" em="behind it." />
       <p className="whyr-lead">
-        Enumerable controls are the difference between a security posture and a security story. Each cluster below links
+        Numbers you can count are the difference between security and a security story. Each cluster below links
         to the page that proves it — because a number nobody can check is marketing.
       </p>
 

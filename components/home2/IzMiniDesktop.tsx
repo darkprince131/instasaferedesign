@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  FileText, GlobeSimple, Monitor, Usb, Selection, Prohibit, Check,
-  MagnifyingGlass, FolderSimple, EnvelopeSimple, SquaresFour, Code,
+  Monitor, Usb, Selection, Prohibit, Check,
+  MagnifyingGlass, EnvelopeSimple, SquaresFour, Code,
   DownloadSimple, Printer, type Icon,
 } from "@phosphor-icons/react";
 
@@ -203,6 +203,28 @@ export const SCRIPTS: Record<string, Script> = {
     ],
   },
 
+  /* The one script whose verdict is not a refusal. Used by
+     /multifactor-authentication/windows-login, where the desktop is
+     what you get for clearing MFA at the OS logon: the agent is
+     already connected, two applications open, nothing is blocked.
+     Every other script here ends in a policy stopping someone; this
+     one exists because a welcome mat needs a different ending. */
+  signedin: {
+    id: "signedin",
+    duration: 9600,
+    steps: [
+      ...CONNECT,
+      { t: 2400, s: { cursor: AT.notepad } },
+      { t: 2900, s: { click: true } },
+      { t: 3040, s: { click: false, notepad: true } },
+      { t: 3900, s: { cursor: AT.chrome } },
+      { t: 4400, s: { click: true } },
+      { t: 4540, s: { click: false, chrome: true } },
+      { t: 5300, s: { toast: { tone: "info", title: "Welcome back, Alen", sub: "session started 10:42 · device posture green" } } },
+      { t: 8600, s: { toast: null } },
+    ],
+  },
+
   /* Contextual-access controls share one script until their own
      choreography is specified: the agent connects, the policy engine
      answers, and the verdict lands as a toast. The per-control verdict
@@ -290,15 +312,15 @@ export function IzMiniDesktop({ scriptId, verdict, playing, cycle, onEnd }: Prop
               here that is meant to be found immediately */}
           <DeskIcon label="InstaSafe" brand active={st.connected} />
           <DeskIcon label="This PC" icon={Monitor} />
-          <DeskIcon label="Notepad" icon={FileText} />
-          <DeskIcon label="Chrome" icon={GlobeSimple} />
-          <DeskIcon label="AnyDesk" icon={SquaresFour} blocked={st.anydesk} />
+          <DeskIcon label="Notepad" app="/apps/notepad-64.webp" />
+          <DeskIcon label="Chrome" app="/apps/chrome-64.webp" />
+          <DeskIcon label="AnyDesk" app="/apps/anydesk-64.webp" blocked={st.anydesk} />
         </div>
 
         {/* notepad */}
         {st.notepad && (
           <div className="izmd-win izmd-notepad">
-            <WinBar icon={FileText} title="Q3-summary.txt — Notepad" />
+            <WinBar app="/apps/notepad-64.webp" title="Q3-summary.txt — Notepad" />
             <div className="izmd-note">
               <p className="h">Q3 FINANCIAL SUMMARY · CONFIDENTIAL</p>
               <p>Net revenue: 42.6 Cr</p>
@@ -320,7 +342,7 @@ export function IzMiniDesktop({ scriptId, verdict, playing, cycle, onEnd }: Prop
         {/* chrome */}
         {st.chrome && (
           <div className="izmd-win izmd-chrome">
-            <WinBar icon={GlobeSimple} title="InstaSafe Portal — Chrome" />
+            <WinBar app="/apps/chrome-64.webp" title="InstaSafe Portal — Chrome" />
             <div className="izmd-omni">
               <span className="izmd-url">portal.instasafe.com</span>
               <span className="izmd-omni-acts">
@@ -380,7 +402,10 @@ export function IzMiniDesktop({ scriptId, verdict, playing, cycle, onEnd }: Prop
           <span className="izmd-tb-center">
             <span className="izmd-tb-btn start"><SquaresFour weight="fill" aria-hidden="true" /></span>
             <span className="izmd-tb-btn"><MagnifyingGlass aria-hidden="true" /></span>
-            <span className="izmd-tb-btn"><FolderSimple aria-hidden="true" /></span>
+            <span className="izmd-tb-btn pin">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/apps/file-explorer-48.webp" alt="" width={48} height={48} />
+            </span>
             <span className="izmd-tb-btn"><EnvelopeSimple aria-hidden="true" /></span>
             {/* the agent is pinned and always running — that is the point, so
                 it wears the real mark rather than a generic shield glyph */}
@@ -388,8 +413,21 @@ export function IzMiniDesktop({ scriptId, verdict, playing, cycle, onEnd }: Prop
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/instasafe-mark-color.svg" alt="" aria-hidden="true" />
             </span>
-            {st.notepad && <span className="izmd-tb-btn run"><FileText aria-hidden="true" /></span>}
-            {st.chrome && <span className="izmd-tb-btn run"><GlobeSimple aria-hidden="true" /></span>}
+            {/* the two running apps wear the same artwork as their
+                desktop icons — a taskbar button that does not match the
+                icon it was launched from is the mock showing */}
+            {st.notepad && (
+              <span className="izmd-tb-btn run pin">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/apps/notepad-64.webp" alt="" width={64} height={64} />
+              </span>
+            )}
+            {st.chrome && (
+              <span className="izmd-tb-btn run pin">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/apps/chrome-64.webp" alt="" width={64} height={64} />
+              </span>
+            )}
           </span>
           <span className="izmd-tray">
             <span className={st.usb ? "izmd-tb-btn hot" : "izmd-tb-btn"}><Usb aria-hidden="true" /></span>
@@ -436,13 +474,30 @@ export function IzMiniDesktop({ scriptId, verdict, playing, cycle, onEnd }: Prop
 
 /* ---------- small parts ---------- */
 
-function DeskIcon({ label, icon: I, brand, blocked, active }: { label: string; icon?: Icon; brand?: boolean; blocked?: boolean; active?: boolean }) {
+/* `app` is a real product icon with its own alpha — Notepad, Chrome,
+   AnyDesk. Those get NO tile: a Windows desktop icon is the artwork
+   sitting on the wallpaper, and putting Chrome in a translucent chip
+   is the one detail that would give the mock away. The translucent
+   chip stays for shell items we hold no artwork for, and the solid
+   white tile stays for the brand mark. */
+function DeskIcon({
+  label,
+  icon: I,
+  app,
+  brand,
+  blocked,
+  active,
+}: { label: string; icon?: Icon; app?: string; brand?: boolean; blocked?: boolean; active?: boolean }) {
+  const kind = brand ? " brand" : app ? " app" : "";
   return (
     <span className={`izmd-di${blocked ? " blocked" : ""}${active ? " active" : ""}`}>
-      <span className="izmd-di-i">
+      <span className={`izmd-di-i${kind}`}>
         {brand ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/brand/instasafe-mark-color.svg" alt="" />
+          <img src="/brand/instasafe-mark-color.svg" alt="" width={24} height={24} />
+        ) : app ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={app} alt="" width={64} height={64} />
         ) : I ? (
           <I weight="regular" aria-hidden="true" />
         ) : null}
@@ -452,10 +507,15 @@ function DeskIcon({ label, icon: I, brand, blocked, active }: { label: string; i
   );
 }
 
-function WinBar({ icon: I, title }: { icon: Icon; title: string }) {
+function WinBar({ icon: I, app, title }: { icon?: Icon; app?: string; title: string }) {
   return (
     <span className="izmd-winbar">
-      <I weight="regular" aria-hidden="true" />
+      {app ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={app} alt="" width={64} height={64} />
+      ) : (
+        I && <I weight="regular" aria-hidden="true" />
+      )}
       <span>{title}</span>
       <span className="izmd-winbtns" aria-hidden="true">
         <i />

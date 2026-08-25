@@ -117,7 +117,7 @@
   margin: 0;
   color: var(--tx);
 }
-.ag-title em { font-style: normal; font-weight: 400; color: var(--orange); }
+.ag-title em { font-style: normal; font-weight: 400; color: var(--orange-text); }
 .ag-desc { color: var(--tx-dim); font-size: var(--fs-body-sm); line-height: 1.55; margin: 10px 0 0; max-width: 44ch; }
 .ag-learn {
   display: inline-flex;
@@ -126,7 +126,7 @@
   margin-top: var(--sp-4);
   font-size: var(--fs-sm);
   font-weight: 500;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .ag-learn svg { width: 15px; height: 15px; transition: transform var(--dur-fast) var(--ease-out); }
 .ag-learn:hover svg { transform: translateX(3px); }

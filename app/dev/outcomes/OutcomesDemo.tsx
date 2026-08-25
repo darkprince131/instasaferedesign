@@ -27,6 +27,7 @@ import { VpnAccessPlane } from "@/components/izoutcomes/artifacts/VpnAccessPlane
 import { RemoteAccessPlane } from "@/components/izoutcomes/artifacts/RemoteAccessPlane";
 import { VendorPass } from "@/components/izoutcomes/artifacts/VendorPass";
 import { ByodBoundary } from "@/components/izoutcomes/artifacts/ByodBoundary";
+import { SessionStream } from "@/components/izoutcomes/artifacts/SessionStream";
 import { CloudAccessLayer } from "@/components/izoutcomes/artifacts/CloudAccessLayer";
 import { DevopsEnclosure } from "@/components/izoutcomes/artifacts/DevopsEnclosure";
 import { PrivilegedSessionRecord } from "@/components/izoutcomes/artifacts/PrivilegedSessionRecord";
@@ -326,6 +327,20 @@ const SAMPLES = [
       { Icon: ShieldCheck, title: "A governed channel", body: "Access is secure, visible and controlled — even on personal devices." },
       { Icon: LockKey, title: "Privacy fight avoided", body: "No corporate agent, and no visibility outside the secure session." },
       { Icon: UserMinus, title: "Offboarding is clean", body: "Nothing was stored, so nothing needs wiping." },
+    ],
+  },
+  {
+    key: "session-stream",
+    side: "right" as const,
+    tag: "Always-on outcomes",
+    title: ["The login ends.", "The checking", "does not."],
+    accentFrom: 1,
+    sub: "One session, re-decided on every request it makes.",
+    artifact: SessionStream,
+    outcomes: [
+      { Icon: ShieldCheck, title: "A stolen laptop stops being a key", body: "Unlocked and signed in, it still has to pass the next check — and it does not." },
+      { Icon: ArrowsClockwise, title: "Sessions that close themselves", body: "Access ends the moment the signals turn, without waiting for anyone to notice." },
+      { Icon: UserMinus, title: "Nothing extra for the user", body: "No re-prompt ritual. A challenge appears only when the risk actually moves." },
     ],
   },
   {

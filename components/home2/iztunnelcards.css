@@ -124,7 +124,7 @@
   stroke: color-mix(in srgb, var(--orange) 45%, transparent);
   stroke-width: 1.2;
 }
-.iztc-shield { color: var(--orange); }
+.iztc-shield { color: var(--orange-text); }
 .iztc-eng-tx {
   font-family: var(--mono);
   font-size: 7px;

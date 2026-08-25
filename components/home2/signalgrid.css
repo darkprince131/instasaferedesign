@@ -110,7 +110,7 @@
     0 3px 6px -3px color-mix(in srgb, var(--tx) 10%, transparent);
 }
 .izsg-tile.on svg {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---------- 3. empty cells ----------
@@ -151,7 +151,7 @@
 }
 .izsg-kicker i {
   font-style: normal;
-  color: var(--accent);
+  color: var(--accent-text);
   animation: izsg-blink 1.1s steps(1) infinite;
 }
 @keyframes izsg-blink {
@@ -178,7 +178,7 @@
 }
 .izsg-title mark {
   background: none;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .izsg-sub {
@@ -201,8 +201,8 @@
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .izsg-learn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent-text);
 }
 .izsg-learn svg {
   width: 13px;
@@ -241,7 +241,7 @@
 .izsg-con-name svg {
   width: 15px;
   height: 15px;
-  color: var(--accent);
+  color: var(--accent-text);
   flex: none;
 }
 .izsg-con-name .nm {
@@ -273,7 +273,7 @@
   align-items: center;
   gap: 3px;
   font-size: var(--fs-2xs);
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   white-space: nowrap;
 }

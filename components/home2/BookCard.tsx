@@ -83,10 +83,10 @@ export function BookCard({
               <span className="bc-spine" aria-hidden="true" />
               <div className="bc-content">
                 <div className="bc-head">
-                  <h3 className="bc-title">
+                  <h2 className="bc-title">
                     <span>{chapter}</span>
                     <span>{titleWithEmphasis(title, emphasis)}</span>
-                  </h3>
+                  </h2>
                 </div>
                 <div className="bc-divider" />
                 <div className="bc-sub">{subLabel}</div>

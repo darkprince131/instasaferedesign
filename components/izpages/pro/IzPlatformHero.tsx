@@ -146,7 +146,7 @@ const UNREACHABLE = [
 
 const PILLARS = [
   { Ic: ShieldCheck, k: "Verify every layer", v: "Identity, device, network and application verified on every request." },
-  { Ic: Faders, k: "One policy engine", v: "Consistent access decisions across every user, app and location." },
+  { Ic: Faders, k: "One rulebook", v: "The same access rules apply to every person, every app, every location." },
   { Ic: Cube, k: "One agent", v: "Lightweight agent for posture, tunnel and secure access — everywhere." },
   { Ic: Terminal, k: "One console", v: "See everything. Control everything. Prove everything." },
   { Ic: Lock, k: "Built for zero trust", v: "No inbound access. No lateral movement. No unnecessary exposure." },
@@ -183,8 +183,8 @@ export function IzPlatformHero() {
             </h1>
 
             <p className="iph-lead">
-              Identity, device, network and application — every layer verified on every request. One console, one
-              agent, one policy engine.
+              Every request is checked four ways: the person, their device, the network they are on, and the app
+              they want. One console, one agent, one set of rules.
             </p>
 
             <div className="iph-ctas">

@@ -37,6 +37,7 @@ const loc = (path: string) => `${SITE_URL}${path}${path.endsWith("/") ? "" : "/"
    noindexed and the lab is internal tooling. */
 const BESPOKE = [
   "/multifactor-authentication",
+  "/multifactor-authentication/windows-login",
   "/zero-trust-network-access",
   "/zero-trust-application-access",
   "/zero-trust-features/always-on",

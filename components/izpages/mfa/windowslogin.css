@@ -1,0 +1,1691 @@
+/* ============================================================
+   windowslogin.css — the /multifactor-authentication/windows-login
+   signature interactive. Scoped .wl-*.
+
+   TWO PALETTES, ON PURPOSE.
+   Everything that is PAGE — the head block, the tip, the skip, the
+   congratulations strip, the summary — runs on .iz tokens and flips
+   with the theme. Everything INSIDE the laptop's glass is a depicted
+   screen and carries literal colour in both themes, exactly like
+   IzMiniDesktop: a "paper-coloured Windows lock screen" would read
+   as a diagram of a computer rather than as a computer.
+
+   The laptop's LINEWORK is the third thing, and it belongs to
+   neither: it borrows explodedlaptop.css's --xl-* tokens (bone on
+   dark, ink on drafting paper) so this machine is drawn in the same
+   hand as every other machine on the site.
+
+   ONE CAMERA: straight-on front elevation, held from the first frame
+   to the last. The lid opens in CSS 3D rather than the drawing being
+   swapped for another drawing.
+
+   ONE INPUT: --wl-p (0→1), written on .wl-pin by the component's
+   single rAF scroll listener, and frozen at 1 the moment the lid is
+   open. Every scrubbed element derives its own window from it.
+   ============================================================ */
+
+.wl-stage {
+  position: relative;
+  /* the scroll run is (height − pin), i.e. about one viewport */
+  height: 210vh;
+}
+.wl-pin {
+  position: sticky;
+  top: var(--nav-h, 66px);
+  height: calc(100vh - var(--nav-h, 66px));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: center;
+  gap: var(--sp-5);
+  padding: var(--sp-8) var(--wrap-gutter) var(--sp-10);
+  overflow: hidden;
+}
+
+/* ---------- the head ---------- */
+
+.wl-head {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+.wl-h1 {
+  margin: var(--sp-3) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: clamp(26px, 3.4vw, 42px);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  color: var(--tx);
+}
+.wl-h1 em {
+  font-style: normal;
+  color: var(--accent-text);
+}
+.wl-lead {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---------- the skip ----------
+   A real control, focusable from the first tab, and honest about
+   what it costs you. --tx-dim rather than --tx-mute: this one is
+   interactive, and mute does not clear AA. */
+.wl-skip {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--wrap-gutter);
+  z-index: 4;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.wl-skip span {
+  color: var(--tx-mute);
+}
+.wl-skip:hover {
+  color: var(--tx);
+}
+.wl-skip:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* ---------- the room: spacer · machine · aside ----------
+   The left spacer is not decoration. It keeps the laptop optically
+   centred whether or not a phone is standing beside it, so choosing
+   a method never slides the machine sideways. */
+
+.wl-theatre {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 250px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--sp-6);
+  min-height: 0;
+}
+.wl-theatre::before {
+  content: "";
+  grid-area: 1 / 1;
+}
+/* The machine is sized by BOTH axes, with a floor.
+   Browser zoom is a narrower viewport, not a smaller page: 1440 at
+   110% is 1309 CSS px and at 120% is 1200, and people sit at those
+   all day. The floor keeps the machine at a working size right
+   through that band; the vh term is what stops a short window from
+   pushing the deck out of the pin. */
+.wl-machine {
+  --mw: clamp(560px, min(52vw, 70vh), 760px);
+  /* the lid's own height, which the deck has to match exactly:
+     16/10 glass inside 12px side / 26px vertical padding */
+  --lidh: calc(var(--mw) * 0.625 + 11px);
+  grid-area: 1 / 2;
+  position: relative;
+  width: var(--mw);
+  max-width: 100%;
+  margin-inline: auto;
+}
+.wl-tip {
+  grid-area: 2 / 1 / 2 / 4;
+  margin: var(--sp-5) 0 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  min-height: 1.4em;
+}
+
+/* ============================================================
+   1 · the machine — one camera, straight on, and it OPENS
+   ============================================================
+   Nothing here dissolves into anything. `.wl-front` is a perspective
+   box; `.wl-fold` is the lid, hinged at its own bottom edge, running
+   rotateX(-89.5deg) → 0deg on the scrub. Negative, because in CSS a
+   negative rotateX brings the TOP of an element toward the viewer,
+   which is exactly what a lid closing onto a deck does.
+
+   The camera sits a little above the deck (perspective-origin 46%),
+   so the shut lid is seen from above as a foreshortened slab and the
+   open one is a dead-flat elevation. The deck is a second plane —
+   same width, same length, lying flat — and it never moves. */
+
+.wl-front {
+  /* upright by 0.8 of the scrub — the component freezes the variable
+     at 0.82, so a stray wheel tick cannot shut the lid on someone
+     mid-password */
+  --fp: clamp(0, calc(var(--wl-p, 0) / 0.8), 1);
+  /* smoothstep, not ease-out. Under a scroll scrub an ease-out spends
+     the first tenth of the gesture doing four fifths of the fold and
+     the rest of it doing nothing, which reads as a broken control.
+     This one moves with the hand and still settles. */
+  --fe: calc(var(--fp) * var(--fp) * (3 - 2 * var(--fp)));
+  position: relative;
+  width: 100%;
+  perspective: 1600px;
+  /* the camera, a little above the deck: high enough that a lid lying
+     flat is a slab you look down on rather than an edge-on wire */
+  perspective-origin: 50% 46%;
+  /* a shut laptop is a slab at the bottom of its own bounding box;
+     the box rides up while it is shut so the first frame is composed
+     like the last one, and settles as the lid comes up */
+  transform: translateY(calc((1 - var(--fe)) * -36%));
+  pointer-events: none;
+  will-change: transform;
+  /* REVERSED, deliberately. The lid and the deck are two parallel
+     planes five pixels apart, and a tie on depth is broken by paint
+     order — so the deck is written first and drawn first, and the
+     shut lid covers the keyboard instead of the keyboard showing
+     through the shut lid. */
+  display: flex;
+  flex-direction: column-reverse;
+}
+.wl-stage.is-open .wl-front {
+  transform: none;
+  will-change: auto;
+  pointer-events: auto;
+}
+
+.wl-fold {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  /* -89.5, not -88 and not a round -90. At -90 the lid and the deck
+     are parallel planes 5px apart — which is what makes the shut lid
+     project to exactly the deck's trapezoid instead of hanging two
+     fins off its corners — and half a degree off it keeps the face
+     from being culled outright at zero area. */
+  transform: rotateX(calc((1 - var(--fe)) * -89.5deg));
+  will-change: transform;
+}
+/* Open and frozen: the transform comes off entirely rather than
+   resting at rotateX(0). A composited layer under a 3D transform
+   renders the password field a half-pixel soft, and the phase people
+   actually read is this one. */
+.wl-stage.is-open .wl-fold {
+  transform: none;
+  will-change: auto;
+}
+
+.wl-lid {
+  position: relative;
+  padding: 14px 12px 12px;
+  border: 1.5px solid var(--xl-line);
+  border-radius: 16px 16px 4px 4px;
+  background: var(--bg);
+  backface-visibility: hidden;
+}
+/* the outside of the lid, 1px behind the screen and facing the other
+   way — so what you look down on while the machine is shut is a lid,
+   not a mirrored lock screen */
+.wl-shell {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--xl-line);
+  border-radius: 4px 4px 16px 16px;
+  /* opaque, then tinted: the shut lid has to hide the deck it is
+     lying on, and an outline alone would let the keyboard through */
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--xl-fill2), var(--xl-fill2));
+  backface-visibility: hidden;
+  transform: rotateX(180deg) translateZ(1px);
+}
+.wl-cam {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border: 1px solid var(--xl-line);
+  border-radius: 50%;
+}
+.wl-glass {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0f0b16;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  /* a screen waking as the lid comes up */
+  filter: brightness(calc(0.32 + 0.68 * var(--fe)));
+}
+.wl-stage.is-open .wl-glass {
+  filter: none;
+}
+.wl-glass > .izmd {
+  width: 100%;
+}
+/* the mini desktop brings its own border and radius; inside the
+   glass that would draw a screen inside a screen */
+.wl-glass .izmd-screen {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* the barrel. Full width, because at this camera the deck's back edge
+   and the lid's bottom edge are the same line and a 32% bar floating
+   between them read as a stray box */
+.wl-hinge {
+  width: 100%;
+  height: 5px;
+  border: 1.5px solid var(--xl-line);
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: var(--bg);
+}
+
+/* The deck. It is EXACTLY as long as the lid and exactly as wide, and
+   it lies flat — which is the whole reason the shut lid sits on it
+   instead of hanging fins off its sides: two planes of the same size
+   hinged at the same line project to the same trapezoid.
+
+   The wrapper is the LAYOUT height. A flat plane 450px long reserves
+   450px of column while painting a hundred, and reserving it would
+   push the machine out of a short window. */
+.wl-deckwrap {
+  position: relative;
+  /* what the plane actually projects to, measured, as a ratio of the
+     machine's width — so the column it reserves grows with the
+     machine instead of letting the front lip run into the tip line */
+  aspect-ratio: 700 / 104;
+  flex: none;
+  transform-style: preserve-3d;
+}
+.wl-deck {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--lidh);
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  border: 1.5px solid var(--xl-line);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: var(--bg);
+}
+/* Four rows and sixteen columns, in PER CENT so the key pitch tracks
+   the machine rather than the zoom level. Four, not six: the deck is
+   as long as the screen is tall and it projects to eighty pixels, so
+   a six-row grid collapses into a smear near the hinge. What survives
+   foreshortening is the column strokes — the rows are there to say
+   which way up the object is. */
+.wl-keys {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  height: 44%;
+  /* FIVE pixels, not one, on everything that runs across the deck.
+     The plane is flat to a camera barely above it, so a horizontal
+     line is compressed by roughly five to one on its way to the
+     screen: drawn at 1px it lands at a fifth of a pixel and
+     antialiases away, which is why the deck came out as hatching
+     with no rows. The strokes that run front-to-back keep their
+     weight and stay at 1px. */
+  border: 1px solid var(--xl-line-dim);
+  border-block-width: 5px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(to bottom, var(--xl-line-dim) 0 5px, transparent 5px 22%),
+    repeating-linear-gradient(to right, var(--xl-line-dim) 0 1px, transparent 1px 6.25%);
+  opacity: 0.85;
+}
+.wl-trackpad {
+  position: absolute;
+  left: 50%;
+  /* 20% back from the front edge, not 10: the shut lid stops a
+     hair short of the deck's near edge, and a trackpad parked in
+     that strip shows as a seam across a closed laptop */
+  bottom: 24%;
+  width: 26%;
+  height: 20%;
+  margin-left: -13%;
+  border: 1px solid var(--xl-line-dim);
+  border-block-width: 5px;
+  border-radius: 3px;
+}
+/* the front lip, rotated back to vertical at the deck's near edge —
+   the millimetre of thickness that makes it an object */
+.wl-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 15px;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  border: 1.5px solid var(--xl-line);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  background: var(--bg);
+}
+
+/* ============================================================
+   2 · the depicted screen
+   Literal colour from here down — this is a lit object.
+   ============================================================ */
+
+.wl-lock {
+  position: absolute;
+  inset: 0;
+  /* One type scale for the whole screen, tracking BOTH viewport axes
+     because the machine is sized by whichever runs out first. */
+  font-size: clamp(8.5px, calc(0.85vh + 0.35vw), 13px);
+  font-family: var(--body);
+  color: #f4f2f7;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+}
+.wl-lock .izmd-wall {
+  z-index: 0;
+}
+
+.wl-clock {
+  position: relative;
+  z-index: 1;
+  padding: 1.6em 0 0 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+.wl-clock b {
+  font-size: 3.1em;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.wl-clock span {
+  font-size: 1.05em;
+  color: rgba(244, 242, 247, 0.82);
+}
+
+.wl-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 0 1.4em 2.4em;
+  min-height: 0;
+}
+
+/* ---------- the credential ---------- */
+
+.wl-cred {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  animation: wl-rise 0.42s cubic-bezier(0.34, 1.24, 0.5, 1) both;
+}
+.wl-av {
+  width: 5.4em;
+  height: 5.4em;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.7);
+}
+.wl-who {
+  margin-top: 0.4em;
+  font-size: 1.65em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.wl-dom {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  color: rgba(244, 242, 247, 0.6);
+}
+
+.wl-field {
+  margin-top: 0.9em;
+  display: flex;
+  align-items: stretch;
+  width: 19em;
+  max-width: 100%;
+  height: 2.7em;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.wl-fieldbtn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0 0.8em;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+.wl-ph {
+  font-size: 1.05em;
+  color: rgba(244, 242, 247, 0.72);
+}
+.wl-pw {
+  font-size: 1.15em;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.wl-pw.is-plain {
+  font-family: var(--mono);
+  font-size: 0.98em;
+  letter-spacing: 0.02em;
+}
+.wl-caret {
+  width: 1px;
+  height: 1.2em;
+  background: #fff;
+  animation: wl-blink 1.06s steps(2, jump-none) infinite;
+}
+.wl-eye,
+.wl-go {
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+  background: none;
+  color: rgba(244, 242, 247, 0.86);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.wl-eye svg,
+.wl-go svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.wl-eye:hover,
+.wl-go:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+.wl-go:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.wl-go:not(:disabled) {
+  background: var(--orange);
+  color: #14100c;
+}
+.wl-eye:focus-visible,
+.wl-go:focus-visible,
+.wl-fieldbtn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+/* the easter egg — the page's own H1, admitted by the eye icon.
+   Reserved height, so revealing it never nudges the field. */
+.wl-egg {
+  margin-top: 0.55em;
+  min-height: 1.2em;
+  font-family: var(--mono);
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 247, 0);
+  transition: color var(--dur) var(--ease);
+}
+.wl-egg.is-on {
+  color: var(--orange);
+}
+
+.wl-verify {
+  margin-top: 1.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.05em;
+  color: rgba(244, 242, 247, 0.86);
+}
+.wl-verify svg {
+  width: 1.15em;
+  height: 1.15em;
+  animation: wl-spin 0.9s linear infinite;
+}
+
+/* ---------- the InstaSafe step ---------- */
+
+.wl-mfa,
+.wl-flow,
+.wl-granted {
+  width: 100%;
+  max-width: 35em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: wl-rise 0.42s cubic-bezier(0.34, 1.24, 0.5, 1) both;
+}
+.wl-mfa-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--mono);
+  font-size: 0.82em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+/* the mark, not a stand-in shield */
+.wl-mark {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  display: block;
+  align-self: center;
+}
+.wl-mfa-h,
+.wl-flow-h {
+  margin: 0.45em 0 0;
+  font-size: 1.6em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.wl-mfa-s,
+.wl-flow-s {
+  margin: 0.35em 0 0;
+  font-size: 0.95em;
+  color: rgba(244, 242, 247, 0.72);
+}
+
+.wl-grid {
+  margin-top: 1.1em;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+  width: 100%;
+}
+.wl-m {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+  padding: 0.7em 0.7em 0.75em;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.wl-m svg {
+  width: 1.5em;
+  height: 1.5em;
+  margin-bottom: 0.2em;
+  color: rgba(255, 255, 255, 0.92);
+}
+.wl-m b {
+  font-size: 0.98em;
+  font-weight: 600;
+}
+.wl-m span {
+  font-size: 0.8em;
+  line-height: 1.3;
+  color: rgba(244, 242, 247, 0.66);
+}
+.wl-m:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-2px);
+}
+.wl-m:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- a method, running ---------- */
+
+.wl-otp {
+  margin-top: 1em;
+  display: flex;
+  gap: 0.4em;
+}
+.wl-cell {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2.6em;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--mono);
+  font-size: 1.2em;
+  font-weight: 600;
+  color: #fff;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+.wl-cell.is-on {
+  border-color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 22%, transparent);
+  animation: wl-pop 0.24s cubic-bezier(0.34, 1.32, 0.5, 1) both;
+}
+
+.wl-pulse {
+  margin-top: 1em;
+  display: grid;
+  place-items: center;
+  width: 3.6em;
+  height: 3.6em;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--orange);
+  animation: wl-breathe 2s var(--ease) infinite;
+}
+.wl-pulse svg {
+  width: 1.7em;
+  height: 1.7em;
+}
+
+/* the fingerprint pad — the simulator's honest interaction, kept:
+   a quick tap is not a scan, and it says so. */
+.wl-pad {
+  position: relative;
+  margin-top: 1em;
+  display: grid;
+  place-items: center;
+  width: 5em;
+  height: 5em;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--orange);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.wl-pad svg:first-of-type {
+  width: 2.6em;
+  height: 2.6em;
+}
+.wl-pad > svg:last-of-type {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.wl-pad > svg:last-of-type circle {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.05s linear;
+}
+.wl-pad.is-scanning {
+  transform: scale(0.96);
+}
+.wl-pad.is-hint {
+  border-color: rgba(255, 255, 255, 0.7);
+  animation: wl-shake 0.36s var(--ease-out) both;
+}
+.wl-pad:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- granted ---------- */
+
+.wl-granted {
+  gap: 0.3em;
+}
+.wl-granted-i {
+  display: grid;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--orange) 26%, transparent);
+  color: var(--orange);
+  animation: wl-pop 0.4s cubic-bezier(0.34, 1.32, 0.5, 1) both;
+}
+.wl-granted-i svg {
+  width: 2em;
+  height: 2em;
+}
+.wl-granted b {
+  margin-top: 0.5em;
+  font-size: 1.5em;
+  font-weight: 500;
+  color: #fff;
+}
+.wl-granted span {
+  font-size: 0.95em;
+  color: rgba(244, 242, 247, 0.74);
+}
+
+/* The honesty label, bottom-right of the glass. It belongs to the
+   IDLE screen: the moment the card grows to six method tiles there
+   is no corner left that the tiles are not standing in, and at a
+   short window it landed on top of them. So it goes out with the
+   credential and comes back with it — nothing is ever underneath
+   anything else, at any window size. */
+.wl-corner {
+  position: absolute;
+  right: 1em;
+  bottom: 0.9em;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 247, 0.5);
+  transition: opacity var(--dur) var(--ease);
+}
+.ph-pick .wl-corner,
+.ph-run .wl-corner,
+.ph-granted .wl-corner {
+  opacity: 0;
+}
+
+/* ============================================================
+   3 · the other object in the room
+   ============================================================ */
+
+.wl-aside {
+  grid-area: 1 / 3;
+  justify-self: start;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    visibility var(--dur);
+}
+.wl-aside.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.wl-phone {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  padding: 14px 8px 10px;
+  background: #14101c;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+}
+.wl-phone-notch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 34%;
+  height: 4px;
+  margin-left: -17%;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.wl-phone-scr {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 14px;
+  padding: 10px 9px 11px;
+  background: linear-gradient(150deg, #1d1729 0%, #2a2033 60%, #191521 100%);
+  color: #f3f1ef;
+}
+.wl-phone-h {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wl-phone-h b {
+  font-weight: 600;
+  color: #f3f1ef;
+}
+.wl-phone-h span {
+  margin-left: auto;
+  color: rgba(243, 241, 239, 0.55);
+}
+.wl-phone-note {
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  color: rgba(243, 241, 239, 0.6);
+}
+
+/* the arriving notification — spring in, then wait to be tapped */
+.wl-notif {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 9px 10px 10px;
+  border: 1px solid rgba(243, 241, 239, 0.16);
+  border-radius: 8px;
+  background: rgba(243, 241, 239, 0.1);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  animation: wl-drop 0.34s cubic-bezier(0.34, 1.32, 0.5, 1) both;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.wl-notif:hover:not(:disabled) {
+  background: rgba(243, 241, 239, 0.18);
+}
+.wl-notif:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+.wl-notif:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.wl-notif-h {
+  font-size: 10px;
+  font-weight: 600;
+}
+.wl-notif-b {
+  font-size: 10px;
+  line-height: 1.45;
+  color: rgba(243, 241, 239, 0.76);
+}
+.wl-notif-b b {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.wl-notif-cta {
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+/* the inbox variant wears a mail header instead of a phone shell */
+.wl-inbox,
+.wl-usb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+}
+.wl-inbox-h,
+.wl-usb-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.wl-inbox-h svg,
+.wl-usb-h svg {
+  width: 12px;
+  height: 12px;
+  color: var(--accent-text);
+}
+/* the two light-surface asides are page chrome, not lit screens:
+   the phone's near-white note colour is invisible on them */
+.wl-inbox .wl-phone-note,
+.wl-usb .wl-phone-note {
+  color: var(--tx-mute);
+}
+.wl-inbox .wl-notif {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--tx);
+}
+.wl-inbox .wl-notif:hover:not(:disabled) {
+  background: var(--bg-2);
+}
+.wl-inbox .wl-notif-b {
+  color: var(--tx-dim);
+}
+.wl-inbox .wl-notif-b b {
+  color: var(--tx);
+}
+.wl-inbox .wl-notif-cta {
+  color: var(--accent-text);
+}
+
+/* ---------- the authenticator ---------- */
+
+.wl-totp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(243, 241, 239, 0.16);
+  border-radius: 8px;
+  background: rgba(243, 241, 239, 0.1);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.wl-totp:hover:not(:disabled) {
+  background: rgba(243, 241, 239, 0.18);
+}
+.wl-totp:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+.wl-totp:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.wl-totp-code {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+.wl-totp-arc {
+  position: relative;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+}
+.wl-totp-arc svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.wl-arc-bg {
+  fill: none;
+  stroke: rgba(243, 241, 239, 0.2);
+  stroke-width: 4;
+}
+/* linear, and only linear: a countdown that eases is a countdown
+   that lies about the time it has left */
+.wl-arc-fg {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+.wl-totp-arc b {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(243, 241, 239, 0.86);
+}
+
+/* ---------- the push request ---------- */
+
+.wl-push {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid rgba(243, 241, 239, 0.16);
+  border-radius: 8px;
+  background: rgba(243, 241, 239, 0.1);
+  animation: wl-drop 0.34s cubic-bezier(0.34, 1.32, 0.5, 1) both;
+}
+.wl-push-h {
+  font-size: 11px;
+  font-weight: 600;
+}
+.wl-push-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.wl-push-rows > div {
+  display: flex;
+  gap: 8px;
+  font-size: 9.5px;
+}
+.wl-push-rows dt {
+  color: rgba(243, 241, 239, 0.56);
+}
+.wl-push-rows dd {
+  margin: 0 0 0 auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: rgba(243, 241, 239, 0.86);
+  text-align: right;
+}
+.wl-approve {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--orange);
+  color: #14100c;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--dur-fast) cubic-bezier(0.34, 1.32, 0.5, 1);
+}
+.wl-approve svg {
+  width: 13px;
+  height: 13px;
+}
+.wl-approve:hover {
+  transform: translateY(-1px);
+}
+.wl-approve:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+.wl-waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.wl-phone .wl-waiting {
+  color: rgba(243, 241, 239, 0.7);
+}
+.wl-waiting svg {
+  width: 12px;
+  height: 12px;
+  animation: wl-spin 0.9s linear infinite;
+}
+
+/* ---------- the security key ---------- */
+
+.wl-usb-rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  overflow: hidden;
+}
+.wl-port {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 34px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+.wl-port i {
+  width: 4px;
+  height: 22px;
+  border-radius: 1px;
+  background: var(--bg);
+}
+.wl-key {
+  display: block;
+  margin-left: -3px;
+  transform: translateX(120px);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.34, 1.24, 0.5, 1),
+    opacity 0.3s var(--ease-out);
+}
+.wl-usb-rail.is-in .wl-key {
+  transform: none;
+  opacity: 1;
+}
+.wl-key svg {
+  display: block;
+  width: 118px;
+  height: 44px;
+}
+.wl-key-con {
+  fill: var(--tx-mute);
+}
+.wl-key-body {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+}
+.wl-key-disc {
+  fill: var(--ghost);
+  transition: fill var(--dur) var(--ease-out);
+}
+.wl-key-disc.is-lit {
+  fill: var(--orange);
+}
+.wl-key-hole {
+  fill: var(--surface);
+}
+.wl-bio-note {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   4 · the congratulations
+   ============================================================ */
+
+.wl-won {
+  position: absolute;
+  left: 50%;
+  bottom: var(--sp-5);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: min(100% - var(--wrap-gutter) * 2, 640px);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 14px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) cubic-bezier(0.34, 1.32, 0.5, 1),
+    visibility var(--dur);
+}
+.wl-won.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.wl-won-i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--orange) 18%, transparent);
+  color: var(--accent-text);
+}
+.wl-won-i svg {
+  width: 16px;
+  height: 16px;
+}
+.wl-won-t {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.wl-won-t b {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--tx);
+}
+.wl-won-t > span {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.05em;
+  color: var(--tx-mute);
+}
+.wl-again {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--tx);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) cubic-bezier(0.34, 1.32, 0.5, 1);
+}
+.wl-again svg {
+  width: 13px;
+  height: 13px;
+}
+.wl-again:hover {
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+.wl-again:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   5 · the summary strip — what a skipper lands on
+   ============================================================ */
+
+.wl-summary {
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.wl-sum-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-grid);
+  margin-top: var(--sp-8);
+}
+.wl-sum-c {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+}
+.wl-sum-c svg {
+  width: 20px;
+  height: 20px;
+  color: var(--tx-dim);
+}
+.wl-sum-c b {
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--tx);
+}
+.wl-sum-c span {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+.wl-sum-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+
+/* ============================================================
+   6 · keyframes
+   ============================================================ */
+
+@keyframes wl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wl-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wl-pop {
+  from {
+    transform: scale(0.72);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes wl-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes wl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wl-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+@keyframes wl-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* ============================================================
+   7 · narrower desktops
+   The aside column shrinks before the machine does; the pair has
+   to stay side by side, because stacking them is what makes the
+   laptop jump when a method is chosen.
+   ============================================================ */
+
+/* The zoom band. 1440 at 110% browser zoom is 1309 CSS px and at
+   120% it is 1200, and both are ordinary places to be sitting. The
+   two reserved columns give way first so the machine can hold its
+   560px floor all the way down to ~1150 without the phone or the key
+   ever reaching it. */
+@media (max-width: 1459px) {
+  .wl-theatre {
+    grid-template-columns: 210px minmax(0, 1fr) 210px;
+    column-gap: var(--sp-5);
+  }
+  .wl-key svg {
+    width: 100%;
+    height: auto;
+  }
+}
+@media (max-width: 999px) {
+  .wl-theatre {
+    grid-template-columns: 168px minmax(0, 1fr) 168px;
+    column-gap: var(--sp-4);
+  }
+  .wl-phone {
+    padding: 12px 6px 8px;
+    border-radius: 18px;
+  }
+}
+
+/* Short windows — which is what zooming in actually produces. The
+   head gives up its air before the machine gives up its size. */
+@media (min-width: 720px) and (max-height: 880px) {
+  .wl-pin {
+    padding-block: var(--sp-4) var(--sp-5);
+    gap: var(--sp-4);
+  }
+  .wl-h1 {
+    font-size: clamp(24px, 2.5vw, 32px);
+  }
+  .wl-lead {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+  .wl-tip {
+    margin-top: var(--sp-3);
+  }
+  /* the congratulations strip is the last thing competing for the
+     bottom band; slimmer, it clears the deck's front edge instead of
+     kissing it */
+  .wl-won {
+    padding: var(--sp-2) var(--sp-4);
+  }
+}
+
+/* ============================================================
+   8 · phones — no scroll scrub, no laptop theatre
+   The standing rule: a heavy interactive gets a static fallback on
+   a phone. Here the fallback is the interaction itself, minus the
+   machine: the lock screen becomes a portrait card at a readable
+   type size, and the phone / key mock stacks under it in a
+   reserved slot so choosing a method never moves the card.
+   ============================================================ */
+
+@media (max-width: 719px) {
+  .wl-stage {
+    height: auto;
+  }
+  .wl-pin {
+    position: static;
+    height: auto;
+    padding: var(--sp-6) var(--wrap-gutter) var(--sp-10);
+    gap: var(--sp-6);
+    overflow: visible;
+  }
+  .wl-skip {
+    position: static;
+    display: block;
+    text-align: center;
+    margin-bottom: var(--sp-5);
+    border-bottom: 0;
+  }
+  .wl-theatre {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .wl-theatre::before {
+    display: none;
+  }
+  .wl-machine {
+    width: 100%;
+  }
+  /* transform:none as well as perspective:none — the compact flag is
+     set in an effect, so without it the first paint on a phone is a
+     shut, lifted laptop for one frame */
+  .wl-front {
+    perspective: none;
+    transform: none;
+    pointer-events: auto;
+  }
+  .wl-fold {
+    transform: none;
+  }
+  .wl-glass {
+    filter: none;
+  }
+  /* the frame stays — it is still a screen — but the deck, the hinge
+     and the lid's outside go: a laptop silhouette 340px wide is a
+     logo, not a machine */
+  .wl-shell,
+  .wl-hinge,
+  .wl-deckwrap {
+    display: none;
+  }
+  .wl-lid {
+    padding: 10px 8px;
+    border-radius: 12px;
+  }
+  /* 3/4, not 4/5: at 4/5 the six method tiles ran off the bottom of
+     the glass and the last row was clipped by its overflow. The card
+     is now portrait enough to hold the tallest state it ever shows. */
+  .wl-glass {
+    aspect-ratio: 3 / 4;
+  }
+  /* the unlocked desktop is a 16/10 machine and stays one: letterboxed
+     into a portrait card it read as a video, not as a computer */
+  .wl-glass.is-desk {
+    aspect-ratio: 16 / 10;
+  }
+  /* the honesty label needs a corner the six tiles are not using, and
+     on a portrait card there is not one. The head above the card
+     already says "Windows logon MFA". */
+  .wl-corner {
+    display: none;
+  }
+  .wl-lock {
+    font-size: 12px;
+  }
+  .wl-clock {
+    padding: 1.1em 0 0 1.2em;
+  }
+  .wl-clock b {
+    font-size: 2.3em;
+  }
+  .wl-card {
+    padding-bottom: 1.8em;
+  }
+  .wl-mfa-h,
+  .wl-flow-h {
+    font-size: 1.35em;
+  }
+  .wl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5em;
+  }
+  .wl-m {
+    padding: 0.55em 0.6em 0.6em;
+  }
+  .wl-m svg {
+    width: 1.25em;
+    height: 1.25em;
+  }
+  /* the pointer now aims at the phone stacked below, not beside */
+  .wl-point {
+    display: inline-block;
+    transform: rotate(90deg);
+  }
+  .wl-phone,
+  .wl-inbox,
+  .wl-usb {
+    width: min(100%, 270px);
+    margin-inline: auto;
+  }
+  .wl-corner {
+    font-size: 0.72em;
+  }
+  /* The slot is RESERVED while a factor is being chosen and run, so
+     picking a method never shoves the card up the page — but only
+     then. Held open for the whole experience it left 210px of blank
+     under the closed lock screen and under the unlocked desktop,
+     which is a lot of nothing to scroll past twice. */
+  .wl-aside {
+    width: 100%;
+  }
+  .wl-aside.is-held {
+    min-height: 210px;
+  }
+  .wl-tip {
+    margin-top: var(--sp-2);
+  }
+  .wl-won {
+    position: static;
+    width: auto;
+    transform: none;
+    flex-wrap: wrap;
+    margin-top: var(--sp-5);
+  }
+  .wl-won.is-on {
+    transform: none;
+  }
+  .wl-again {
+    margin-left: 0;
+  }
+  .wl-sum-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   9 · reduced motion
+   The lid is already open, nothing scrubs, and every flow resolves
+   on the click rather than after it (the component clamps its own
+   timers). What remains is the interaction, which is the content.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-stage {
+    height: auto;
+  }
+  .wl-pin {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .wl-machine {
+    width: min(100%, 700px);
+  }
+  /* arrived: with no scrub there is nothing for --wl-p to interpolate,
+     so the machine is simply an open laptop */
+  .wl-front {
+    transform: none;
+    pointer-events: auto;
+  }
+  .wl-fold {
+    transform: none;
+  }
+  .wl-glass {
+    filter: none;
+  }
+  .wl-cred,
+  .wl-mfa,
+  .wl-flow,
+  .wl-granted,
+  .wl-notif,
+  .wl-push,
+  .wl-cell.is-on {
+    animation: none;
+  }
+  .wl-caret,
+  .wl-pulse,
+  .wl-verify svg,
+  .wl-waiting svg {
+    animation: none;
+  }
+  .wl-key {
+    transition: none;
+  }
+}

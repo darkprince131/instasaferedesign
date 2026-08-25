@@ -1,0 +1,1922 @@
+{
+ "/platform": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "iph-btn",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14.5,
+   "text": "Book a demo",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izpro-focus-tag",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Verified · one identity",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "span",
+   "ratio": 1.83,
+   "need": 4.5,
+   "fs": 6.5,
+   "text": "Alen Joseph · alen.joseph · 10.24.8.101",
+   "color": "rgba(243, 241, 239, 0.2)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/platform/endpoint-controls": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "b",
+   "ratio": 1.58,
+   "need": 4.5,
+   "fs": 8,
+   "text": "sophia.s@ · 8F2A · 10:42 IST",
+   "color": "color(srgb 0.94902 0.282353 0.0392157 / 0.34)"
+  },
+  {
+   "cls": "ep-nametag",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 8.5,
+   "text": "sophia.s@",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "epk-mi-l",
+   "ratio": 3.45,
+   "need": 4.5,
+   "fs": 7.5,
+   "text": "Copy with headers",
+   "color": "rgb(138, 138, 138)"
+  },
+  {
+   "cls": "b",
+   "ratio": 1.86,
+   "need": 4.5,
+   "fs": 7.5,
+   "text": "sophia.s · 8F2A",
+   "color": "rgba(255, 106, 44, 0.62)"
+  },
+  {
+   "cls": "epk-err-c",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 6.5,
+   "text": "ERR_NAME_NOT_RESOLVED",
+   "color": "rgb(128, 134, 139)"
+  },
+  {
+   "cls": "epk-ic",
+   "ratio": 1.03,
+   "need": 4.5,
+   "fs": 7,
+   "text": "InstaSafe",
+   "color": "rgb(243, 241, 239)"
+  },
+  {
+   "cls": "epk-chip",
+   "ratio": 4.06,
+   "need": 4.5,
+   "fs": 6.5,
+   "text": "restricted",
+   "color": "rgb(232, 17, 35)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/platform/iam": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "on",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 13.5,
+   "text": "Office login",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/platform/trust-engine": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/integrations": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/zero-trust-features/single-sign-on/login-race": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "iz-btn",
+   "ratio": 1.9,
+   "need": 4.5,
+   "fs": 14.5,
+   "text": "See it on your own applications",
+   "color": "rgb(92, 89, 79)"
+  }
+ ],
+ "/": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "ps-stale",
+   "ratio": 2.48,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Opened 6 days ago",
+   "color": "rgb(217, 138, 31)"
+  },
+  {
+   "cls": "izf-btn",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 13.5,
+   "text": "Play walkthrough",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "iaw-pill",
+   "ratio": 2.48,
+   "need": 4.5,
+   "fs": 10.5,
+   "text": "Restricted",
+   "color": "rgb(217, 138, 31)"
+  },
+  {
+   "cls": "izmd-di-l",
+   "ratio": 1.08,
+   "need": 4.5,
+   "fs": 8,
+   "text": "InstaSafe",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "span",
+   "ratio": 4.11,
+   "need": 4.5,
+   "fs": 7,
+   "text": "19-07-2026",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "izcs-cta",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14.5,
+   "text": "Contextual access",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "tag",
+   "ratio": 1.92,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "VPN tool",
+   "color": "rgb(106, 168, 255)"
+  },
+  {
+   "cls": "tag",
+   "ratio": 2.03,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Identity tool",
+   "color": "rgb(181, 140, 255)"
+  },
+  {
+   "cls": "tag",
+   "ratio": 1.62,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Device tool",
+   "color": "rgb(87, 201, 194)"
+  },
+  {
+   "cls": "tag",
+   "ratio": 1.72,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Privileged-access tool",
+   "color": "rgb(255, 143, 176)"
+  },
+  {
+   "cls": "tag",
+   "ratio": 1.51,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Logs / SIEM tool",
+   "color": "rgb(245, 179, 64)"
+  },
+  {
+   "cls": "tag",
+   "ratio": 3.02,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Available in InstaSafe",
+   "color": "rgb(242, 72, 10)"
+  },
+  {
+   "cls": "ours",
+   "ratio": 4.42,
+   "need": 4.5,
+   "fs": 12,
+   "text": "InstaSafe",
+   "color": "rgb(196, 58, 6)"
+  },
+  {
+   "cls": "ours",
+   "ratio": 4.42,
+   "need": 4.5,
+   "fs": 14.5,
+   "text": "Just the one app they need",
+   "color": "rgb(196, 58, 6)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/about-us": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/awards": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/blog": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/book-a-demo": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izdm-submit",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 16,
+   "text": "Book your demo",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/careers": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/case-studies": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/case-studies/Zero-trust-for-ERP-Access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/case-studies/Zero-trust-for-IT-sector": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/case-studies/Zero-trust-for-SAP-Access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/case-studies/Zero-trust-for-banking": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/case-studies/Zero-trust-for-logistics": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/case-studies/Zero-trust-for-real-estate": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/clientless-remote-access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/contact-us": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/craft-a-zero-trust-strategy": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/domain-joining": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/glossary": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/instasafe-newsroom": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/instasafe-on-gem": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/instasafe-zero-trust-pricing": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/instasafe-zero-trust-vs-fortinet-vpn": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/instasafe-zero-trust-vs-zscaler-private-access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/ios-app-terms-of-use": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/multifactor-authentication": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "mfap-nav",
+   "ratio": 4.05,
+   "need": 4.5,
+   "fs": 10.5,
+   "text": "Applications",
+   "color": "rgb(196, 58, 6)"
+  },
+  {
+   "cls": "span",
+   "ratio": 1,
+   "need": 4.5,
+   "fs": 10,
+   "text": "Tuesday, 14 August",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "mfap-dom",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "CORP\\alen.joseph",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "mfap-hint",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 9,
+   "text": "Password",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "mfap-mfa-h",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Second factor required",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "mfap-m",
+   "ratio": 3.84,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Fingerprint",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "mfap-detail",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "Code sent to ••••• 43210",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "mfap-tag",
+   "ratio": 3.13,
+   "need": 4.5,
+   "fs": 9,
+   "text": "Windows sign-in · not a browser",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "mfnh-proto",
+   "ratio": 4.05,
+   "need": 4.5,
+   "fs": 9.5,
+   "text": "TACACS+",
+   "color": "rgb(196, 58, 6)"
+  },
+  {
+   "cls": "ml-auto",
+   "ratio": 2.84,
+   "need": 4.5,
+   "fs": 9,
+   "text": "Try one",
+   "color": "rgb(242, 72, 10)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/partners": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/privacy-policy": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/resource-center": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/secure-cloud-applications": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/secure-devops-access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/secure-enterprise-browser": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/secure-remote-access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/secure-voip-access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/security": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/sitemap": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/data-loss-prevention": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/documentation-secure-web-gateway": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/idam-access-control": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/idam-authentication-protocols": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/idam-directory-sync": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/idam-lifecycle-management": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/idam-multi-factor-authentication": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/idam-reporting-and-analytics": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/idam-single-sign-on": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/idam-user-management": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/identity-governance-and-administration": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/instasafe-secure-web-gateway": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/internet-access-control": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/pam-privilege-password-manager": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/pam-privilege-session-manager": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/privileged-access-management": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/secure-access-for-github": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/secure-access-for-gitlab": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/secure-access-for-google-workspace": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/secure-access-for-jira": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/secure-access-for-outlook-web-access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/secure-access-for-salesforce": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/secure-access-for-zoho": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/securing-access-for-icewarp-email": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/securing-access-for-microsoft-365": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/vdi-desktop-and-application-virtualization": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/vdi-desktop-as-a-service": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/vdi-remote-application-server": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/vdi-secure-digital-workspace": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/solutions/website-traffic-filtering": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/terms-and-conditions": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/the-state-of-zero-trust-security-2023": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/vpn-alternative": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izvz-switch-btn",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 12,
+   "text": "With InstaSafe",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/what-is-zero-trust": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/why-instasafe-zero-trust": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izvz-switch-btn",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 12,
+   "text": "With InstaSafe",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/zero-trust-application-access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/zero-trust-features/always-on": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "flex",
+   "ratio": 2.56,
+   "need": 4.5,
+   "fs": 12,
+   "text": "Bengaluru · USA · Germany",
+   "color": "rgb(71, 85, 105)"
+  },
+  {
+   "cls": "span",
+   "ratio": 2.56,
+   "need": 4.5,
+   "fs": 12,
+   "text": "© 2025 InstaSafe Technologies Pvt. Ltd.",
+   "color": "rgb(71, 85, 105)"
+  },
+  {
+   "cls": "hover:text-[var(--text-secondary)]",
+   "ratio": 2.56,
+   "need": 4.5,
+   "fs": 12,
+   "text": "Privacy",
+   "color": "rgb(71, 85, 105)"
+  },
+  {
+   "cls": "consent-trigger",
+   "ratio": 2.56,
+   "need": 4.5,
+   "fs": 12,
+   "text": "Privacy choices",
+   "color": "rgb(71, 85, 105)"
+  }
+ ],
+ "/zero-trust-features/device-binding": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "hidden",
+   "ratio": 1.9,
+   "need": 4.5,
+   "fs": 9,
+   "text": "Pending",
+   "color": "rgb(245, 158, 11)"
+  },
+  {
+   "cls": "inline-flex",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 10,
+   "text": "Connect",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/zero-trust-features/device-posture-check": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "pos-log-t",
+   "ratio": 4.08,
+   "need": 4.5,
+   "fs": 10.5,
+   "text": "09:41:12",
+   "color": "rgba(255, 255, 255, 0.42)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/zero-trust-features/single-sign-on": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "iz-btn",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14.5,
+   "text": "Watch it run",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "ssws-btn",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 10.5,
+   "text": "Continue",
+   "color": "rgb(255, 255, 255)"
+  }
+ ],
+ "/zero-trust-network-access": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "iaw-pill",
+   "ratio": 2.48,
+   "need": 4.5,
+   "fs": 10.5,
+   "text": "Restricted",
+   "color": "rgb(217, 138, 31)"
+  },
+  {
+   "cls": "iz-ey",
+   "ratio": 3.71,
+   "need": 4.5,
+   "fs": 12,
+   "text": "Server blackening",
+   "color": "rgb(196, 58, 6)"
+  },
+  {
+   "cls": "[object",
+   "ratio": 1,
+   "need": 4.5,
+   "fs": 7.5,
+   "text": "COMPROMISED",
+   "color": "rgb(249, 249, 247)"
+  },
+  {
+   "cls": "hidden",
+   "ratio": 1.9,
+   "need": 4.5,
+   "fs": 9,
+   "text": "Pending",
+   "color": "rgb(245, 158, 11)"
+  },
+  {
+   "cls": "izmd-di-l",
+   "ratio": 1.08,
+   "need": 4.5,
+   "fs": 8,
+   "text": "InstaSafe",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "span",
+   "ratio": 4.11,
+   "need": 4.5,
+   "fs": 7,
+   "text": "19-07-2026",
+   "color": "rgba(243, 241, 239, 0.66)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ],
+ "/zero-trust-vs-vpn": [
+  {
+   "cls": "skip-link",
+   "ratio": 3.68,
+   "need": 4.5,
+   "fs": 14,
+   "text": "Skip to content",
+   "color": "rgb(255, 255, 255)"
+  },
+  {
+   "cls": "izfg-hiring",
+   "ratio": 4.32,
+   "need": 4.5,
+   "fs": 12,
+   "text": "We're hiring",
+   "color": "rgb(196, 58, 6)"
+  }
+ ]
+}

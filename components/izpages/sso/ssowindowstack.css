@@ -43,7 +43,7 @@
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
 }
-.ssws-toggle:hover { color: var(--tx); border-color: var(--accent); }
+.ssws-toggle:hover { color: var(--tx); border-color: var(--accent-text); }
 .ssws-track {
   position: relative;
   display: block;
@@ -169,7 +169,7 @@
 }
 .ssws-brand { display: grid; place-items: center; height: 24px; margin-bottom: var(--sp-1); }
 .ssws-brand img { max-width: 74px; max-height: 22px; object-fit: contain; display: block; }
-.ssws-brand.sm { height: auto; color: var(--accent); }
+.ssws-brand.sm { height: auto; color: var(--accent-text); }
 .ssws-brand.sm svg { width: 18px; height: 18px; }
 .ssws-lh {
   font-size: var(--fs-xs);
@@ -267,10 +267,16 @@
   height: 22px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 9px;
   font-weight: 700;
+  overflow: hidden;
+  /* the tint stays as the ring behind the photograph, so the avatar
+     still belongs to the accent family at 22px where a face is barely
+     more than a dot */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
 }
+.ssws-side-me img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ssws-side i { display: block; width: 16px; height: 4px; border-radius: 2px; background: var(--line-strong); }
 
 .ssws-main { position: relative; display: grid; align-content: start; gap: var(--sp-4); padding: var(--sp-5); min-width: 0; }
@@ -497,12 +503,12 @@
 }
 @keyframes ssws-focus-mail {
   0%, 13% { border-color: var(--line); background: var(--bg-2); }
-  15%, 28% { border-color: var(--accent); background: var(--surface); }
+  15%, 28% { border-color: var(--accent-text); background: var(--surface); }
   30%, 100% { border-color: var(--line); background: var(--bg-2); }
 }
 @keyframes ssws-focus-pass {
   0%, 30% { border-color: var(--line); background: var(--bg-2); }
-  32%, 45% { border-color: var(--accent); background: var(--surface); }
+  32%, 45% { border-color: var(--accent-text); background: var(--surface); }
   47%, 100% { border-color: var(--line); background: var(--bg-2); }
 }
 @keyframes ssws-press {
@@ -512,7 +518,7 @@
 }
 @keyframes ssws-forgot-hit {
   0%, 64% { color: var(--tx-dim); }
-  66%, 82% { color: var(--accent); }
+  66%, 82% { color: var(--accent-text); }
   84%, 100% { color: var(--tx-dim); }
 }
 @keyframes ssws-err {
@@ -588,17 +594,17 @@
 /* the tile the cursor is about to hit lights up */
 @keyframes ssws-tile0 {
   0%, 18% { border-color: var(--line); background: var(--bg-2); }
-  20%, 24% { border-color: var(--accent); background: var(--surface); }
+  20%, 24% { border-color: var(--accent-text); background: var(--surface); }
   26%, 100% { border-color: var(--line); background: var(--bg-2); }
 }
 @keyframes ssws-tile1 {
   0%, 42% { border-color: var(--line); background: var(--bg-2); }
-  44%, 48% { border-color: var(--accent); background: var(--surface); }
+  44%, 48% { border-color: var(--accent-text); background: var(--surface); }
   50%, 100% { border-color: var(--line); background: var(--bg-2); }
 }
 @keyframes ssws-tile2 {
   0%, 66% { border-color: var(--line); background: var(--bg-2); }
-  68%, 72% { border-color: var(--accent); background: var(--surface); }
+  68%, 72% { border-color: var(--accent-text); background: var(--surface); }
   74%, 100% { border-color: var(--line); background: var(--bg-2); }
 }
 

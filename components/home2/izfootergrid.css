@@ -119,7 +119,7 @@
   color: var(--tx-dim);
 }
 .izcta-slash {
-  color: var(--orange);
+  color: var(--orange-text);
   opacity: 0.85;
 }
 
@@ -135,7 +135,7 @@
 .izcta-h em {
   font-style: normal;
   font-weight: inherit;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 .izcta-sub {
@@ -168,7 +168,7 @@
   transition: transform var(--dur-fast) var(--ease-out);
 }
 .izcta a.izcta-tertiary:hover {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .izcta-tertiary:hover svg {
   transform: translateX(3px);
@@ -396,6 +396,8 @@
 .izfg a.izfg-link {
   display: inline-flex;
   align-items: center;
+  /* 24px minimum touch target: the row measured 19px tall on phones */
+  min-height: 24px;
   font-size: var(--fs-body-sm);
   line-height: var(--lh-tight);
   color: var(--tx-dim);
@@ -403,7 +405,7 @@
 }
 .izfg a.izfg-link:hover,
 .izfg a.izfg-link:focus-visible {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .izfg-hiring {
   display: inline-flex;
@@ -411,10 +413,10 @@
   margin-left: var(--sp-2);
   padding: 2px var(--sp-2);
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--orange) 12%, transparent);
-  color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 6%, transparent); /* 12% tint put the text at 4.33:1 */
+  color: var(--orange-text);
   font-family: var(--mono);
-  font-size: var(--fs-2xs);
+  font-size: 12px; /* interactive: was 10.5px */
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -453,7 +455,7 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 .izfg-base-link:hover {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 /* ============================================================

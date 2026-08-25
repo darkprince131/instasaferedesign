@@ -48,7 +48,7 @@ export function IzTrustEnginePage() {
         <div className="iz-wrap">
           <span className="iz-ey">Platform · the decision layer</span>
           <h1 className="iz-h1">
-            The Trust Engine <em>(deep-dive)</em>
+            The Trust Engine, <em>explained</em>.
           </h1>
           <p className="iz-lead">
             The policy evaluation layer behind every InstaSafe session — what it weighs, what raises risk, and what it

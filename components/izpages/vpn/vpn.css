@@ -15,7 +15,7 @@
   font-size: var(--fs-mono);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izv-head h2 {
   margin: var(--sp-4) 0 0;
@@ -27,7 +27,7 @@
   text-wrap: balance;
   color: var(--tx);
 }
-.izv-head h2 em { font-style: normal; color: var(--accent); }
+.izv-head h2 em { font-style: normal; color: var(--accent-text); }
 .izv-head p {
   max-width: 60ch;
   margin: var(--sp-5) 0 0;
@@ -79,8 +79,8 @@
   text-transform: uppercase;
   color: var(--tx-dim);
 }
-.izvh-chip i { font-style: normal; color: var(--accent); }
-.izvh-chip b { font-weight: 400; color: var(--accent); }
+.izvh-chip i { font-style: normal; color: var(--accent-text); }
+.izvh-chip b { font-weight: 400; color: var(--accent-text); }
 
 .izvh-h1 {
   /* `.izvh-copy` is align-items: flex-start, so children size to
@@ -95,7 +95,7 @@
   letter-spacing: var(--ls-hero);
   color: var(--tx);
 }
-.izvh-h1 em { font-style: normal; font-weight: inherit; color: var(--accent); }
+.izvh-h1 em { font-style: normal; font-weight: inherit; color: var(--accent-text); }
 
 .izvh-side {
   display: flex;
@@ -160,13 +160,13 @@
 .izvh-btn:hover svg { transform: translateX(3px); }
 .izvh-btn-pri {
   background: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   color: var(--btn-ink);
 }
 .izvh-btn-pri:hover { background: color-mix(in srgb, var(--accent) 88%, var(--tx)); }
 .izvh-btn-ghost {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
   background: transparent;
 }
 .izvh-btn-ghost:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }

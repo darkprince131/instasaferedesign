@@ -423,7 +423,7 @@ body {
   white-space: nowrap;
   padding: 12px 18px;
   border-radius: 0 0 10px 0;
-  background: #f2480a;
+  background: var(--accent-text, #c43a06); /* was bright accent: white measured 3.68:1 */
   color: #fff;
   font: 600 14px/1.2 ui-sans-serif, system-ui, sans-serif;
   text-decoration: none;

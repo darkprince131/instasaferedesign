@@ -46,7 +46,7 @@
   font-size: var(--fs-body-sm);
   font-weight: 500;
 }
-.pos-kicker svg { color: var(--orange); }
+.pos-kicker svg { color: var(--orange-text); }
 /* Centred from tablet up. Left-aligned it sat alone at the far edge of
    a 1200px rule with the whole width empty beside it — a one-line
    standing claim between two full-bleed bands reads as a caption that
@@ -70,7 +70,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.pos-head h2 em { font-style: normal; color: var(--orange); }
+.pos-head h2 em { font-style: normal; color: var(--orange-text); }
 .pos-head p {
   max-width: 60ch;
   margin: var(--sp-5) 0 0;

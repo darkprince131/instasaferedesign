@@ -166,7 +166,7 @@ export function EndpointPage() {
           outcomes={[
             {
               Icon: Prohibit,
-              title: "Insider risk gets guardrails",
+              title: "Insider mistakes hit a wall",
               body: "The allowed user's unallowed action is blocked at the moment of attempt, and logged.",
             },
             {

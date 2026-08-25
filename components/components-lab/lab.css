@@ -70,7 +70,7 @@
   padding: var(--sp-1) var(--sp-3);
   transition: all var(--dur-fast) var(--ease-out);
 }
-.izc-jump a:hover { border-color: var(--orange); color: var(--orange); }
+.izc-jump a:hover { border-color: var(--orange-text); color: var(--orange-text); }
 
 .izc-sec { padding: 72px 0 var(--sp-2); }
 .izc-sec-h {
@@ -81,7 +81,7 @@
   font-size: var(--fs-label);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
   margin-bottom: var(--sp-1);
 }
 .izc-sec-h .n { color: var(--tx-mute); }

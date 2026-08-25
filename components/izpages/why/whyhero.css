@@ -118,7 +118,7 @@
 }
 .why-lock.is-accent {
   border-color: color-mix(in srgb, var(--orange) 45%, transparent);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 /* ---------- the vendor box (left only) ---------- */
@@ -285,7 +285,7 @@
   background: var(--bg);
   min-width: 0;
 }
-.why-stat > svg { color: var(--orange); margin-bottom: var(--sp-2); }
+.why-stat > svg { color: var(--orange-text); margin-bottom: var(--sp-2); }
 .why-stat b {
   display: flex;
   align-items: baseline;

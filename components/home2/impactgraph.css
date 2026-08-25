@@ -58,7 +58,7 @@
 .ig-tip-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 3px 0; }
 .ig-tip-k { font-family: var(--mono); font-size: var(--fs-mono); color: var(--tx-mute); }
 .ig-tip-v { font-family: var(--mono); font-size: var(--fs-mono); font-weight: 600; border-radius: var(--r-xs); padding: 2px 7px; }
-.ig-tip-v.is { color: var(--orange); background: color-mix(in srgb, var(--orange) 14%, transparent); }
+.ig-tip-v.is { color: var(--orange-text); background: color-mix(in srgb, var(--orange) 14%, transparent); }
 .ig-tip-v.lg { color: var(--tx-dim); background: color-mix(in srgb, var(--tx-mute) 18%, transparent); }
 
 /* x-axis labels */
@@ -68,7 +68,7 @@
 .ig-foot { display: flex; justify-content: space-between; margin-top: var(--sp-2); }
 .ig-cap { font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.1em; color: var(--tx-mute); }
 
-.ig-learn { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; font-size: var(--fs-sm); font-weight: 500; color: var(--orange); }
+.ig-learn { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; font-size: var(--fs-sm); font-weight: 500; color: var(--orange-text); }
 .ig-learn svg { width: 15px; height: 15px; transition: transform var(--dur-fast) var(--ease-out); }
 .ig-learn:hover svg { transform: translateX(3px); }
 

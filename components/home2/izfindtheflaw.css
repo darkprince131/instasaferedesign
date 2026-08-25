@@ -65,7 +65,7 @@
 }
 .izftf-act.is-on { color: var(--tx); }
 .izftf-act.is-on b {
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   background: var(--orange);
   color: var(--btn-ink);
 }
@@ -116,7 +116,7 @@
   letter-spacing: var(--ls-mono);
   color: var(--tx-dim);
 }
-.izftf-file i { font-style: normal; color: var(--orange); }
+.izftf-file i { font-style: normal; color: var(--orange-text); }
 
 .izftf-lines { margin: 0; padding: 0; list-style: none; }
 .izftf-lines > li { border-bottom: 1px solid var(--line); }
@@ -143,7 +143,7 @@
     color var(--dur) var(--ease), opacity var(--dur) var(--ease);
 }
 .izftf-line:disabled { cursor: default; }
-.izftf-line:hover:not(:disabled) { background: var(--surface-2); border-left-color: var(--orange); }
+.izftf-line:hover:not(:disabled) { background: var(--surface-2); border-left-color: var(--orange-text); }
 .izftf-line:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
 
 .izftf-n { color: var(--tx-dim); font-size: var(--fs-3xs); letter-spacing: var(--ls-mono); }
@@ -400,7 +400,7 @@
 }
 .izftf .izftf-btn--ghost:hover { border-color: var(--tx); }
 .izftf .izftf-btn--pri {
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   background: var(--orange);
   color: var(--btn-ink);
 }

@@ -13,11 +13,11 @@ import {
   Monitor,
   SealCheck,
   Terminal,
-  Trophy,
   UsersThree,
   type Icon,
 } from "@phosphor-icons/react";
 import { LogoMark } from "@/components/brand/Logo";
+import { IamContextStage, type StageState } from "./IamStage";
 
 /* ============================================================
    IamScenes — the bespoke visuals for /platform/iam.
@@ -66,9 +66,16 @@ const POLICY = [
   { k: "Rule match", v: "Engineering access" },
 ];
 
-const RESOURCES: { name: string; kind: string; Icon: Icon }[] = [
-  { name: "AWS Console", kind: "Cloud resource", Icon: Buildings },
-  { name: "Finance App", kind: "SaaS application", Icon: Trophy },
+/* A tile carries a real vendor mark where the thing it names is a real
+   product, and a drawn glyph where it is not. AWS and SAP ship marks we
+   already hold; "SSH Gateway" and "HR Portal" are categories, not
+   products, and inventing a logo for either would be the one dishonest
+   pixel in a scene whose whole job is looking like a real console.
+   "Finance App" became "SAP Finance" for the same reason — the mark has
+   to name what it actually is. */
+const RESOURCES: { name: string; kind: string; Icon?: Icon; logo?: string }[] = [
+  { name: "AWS Console", kind: "Cloud resource", logo: "aws" },
+  { name: "SAP Finance", kind: "SaaS application", logo: "sap" },
   { name: "SSH Gateway", kind: "Infrastructure", Icon: Terminal },
   { name: "HR Portal", kind: "Internal application", Icon: UsersThree },
 ];
@@ -140,7 +147,24 @@ export function IamHeroScene() {
             {RESOURCES.map((r) => (
               <div className="iam-card iam-res-c" key={r.name}>
                 <span className="iam-res-h">
-                  <r.Icon size={18} weight="regular" />
+                  {r.logo ? (
+                    /* the mark sits on a light tile, which is not
+                       decoration: the AWS wordmark is near-black and
+                       vanished into the dark theme's card, and the two
+                       filters the site uses elsewhere both fail here —
+                       invert() recolours the smile, and
+                       brightness(0) invert(1) fills SAP's knocked-out
+                       letters and leaves a blank white trapezoid. A
+                       favicon tile keeps both marks in their own
+                       colours in both themes, and is what a console
+                       actually shows. */
+                    <span className="iam-res-chip">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/logos/integrations/${r.logo}.svg`} alt="" width={18} height={18} decoding="async" />
+                    </span>
+                  ) : (
+                    r.Icon && <r.Icon size={18} weight="regular" />
+                  )}
                   <b>{r.name}</b>
                   <s />
                 </span>
@@ -210,15 +234,12 @@ export function IamHeroScene() {
    it only lands if the user is held constant while the verdict moves.
    ============================================================ */
 
-type Verdict = "allow" | "stepup" | "deny";
 type Scenario = {
   id: string;
   label: string;
   blurb: string;
   /** per gate: the reading this scenario produces */
   gates: Record<string, { v: string; state: "ok" | "warn" | "no" }>;
-  result: Verdict;
-  resultLine: string;
   log: string;
 };
 
@@ -237,8 +258,6 @@ const SCENARIOS: Scenario[] = [
       MFA: { v: "Session valid", state: "ok" },
       "Risk score": { v: "12 · low", state: "ok" },
     },
-    result: "allow",
-    resultLine: "Access approved — no step-up required",
     log: "08:42:21  alen.j@instasafe.com  ALLOW  rule: engineering-access",
   },
   {
@@ -253,8 +272,6 @@ const SCENARIOS: Scenario[] = [
       MFA: { v: "Step-up demanded", state: "warn" },
       "Risk score": { v: "58 · elevated", state: "warn" },
     },
-    result: "stepup",
-    resultLine: "Step-up challenge issued — reason recorded with the decision",
     log: "05:10:44  alen.j@instasafe.com  STEP_UP  reason: new-geography",
   },
   {
@@ -269,8 +286,6 @@ const SCENARIOS: Scenario[] = [
       MFA: { v: "Not offered", state: "no" },
       "Risk score": { v: "81 · high", state: "no" },
     },
-    result: "deny",
-    resultLine: "Access denied — device not enrolled, enrolment request raised",
     log: "21:35:02  alen.j@instasafe.com  DENY  reason: device-unenrolled",
   },
   {
@@ -285,8 +300,6 @@ const SCENARIOS: Scenario[] = [
       MFA: { v: "Not reached", state: "no" },
       "Risk score": { v: "—", state: "no" },
     },
-    result: "deny",
-    resultLine: "Identity disabled in directory — portal, apps, tunnels and OS logins all closed",
     log: "09:02:11  alen.j@instasafe.com  DENY  reason: identity-disabled",
   },
 ];
@@ -297,46 +310,49 @@ export function IamPolicyLab() {
 
   return (
     <div className="iam-lab">
-      <div className="iam-lab-pick" role="tablist" aria-label="Login scenario">
-        {SCENARIOS.map((sc, i) => (
-          <button
-            key={sc.id}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            className={i === active ? "on" : undefined}
-            onClick={() => setActive(i)}
-          >
-            {sc.label}
-          </button>
-        ))}
+      {/* LEFT — what the policy saw. Six gate cells, the log line it
+          wrote, and nothing else: the verdict deliberately does not
+          appear here, because the scene already carries it. Two
+          statements of the same answer is one too many. */}
+      <div className="iam-lab-side">
+        <div className="iam-lab-pick" role="tablist" aria-label="Login scenario">
+          {SCENARIOS.map((sc, i) => (
+            <button
+              key={sc.id}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              className={i === active ? "on" : undefined}
+              onClick={() => setActive(i)}
+            >
+              {sc.label}
+            </button>
+          ))}
+        </div>
+
+        <p className="iam-lab-blurb">{s.blurb}</p>
+
+        <div className="iam-lab-grid">
+          {G_KEYS.map((k) => {
+            const g = s.gates[k];
+            return (
+              <div className={`iam-lab-gate ${g.state}`} key={k}>
+                <span className="iam-mono iam-dim">{k}</span>
+                <b>{g.v}</b>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="iam-lab-log">
+          <span className="iam-mono iam-dim">access log</span>
+          <code>{s.log}</code>
+        </div>
       </div>
 
-      <p className="iam-lab-blurb">{s.blurb}</p>
-
-      <div className="iam-lab-grid">
-        {G_KEYS.map((k) => {
-          const g = s.gates[k];
-          return (
-            <div className={`iam-lab-gate ${g.state}`} key={k}>
-              <span className="iam-mono iam-dim">{k}</span>
-              <b>{g.v}</b>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className={`iam-lab-out ${s.result}`}>
-        <span className="iam-mono">
-          {s.result === "allow" ? "Allow" : s.result === "stepup" ? "Step up" : "Deny"}
-        </span>
-        <p>{s.resultLine}</p>
-      </div>
-
-      <div className="iam-lab-log">
-        <span className="iam-mono iam-dim">access log</span>
-        <code>{s.log}</code>
-      </div>
+      {/* RIGHT — the same person in four worlds, and the answer he
+          got in each, on a card inside the picture. */}
+      <IamContextStage state={s.id as StageState} />
     </div>
   );
 }

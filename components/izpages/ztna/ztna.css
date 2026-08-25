@@ -43,7 +43,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.ztna-head h2 em { font-style: normal; color: var(--orange); }
+.ztna-head h2 em { font-style: normal; color: var(--orange-text); }
 .ztna-head p {
   max-width: 60ch;
   margin: var(--sp-5) 0 0;
@@ -67,7 +67,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.ztna-mech-h h3 em { font-style: normal; color: var(--orange); }
+.ztna-mech-h h3 em { font-style: normal; color: var(--orange-text); }
 .ztna-mech-h p {
   margin: var(--sp-5) 0 0;
   /* was --fs-body-sm and genuinely too small for body copy at this width */
@@ -132,7 +132,7 @@
   letter-spacing: 0.04em;
   color: var(--tx-dim);
 }
-.ztbl-mlab i { font-style: normal; color: var(--orange); }
+.ztbl-mlab i { font-style: normal; color: var(--orange-text); }
 .ztbl-toggle { display: flex; gap: var(--sp-1); }
 .ztbl-toggle button {
   padding: var(--sp-2) var(--sp-4);
@@ -148,7 +148,7 @@
 .ztbl-toggle button:hover { color: var(--tx); }
 .ztbl-toggle button[aria-pressed="true"] {
   background: var(--orange);
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   color: var(--btn-ink);
 }
 .ztbl-toggle button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }

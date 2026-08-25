@@ -88,7 +88,7 @@
   border-bottom: 1px solid var(--line);
 }
 .izcs-name { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
-.izcs-name > svg { width: 16px; height: 16px; color: var(--orange); flex: none; }
+.izcs-name > svg { width: 16px; height: 16px; color: var(--orange-text); flex: none; }
 .izcs-name .nm {
   font-family: var(--disp);
   font-weight: var(--fw-disp);
@@ -181,12 +181,12 @@
 .izcs-cta:hover svg { transform: translate(2px, -2px); }
 .izcs-cta:first-child {
   background: var(--orange);
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   color: var(--btn-ink);
   box-shadow: var(--cta-glow);
 }
 .izcs-cta:first-child:hover { background: color-mix(in srgb, var(--orange) 88%, var(--tx)); }
-.izcs-cta:not(:first-child):hover { border-color: var(--orange); color: var(--orange); }
+.izcs-cta:not(:first-child):hover { border-color: var(--orange-text); color: var(--orange-text); }
 .izcs-cta:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 /* Tiles carry a family cue so the scatter is readable as two groups

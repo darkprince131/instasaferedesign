@@ -10,6 +10,14 @@
    moved to the site-wide IzSideNav, so `.whyr-body` IS the wrap now and
    the reasons run its full width. */
 .whyr { padding: var(--sp-section) 0; }
+/* THE STAT RIBBON NEEDS ITS OWN AIR ON THIS PAGE. Elsewhere it sits
+   between sections that carry `--sp-section` of padding, so it is
+   spaced by its neighbours. Here the blocks either side are
+   `.whyr-body`, whose rhythm is an internal `gap` and whose own padding
+   is zero, so the ribbon's 24px was the entire distance between "ask
+   why." above it and THE RECORD below. The quiet band next to it needs
+   nothing: it already carries 140px of padding of its own. */
+.whyr > .izsr { margin-block: var(--sp-section); }
 
 /* ---------- section furniture ---------- */
 .whyr-body { display: grid; gap: var(--sp-section); min-width: 0; }
@@ -25,7 +33,7 @@
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
-.whyr-head h2 em { font-style: normal; color: var(--orange); }
+.whyr-head h2 em { font-style: normal; color: var(--orange-text); }
 .whyr-lead {
   max-width: 64ch;
   margin: 0 0 var(--sp-8);
@@ -41,7 +49,7 @@
   margin-top: var(--sp-6);
   font-size: var(--fs-body-sm);
   font-weight: 500;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .whyr-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -62,7 +70,7 @@
   text-transform: uppercase;
   color: var(--tx-dim);
 }
-.whyr-split-h.is-accent { color: var(--orange); }
+.whyr-split-h.is-accent { color: var(--orange-text); }
 .whyr-split-note { font-size: var(--fs-sm); color: var(--tx-dim); }
 
 /* the usual premise: one box holding both planes */
@@ -114,7 +122,7 @@
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
-.whyr-quote span { color: var(--orange); }
+.whyr-quote span { color: var(--orange-text); }
 
 @media (max-width: 720px) {
   .whyr-split { grid-template-columns: minmax(0, 1fr); }
@@ -172,7 +180,7 @@
   margin-top: var(--sp-2);
   font-size: var(--fs-sm);
   font-weight: 500;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 .whyr-aside {
@@ -232,7 +240,7 @@
   font-size: var(--fs-mono);
   font-weight: 500;
   letter-spacing: var(--ls-mono);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .whyr-time b { font-size: var(--fs-body-sm); font-weight: 600; letter-spacing: -0.01em; }
 .whyr-time-b { font-size: var(--fs-sm); line-height: 1.5; color: var(--tx-dim); }
@@ -285,7 +293,7 @@
   border-bottom: 1px solid var(--line);
 }
 .whyr-fw-h b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.02em; }
-.whyr-fw.is-accent .whyr-fw-h b { color: var(--orange); }
+.whyr-fw.is-accent .whyr-fw-h b { color: var(--orange-text); }
 .whyr-fw-h span { font-size: var(--fs-sm); color: var(--tx-dim); }
 .whyr-fw ul { list-style: none; margin: 0; padding: 0; }
 /* FIXED badge column, not `auto`.

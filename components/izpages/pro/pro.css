@@ -290,7 +290,7 @@
 }
 /* the word is the payoff of the hover, not the cards */
 .izpro-stage.lit .izpro-title h1 {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 /* .izpro-title mark is gone: the headline is a single word now, so
    there is no lead phrase to differentiate a brand word from. */
@@ -311,7 +311,7 @@
   color: var(--tx);
 }
 .izpro-sub a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-underline-offset: 3px;
 }
 
@@ -346,7 +346,7 @@
 .izpro-mbox {
   padding: 2px var(--sp-2);
   border: var(--bw) solid var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   text-transform: none;
 }
 @keyframes izpro-scroll {
@@ -429,7 +429,7 @@
 }
 .izpro-eyebrow b {
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* the CTA under the left column — every step has one */
@@ -440,7 +440,7 @@
   margin-top: var(--sp-1);
   font-size: var(--fs-body-sm);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izpro-cta svg {
   width: 16px;
@@ -487,7 +487,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--fs-body-sm);
   text-decoration: none;
 }
@@ -710,7 +710,7 @@
 .izpro-floaticon {
   width: 13px;
   height: 13px;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 1px;
 }
 
@@ -794,7 +794,7 @@
 .izpro-login-mfalabel svg {
   width: 12px;
   height: 12px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izpro-login-methods {
   display: flex;
@@ -810,7 +810,7 @@
 }
 .izpro-login-method.on {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-  color: var(--accent);
+  color: var(--accent-text);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
@@ -1012,7 +1012,7 @@
   left: 46%;
   top: 42%;
   transform: translate(-50%, -100%);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izpro-mappin svg {
   width: 20px;
@@ -1298,7 +1298,7 @@
 }
 .izpro-rail li.on {
   opacity: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izpro-rail i {
   font-style: normal;
@@ -1356,7 +1356,7 @@
   height: 10px;
 }
 .izpro-paction:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---------- code ---------- */
@@ -1380,7 +1380,7 @@
 }
 .izpro-tab.on {
   color: var(--tx);
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--accent-text);
 }
 .izpro-tab:focus-visible {
   outline: 2px solid var(--accent);
@@ -1404,7 +1404,7 @@
   color: var(--tx);
 }
 .izpro-t-s {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izpro-t-n {
   color: var(--tx-dim);
@@ -1519,7 +1519,7 @@
   font-family: var(--mono);
   font-size: var(--fs-mono);
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .izpro-stats {
   display: grid;

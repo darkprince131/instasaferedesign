@@ -16,7 +16,7 @@
 .ap-ey {
   display: block;
   font-family: var(--mono); font-size: var(--fs-2xs);
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange);
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange-text);
 }
 .ap-hl {
   font-family: var(--disp); font-weight: var(--fw-disp);
@@ -24,7 +24,7 @@
   line-height: var(--lh-h2); letter-spacing: var(--ls-h2);
   color: var(--tx); margin: 14px 0 0;
 }
-.ap-hl em { font-style: normal; font-weight: 400; color: var(--orange); }
+.ap-hl em { font-style: normal; font-weight: 400; color: var(--orange-text); }
 .ap-sub {
   font-size: var(--fs-body-sm); line-height: 1.65; color: var(--tx-dim);
   margin: 14px 0 0; max-width: 38ch;
@@ -57,7 +57,7 @@
 
 .ap-link {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: var(--fs-sm); font-weight: 500; color: var(--orange);
+  font-size: var(--fs-sm); font-weight: 500; color: var(--orange-text);
 }
 .ap-link:hover { text-decoration: underline; }
 .ap-link svg { width: 13px; height: 13px; transition: transform var(--dur-fast) var(--ease-out); }
@@ -105,7 +105,7 @@
   color: var(--tx-dim); letter-spacing: -0.005em;
   transition: color 0.55s var(--ease-out);
 }
-.ap-col.active .ap-col-label { color: var(--orange); }
+.ap-col.active .ap-col-label { color: var(--orange-text); }
 .ap-col-count {
   font-family: var(--mono); font-size: var(--fs-3xs); color: var(--tx-mute);
 }
@@ -135,7 +135,7 @@
   transition: color 0.55s var(--ease-out), background 0.55s var(--ease-out), border-color 0.55s var(--ease-out);
 }
 .ap-col.active .ap-card-ic {
-  color: var(--orange);
+  color: var(--orange-text);
   background: color-mix(in srgb, var(--orange) 10%, var(--bg-2));
   border-color: color-mix(in srgb, var(--orange) 22%, var(--line));
 }

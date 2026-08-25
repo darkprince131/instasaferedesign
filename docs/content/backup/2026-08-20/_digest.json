@@ -1,0 +1,1503 @@
+[
+ {
+  "path": "/platform",
+  "title": "The InstaSafe ZTNA Platform \u2014 One Console for Every Access Decision | InstaSafe",
+  "desc": "InstaSafe unifies ZTNA, identity, MFA, device trust, endpoint control and session recording in a single console \u2014 replacing four or five point products. Aligned with NIST SP 800-207 and the CSA Softwa",
+  "h1": [
+   "Access control that works the way your network actually does ."
+  ],
+  "h2": [
+   "What is the InstaSafe platform?",
+   "Who is asking?",
+   "Who is asking?",
+   "What are they asking from?",
+   "How do they connect?",
+   "What exactly can they touch?",
+   "One engine decides. Every session.",
+   "One movement, checked on every beat ."
+  ],
+  "p": [
+   "Identity, device, network and application \u2014 every layer verified on every request. One console, one agent, one policy engine.",
+   "Most security tools answer one question each \u2014 a VPN answers whether you can reach the network, MFA answers whether the password is really yours, a posture tool answers whether the laptop is safe. InstaSafe asks all of them at once, on every single access request.",
+   "Directory sync, then a single verified sign-in. 8 configurable auth profiles, 6 MFA methods, SSO to every provisioned app."
+  ]
+ },
+ {
+  "path": "/platform/endpoint-controls",
+  "title": "Endpoint Session Controls | InstaSafe",
+  "desc": "Clipboard control, watermarking, network and app filters, browser restrictions, inactivity timeout \u2014 session-layer DLP for remote access.",
+  "h1": [
+   "Access granted is not the end of the story."
+  ],
+  "h2": [
+   "What are endpoint controls?",
+   "Six things a session will not do for you .",
+   "Try them yourself .",
+   "Nothing usable leaves the session.",
+   "Endpoint controls, answered .",
+   "Ditch the VPN. Keep your apps invisible."
+  ],
+  "p": [
+   "What happens inside the session \u2014 copying, downloading, wandering \u2014 is policy too.",
+   "enforced per app, per user group \u2014 every event is one of 202 logged types.",
+   "Traditional security ends at the login: once in, the user&#x27;s actions are their own. Endpoint controls extend policy into the live session \u2014 because most data loss isn&#x27;t a hack, it&#x27;s an allowed user doing an unallowed thing."
+  ]
+ },
+ {
+  "path": "/platform/iam",
+  "title": "Identity &amp; Access Management (IAM) \u2014 InstaSafe ZTNA | InstaSafe",
+  "desc": "InstaSafe&#x27;s Identity Cloud: 8 authentication profiles, 6 MFA methods, directory sync, SSO, risk-based access \u2014 and InstaSafe as your own IdP. Watch identity verified continuously, in real time.",
+  "h1": [
+   "The right user, the right resource, the right time ."
+  ],
+  "h2": [
+   "What is IAM?",
+   "Identity drifts. Quietly, and in every direction.",
+   "Consume identity. Then issue it.",
+   "One person. Four contexts. Four answers.",
+   "Every login, on the record .",
+   "IAM specs, at a glance .",
+   "One record. Every door it opens.",
+   "IAM, answered ."
+  ],
+  "p": [
+   "One identity layer across on-prem, cloud and hybrid \u2014 directory sync, SSO, MFA and risk-based decisions from a single control plane.",
+   "Identity and Access Management is the discipline of knowing, at all times, three things: who your users are, what each of them is allowed to touch, and whether the person at the keyboard right now is really that user.",
+   "The directory says someone left. The VPN, the jump box and three SaaS tenants have not heard. Every extra copy of the user list is a door nobody is watching."
+  ]
+ },
+ {
+  "path": "/platform/trust-engine",
+  "title": "The InstaSafe Trust Engine | InstaSafe",
+  "desc": "21 policy combinations, 12 risk triggers, 4 automatic responses. The decision layer behind every InstaSafe session, explained.",
+  "h1": [
+   "The Trust Engine (deep-dive)"
+  ],
+  "h2": [
+   "What is the Trust Engine?",
+   "Ditch the VPN. Keep your apps invisible."
+  ],
+  "p": [
+   "The policy evaluation layer behind every InstaSafe session \u2014 what it weighs, what raises risk, and what it does when risk crosses the line.",
+   "The Trust Engine is the policy evaluation layer of the InstaSafe controller \u2014 not a marketing name for a firewall rule. Administrators compose conditions; it resolves them into one verdict, per session.",
+   "$ evaluate sophia@acme.co \u2192 erp-core \u2192 identity directory match \u00b7 mfa satisfied \u2192 device bound \u00b7 posture 25/25 \u2192 location SG \u00b7 41 min after last IN login \u2192 risk 78 / 100 \u00b7 impossible travel \u2192 threshold 70 $ verdict \u2192 STEP-UP \u00b7 challenge issued \u00b7 event logged 1 verdict per session 202 event types recorded 0 decisions left unlogged // Ready when you are //"
+  ]
+ },
+ {
+  "path": "/integrations",
+  "title": "Integrations \u2014 InstaSafe ZTNA | InstaSafe",
+  "desc": "InstaSafe integrates with the identity, cloud, endpoint, DevOps and SIEM tools you already run \u2014 plus 800+ SAML, OAuth and OpenID Connect applications.",
+  "h1": [
+   "Zero Trust that fits the stack you already run ."
+  ],
+  "h2": [
+   "Identity &amp; authentication",
+   "Applications",
+   "Cloud &amp; infrastructure",
+   "Device management &amp; security",
+   "DevOps &amp; automation",
+   "Logging &amp; SIEM",
+   "Internet security",
+   "Ditch the VPN. Keep your apps invisible."
+  ],
+  "p": [
+   "InstaSafe sits between your people and your applications \u2014 so it has to speak to both ends of what you already own. Your directory stays the source of truth, your SIEM keeps receiving the events, and your cloud keeps its inbound ports closed.",
+   "Not listed? Anything speaking SAML 2.0, OAuth or OpenID Connect works without a named connector.",
+   "Authenticate against the directory you already run. Users and groups sync in, and the joiners-movers-leavers process you already have stays the one that governs access."
+  ]
+ },
+ {
+  "path": "/zero-trust-features/single-sign-on/login-race",
+  "title": "One login beats six \u2014 the SSO login race | InstaSafe | InstaSafe",
+  "desc": "Six application logins timed side by side against one, password-reset detour included. Watch the race and read exactly how the two numbers were arrived at.",
+  "h1": [
+   "One login beats six, every time ."
+  ],
+  "h2": [
+   "The gap is not speed. It is how many times you are asked .",
+   "How the times were arrived at"
+  ],
+  "p": [
+   "Six application logins, timed side by side against one \u2014 with a password-reset detour thrown in for realism, because that is what actually happens on the fourth one.",
+   "Hover to pause \u00b7 the clock restarts on its own \u00b7 times are modelled, not measured",
+   "A single login is not faster because the login itself is quicker \u2014 it is the same form. It is faster because it happens once, and because the thing that usually goes wrong has one place to go wrong instead of six."
+  ]
+ },
+ {
+  "path": "/",
+  "title": "InstaSafe ZTNA \u2014 Stop Juggling Security Tools. Start Controlling Access.",
+  "desc": "InstaSafe ZTNA replaces your VPN, unifies identity and MFA, secures databases and servers, records privileged sessions and protects every endpoint \u2014 from one console.",
+  "h1": [
+   "Secure access without slowing work."
+  ],
+  "h2": [
+   "Access built by hand, or decided for you .",
+   "One system. Six security controls.",
+   "Everything your team needs to get in safely \u2014 in one place .",
+   "Watch one request earn its way in .",
+   "Access at the IP layer, for the applications a browser can&#x27;t reach .",
+   "The person signing in gets a page of applications, not a network .",
+   "MFA that reaches the login, not just the app .",
+   "Decide the session, then govern it."
+  ],
+  "p": [
+   "Zero trust network access Secure access without slowing work. InstaSafe checks identity, device and policy on every request \u2014 and logs the decision in a format your auditor can read.",
+   "Everything you need for secure, zero trust access \u2014 in one platform.",
+   "Keep your applications invisible to the internet. No open network, no lateral movement \u2014 just secure, per-session access."
+  ]
+ },
+ {
+  "path": "/about-us",
+  "title": "About InstaSafe \u2014 Simplifying Cybersecurity Since 2012 | InstaSafe",
+  "desc": "InstaSafe is one of Asia&#x27;s fastest-growing cybersecurity companies \u2014 building zero trust access for regulated sectors from Bengaluru, California and Germany.",
+  "h1": [
+   "Simplifying Cybersecurity Since 2012."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "InstaSafe is one of Asia&#x27;s fastest-growing cybersecurity companies \u2014 building zero trust access for regulated sectors from Bengaluru, California and Germany.",
+   "Headquartered in Bengaluru, led by CEO Sandip Panda.",
+   "Microsoft Ventures (2014) and Indian Angel Network (2017)."
+  ]
+ },
+ {
+  "path": "/awards",
+  "title": "Awards &amp; Recognition \u2014 InstaSafe | InstaSafe",
+  "desc": "InstaSafe&#x27;s awards and analyst recognition: DSCI Security Product Company of the Year, Deloitte Technology Fast 500 APAC and Fast 50 India, Gartner ZTNA Representative Vendor, G2 High Performer a",
+  "h1": [
+   "Judged by people who do not work here ."
+  ],
+  "h2": [],
+  "p": [
+   "8 recognitions from 7 bodies \u2014 industry awards, growth rankings and analyst placements. Every card opens the citation, or our announcement where the issuer publishes none.",
+   "Security teams trust it every day. Their reviews put these badges here."
+  ]
+ },
+ {
+  "path": "/blog",
+  "title": "Blog \u2014 Zero Trust Insights &amp; Stories | InstaSafe",
+  "desc": "Product thinking, threat analysis and migration playbooks from the InstaSafe team \u2014 zero trust, ZTNA, MFA and identity, in plain language.",
+  "h1": [
+   "Insights From the Zero Trust Front Line."
+  ],
+  "h2": [],
+  "p": [
+   "Product thinking, threat analysis and migration playbooks from the InstaSafe team \u2014 330 posts, newest first.",
+   "The BFSI (Banking, Financial Services, and Insurance) sector sits at the center of the digital economy. From mobile banking and digital lending to online insurance platforms and real-time\u2026",
+   "The BFSI (Banking, Financial Services, and Insurance) sector is undergoing rapid digital transformation. From core banking modernization and mobile-first platforms to cloud-native\u2026"
+  ]
+ },
+ {
+  "path": "/book-a-demo",
+  "title": "Book a Demo \u2014 See InstaSafe ZTNA Against Your Use Case | InstaSafe",
+  "desc": "Forty-five minutes with a solutions engineer \u2014 your applications, your identity stack, your compliance questions. Live product, not a slide deck.",
+  "h1": [
+   "See InstaSafe ZTNA running against your use case."
+  ],
+  "h2": [],
+  "p": [
+   "Forty-five minutes with a solutions engineer \u2014 your applications, your identity stack, your compliance questions. Not a slide deck.",
+   "By submitting, you agree to the processing of personal data per our Privacy Policy .",
+   "A solutions engineer \u2014 not an SDR script \u2014 reads your context and comes prepared for your environment."
+  ]
+ },
+ {
+  "path": "/careers",
+  "title": "Instasafe Careers | Instasafe Jobs",
+  "desc": "Discover InstaSafe: a cybersecurity leader offering innovative solutions for secure access to enterprise applications. Explore our offerings and join our team!",
+  "h1": [
+   "Grow with InstaSafe ."
+  ],
+  "h2": [
+   "Three things we hire for .",
+   "The parts of the job that aren&#x27;t the job .",
+   "Our Openings"
+  ],
+  "p": [
+   "Working at InstaSafe is more than just a Job. It is an opportunity to find solutions to hard problems. It&#x27;s about innovating the next generation of cybersecurity. So, if you have a knack for solving deep technological problems and creating new products, then this the place to be for you.",
+   "Not a values poster. These are the three traits that keep coming up in the people who do their best work here.",
+   "Shipping is the start of the work, not the end of it. The second pass is where a thing gets good."
+  ]
+ },
+ {
+  "path": "/case-studies",
+  "title": "Customers &amp; Case Studies \u2014 Zero Trust in Production | InstaSafe",
+  "desc": "Government PSUs, private banks and the world&#x27;s largest BPM provider run zero trust on InstaSafe ZTNA. Read how they made the switch.",
+  "h1": [
+   "Zero Trust, in Production."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Government PSUs, private banks and the world&#x27;s largest BPM provider run zero trust on InstaSafe ZTNA. Read how they made the switch.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/case-studies/Zero-trust-for-ERP-Access",
+  "title": "Zero Trust for ERP Access | InstaSafe",
+  "desc": "Secure ERP access across plants and sites with on-prem deployment, device posture and contextual access control.",
+  "h1": [
+   "Zero Trust for ERP Access."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Secure ERP access across plants and sites with on-prem deployment, device posture and contextual access control.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/case-studies/Zero-trust-for-IT-sector",
+  "title": "Zero Trust for IT, ITES &amp; BPM | InstaSafe",
+  "desc": "Agentless onboarding, DLP, session recording and VoIP security for a large, churning remote workforce \u2014 proven on the world&#x27;s largest BPM provider.",
+  "h1": [
+   "Zero Trust for IT, ITES &amp; BPM."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Agentless onboarding, DLP, session recording and VoIP security for a large, churning remote workforce \u2014 proven on the world&#x27;s largest BPM provider.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/case-studies/Zero-trust-for-SAP-Access",
+  "title": "Zero Trust for SAP Access | InstaSafe",
+  "desc": "Govern SAP access for employees and contractors with device trust, contextual policy and recorded sessions \u2014 no exposed ports.",
+  "h1": [
+   "Zero Trust for SAP Access."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Govern SAP access for employees and contractors with device trust, contextual policy and recorded sessions \u2014 no exposed ports.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/case-studies/Zero-trust-for-banking",
+  "title": "Zero Trust for Banking &amp; BFSI | InstaSafe",
+  "desc": "RBI-aligned zero trust for branch, vendor and core-banking access \u2014 on-premise, with MFA, device posture and a full audit trail.",
+  "h1": [
+   "Zero Trust for Banking &amp; BFSI."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "RBI-aligned zero trust for branch, vendor and core-banking access \u2014 on-premise, with MFA, device posture and a full audit trail.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/case-studies/Zero-trust-for-logistics",
+  "title": "Zero Trust for Logistics | InstaSafe",
+  "desc": "ZTNA for thick-client logistics software, SAP and field apps across distributed warehouses, with geofencing and device posture.",
+  "h1": [
+   "Zero Trust for Logistics."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "ZTNA for thick-client logistics software, SAP and field apps across distributed warehouses, with geofencing and device posture.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/case-studies/Zero-trust-for-real-estate",
+  "title": "Zero Trust for Real Estate | InstaSafe",
+  "desc": "Agentless access, DLP and device binding for distributed sites, large workforces and third-party brokers.",
+  "h1": [
+   "Zero Trust for Real Estate."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Agentless access, DLP and device binding for distributed sites, large workforces and third-party brokers.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/clientless-remote-access",
+  "title": "Clientless / Agentless Access \u2014 Zero Install | InstaSafe",
+  "desc": "WEB, RDP, SSH and VNC apps open straight from the browser. Perfect for contractors, BYOD and new joiners \u2014 full security, nothing to deploy.",
+  "h1": [
+   "Zero Trust Access. Zero Install."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "WEB, RDP, SSH and VNC apps open straight from the browser. Perfect for contractors, BYOD and new joiners \u2014 full security, nothing to deploy.",
+   "Apps open from the browser portal \u2014 no agent on the endpoint.",
+   "Onboard third parties via CSV import with time-boxed access."
+  ]
+ },
+ {
+  "path": "/contact-us",
+  "title": "Contact InstaSafe | InstaSafe",
+  "desc": "Reach support at +91 844 844 8548, or contact sales for a tailored walkthrough. Offices in Bengaluru, Walnut CA and Urbar.",
+  "h1": [
+   "Talk to the Team."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Reach support at +91 844 844 8548, or contact sales for a tailored walkthrough. Offices in Bengaluru, Walnut CA and Urbar.",
+   "Built for regulated sectors: banking, government, logistics and IT/ITES.",
+   "Split plane \u2014 your traffic goes device to app and never transits us."
+  ]
+ },
+ {
+  "path": "/craft-a-zero-trust-strategy",
+  "title": "Craft a Zero Trust Strategy | InstaSafe",
+  "desc": "A practical maturity model and implementation path \u2014 from VPN replacement to full microsegmentation \u2014 mapped to how InstaSafe ZTNA deploys.",
+  "h1": [
+   "Craft a Zero Trust Strategy."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "A practical maturity model and implementation path \u2014 from VPN replacement to full microsegmentation \u2014 mapped to how InstaSafe ZTNA deploys.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/domain-joining",
+  "title": "Remote Domain Joining \u2014 Keep Your DC Private | InstaSafe",
+  "desc": "Join remote machines to Active Directory and push group policies \u2014 without exposing domain-controller ports to the internet.",
+  "h1": [
+   "Domain-Join Remote Devices. Keep Your DC Private."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Join remote machines to Active Directory and push group policies \u2014 without exposing domain-controller ports to the internet.",
+   "Devices join AD over the tunnel, never over open ports.",
+   "Apply GPOs to remote devices as if they were on the LAN."
+  ]
+ },
+ {
+  "path": "/glossary",
+  "title": "Zero Trust Glossary | InstaSafe",
+  "desc": "Plain-language definitions of the terms behind zero trust, ZTNA, SDP, IAM and the access controls that make them work.",
+  "h1": [
+   "The Zero Trust Glossary."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Plain-language definitions of the terms behind zero trust, ZTNA, SDP, IAM and the access controls that make them work.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/instasafe-newsroom",
+  "title": "Newsroom \u2014 InstaSafe in the Press | InstaSafe",
+  "desc": "Press coverage, interviews, bylines and awards \u2014 InstaSafe in the Financial Times, Moneycontrol, Forbes India, CRN, The Quint and more.",
+  "h1": [
+   "InstaSafe, In Other People&#x27;s Words."
+  ],
+  "h2": [
+   "Writing about Zero Trust?"
+  ],
+  "p": [
+   "34 pieces across 25 publications \u2014 bylines our team wrote, interviews they gave, stories that quoted them, and the awards and rankings along the way. Every card opens the original article.",
+   "For interviews, product briefings, analyst enquiries or brand assets, reach the team at marketing@instasafe.com . Datasheets, comparison sheets and the full whitepaper library are on the resource center , no form required.",
+   "Security teams trust it every day. Their reviews put these badges here."
+  ]
+ },
+ {
+  "path": "/instasafe-on-gem",
+  "title": "InstaSafe on GeM | InstaSafe",
+  "desc": "InstaSafe is listed on the Government e-Marketplace \u2014 on-premise zero trust built for PSUs, ministries and regulated public-sector buyers.",
+  "h1": [
+   "Procure InstaSafe ZTNA on GeM."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "InstaSafe is listed on the Government e-Marketplace \u2014 on-premise zero trust built for PSUs, ministries and regulated public-sector buyers.",
+   "Built for regulated sectors: banking, government, logistics and IT/ITES.",
+   "Split plane \u2014 your traffic goes device to app and never transits us."
+  ]
+ },
+ {
+  "path": "/instasafe-zero-trust-pricing",
+  "title": "Pricing \u2014 Enterprise Security, Startup Pricing | InstaSafe",
+  "desc": "Three plans, billed annually. Start small and scale \u2014 talk to us for a quote against your own user count.",
+  "h1": [
+   "Enterprise Security. Startup Pricing."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Three plans, billed annually. Start small and scale \u2014 talk to us for a quote against your own user count.",
+   "Unlimited SAML/OAuth/OIDC, desktop SSO, directory sync, device auth, SIEM, 11 reports.",
+   "TOTP, FIDO2, push, biometrics, passwordless, OS MFA, backup codes, conditional MFA."
+  ]
+ },
+ {
+  "path": "/instasafe-zero-trust-vs-fortinet-vpn",
+  "title": "InstaSafe vs Fortinet VPN | InstaSafe",
+  "desc": "Fortinet is appliance-based with no Linux/macOS/iOS parity. InstaSafe ZTNA is cloud-native zero trust with identity, device and session built in.",
+  "h1": [
+   "Hardware and Legacy Pricing, or Cloud-Native Zero Trust."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Fortinet is appliance-based with no Linux/macOS/iOS parity. InstaSafe ZTNA is cloud-native zero trust with identity, device and session built in.",
+   "MFA, SSO and IdP included \u2014 not a bolt-on.",
+   "Full-stack deployment in your own data centre."
+  ]
+ },
+ {
+  "path": "/instasafe-zero-trust-vs-zscaler-private-access",
+  "title": "InstaSafe vs Zscaler Private Access | InstaSafe",
+  "desc": "InstaSafe ZTNA keeps traffic device-to-app with inbuilt MFA, SSO, IdP, session recording and an on-premise option Zscaler ZPA doesn&#x27;t offer.",
+  "h1": [
+   "Zscaler Routes Your Traffic Through Their Cloud. We Don&#x27;t."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "InstaSafe ZTNA keeps traffic device-to-app with inbuilt MFA, SSO, IdP, session recording and an on-premise option Zscaler ZPA doesn&#x27;t offer.",
+   "MFA, SSO and IdP included \u2014 not a bolt-on.",
+   "Full-stack deployment in your own data centre."
+  ]
+ },
+ {
+  "path": "/ios-app-terms-of-use",
+  "title": "iOS App Terms of Use | InstaSafe",
+  "desc": "Terms of use for the InstaSafe iOS authenticator and access apps.",
+  "h1": [
+   "iOS App Terms of Use."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Terms of use for the InstaSafe iOS authenticator and access apps.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/multifactor-authentication",
+  "title": "Multi-Factor Authentication (MFA) \u2014 InstaSafe | InstaSafe",
+  "desc": "Adaptive multi-factor authentication from InstaSafe: SMS, email, TOTP, push approval, biometrics and FIDO2 hardware keys. Try the interactive login demo \u2014 no account needed.",
+  "h1": [
+   "A password is a guess. Prove it&#x27;s really them ."
+  ],
+  "h2": [
+   "What is MFA?",
+   "Which one is yours ?",
+   "Where MFA applies .",
+   "Every app behind the login, whatever it speaks .",
+   "The second factor at the Windows sign-in .",
+   "The switch console asks the same question .",
+   "Pick a factor. Run the login.",
+   "Every number on this page, as a checklist ."
+  ],
+  "p": [
+   "Six authentication methods across web apps, desktops, servers and network equipment \u2014 from SMS OTP to continuous facial verification.",
+   "Multi-Factor Authentication asks for two or more different kinds of proof before letting someone in. The kinds are what matter: something you know, something you have, something you are.",
+   "Not a ranking. Two groups of three, split by the problem each one actually solves \u2014 getting the code to the person, and making the approval hard to fake. Pick the situation that is yours, or let it run and meet all six. Most organisations need one from each column."
+  ]
+ },
+ {
+  "path": "/partners",
+  "title": "Partner Program \u2014 Reseller, Referral, MSSP | InstaSafe",
+  "desc": "Reseller, referral, MSSP and technology-alliance tracks \u2014 with MDF support, a partner portal and dedicated enablement. Gartner projects 60% of enterprises will phase out VPNs within five years.",
+  "h1": [
+   "Grow With Zero Trust."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Reseller, referral, MSSP and technology-alliance tracks \u2014 with MDF support, a partner portal and dedicated enablement. Gartner projects 60% of enterprises will phase out VPNs within five years.",
+   "Built for regulated sectors: banking, government, logistics and IT/ITES.",
+   "Split plane \u2014 your traffic goes device to app and never transits us."
+  ]
+ },
+ {
+  "path": "/privacy-policy",
+  "title": "Privacy Policy | InstaSafe",
+  "desc": "How InstaSafe collects, uses and protects your data \u2014 DPDP-aligned, with clear data-handling statements.",
+  "h1": [
+   "Privacy Policy."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "How InstaSafe collects, uses and protects your data \u2014 DPDP-aligned, with clear data-handling statements.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/resource-center",
+  "title": "Resource Center \u2014 Brochures, Whitepapers &amp; Webinars | InstaSafe",
+  "desc": "Every InstaSafe brochure, datasheet, whitepaper, webinar and product video in one place \u2014 Zero Trust access, MFA, identity and VPN migration. No form required.",
+  "h1": [
+   "Every Brochure, Whitepaper and Recording, In One Place."
+  ],
+  "h2": [
+   "Product Brochures",
+   "Webinars",
+   "Product Videos",
+   "Elsewhere"
+  ],
+  "p": [
+   "27 documents, 6 recorded webinars and 9 product videos covering Zero Trust access, MFA, identity and the migration off legacy VPN. No form to fill in \u2014 everything opens directly.",
+   "Datasheets, comparison sheets and technical whitepapers \u2014 PDF, no gate.",
+   "Full recorded sessions. They play here, not on YouTube."
+  ]
+ },
+ {
+  "path": "/secure-cloud-applications",
+  "title": "Secure Cloud Applications \u2014 Extend Zero Trust to SaaS | InstaSafe",
+  "desc": "Bring AD/LDAP identity, MFA and device trust to your SaaS and cloud workloads \u2014 and cut access-related OpEx by up to 40%.",
+  "h1": [
+   "Extend Zero Trust to Every Cloud App."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring AD/LDAP identity, MFA and device trust to your SaaS and cloud workloads \u2014 and cut access-related OpEx by up to 40%.",
+   "One access layer across AWS, Azure and GCP.",
+   "Bring on-prem AD/LDAP identity to the cloud."
+  ]
+ },
+ {
+  "path": "/secure-devops-access",
+  "title": "Secure DevOps Access \u2014 Governed SSH &amp; RDP | InstaSafe",
+  "desc": "Give developers governed SSH, RDP and web access to Jenkins, GitLab, Jira and production \u2014 with session recording and zero exposed ports.",
+  "h1": [
+   "Ship Fast. Stay Secure."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Give developers governed SSH, RDP and web access to Jenkins, GitLab, Jira and production \u2014 with session recording and zero exposed ports.",
+   "Identity-bound access replaces shared SSH keys and exposed bastions.",
+   "Every SSH/RDP/web session is governed and recorded."
+  ]
+ },
+ {
+  "path": "/secure-enterprise-browser",
+  "title": "Secure Enterprise Browser \u2014 Built-in DLP | InstaSafe",
+  "desc": "A hardened Chromium browser with built-in DLP, MFA and granular controls \u2014 block copy-paste, downloads and screen recording on sensitive web apps.",
+  "h1": [
+   "The Browser That Doesn&#x27;t Leak."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "A hardened Chromium browser with built-in DLP, MFA and granular controls \u2014 block copy-paste, downloads and screen recording on sensitive web apps.",
+   "Copy-paste block, download block and watermark overlay on protected apps.",
+   "Step-up authentication for sensitive applications, no app changes needed."
+  ]
+ },
+ {
+  "path": "/secure-remote-access",
+  "title": "Secure Remote Access \u2014 Every Worker, Every Device | InstaSafe",
+  "desc": "Give your distributed workforce fast, verified access to exactly the apps they need \u2014 with device posture, MFA and full session visibility built in.",
+  "h1": [
+   "Secure Every Remote Worker. Every Device. Everywhere."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Give your distributed workforce fast, verified access to exactly the apps they need \u2014 with device posture, MFA and full session visibility built in.",
+   "Deploy a lightweight agent or run fully clientless from the browser.",
+   "25 device checks clear before any connection is allowed."
+  ]
+ },
+ {
+  "path": "/secure-voip-access",
+  "title": "Secure VoIP Access for Remote Teams | InstaSafe",
+  "desc": "AES-256-encrypted access to VoIP infrastructure for remote agents and contact centres \u2014 works with your existing VoIP gateways.",
+  "h1": [
+   "Secure VoIP for Remote Teams."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "AES-256-encrypted access to VoIP infrastructure for remote agents and contact centres \u2014 works with your existing VoIP gateways.",
+   "Encrypted UDP transport carries voice without exposing the gateway.",
+   "Works with your existing VoIP infrastructure."
+  ]
+ },
+ {
+  "path": "/security",
+  "title": "Trust Center \u2014 Certifications &amp; Compliance | InstaSafe",
+  "desc": "Certifications and alignment (ISO 27001, NIST SP 800-207, CSA SDP), compliance coverage and our responsible-disclosure policy.",
+  "h1": [
+   "Security You Can Verify."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Certifications and alignment (ISO 27001, NIST SP 800-207, CSA SDP), compliance coverage and our responsible-disclosure policy.",
+   "Built for regulated sectors: banking, government, logistics and IT/ITES.",
+   "Split plane \u2014 your traffic goes device to app and never transits us."
+  ]
+ },
+ {
+  "path": "/sitemap",
+  "title": "Sitemap | InstaSafe",
+  "desc": "Every page on the InstaSafe site, in one place.",
+  "h1": [
+   "Find Your Way Around."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Every page on the InstaSafe site, in one place.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions",
+  "title": "Solutions \u2014 Zero Trust for Every Access Use Case | InstaSafe",
+  "desc": "From retiring the VPN to securing remote teams, DevOps, cloud apps and VoIP \u2014 InstaSafe ZTNA maps one platform onto every access use case.",
+  "h1": [
+   "Same platform. Fourteen access problems."
+  ],
+  "h2": [
+   "One policy engine. Every access case .",
+   "You have a tool in place. It works, mostly, and it&#x27;s the reason a quarter of your budget is a renewal .",
+   "Different populations, different risk, same enforcement.",
+   "The applications that kept the VPN alive.",
+   "The access question asked by a regulator, an acquirer, or an auditor .",
+   "Three outcomes that matter"
+  ],
+  "p": [
+   "Every one of these is the same decision \u2014 who, on what device, from where, to which resource. What changes is who&#x27;s asking and what they&#x27;re reaching for.",
+   "Most access projects aren&#x27;t a platform choice, they&#x27;re a list of awkward cases: a vendor who needs one system, a contractor on their own laptop, an ERP client that won&#x27;t go through a browser. InstaSafe handles them with one policy engine instead of one tool each.",
+   "Employees reach exactly one application from anywhere, with the device checked every session \u2014 not once at enrolment."
+  ]
+ },
+ {
+  "path": "/solutions/data-loss-prevention",
+  "title": "Data Loss Prevention (DLP) \u2014 Stop Data Walking Out | InstaSafe",
+  "desc": "Block copy-paste, downloads and screen capture inside protected sessions. Watermark every screen. Filter risky file types and content categories.",
+  "h1": [
+   "Stop Data Before It Walks Out."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Block copy-paste, downloads and screen capture inside protected sessions. Watermark every screen. Filter risky file types and content categories.",
+   "Copy-paste block, download block and watermark on protected sessions.",
+   "Seven file-type categories controlled per rule."
+  ]
+ },
+ {
+  "path": "/solutions/documentation-secure-web-gateway",
+  "title": "Secure Web Gateway Documentation | InstaSafe",
+  "desc": "Configuration reference for URL, content, file-type and domain filtering rules in the InstaSafe Secure Web Gateway.",
+  "h1": [
+   "Secure Web Gateway, Documented."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Configuration reference for URL, content, file-type and domain filtering rules in the InstaSafe Secure Web Gateway.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/idam-access-control",
+  "title": "Access Control (IDAM) | InstaSafe",
+  "desc": "21 policy combinations across source identity and destination, with Allow / Deny / Bypass and contextual conditions.",
+  "h1": [
+   "Granular Access Control."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "21 policy combinations across source identity and destination, with Allow / Deny / Bypass and contextual conditions.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/idam-authentication-protocols",
+  "title": "Authentication Protocols (IDAM) | InstaSafe",
+  "desc": "SAML, OAuth, OpenID Connect, RADIUS, TACACS, Kerberos and FIDO \u2014 InstaSafe ZTNA speaks them all.",
+  "h1": [
+   "Every Protocol You Run."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "SAML, OAuth, OpenID Connect, RADIUS, TACACS, Kerberos and FIDO \u2014 InstaSafe ZTNA speaks them all.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/idam-directory-sync",
+  "title": "Directory Sync (IDAM) | InstaSafe",
+  "desc": "Azure AD / Entra, Google Workspace and SCIM 2.0 \u2014 inbound and outbound \u2014 with full AD bind.",
+  "h1": [
+   "Sync Every Directory."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Azure AD / Entra, Google Workspace and SCIM 2.0 \u2014 inbound and outbound \u2014 with full AD bind.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/idam-lifecycle-management",
+  "title": "Lifecycle Management (IDAM) | InstaSafe",
+  "desc": "Inactive-user management, shift schedules and scheduled suspension close the gaps a manual JML process leaves open.",
+  "h1": [
+   "Joiner, Mover, Leaver \u2014 Handled."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Inactive-user management, shift schedules and scheduled suspension close the gaps a manual JML process leaves open.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/idam-multi-factor-authentication",
+  "title": "Multi-Factor Authentication (IDAM) | InstaSafe",
+  "desc": "Six MFA methods \u2014 OTP, TOTP, push, biometrics, certificate and hardware token \u2014 layered onto any app or VPN.",
+  "h1": [
+   "A Second Factor, Everywhere."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Six MFA methods \u2014 OTP, TOTP, push, biometrics, certificate and hardware token \u2014 layered onto any app or VPN.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/idam-reporting-and-analytics",
+  "title": "Reporting &amp; Analytics (IDAM) | InstaSafe",
+  "desc": "11 report types and 202 event types stream to 7 SIEM formats \u2014 every login, denial and posture change logged.",
+  "h1": [
+   "Every Event, On the Record."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "11 report types and 202 event types stream to 7 SIEM formats \u2014 every login, denial and posture change logged.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/idam-single-sign-on",
+  "title": "Single Sign-On (IDAM) | InstaSafe",
+  "desc": "One authenticated session launches every assigned app \u2014 SAML 2.0, OAuth and OIDC, with desktop and Kerberos SSO.",
+  "h1": [
+   "One Login Across Every App."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "One authenticated session launches every assigned app \u2014 SAML 2.0, OAuth and OIDC, with desktop and Kerberos SSO.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/idam-user-management",
+  "title": "User Management (IDAM) | InstaSafe",
+  "desc": "Provision, group and role-manage users with role-based access control and self-service password reset.",
+  "h1": [
+   "Users and Groups, in One Place."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Provision, group and role-manage users with role-based access control and self-service password reset.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/identity-governance-and-administration",
+  "title": "Identity Governance &amp; Administration | InstaSafe",
+  "desc": "Directory sync, access control, lifecycle and reporting in one identity governance layer \u2014 the IGA backbone of InstaSafe ZTNA.",
+  "h1": [
+   "Govern Identity End to End."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Directory sync, access control, lifecycle and reporting in one identity governance layer \u2014 the IGA backbone of InstaSafe ZTNA.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/instasafe-secure-web-gateway",
+  "title": "Secure Web Gateway (SWG) \u2014 Cloud Web Filtering | InstaSafe",
+  "desc": "Cloud-delivered web filtering \u2014 URL, content category, file type and domain controls enforced through the same access rules as the rest of InstaSafe ZTNA.",
+  "h1": [
+   "Filter the Web. Without the Appliance."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Cloud-delivered web filtering \u2014 URL, content category, file type and domain controls enforced through the same access rules as the rest of InstaSafe ZTNA.",
+   "Exact, wildcard or regex rules with Allow / Deny / Bypass.",
+   "Six content categories filtered through one policy engine."
+  ]
+ },
+ {
+  "path": "/solutions/internet-access-control",
+  "title": "Internet Access Control | InstaSafe",
+  "desc": "Allow, deny or bypass internet destinations per user, group and device \u2014 enforced cloud-side with no appliance to rack.",
+  "h1": [
+   "Control What the Internet Can Reach."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Allow, deny or bypass internet destinations per user, group and device \u2014 enforced cloud-side with no appliance to rack.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/pam-privilege-password-manager",
+  "title": "PAM Privilege Password Manager | InstaSafe",
+  "desc": "Vault, rotate and broker privileged credentials so secrets never live on the endpoint \u2014 access is granted just-in-time and fully logged.",
+  "h1": [
+   "Privileged Credentials, Under Control."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Vault, rotate and broker privileged credentials so secrets never live on the endpoint \u2014 access is granted just-in-time and fully logged.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/pam-privilege-session-manager",
+  "title": "PAM Privilege Session Manager | InstaSafe",
+  "desc": "Capture RDP, SSH and VNC sessions with watermark and copy-paste blocking, and route the full audit trail to your SIEM.",
+  "h1": [
+   "Record and Govern Every Privileged Session."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Capture RDP, SSH and VNC sessions with watermark and copy-paste blocking, and route the full audit trail to your SIEM.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/privileged-access-management",
+  "title": "Privileged Access Management (PAM) \u2014 Session Recording | InstaSafe",
+  "desc": "Record every RDP, SSH and VNC session. Watermark it. Block copy-paste and downloads. Grant time-boxed elevated access \u2014 all without a separate PAM product.",
+  "h1": [
+   "Privileged Access, Fully Accountable."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Record every RDP, SSH and VNC session. Watermark it. Block copy-paste and downloads. Grant time-boxed elevated access \u2014 all without a separate PAM product.",
+   "RDP/SSH/VNC capture with watermark and copy-paste/download blocking.",
+   "Elevated access with timeout and optional auto-approve."
+  ]
+ },
+ {
+  "path": "/solutions/secure-access-for-github",
+  "title": "Secure Access for GitHub | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to GitHub \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for GitHub."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to GitHub \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/secure-access-for-gitlab",
+  "title": "Secure Access for GitLab | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to GitLab \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for GitLab."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to GitLab \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/secure-access-for-google-workspace",
+  "title": "Secure Access for Google Workspace | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to Google Workspace \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for Google Workspace."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to Google Workspace \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/secure-access-for-jira",
+  "title": "Secure Access for Jira | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to Jira \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for Jira."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to Jira \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/secure-access-for-outlook-web-access",
+  "title": "Secure Access for Outlook Web Access | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to Outlook Web Access \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for Outlook Web Access."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to Outlook Web Access \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/secure-access-for-salesforce",
+  "title": "Secure Access for Salesforce | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to Salesforce \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for Salesforce."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to Salesforce \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/secure-access-for-zoho",
+  "title": "Secure Access for Zoho | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to Zoho \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for Zoho."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to Zoho \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/securing-access-for-icewarp-email",
+  "title": "Secure Access for IceWarp Email | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to IceWarp Email \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for IceWarp Email."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to IceWarp Email \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/securing-access-for-microsoft-365",
+  "title": "Secure Access for Microsoft 365 | InstaSafe",
+  "desc": "Bring identity, MFA, device posture and session controls to Microsoft 365 \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+  "h1": [
+   "Zero Trust Access for Microsoft 365."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Bring identity, MFA, device posture and session controls to Microsoft 365 \u2014 secured through the InstaSafe access layer, agentless or with a lightweight client.",
+   "Layer SSO, MFA and directory identity in front of the app.",
+   "Only trusted, compliant devices reach the application."
+  ]
+ },
+ {
+  "path": "/solutions/vdi-desktop-and-application-virtualization",
+  "title": "Desktop &amp; Application Virtualization Alternative | InstaSafe",
+  "desc": "When the goal is secure access \u2014 not a full virtual desktop \u2014 InstaSafe ZTNA delivers device trust, DLP and session control without virtualization licensing.",
+  "h1": [
+   "Secure Access, Not Virtual Desktops."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "When the goal is secure access \u2014 not a full virtual desktop \u2014 InstaSafe ZTNA delivers device trust, DLP and session control without virtualization licensing.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/vdi-desktop-as-a-service",
+  "title": "DaaS Alternative \u2014 Desktop as a Service Cost Comparison | InstaSafe",
+  "desc": "Compare the cost of Desktop-as-a-Service against zero trust access \u2014 and see why most DaaS deployments only ever needed secure access.",
+  "h1": [
+   "The DaaS Bill, Without the DaaS."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Compare the cost of Desktop-as-a-Service against zero trust access \u2014 and see why most DaaS deployments only ever needed secure access.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/vdi-remote-application-server",
+  "title": "Remote Application Server \u2014 VDI Alternative | InstaSafe",
+  "desc": "Deliver remote applications securely over the InstaSafe tunnel \u2014 the access security of a published-app server, none of the hosting overhead.",
+  "h1": [
+   "Publish Apps Without a VDI Farm."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Deliver remote applications securely over the InstaSafe tunnel \u2014 the access security of a published-app server, none of the hosting overhead.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/vdi-secure-digital-workspace",
+  "title": "VDI Alternative \u2014 Secure Digital Workspace | InstaSafe",
+  "desc": "Most teams deploy VDI just for secure access. InstaSafe ZTNA delivers that security \u2014 device trust, session control, DLP \u2014 without the virtualisation overhead.",
+  "h1": [
+   "The Security of VDI. Without the Cost."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Most teams deploy VDI just for secure access. InstaSafe ZTNA delivers that security \u2014 device trust, session control, DLP \u2014 without the virtualisation overhead.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/solutions/website-traffic-filtering",
+  "title": "Website Traffic Filtering | InstaSafe",
+  "desc": "Apply URL, category and file-type filtering to outbound web traffic through the same policy engine that runs your zero trust access.",
+  "h1": [
+   "Filter Web Traffic at the Edge."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Apply URL, category and file-type filtering to outbound web traffic through the same policy engine that runs your zero trust access.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/terms-and-conditions",
+  "title": "Terms &amp; Conditions | InstaSafe",
+  "desc": "The terms governing use of the InstaSafe website and the InstaSafe ZTNA platform.",
+  "h1": [
+   "Terms &amp; Conditions."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "The terms governing use of the InstaSafe website and the InstaSafe ZTNA platform.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/the-state-of-zero-trust-security-2023",
+  "title": "The State of Zero Trust Security 2023 | InstaSafe",
+  "desc": "86% cite unsecured third-party access as their top concern \u00b7 63% have begun adoption \u00b7 72% are migrating off VPN \u00b7 75% expect Zero Trust to cut incidents.",
+  "h1": [
+   "The State of Zero Trust Security 2023."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "86% cite unsecured third-party access as their top concern \u00b7 63% have begun adoption \u00b7 72% are migrating off VPN \u00b7 75% expect Zero Trust to cut incidents.",
+   "Traffic goes device-to-app and never routes through our machines.",
+   "ZTNA, identity, MFA, device trust and session recording in one console."
+  ]
+ },
+ {
+  "path": "/vpn-alternative",
+  "title": "VPN Alternative \u2014 Replace Your VPN with Zero Trust | InstaSafe",
+  "desc": "VPNs grant network-wide trust, expose ports and slow your team down. InstaSafe ZTNA replaces them with app-level zero trust \u2014 faster, invisible and fully audited.",
+  "h1": [
+   "The network was the problem. ZTNA is the answer."
+  ],
+  "h2": [
+   "Why is everyone replacing VPNs?",
+   "A VPN lets people onto the network . InstaSafe lets them into one app .",
+   "Switching is staged , not surgical.",
+   "Replacing a VPN with a vendor that reads everything is the same trade , differently priced.",
+   "What leaves the estate with the VPN .",
+   "The other five things you will be shown .",
+   "The network goes. The access stays.",
+   "Replacing the VPN, answered ."
+  ],
+  "p": [
+   "InstaSafe ZTNA removes the network from the equation. Users connect straight to the applications they are entitled to \u2014 and to nothing else.",
+   "The VPN was a good answer to a 1990s question: how does a travelling employee reach the office network? Extend the network to them. Four structural problems follow from that answer, and no configuration fixes them, because they are the design.",
+   "With InstaSafe: identity, device and posture are checked, then the gateway resolves exactly one host for this session \u2014 payroll.internal . The other six are not denied at the door; they never appear. With InstaSafe: checks pass, then one host resolves \u2014 payroll.internal . The other six never appear."
+  ]
+ },
+ {
+  "path": "/what-is-zero-trust",
+  "title": "What Is Zero Trust? The Complete Guide | InstaSafe",
+  "desc": "Security used to be a castle with a moat. Then the walls disappeared. Here&#x27;s the model that replaced them \u2014 and how to implement it.",
+  "h1": [
+   "What Is Zero Trust? The Complete Guide."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "Security used to be a castle with a moat. Then the walls disappeared. Here&#x27;s the model that replaced them \u2014 and how to implement it.",
+   "Every request is authenticated, authorised and encrypted \u2014 regardless of network.",
+   "Users reach only what they need, one app at a time."
+  ]
+ },
+ {
+  "path": "/why-instasafe-zero-trust",
+  "title": "Why InstaSafe \u2014 More Than Zero Trust | InstaSafe",
+  "desc": "Six reasons enterprises choose InstaSafe ZTNA over point products and global vendors \u2014 starting with an architecture that keeps your traffic out of our infrastructure.",
+  "h1": [
+   "Security that doesn&#x27;t route through the vendor."
+  ],
+  "h2": [
+   "We are not in it.",
+   "The decisions meet here. Your traffic never does .",
+   "Every figure here has a page behind it.",
+   "Every number here is something you can query",
+   "Not new here, and not new at this.",
+   "Judged by people who had no stake in it.",
+   "The same questions, asked of every option .",
+   "Your data never travels through us."
+  ],
+  "p": [
+   "Most Zero Trust vendors inspect your traffic on their infrastructure. We architected ourselves out of your data path \u2014 and publish the numbers others keep vague.",
+   "Most Zero Trust vendors terminate your sessions on their own infrastructure \u2014 which means decrypting your traffic to inspect it, then re-encrypting it and sending it on. That is the usual premise. Ours splits the two planes apart and only ever holds one of them.",
+   "Identity, device posture, location and risk are evaluated in one place, on every request. What comes out is a verdict \u2014 the session it authorises runs straight from your people to your applications."
+  ]
+ },
+ {
+  "path": "/zero-trust-application-access",
+  "title": "Zero Trust Application Access (ZTAA) \u2014 Agentless Access | InstaSafe",
+  "desc": "Give employees, contractors and third parties single-click access to web apps, RDP, SSH, VNC, databases and file shares \u2014 through the browser, no agent required.",
+  "h1": [
+   "One portal. Every app. No network exposed."
+  ],
+  "h2": [
+   "What is ZTAA?",
+   "The tools are scattered. So is the evidence.",
+   "Seven application types. One portal.",
+   "Change the person. Watch the portal change.",
+   "Access opens the app. Control stays inside it.",
+   "Every signal, visible and verifiable .",
+   "ZTAA specs, at a glance .",
+   "One record. Every session it opens."
+  ],
+  "p": [
+   "Web apps, remote desktops, SSH, databases, file servers \u2014 opened from a browser, governed per session, invisible to everyone else.",
+   "Zero Trust Application Access delivers applications instead of networks. Where ZTNA opens a narrow tunnel at the network layer, ZTAA goes one step further up: the user never touches the network at all.",
+   "Jump servers for SSH, a VDI farm for desktops, a vault for database credentials, a VPN for the rest. Every one is provisioned separately, logged separately, and forgotten separately when someone leaves."
+  ]
+ },
+ {
+  "path": "/zero-trust-features/always-on",
+  "title": "Always-On Verification \u2014 Zero Trust Features | InstaSafe | InstaSafe",
+  "desc": "Even a stolen, unlocked laptop stays locked down. Try the interactive desktop: InstaSafe runs, the codebase and database are denied, and only InstaSafe URLs resolve in the browser \u2014 continuous Zero Tr",
+  "h1": [
+   "Lose the laptop. Keep control."
+  ],
+  "h2": [
+   "A lock that checks once is a lock left open.",
+   "Every request is measured.",
+   "Same login. Very different after it.",
+   "Give every session a guardian."
+  ],
+  "p": [
+   "A password is a moment, not a perimeter. Even if a thief walks off with your machine unlocked and signed in, every app, site and network still sits behind continuous checks \u2014 so anything beyond your rights stays out of reach. Open the apps below and see for yourself.",
+   "Every request is tied to a verified identity \u2014 not a once-opened session.",
+   "Posture and policy are evaluated continuously, on this exact machine."
+  ]
+ },
+ {
+  "path": "/zero-trust-features/device-binding",
+  "title": "Device Binding \u2014 InstaSafe ZTNA | InstaSafe",
+  "desc": "Bind access to specific devices by MAC, serial and hardware UUID. Approve a user&#x27;s machines and unapproved devices are refused \u2014 try the interactive console.",
+  "h1": [
+   "Credentials say who. Binding says from what."
+  ],
+  "h2": [
+   "What is device binding?",
+   "A certificate the machine cannot lend out .",
+   "Approve the laptop. Then try the phone.",
+   "One machine only.",
+   "What the binding is made of, as a checklist .",
+   "Device binding, answered .",
+   "Ditch the VPN. Keep your apps invisible."
+  ],
+  "p": [
+   "Every device is reviewed, approved and certificated before its first session \u2014 and revocable in one click after its last.",
+   "Bound and trusted. Access allowed as per policy.",
+   "Device binding ties a user&#x27;s access to specific, approved hardware. The credential alone stops being enough: the request has to arrive from a machine an administrator has already reviewed and certificated."
+  ]
+ },
+ {
+  "path": "/zero-trust-features/device-posture-check",
+  "title": "Device Posture Check \u2014 Verify the Device, Every Time | InstaSafe",
+  "desc": "Before any connection, InstaSafe ZTNA checks the device against 25 check types and 144 rules across 1,500+ OS combinations \u2014 and denies anything that fails.",
+  "h1": [
+   "The user checked out. Is the laptop lying?"
+  ],
+  "h2": [
+   "What is device posture checking?",
+   "The user checked out. Is the laptop lying?",
+   "One engine. Three very different rooms.",
+   "Break the device. Watch the verdict move.",
+   "The posture engine, as a checklist .",
+   "Signals in. Three answers out.",
+   "Posture checks, answered .",
+   "Ditch the VPN. Keep your apps invisible."
+  ],
+  "p": [
+   "25 health-check types against 144 named rules \u2014 evaluated before access, and re-evaluated during it.",
+   "Device posture checking verifies the security health of a device before giving it access to applications or data \u2014 and keeps verifying it afterwards.",
+   "Authentication answers whether the person is who they claim. It says nothing about the machine in their hands. A perfectly valid login from a device with disabled antivirus, an unencrypted disk and six months of missing patches is a breach that simply hasn\u2019t finished happening yet."
+  ]
+ },
+ {
+  "path": "/zero-trust-features/single-sign-on",
+  "title": "Single Sign-On (SSO) \u2014 InstaSafe ZTNA | InstaSafe",
+  "desc": "One login, every app, zero password fatigue. SAML 2.0, OAuth and OpenID SSO with desktop SSO, directory sync and device authentication.",
+  "h1": [
+   "Log in once. Get everything you&#x27;re allowed ."
+  ],
+  "h2": [
+   "What is SSO?",
+   "Password sprawl, felt .",
+   "From your directory to every app \u2014 in one token .",
+   "One login beats six, every time.",
+   "What SSO includes.",
+   "The single login carries the strong factors .",
+   "Login time, result, device, location \u2014 written down .",
+   "Every door your role opens \u2014 behind one of them."
+  ],
+  "p": [
+   "One set of credentials, one dashboard, every provisioned application \u2014 with MFA and device checks built into that single login.",
+   "Instead of a password per app \u2014 remembered, reused, written down, phished \u2014 the user authenticates once to an identity provider, which then vouches for them to each application using a cryptographic assertion, most commonly SAML.",
+   "Sign in to a few apps the old way \u2014 watch the mood drop."
+  ]
+ },
+ {
+  "path": "/zero-trust-network-access",
+  "title": "Zero Trust Network Access (ZTNA) \u2014 InstaSafe | InstaSafe",
+  "desc": "InstaSafe ZTNA replaces the VPN at the network layer: zero inbound ports, app-level access, no lateral movement. Simulate a breach on VPN vs ZTNA and see the difference.",
+  "h1": [
+   "Network access that assumes nothing and verifies everything ."
+  ],
+  "h2": [
+   "What is ZTNA?",
+   "The problem is not the login. It is everything after it.",
+   "Spot the threat. Make the call.",
+   "How InstaSafe ZTNA actually works .",
+   "Your applications.",
+   "Your tunnels.",
+   "Credentials say who. Binding says from what.",
+   "The user checked out. Is the laptop lying?"
+  ],
+  "p": [
+   "Connect users to IP-layer resources \u2014 thick clients, legacy systems, network protocols \u2014 without putting your network on the internet.",
+   "Zero Trust Network Access is the replacement architecture for the corporate VPN. Both solve the same surface problem \u2014 letting someone outside the office reach something inside it \u2014 but they solve it in opposite ways.",
+   "One phished credential on a VPN is a foothold on the whole segment. Attackers routinely pivot from an unimportant entry point to crown-jewel systems. ZTNA removes the network between them."
+  ]
+ },
+ {
+  "path": "/zero-trust-vs-vpn",
+  "title": "Zero Trust vs VPN \u2014 The Full Comparison | InstaSafe",
+  "desc": "A side-by-side on trust model, attack surface, lateral movement and data path \u2014 and a migration path off the VPN.",
+  "h1": [
+   "Your VPN Trusts the Whole Network. InstaSafe ZTNA Trusts One App."
+  ],
+  "h2": [
+   "Built on the same policy engine \u2014 network, identity, device and session in one place.",
+   "See it running against your own apps."
+  ],
+  "p": [
+   "A side-by-side on trust model, attack surface, lateral movement and data path \u2014 and a migration path off the VPN.",
+   "MFA, SSO and IdP included \u2014 not a bolt-on.",
+   "Full-stack deployment in your own data centre."
+  ]
+ }
+]

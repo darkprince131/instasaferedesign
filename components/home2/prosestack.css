@@ -18,7 +18,7 @@
   display: block;
   font-family: var(--mono); font-size: var(--fs-2xs);
   letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--orange); margin-bottom: var(--sp-5);
+  color: var(--orange-text); margin-bottom: var(--sp-5);
 }
 
 .pst-hl {
@@ -45,7 +45,7 @@
 }
 .pst-cta svg { width: 13px; height: 13px; flex: none; }
 .pst-cta-arr { margin-left: var(--sp-1); }
-.pst-cta:hover { border-color: var(--orange); color: var(--orange); }
+.pst-cta:hover { border-color: var(--orange-text); color: var(--orange-text); }
 
 /* ── feature bullets ── */
 .pst-bullets { display: flex; flex-direction: column; gap: var(--sp-6); }

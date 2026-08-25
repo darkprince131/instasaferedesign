@@ -8,7 +8,7 @@
 .tr-head { max-width: 56ch; }
 .tr-head .iz-h2 { margin-top: var(--sp-3); }
 .tr-sub { color: var(--tx-dim); font-size: var(--fs-body); line-height: 1.6; margin: 14px 0 0; max-width: 60ch; }
-.tr-hl { color: var(--orange); font-weight: 600; }
+.tr-hl { color: var(--orange-text); font-weight: 600; }
 
 /* ---- activity field ---- */
 .tr-field {
@@ -262,7 +262,7 @@ button.tr-dot.alert:focus-visible:not(.resolved) .tr-dot-core {
 .tr-cta.k-approve { background-color: var(--allow); color: #fff; }
 .tr-cta.k-deny, .tr-cta.k-block { background-color: var(--deny); color: #fff; }
 .tr-cta.k-challenge, .tr-cta.k-reauth, .tr-cta.k-dismiss { background: none; border-color: var(--line-strong); color: var(--tx-dim); }
-.tr-cta.k-challenge:hover, .tr-cta.k-reauth:hover, .tr-cta.k-dismiss:hover { border-color: var(--orange); color: var(--tx); }
+.tr-cta.k-challenge:hover, .tr-cta.k-reauth:hover, .tr-cta.k-dismiss:hover { border-color: var(--orange-text); color: var(--tx); }
 .tr-cta:hover { opacity: 0.92; }
 
 /* in-card resolution */
@@ -273,7 +273,7 @@ button.tr-dot.alert:focus-visible:not(.resolved) .tr-dot-core {
 .tr-resolve.t-ok { background: var(--allow-bg); border: 1px solid color-mix(in srgb, var(--allow) 30%, var(--line)); }
 .tr-resolve.t-ok svg { color: var(--allow); }
 .tr-resolve.t-warn { background: rgba(229, 160, 42, 0.12); border: 1px solid rgba(229, 160, 42, 0.3); }
-.tr-resolve.t-warn svg { color: #d98a1f; }
+.tr-resolve.t-warn svg { color: #8f5d0e /* text amber: was #d98a1f, 2.48:1 on its tint; this is 4.82:1 */; }
 
 /* ---- resolved-dot hover tooltip ---- */
 .tr-dot-tip {

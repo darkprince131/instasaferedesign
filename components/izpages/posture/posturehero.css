@@ -287,7 +287,7 @@
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .pos-fig span {
   font-family: var(--mono);
@@ -312,7 +312,7 @@
   font-size: var(--fs-sm);
   color: var(--tx-dim);
 }
-.pos-sample-i svg { flex: none; color: var(--orange); }
+.pos-sample-i svg { flex: none; color: var(--orange-text); }
 
 @media (max-width: 1100px) {
   .pos-strip-in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
@@ -420,7 +420,7 @@
   text-transform: uppercase;
 }
 .pos-tester-r.allow .pos-out-v { color: var(--allow); }
-.pos-tester-r.limited .pos-out-v { color: var(--orange); }
+.pos-tester-r.limited .pos-out-v { color: var(--orange-text); }
 .pos-tester-r.deny .pos-out-v { color: var(--deny); }
 .pos-out p {
   margin: 0;

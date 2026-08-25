@@ -1,0 +1,85 @@
+SOURCE: /platform/endpoint-controls
+CAPTURED: 2026-08-20 from localhost:3000 (rendered HTML)
+
+@@@@
+@@@@ Endpoint Session Controls | InstaSafe
+@@@@ Skip to content Platform Solutions Why InstaSafe Resources Log in ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Platform Platform overview Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations → Solutions Why InstaSafe Resources Resources overview Resource Center Blog Awards & Recognition Newsroom Careers Browse all resources → ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Endpoint Controls
+@@@@ Access granted is not the end of the story.
+@@@@ What happens inside the session — copying, downloading, wandering — is policy too. Book a Demo Try the controls ↓
+@@@@ the six controls_ Clipboard controls BLOCKED ✓ Watermark protection ON ✓ Network filter 24 rules ✓ App filter standby ✓ Chrome control standby ✓ Inactivity timeout 15:00 ✓
+@@@@ enforced per app, per user group — every event is one of 202 logged types.
+@@@@ A live remote session to SAP ERP, showing the Q3 vendor payment schedule. It runs from a managed laptop, and the tunnel out of it reaches that one application and nothing else on the network — the file server, the internal range and the database are all off the map. A copy of two invoice rows has been attempted and refused, so the local clipboard is stamped BLOCKED; a watermark carrying the user, the session ID and the time is rendered over the screen; downloads and printing are switched off; a personal file-sharing domain is denied while a support domain is allowed; and the session closes on its own after fifteen minutes idle. Each of those decisions is written to the audit log.
+@@@@ sophia.s@ managed device FILE SRV 10.0.0.0/8 DB-01 unreachable SAP ERP SAP ERP — Remote session sophia.s@ · 8F2A LIVE Finance / AP / Q3-2026 vendor… Export Print
+@@@@ Q3 vendor payment schedule 6 of 214 Vendor Invoice Amount Due Status Meridian Components INV-4471 ₹18,40,000 12 Sep Scheduled Kestrel Logistics INV-4468 ₹6,72,500 15 Sep Approved Novapack Industries INV-4459 ₹11,05,000 19 Sep Scheduled Arcus IT Services INV-4454 ₹3,90,000 22 Sep On hold Trident Freight INV-4449 ₹8,26,000 26 Sep Approved Halcyon Chemicals INV-4442 ₹5,18,750 29 Sep Scheduled net_filter · 24 rules armed ✕ ✓ local_clipboard_ BLOCKED nothing crossed the session edge sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST sophia.s@ · 8F2A · 10:42 IST ⌘C  copy Copy policy Copy with headers policy Export selection… policy Refresh sophia.s@
+@@@@ Session closed — 15 min idle 6 controls enforced · 6 events logged set by alen.r · enforced on sophia.s 202 logged event types Sophia Finance Systems Lead session governed Alen IT Admin applying 6 controls audit_log_ 10:42:14
+@@@@ 10:42:07   TUNNEL app=sap-erp scope=1 net=unreachable
+@@@@ 10:42:11   CLIP direction=out action = blocked
+@@@@ 10:42:14   MARK overlay=on bound=sophia.s
+@@@@ What are endpoint controls?
+@@@@ >_ Endpoint Controls
+@@@@ Not who gets in — what happens once they are.
+@@@@ Traditional security ends at the login: once in, the user's actions are their own. Endpoint controls extend policy into the live session — because most data loss isn't a hack, it's an allowed user doing an unallowed thing.
+@@@@ The risk is a permitted person Pasting a customer table into personal email, downloading the price list before resigning, screensharing a console with credentials visible. None of those trip an intrusion alarm, because none of them are an intrusion.
+@@@@ Enforced on the device, not requested of the user InstaSafe's endpoint controls are enforced by the agent and portal on the device itself, which is why they hold on a laptop nobody in IT has ever touched.
+@@@@ Set per application and per user group So the sales tool can allow exporting while the HR system forbids even copy — same person, same session, different answer.
+@@@@ And every refusal is written down Clipboard, watermark, network filter, app filter, chrome control, inactivity timeout. Each enforcement is one of 202 logged event types, so a block is evidence rather than a dead end. the long version + Book a Demo What is Zero Trust 6 session controls per-app and per-group 202 logged event types The six controls
+@@@@ Six things a session will not do for you .
+@@@@ Each control is a policy on an application and a user group, not a switch on a laptop. Hover any card to watch it enforce. Nothing here needs an agent rebuild, a proxy in front of the app, or a ticket queue.
+@@@@ Clipboard controls — the copy that never leaves
+@@@@ Block copy/paste and clipboard access for designated applications; block screen-capture and screen-recording actions initiated through the governed session context. Clipboard Control Q3-vendors.txt File Edit View Copy policy Copy with headers Refresh Clipboard blocked policy · hr-portal 10:42
+@@@@ Watermark protection — the screen names its viewer
+@@@@ A logo and text overlay is rendered over on-screen content, carrying the user, the session ID and the time — so a photograph of the screen identifies who took it. Watermarking Payments · Q3 sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A sophia.s · 8F2A 10:42
+@@@@ Network filter — where the session may reach
+@@@@ Specified domains and IP ranges are blocked per user group for the life of the session. The support domain still resolves; the personal drive does not. Network Filter InstaSafe Portal portal.instasafe.com /apps drive-personal.com sap-support.com This site can’t be reached ERR_NAME_NOT_RESOLVED drive-personal.com denied net_filter · grp-finance 10:42
+@@@@ App filter — the tool that will not start
+@@@@ Named local applications are blocked from launching while a sensitive session is open, and released the moment it closes. Application Filter InstaSafe Q3-vendors anydesk.exe Chrome anydesk.exe blocked application filter 10:42
+@@@@ Chrome control — the browser, minus the exits
+@@@@ Downloads, developer tools and printing are switched off in governed browsing. The application itself stays entirely usable. Chrome InstaSafe Portal portal.instasafe.com /apps drive-personal.com sap-support.com restricted 10:42
+@@@@ Inactivity timeout — the unattended desk, closed
+@@@@ Idle or low-transfer sessions disconnect on their own, and the disconnect is logged like every other decision. Inactivity Timeout Payments · Q3 15:00 Session closed — 15 min idle 10:42 The controls, live
+@@@@ Try them yourself .
+@@@@ This is a real desktop, not a video. Turn a control on in the admin console and then attempt the thing it governs — the session answers the way it would on a laptop nobody in IT has ever touched. Admin console 0 active
+@@@@ Data loss prevention Clipboard controls Copy, paste and clipboard access are refused inside the session. Watermark protection An identity overlay is rendered over everything on screen.
+@@@@ Session and application Network filter Named domains stop resolving for the life of the session. App filter Named local applications cannot launch while this session runs. Chrome control Developer tools, downloads and printing are switched off. Inactivity timeout An idle session counts down and then disconnects itself.
+@@@@ Every one of these decisions is one of 202 logged event types. InstaSafe Q3-vendors Chrome anydesk.exe 10:42 18-08-2026
+@@@@ loading the live desktop…
+@@@@ Flip a control on the left and the desktop tells you what to try next — the hint names the action and the target pulses. Controls stack: watermarking stays on while the clipboard is refused and a domain is denied.
+@@@@ The session ends. The evidence stays. Endpoint outcomes
+@@@@ Nothing usable leaves the session.
+@@@@ The controls are not a fence around the person — they are a boundary around the data. The work carries on; the copy of it does not.
+@@@@ Insider risk gets guardrails
+@@@@ The allowed user's unallowed action is blocked at the moment of attempt, and logged.
+@@@@ Third parties leave empty-handed
+@@@@ Vendors work in your systems; nothing usable leaves the session.
+@@@@ Compliance evidence by default
+@@@@ Every enforcement event is one of the 202 logged types — the audit trail writes itself. FAQ
+@@@@ Endpoint controls, answered .
+@@@@ Tap a question — or open them all and read straight through. Talk to us Show all answers + Do the controls apply to all apps? Do they work on personal devices? Won't users find workarounds?
+@@@@ related _ platform Secure Browser → Where watermarking and download control are enforced by the browser itself. platform ZTAA session controls → RDP, SSH and database sessions under the same session-layer policy. solution BYOD → Corporate data on a personal laptop, without taking the laptop over. solution Third-Party Access → Vendors reach exactly what is in scope — and leave with nothing else.
+@@@@ // Ready when you are //
+@@@@ Ditch the VPN. Keep your apps invisible.
+@@@@ Runs alongside the VPN you have, app by app, until there is nothing left to switch off. Nothing to rack, no network to re-architect. Book a demo See pricing Regulated, air-gapped, or on-premise? See deployment options
+@@@@ Footer ZTNA
+@@@@ Security teams trust it every day. Their reviews put these badges here.
+@@@@ Checked before access 25 device checks re-evaluated during the session, not just at login Built to NIST SP 800-207 the Zero Trust architecture standard Platform
+@@@@ Multi-Factor Authentication
+@@@@ Single Sign-On
+@@@@ Device Binding
+@@@@ Device Posture Check
+@@@@ Zero Trust Network Access
+@@@@ Zero Trust Application Access
+@@@@ Endpoint Controls
+@@@@ Platform Overview
+@@@@ Integrations Resources
+@@@@ Resource Center
+@@@@ Blog
+@@@@ Awards
+@@@@ Newsroom Company
+@@@@ Solutions
+@@@@ Why InstaSafe
+@@@@ Careers We're hiring © 2026 InstaSafe Technologies Pvt. Ltd. Bengaluru · USA · Germany Privacy choices
+@@@@ 👋 Hi there! Need help?
+@@@@ Get help with using InstaSafe.
+@@@@ Read the docs ↗
+@@@@ Talk to sales
+@@@@ Contact support ↗ Book a demo

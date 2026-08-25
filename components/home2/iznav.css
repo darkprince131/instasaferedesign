@@ -161,7 +161,7 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 .izmm-cell:hover .izmm-ic,
-.izmm-cell:focus-visible .izmm-ic { color: var(--orange); }
+.izmm-cell:focus-visible .izmm-ic { color: var(--orange-text); }
 .izmm-t {
   display: flex;
   align-items: center;
@@ -173,7 +173,7 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 .izmm-cell:hover .izmm-t,
-.izmm-cell:focus-visible .izmm-t { color: var(--orange); }
+.izmm-cell:focus-visible .izmm-t { color: var(--orange-text); }
 .izmm-cell > span { min-width: 0; }
 .izmm-d {
   display: block;
@@ -188,7 +188,7 @@
   font-weight: 500;
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
   background: color-mix(in srgb, var(--orange) 12%, transparent);
   border-radius: var(--r-pill);
   padding: 3px 7px;
@@ -218,10 +218,10 @@
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .izmm-rl:hover,
-.izmm-rl:focus-visible { background: var(--surface-2); color: var(--orange); }
+.izmm-rl:focus-visible { background: var(--surface-2); color: var(--orange-text); }
 .izmm-rl svg { flex: none; color: var(--tx-dim); }
 .izmm-rl:hover svg,
-.izmm-rl:focus-visible svg { color: var(--orange); }
+.izmm-rl:focus-visible svg { color: var(--orange-text); }
 
 /* ---------- stat block ---------- */
 .izmm-stats {
@@ -240,7 +240,7 @@
   font-size: 21px;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .izmm-stat span {
   display: block;
@@ -266,7 +266,7 @@
   transition: border-color var(--dur-fast) var(--ease-out);
 }
 .izmm-feat:hover,
-.izmm-feat:focus-visible { border-color: var(--orange); }
+.izmm-feat:focus-visible { border-color: var(--orange-text); }
 .izmm-viz {
   height: 132px;
   background: var(--bg-2);
@@ -285,7 +285,7 @@
 .izmm-feat-l {
   margin-top: var(--sp-3);
   font-size: var(--fs-sm);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 /* ---------- footer strip ---------- */
@@ -365,7 +365,7 @@
   margin-bottom: var(--sp-2);
   border-bottom: 1px solid var(--line);
 }
-.iz-sheet-links .iz-sheet-hub svg { color: var(--orange); }
+.iz-sheet-links .iz-sheet-hub svg { color: var(--orange-text); }
 
 @media (prefers-reduced-motion: reduce) {
   .izmm,
@@ -383,7 +383,7 @@
    ============================================================ */
 .iz-login { position: relative; display: inline-flex; }
 .iz-login-btn { display: inline-flex; align-items: center; gap: 5px; }
-.iz-login-btn[aria-expanded="true"] { border-color: var(--orange); color: var(--orange); }
+.iz-login-btn[aria-expanded="true"] { border-color: var(--orange-text); color: var(--orange-text); }
 
 .iz-login-panel {
   position: absolute;

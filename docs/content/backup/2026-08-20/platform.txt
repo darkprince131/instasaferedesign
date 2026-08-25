@@ -1,0 +1,134 @@
+SOURCE: /platform
+CAPTURED: 2026-08-20 from localhost:3000 (rendered HTML)
+
+@@@@
+@@@@ The InstaSafe ZTNA Platform — One Console for Every Access Decision | InstaSafe
+@@@@ Skip to content Platform Solutions Why InstaSafe Resources Log in ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo Platform Platform overview Multi-Factor Authentication Single Sign-On Device Binding Device Posture Check Zero Trust Network Access Zero Trust Application Access Endpoint Controls Platform Overview Integrations → Solutions Why InstaSafe Resources Resources overview Resource Center Blog Awards & Recognition Newsroom Careers Browse all resources → ZTA Zero Trust Access portal Log in → i365 InstaSafe 365 portal Log in → Book a demo InstaSafe ZTNA platform
+@@@@ Access control that works the way your network actually does .
+@@@@ Identity, device, network and application — every layer verified on every request. One console, one agent, one policy engine. Book a demo Explore the platform
+@@@@ Zero trust by design
+@@@@ No inbound exposure
+@@@@ Least privilege by default
+@@@@ Full visibility and audit InstaSafe 3 AR Arun R. Overview Users 1,248 Applications 86 Active sessions 312 Blocked attempts 24 Access flow (live) Authorised Blocked Recent activity 09:42:17 arun.k@instasafe.com SAP (Finance Portal) Allowed 09:42:16 sophia.m@instasafe.com reports-db Allowed 09:42:15 contractor-07@acme.in finance-rdp Denied 09:42:14 build-svc@acme.in code-server Allowed Your applications AWS Console SAP (Finance Portal) GitHub Jira Internal apps Not reachable RDP Databases File shares Other servers
+@@@@ Verify every layer Identity, device, network and application verified on every request.
+@@@@ One policy engine Consistent access decisions across every user, app and location.
+@@@@ One agent Lightweight agent for posture, tunnel and secure access — everywhere.
+@@@@ One console See everything. Control everything. Prove everything.
+@@@@ Built for zero trust No inbound access. No lateral movement. No unnecessary exposure.
+@@@@ 4.5 94 reviews ↗
+@@@@ 4.4 38 ratings ↗
+@@@@ 4.6 57 reviews ↗ On this page What it is The four layers Trust Engine One request Quick scan What changes FAQ 1 / 7 What it is What it is The four layers Trust Engine One request Quick scan What changes FAQ
+@@@@ 4 layers verified per request _
+@@@@ 7 application types, one portal _
+@@@@ 1 console, one agent, one policy engine _
+@@@@ What is the InstaSafe platform?
+@@@@ >_ The platform
+@@@@ One request. Every check.
+@@@@ Most security tools answer one question each — a VPN answers whether you can reach the network, MFA answers whether the password is really yours, a posture tool answers whether the laptop is safe. InstaSafe asks all of them at once, on every single access request.
+@@@@ Four questions, asked together Who is asking, from what device, in what context, for which resource — every request is checked on all four before anything opens. An attacker has to get every answer right, not one.
+@@@@ Then one connection, not a network A pass opens one encrypted tunnel to that one application. Not to the network it lives on, not to anything adjacent — one user, one app, one logged session.
+@@@@ Everything else stays dark The network, the other servers, the databases and the internal apps the request never asked for remain unreachable — not firewalled off, simply never offered.
+@@@@ One console runs all of it ZTNA, ZTAA, IAM, MFA, SSO and endpoint controls are one engine with one policy, not five tools with five ideas of who you are. the long version + Book a demo What is Zero Trust 4 checks per request 1 application per tunnel 0 network access granted
+@@@@ The shape of it
+@@@@ Four layers, one decision, every time a session opens. 01 / 04 Identity (IAM)
+@@@@ Who is asking? Explore identity Sign-in Email alen.joseph@veno.co.in Password •••••••••• Verify it's you Push TOTP Hardware key Hi, Alen AJ Slack Salesforce Workday GitHub Google Workspace Zoom Verified · one identity WS-FIN-014 25/25 Koramangala, Bengaluru · 10.24.8.101 Device bound · certificate valid Disk encryption On EDR agent Present OS patch level Current Screen lock 5 min Posture resolved Gateway Live Internet exposure Hidden Server visibility Blackened Default gateway Drop all Authentication Identity verified Tunnel creation Per session Tunnel scope Application specific Layer Layer 3 · IP Supported clients Thick client Network protocols Any TCP/IP Session lifetime Dynamic Idle timeout Configurable Device trust Verified Full gateway profile Portal Hi, Alen AJ ServiceNow SAP RDP Finance RDP Figma Notion Salesforce Finance RDP — 10.24.8.44 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Recorded · watermarked
+@@@@ Directory sync, then a single verified sign-in. 8 configurable auth profiles, 6 MFA methods, SSO to every provisioned app. 8 auth profiles 6 MFA methods
+@@@@ 25 posture check types across 144 named rules. 1,500+ OS/device combinations. Device binding ties each session to an approved, certificated device. 144 named rules 1,500+ OS/device combos
+@@@@ Server blackening and a drop-all gateway make assets invisible to the internet. Per-session tunnels at the IP layer for thick clients and network protocols. 21 access policies Layer 3 IP-level tunnels Not app proxies
+@@@@ 7 app types through one portal — FQDN, WEB, RDP, SSH, VNC, DB, WFS. Session recording, watermarking, and clipboard control on sensitive apps. 7 app types Recorded Watermarked · clipboard controlled
+@@@@ 01 Identity (IAM)
+@@@@ 02
+@@@@ 03
+@@@@ 04
+@@@@ 01 / 04 Identity (IAM)
+@@@@ Who is asking? Sign-in Email alen.joseph@veno.co.in Password •••••••••• Verify it's you Push TOTP Hardware key Hi, Alen AJ Slack Salesforce Workday GitHub Google Workspace Zoom Verified · one identity
+@@@@ Directory sync, then a single verified sign-in. 8 configurable auth profiles, 6 MFA methods, SSO to every provisioned app. Explore identity
+@@@@ 02 / 04 Device
+@@@@ What are they asking from? WS-FIN-014 25/25 Koramangala, Bengaluru · 10.24.8.101 Device bound · certificate valid Disk encryption On EDR agent Present OS patch level Current Screen lock 5 min Posture resolved
+@@@@ 25 posture check types across 144 named rules. 1,500+ OS/device combinations. Device binding ties each session to an approved, certificated device. Explore device posture
+@@@@ 03 / 04 Network (ZTNA)
+@@@@ How do they connect? Gateway Live Internet exposure Hidden Server visibility Blackened Default gateway Drop all Authentication Identity verified Tunnel creation Per session Tunnel scope Application specific Layer Layer 3 · IP Supported clients Thick client Network protocols Any TCP/IP Session lifetime Dynamic Idle timeout Configurable Device trust Verified Full gateway profile
+@@@@ Server blackening and a drop-all gateway make assets invisible to the internet. Per-session tunnels at the IP layer for thick clients and network protocols. Explore ZTNA
+@@@@ 04 / 04 Application (ZTAA)
+@@@@ What exactly can they touch? Portal Hi, Alen AJ ServiceNow SAP RDP Finance RDP Figma Notion Salesforce Finance RDP — 10.24.8.44 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Alen Joseph · alen.joseph · 10.24.8.101 Recorded · watermarked
+@@@@ 7 app types through one portal — FQDN, WEB, RDP, SSH, VNC, DB, WFS. Session recording, watermarking, and clipboard control on sensitive apps. Explore ZTAA the decision layer
+@@@@ One engine decides. Every session.
+@@@@ Identity, device posture, location, time and risk score are not five separate checks that each pass or fail. They are evaluated together, once, before a single packet reaches the application. 21 policy combinations 12 → 4 risk triggers, automatic responses 202 event types, every decision logged Explore the Trust Engine policy gate _ policy.evaluate session
+@@@@ evaluating sophia@acme.co → erp-core identity directory match · mfa satisfied device bound · posture 25/25 location IN · within allowed geo time 14:02 IST · inside window risk 2 / 100
+@@@@ → ALLOW · erp-finance-readonly · ttl 8h
+@@@@ evaluating sophia@acme.co → erp-core location SG · 41 min after last IN login risk 78 / 100 · impossible travel
+@@@@ → STEP-UP · challenge issued · event logged same user · same target one input changed
+@@@@ The engine _
+@@@@ One movement, checked on every beat .
+@@@@ Identity, device, location, time and risk are not five products taking turns. They are one movement, evaluated together, on every request — and the whole of it runs from one console.
+@@@@ identity device location time risk Inside the Trust Engine →
+@@@@ 1,500+ OS and device combinations _
+@@@@ 8 configurable auth profiles _
+@@@@ 11 report types out of the box _ The walkthrough
+@@@@ How a request actually flows .
+@@@@ Five steps, in order, between someone clicking an application and that application answering for the first time. one request _ end to end _
+@@@@ 01 · Request The user opens the agent or the browser portal and asks for an application. nothing has responded yet — assets sit dark behind a drop-all gateway
+@@@@ 02 · Identity The controller checks the directory and enforces the auth profile for this user group. your AD / LDAP / IdP, or InstaSafe's built-in directory
+@@@@ 03 · Device The agent reports posture, and the device certificate is matched against the binding record. OS version, patching, antivirus, firewall, disk encryption
+@@@@ 04 · Context Location, IP range, time window and behavioural signals are scored against policy. anomalies raise risk; risk can force step-up or refuse outright
+@@@@ 05 · Connect Only now does the gateway open — one encrypted tunnel, this device to this application. the network is never exposed; the session is logged, and recorded where policy says so Quick scan
+@@@@ The spec sheet, as a checklist .
+@@@@ Tick what your evaluation actually needs, then copy the shortlist straight into your ticket. Filtering hides rows; it never clears a tick. quick scan _ platform specs _ all access identity policy audit deployment Access
+@@@@ □ App types 7 — FQDN, WEB, RDP, SSH, VNC, DB, WFS
+@@@@ □ DB drivers PostgreSQL, MSSQL, SQL Server (GA); Oracle, Elasticsearch (beta); ClickHouse, MongoDB (alpha)
+@@@@ □ Client OS Windows, macOS, Linux; mobile apps; clientless browser mode Identity
+@@@@ □ Auth profiles 8 · MFA methods: 6 · user providers: 3
+@@@@ □ Auth protocols SAML 2.0, OAuth, OpenID Connect, RADIUS, TACACS+, JWT, CAS
+@@@@ □ Directory sync AD, LDAP, Azure AD, Google Workspace, O365 Policy
+@@@@ □ Device checks 25 types · 144 named rules · 1,500+ OS/device combos
+@@@@ □ Access policies 21 combinations
+@@@@ □ Risk engine 12 trigger types · 4 auto-actions Audit
+@@@@ □ Logging 202 event types · 11 report types · 7 SIEM export formats
+@@@@ □ Standards NIST SP 800-207, CSA SDP, PCI DSS, HIPAA, GDPR, SOX, ISO 27001 Deployment
+@@@@ □ Deployment Cloud controller; gateways as software 0 of 12 marked copy my shortlist tick what your evaluation actually needs — take it into the demo
+@@@@ >_ so what changes on monday
+@@@@ You have the VPN, the MFA vendor and the spreadsheets. What retires first? all three — and the network stops being the thing you grant ↓ Users & devices _ Employees Managed devices Contractors Unmanaged devices Partners Third-party devices InstaSafe Console live Access overview 1,248 Users 86 Applications 312 Sessions 24 Blocked Session flow · live Authorized Blocked Real-time device posture Your applications _
+@@@@ AWS Console
+@@@@ Slack
+@@@@ SAP
+@@@@ Internal apps Not reachable _
+@@@@ RDP
+@@@@ SSH
+@@@@ Databases One console
+@@@@ One platform, not five tools
+@@@@ ZTNA, ZTAA, IAM, MFA, SSO and endpoint controls from one console — so the VPN, the separate MFA vendor and the access spreadsheets all retire together.
+@@@@ ZTNA, ZTAA, IAM, MFA, SSO and endpoint controls from one console. Retire the VPN, the separate MFA vendor and the access spreadsheets.
+@@@@ Invisible infrastructure
+@@@@ Server blackening means your applications don't appear on the internet at all. Attackers can't scan what doesn't respond.
+@@@@ Your data never touches us
+@@@@ Split-plane architecture: InstaSafe runs the control plane; your data flows directly between your users and your apps. FAQ
+@@@@ The platform, answered .
+@@@@ Tap a question — or open them all and read straight through. Talk to us Show all answers + Is InstaSafe a VPN? Do we have to replace our identity provider? What does the end user actually experience? What can InstaSafe see of our traffic? How long does deployment take? Which compliance frameworks does this support?
+@@@@ related _ platform ZTNA → The network layer — blackened servers, per-session tunnels, no lateral surface. platform ZTAA → The application layer — seven app types through one portal, recorded. platform Identity & Access → Directory sync, auth profiles and what each person is actually entitled to. resource Why InstaSafe → Split-plane architecture, and what we can and cannot see of your traffic.
+@@@@ // Ready when you are //
+@@@@ Ditch the VPN. Keep your apps invisible.
+@@@@ Runs alongside the VPN you have, app by app, until there is nothing left to switch off. Nothing to rack, no network to re-architect. Book a demo See pricing Regulated, air-gapped, or on-premise? See deployment options
+@@@@ Footer ZTNA
+@@@@ Security teams trust it every day. Their reviews put these badges here.
+@@@@ Checked before access 25 device checks re-evaluated during the session, not just at login Built to NIST SP 800-207 the Zero Trust architecture standard Platform
+@@@@ Multi-Factor Authentication
+@@@@ Single Sign-On
+@@@@ Device Binding
+@@@@ Device Posture Check
+@@@@ Zero Trust Network Access
+@@@@ Zero Trust Application Access
+@@@@ Endpoint Controls
+@@@@ Platform Overview
+@@@@ Integrations Resources
+@@@@ Resource Center
+@@@@ Blog
+@@@@ Awards
+@@@@ Newsroom Company
+@@@@ Solutions
+@@@@ Why InstaSafe
+@@@@ Careers We're hiring © 2026 InstaSafe Technologies Pvt. Ltd. Bengaluru · USA · Germany Privacy choices
+@@@@ 👋 Hi there! Need help?
+@@@@ Get help with using InstaSafe.
+@@@@ Read the docs ↗
+@@@@ Talk to sales
+@@@@ Contact support ↗ Book a demo

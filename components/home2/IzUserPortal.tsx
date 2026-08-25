@@ -103,7 +103,7 @@ export function IzUserPortal() {
           {/* who am I — the switcher */}
           <div className="iup-switch" role="tablist" aria-label="Signed in as">
             <span className="iup-switch-lbl">signed in as</span>
-            {IZ_USERS.map((u) => (
+            {IZ_USERS.filter((u) => !u.extra).map((u) => (
               <button
                 key={u.id}
                 role="tab"

@@ -182,11 +182,16 @@
   --line-strong: rgba(255, 255, 255, 0.13);
   --tx: #f1f1f3;
   --tx-dim: #a1a1aa;
-  --tx-mute: #61626b;
+  /* was #61626b, 3.25:1 on this bg - under AA */
+  --tx-mute: #83848d;
   --ghost: #2a2d33;
   --accent: var(--accent-d);
+  /* accent as TEXT: dark's bright orange already passes AA (6.89:1);
+     see --accent-text in the paper block for why this exists */
+  --accent-text: var(--accent-d);
   --dot: rgba(255, 255, 255, 0.028);
-  --headerbg: rgba(10, 11, 13, 0.74);
+  /* was 0.74: body text stayed readable through the bar while scrolling */
+  --headerbg: rgba(10, 11, 13, 0.92);
   --btn-ink: #0a0b0d;
   --inset: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
   --panel-sh: none;
@@ -213,16 +218,26 @@
   --line-strong: rgba(20, 18, 12, 0.17);
   --tx: #1b1a17;
   --tx-dim: #5c594f;
-  --tx-mute: #7a766e;
+  /* was #7a766e, 4.29:1 on paper / 4.00 on bg-2 - under AA */
+  --tx-mute: #6d6963;
   --ghost: #c9c6bc;
   --accent: var(--accent-p);
+  /* accent as TEXT. #f2480a measures 3.49:1 on paper and 3.25:1 on
+     bg-2 - under the 4.5:1 small text needs. This darker cut measures
+     5.04:1 / 4.70:1. Fills, buttons and graphics keep --accent; only
+     `color:` usages point here. Display-scale accents (h1/h2 em) are
+     re-pointed back to --accent below in home2.css, because large
+     text only needs 3:1 and the bright orange is the brand. */
+  --accent-text: #c43a06;
   --dot: rgba(20, 18, 12, 0.05);
-  --headerbg: rgba(249, 249, 247, 0.8);
+  /* was 0.8, same see-through problem on paper */
+  --headerbg: rgba(249, 249, 247, 0.94);
   --btn-ink: #ffffff;
   --inset: inset 0 0 0 0.5px rgba(20, 18, 12, 0.04);
   --panel-sh: 0 1px 3px rgba(40, 30, 10, 0.05);
   --cta-glow: 0 8px 26px -8px color-mix(in srgb, var(--accent) 42%, transparent);
-  --allow: #178a51;
+  /* was #178a51, 4.38:1 on bg-2 as text */
+  --allow: #117048;
   --deny: #c32f46;
   --allow-bg: rgba(23, 138, 81, 0.1);
   --deny-bg: rgba(195, 47, 70, 0.09);

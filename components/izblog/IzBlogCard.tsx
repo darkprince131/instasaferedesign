@@ -52,7 +52,7 @@ export function IzBlogCard({ post }: { post: BlogCard }) {
           {topic && <span className="izbl-topic">{topic.name}</span>}
         </span>
 
-        <h3 className="izbl-title">{post.title}</h3>
+        <h2 className="izbl-title">{post.title}</h2>
         {post.excerpt && <p className="izbl-excerpt">{post.excerpt}</p>}
 
         <span className="izbl-go">
