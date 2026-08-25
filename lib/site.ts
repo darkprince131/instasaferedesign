@@ -550,15 +550,12 @@ const company: PageDef[] = [
      generateStaticParams as well and collide. Same arrangement as
      /book-a-demo above. The path stays in ALREADY_INDEXED in
      lib/indexable.ts — it is a live, indexed URL. */
-  P({
-    path: "/partners",
-    kind: "company",
-    eyebrow: "Partners",
-    title: "Partner Program — Reseller, Referral, MSSP",
-    h1: "Grow with Zero Trust.",
-    highlight: ["Zero", "Trust."],
-    sub: "Reseller, referral, MSSP and technology-alliance tracks, with MDF support, a partner portal and dedicated enablement. Gartner projects 60% of enterprises will phase out VPNs within five years.",
-  }),
+  /* /partners is BESPOKE — app/partners, backed by
+     components/izpages/partners. Its registry entry was removed when
+     that route landed; leaving it here would put the path in
+     generateStaticParams as well and collide. Same arrangement as
+     /careers and /book-a-demo above. The path stays in ALREADY_INDEXED
+     in lib/indexable.ts — it is a live, indexed URL. */
   /* /instasafe-newsroom is BESPOKE — app/instasafe-newsroom, backed by
      lib/newsroom.ts. Its registry entry was removed when that route
      landed; leaving it here would put the path in generateStaticParams

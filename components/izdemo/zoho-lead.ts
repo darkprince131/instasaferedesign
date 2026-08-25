@@ -48,6 +48,9 @@ const ENDPOINT = "https://crm.zoho.com/crm/WebToLeadForm";
    a precondition. Anything that throws while assembling it is swallowed
    below — a lost UTM is an annoyance, a lost lead is revenue.
    ============================================================ */
+/* Exported so the partner application posts the same trail. One
+   attribution function, two lead shapes — a second copy would drift the
+   day someone adds a field to only one of them. */
 const ATTR_FIELDS = {
   first_utm_source: "LEADCF156",
   first_utm_medium: "LEADCF157",
@@ -67,7 +70,7 @@ const ATTR_FIELDS = {
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-function appendAttribution(body: FormData) {
+export function appendAttribution(body: FormData) {
   try {
     const attr = getAttributionData();
     const add = (key: string, value: string | number | null) => {

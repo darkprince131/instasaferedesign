@@ -1,0 +1,1065 @@
+/* ============================================================
+   partners.css — /partners and /partners/apply
+
+   Rules this sheet keeps:
+
+   1. TOKENS ONLY. No literal colours, no invented spacing steps. The
+      scale stops at --sp-12; anything larger is --sp-section.
+
+   2. `.iz a { color: inherit }` in home2.css is (0,1,1) and beats a
+      bare class, so every anchor that carries its own colour is
+      written as `.iz a.ptr-…` (0,2,1). That is the one specificity
+      trap on this page and it has caught this codebase before.
+
+   3. NO INDEX NUMBERS except on .ptr-joinsteps, which is a real
+      sequence (docs/no-index-numbers-rule.md). Nothing else here is
+      ordered, so nothing else is numbered.
+
+   4. The objection handler is the page's single signature interaction.
+      Under 720px it stops being an interaction at all: the chips
+      become headings and every panel shows at once, so a phone reader
+      gets all five answers with no taps. Same markup, no second
+      component to drift.
+   ============================================================ */
+
+/* ============================================================
+   SHARED TYPE
+   ============================================================ */
+.ptr-eyebrow {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ptr-h2 {
+  margin: 0;
+  max-width: 26ch;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: var(--ls-h2);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+.ptr-lede {
+  margin: var(--sp-5) 0 0;
+  max-width: 62ch;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   S1 · HERO
+   ============================================================ */
+.ptr-hero {
+  padding: var(--sp-12) 0 var(--sp-section);
+}
+
+.ptr-herowrap {
+  max-width: 52rem;
+}
+
+.ptr-h1 {
+  margin: 0;
+  font-size: var(--fs-hero);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: var(--ls-hero);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+.ptr-h1 em {
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--accent-text);
+}
+
+.ptr-herosub {
+  margin: var(--sp-6) 0 0;
+  max-width: 58ch;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+.ptr-herocta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-block-start: var(--sp-8);
+}
+
+.iz a.ptr-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-6);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--tx);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.iz a.ptr-btn:hover {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.iz a.ptr-btn.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.iz a.ptr-btn.is-primary:hover {
+  filter: brightness(1.06);
+  color: var(--bg);
+}
+
+.ptr-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-6);
+  margin: var(--sp-10) 0 0;
+  padding: var(--sp-5) 0 0;
+  border-block-start: var(--bw) solid var(--line);
+  list-style: none;
+}
+
+.ptr-stats li {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   S2 · WHY NOW — the three clocks
+   ============================================================ */
+.ptr-clocks {
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.ptr-clockgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
+  margin-block-start: var(--sp-10);
+}
+
+.ptr-clock {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-6);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ptr-clockh {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+.ptr-clockbody {
+  margin: 0;
+  flex: 1;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+.ptr-clockstrip {
+  margin: var(--sp-6) 0 0;
+  padding-block-start: var(--sp-4);
+  border-block-start: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--accent-text);
+}
+
+/* ============================================================
+   S3 · THE FOUR TRACKS
+   ============================================================ */
+.ptr-tracks {
+  padding: var(--sp-section) 0;
+}
+
+.ptr-trackswitch {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--sp-8);
+  margin-block-start: var(--sp-10);
+}
+
+.ptr-tracktabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.ptr-tracktab {
+  appearance: none;
+  padding: var(--sp-4) var(--sp-5);
+  border: var(--bw) solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  text-align: start;
+  color: var(--tx-dim);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ptr-tracktab:hover {
+  color: var(--tx);
+}
+
+.ptr-tracktab.is-on {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--accent-text);
+}
+
+.ptr-tracktab:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.ptr-trackpanel {
+  padding: var(--sp-8);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ptr-trackwho,
+.ptr-trackowns {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+.ptr-trackwho span,
+.ptr-trackowns span {
+  display: block;
+  margin-block-end: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ptr-trackgets {
+  margin: var(--sp-6) 0;
+  padding: var(--sp-6) 0;
+  border-block: var(--bw) solid var(--line);
+  list-style: none;
+}
+
+.ptr-trackgets li {
+  position: relative;
+  padding-inline-start: var(--sp-6);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--tx);
+}
+
+.ptr-trackgets li + li {
+  margin-block-start: var(--sp-3);
+}
+
+.ptr-trackgets li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.6em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ============================================================
+   S4 · ENABLEMENT
+   ============================================================ */
+.ptr-enable {
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.ptr-enablegrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bw);
+  margin: var(--sp-10) 0 0;
+  padding: 0;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--line);
+  list-style: none;
+  overflow: hidden;
+}
+
+.ptr-enablecell {
+  padding: var(--sp-6);
+  background: var(--surface);
+}
+
+.ptr-enableh {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.ptr-enablecell p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   S5 · THE FOUR ARGUMENTS
+   ============================================================ */
+.ptr-args {
+  padding: var(--sp-section) 0;
+}
+
+.ptr-arggrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8);
+  margin-block-start: var(--sp-10);
+}
+
+.ptr-arg {
+  display: flex;
+  flex-direction: column;
+  padding-inline-start: var(--sp-6);
+  border-inline-start: 2px solid var(--accent);
+}
+
+.ptr-argh {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+.ptr-argbody {
+  margin: 0;
+  flex: 1;
+  font-size: var(--fs-body-sm);
+  line-height: 1.65;
+  color: var(--tx-dim);
+}
+
+.iz a.ptr-arglink,
+.iz a.ptr-objlink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-start: var(--sp-5);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.iz a.ptr-arglink svg,
+.iz a.ptr-objlink svg {
+  width: 11px;
+  height: 11px;
+}
+
+.iz a.ptr-arglink:hover,
+.iz a.ptr-objlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ptr-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+  margin: var(--sp-12) 0 0;
+  padding: var(--sp-5) 0 0;
+  border-block-start: var(--bw) solid var(--line);
+  list-style: none;
+}
+
+.ptr-proof li {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   S6 · OBJECTION HANDLER — the signature interaction
+   ============================================================ */
+.ptr-obj {
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.ptr-objgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: var(--sp-8);
+  margin-block-start: var(--sp-10);
+}
+
+.ptr-objchips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.ptr-objchip {
+  appearance: none;
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  text-align: start;
+  color: var(--tx-dim);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ptr-objquote {
+  font-family: var(--mono);
+  color: var(--accent-text);
+}
+
+.ptr-objchip:hover {
+  border-color: var(--line-strong);
+  color: var(--tx);
+}
+
+.ptr-objchip.is-on {
+  border-color: var(--accent);
+  color: var(--tx);
+}
+
+.ptr-objchip:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.ptr-objpanel {
+  display: none;
+  grid-column: 2;
+  grid-row: 1;
+  align-content: start;
+  padding: var(--sp-8);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ptr-objpanel.is-on {
+  display: grid;
+}
+
+.ptr-objsaid {
+  margin: 0 0 var(--sp-5);
+  padding-block-end: var(--sp-5);
+  border-block-end: var(--bw) solid var(--line);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+.ptr-objsay {
+  margin: 0;
+  max-width: 54ch;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   S7 · WHERE THE DEALS ARE
+   ============================================================ */
+.ptr-deals {
+  padding: var(--sp-section) 0;
+}
+
+.ptr-dealsplit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-10);
+  margin-block-start: var(--sp-10);
+}
+
+.ptr-sectors,
+.ptr-triggers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ptr-sectors li {
+  padding-block: var(--sp-4);
+  border-block-end: var(--bw) solid var(--line);
+}
+
+.ptr-sectors li strong {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.ptr-sectors li span {
+  display: block;
+  margin-block-start: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+.ptr-triggers li {
+  position: relative;
+  padding-inline-start: var(--sp-6);
+  font-size: var(--fs-body-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+.ptr-triggers li + li {
+  margin-block-start: var(--sp-4);
+}
+
+.ptr-triggers li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.55em;
+  width: 10px;
+  height: var(--bw);
+  background: var(--accent);
+}
+
+/* ============================================================
+   S8 · ECOSYSTEM
+   ============================================================ */
+.ptr-eco {
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.ptr-ecogrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8);
+  margin-block-start: var(--sp-10);
+}
+
+.ptr-ecoblock {
+  padding: var(--sp-6);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ptr-ecoh {
+  margin: 0 0 var(--sp-5);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ptr-ecolist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ptr-ecolist li {
+  padding: var(--sp-2) var(--sp-4);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  font-size: var(--fs-sm);
+  color: var(--tx);
+}
+
+.ptr-econote {
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+.iz .ptr-econote a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ============================================================
+   S9 · HOW TO JOIN — the one numbered sequence
+   ============================================================ */
+.ptr-join {
+  padding: var(--sp-section) 0;
+}
+
+.ptr-joinsteps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-6);
+  margin: var(--sp-10) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.ptr-joinsteps li {
+  padding-block-start: var(--sp-5);
+  border-block-start: 2px solid var(--accent);
+}
+
+.ptr-joinn {
+  display: block;
+  margin-block-end: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--accent-text);
+}
+
+.ptr-joinh {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.ptr-joinsteps p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   S10 · FAQ
+   ============================================================ */
+.ptr-faq {
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.ptr-faqgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-8);
+  margin-block-start: var(--sp-10);
+}
+
+.ptr-faqq {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--tx);
+}
+
+.ptr-faqa {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   S11 · CLOSING
+   ============================================================ */
+.ptr-close {
+  padding: var(--sp-section) 0;
+}
+
+.ptr-closewrap {
+  max-width: 46rem;
+}
+
+.ptr-closeh {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: var(--ls-h2);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+.ptr-closesub {
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   RESPONSIVE
+
+   Two breakpoints, both about column count. The objection handler is
+   the only one that changes behaviour rather than shape — see rule 4
+   in the header.
+   ============================================================ */
+@media (max-width: 1060px) {
+  .ptr-clockgrid,
+  .ptr-enablegrid,
+  .ptr-faqgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ptr-joinsteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .ptr-trackswitch,
+  .ptr-arggrid,
+  .ptr-dealsplit,
+  .ptr-ecogrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ptr-tracktabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .ptr-trackpanel {
+    padding: var(--sp-6);
+  }
+}
+
+@media (max-width: 720px) {
+  .ptr-clockgrid,
+  .ptr-enablegrid,
+  .ptr-faqgrid,
+  .ptr-joinsteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* THE INTERACTION STOPS BEING ONE. Every panel shows, in order, and
+     the chip list is redundant once they do — so it goes. Nothing is
+     behind a tap on a phone. */
+  .ptr-objgrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+  .ptr-objchips {
+    display: none;
+  }
+  .ptr-objpanel,
+  .ptr-objpanel.is-on {
+    display: grid;
+    grid-column: 1;
+    grid-row: auto;
+    padding: var(--sp-6);
+  }
+  .ptr-objsaid {
+    font-size: var(--fs-body);
+  }
+}
+
+/* ============================================================
+   /partners/apply
+
+   Two columns: the argument for applying on the left, the form on the
+   right, top-aligned so the first field sits at eye level rather than
+   below a scroll. Same arrangement as /book-a-demo, and for the same
+   reason — a form the visitor can see the end of gets finished.
+   ============================================================ */
+.ptra-stage {
+  padding: var(--sp-12) 0 var(--sp-section);
+}
+
+.ptra-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  gap: var(--sp-12);
+  align-items: start;
+}
+
+.ptra-h1 {
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-display);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: var(--ls-hero);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+/* A real sequence — what happens after they press the button. */
+.ptra-next {
+  margin: var(--sp-10) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ptra;
+}
+
+.ptra-next li {
+  counter-increment: ptra;
+  position: relative;
+  padding-inline-start: var(--sp-8);
+  font-size: var(--fs-body-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+.ptra-next li + li {
+  margin-block-start: var(--sp-4);
+}
+
+.ptra-next li::before {
+  content: counter(ptra);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--accent-text);
+}
+
+.ptra-back {
+  margin: var(--sp-8) 0 0;
+  font-size: var(--fs-sm);
+}
+
+.iz .ptra-back a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ptra-card {
+  padding: var(--sp-8);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ptra-tracks {
+  margin: 0 0 var(--sp-6);
+  padding: 0;
+  border: 0;
+}
+
+.ptra-tracks legend {
+  padding: 0;
+  margin-block-end: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ptra-trackrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.ptra-trackopt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--sp-4);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+  cursor: pointer;
+}
+
+.ptra-trackopt.is-on {
+  border-color: var(--accent);
+  color: var(--tx);
+}
+
+/* The radio itself is the focus target and must stay reachable — it is
+   made invisible, never display:none, or the group stops being
+   keyboard-operable. */
+.ptra-trackopt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ptra-trackopt:has(input:focus-visible) {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.ptra-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.ptra-field {
+  display: flex;
+  flex-direction: column;
+  margin-block-end: var(--sp-4);
+}
+
+.ptra-field label {
+  margin-block-end: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--tx);
+}
+
+.ptra-opt {
+  font-weight: 400;
+  color: var(--tx-dim);
+}
+
+.ptra-field input,
+.ptra-field textarea {
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  color: var(--tx);
+}
+
+.ptra-field textarea {
+  resize: vertical;
+}
+
+.ptra-field input:focus-visible,
+.ptra-field textarea:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 1px;
+}
+
+.ptra-err {
+  display: none;
+  margin-block-start: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--accent-text);
+}
+
+.ptra-field.is-invalid input,
+.ptra-field.is-invalid textarea {
+  border-color: var(--accent);
+}
+
+.ptra-field.is-invalid .ptra-err {
+  display: block;
+}
+
+.ptra-submit {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  border: var(--bw) solid var(--accent);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.ptra-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.ptra-submit:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.ptra-failed {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+.iz .ptra-failed a {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.ptra-doneh {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ls-h3);
+  color: var(--accent-text);
+}
+
+.ptra-done p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+@media (max-width: 960px) {
+  .ptra-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+}
+
+@media (max-width: 560px) {
+  .ptra-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ptra-card {
+    padding: var(--sp-6);
+  }
+}
