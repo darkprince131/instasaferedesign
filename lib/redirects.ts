@@ -57,6 +57,19 @@ export const REDIRECTS: Redirect[] = [
      where that kind of writing lives now — closer than any product page
      and closer than the blog, which is a different corpus entirely. */
   { source: "/top-women-in-cybersecurity-in-india", destination: "/instasafe-newsroom/", permanent: true },
+
+  /* THE PARTNER FORM'S REGISTERED LOCATION. Zoho's "Website Partner
+     Form" was set up on 25 Aug 2026 with its form-location URL recorded
+     as instasafe.com/partner/ — singular. The form itself lives at
+     /partners/apply, because /partners (plural) is the live indexed URL
+     and a second near-identical singular path is a duplicate begging
+     Google to choose between them.
+
+     So the singular form resolves rather than 404s, and anyone who
+     follows the URL out of the Zoho record lands on the application. If
+     the page is ever genuinely moved to /partner/, delete this and
+     update the plural instead — do not run both. */
+  { source: "/partner", destination: "/partners/apply/", permanent: true },
 ];
 
 

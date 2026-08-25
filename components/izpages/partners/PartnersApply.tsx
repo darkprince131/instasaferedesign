@@ -6,6 +6,8 @@ import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { IzNav } from "@/components/home2/IzNav";
 import { izFontVars } from "@/lib/iz-fonts";
 
+import { getAttributionData } from "@/components/consent/attribution";
+
 import { TRACKS } from "./partners-data";
 import { submitPartnerApplication } from "./partner-lead";
 
@@ -28,6 +30,39 @@ import { submitPartnerApplication } from "./partner-lead";
    standard, it is an address the partner agreement cannot be issued
    against.
    ============================================================ */
+
+/* ============================================================
+   THE PARTNER SIGNAL.
+
+   Mirrors announceLead() in IzBookDemo, deliberately under a DIFFERENT
+   event name. A partner application is not a sales conversion, and
+   folding it into generate_lead would inflate the number the funnel
+   report and every future Ads conversion are built on.
+
+   Like the demo event it fires from the page rather than from a
+   thank-you pageview: this form does not navigate — it POSTs with
+   `mode: "no-cors"` and swaps in place — so Zoho's returnURL never
+   fires and /thank-you-partner/ is never reached by this path. The page
+   exists anyway, because the returnURL has to point at something real.
+
+   No personal data goes into the dataLayer. Name, email and phone stay
+   in the CRM POST; this carries only the marketing trail.
+   ============================================================ */
+function announcePartnerSignup() {
+  try {
+    const w = window as Window & { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    const attr = getAttributionData();
+    w.dataLayer.push({
+      event: "partner_signup",
+      first_utm_source: attr.first_utm_source || "(none)",
+      last_utm_source: attr.last_utm_source || "(none)",
+      first_landing_page: attr.first_landing_page || "(none)",
+    });
+  } catch {
+    // Analytics must never break the confirmation the applicant is owed.
+  }
+}
 
 type Theme = "dark" | "paper";
 type FieldName = "firstname" | "lastname" | "company" | "email" | "phone" | "region" | "accounts";
@@ -101,8 +136,10 @@ export function PartnersApply() {
     setSending(true);
     const ok = await submitPartnerApplication({ ...values, track });
     setSending(false);
-    if (ok) setSent(true);
-    else setFailed(true);
+    if (ok) {
+      setSent(true);
+      announcePartnerSignup();
+    } else setFailed(true);
   }
 
   return (

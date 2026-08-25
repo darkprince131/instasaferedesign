@@ -64,24 +64,24 @@ objection points at `/instasafe-zero-trust-vs-zscaler-private-access`, and the V
    layout has room.
 4. **Separate `/partners/apply` route** — **done.** The main page carries no form fold; the CTA
    goes to its own page. Free-mail addresses are rejected there on the same grounds as the demo
-   form.
+   form. Zoho registered the form's location as `/partner/` (singular); that path 301s here rather
+   than existing as a duplicate of the indexed `/partners/` — see the spec for why.
 5. **Partner portal URL** — no URL exists, so the "Partner portal login" secondary CTA in the hero
    **was not built**. The brief said the button comes off without a real destination; it is off.
    The hero's second action is "See the demo you would run" instead. Add the portal button back
    when there is somewhere for it to go.
 
-## The application goes to Zoho as a Lead
+## The application goes to Zoho as a Lead — now on its own form
 
-There is one Zoho web form wired to this site and it creates Leads. A partner application is a
-different object and deserves its own form. Until it exists, the application composes track, region
-and existing accounts into `LEADCF21` — the demo form's free-text field — prefixed
-`PARTNER APPLICATION` so nobody in the CRM mistakes it for an inbound demo request. It also carries
-the same fifteen attribution fields as the demo form, so the channel team can see which campaign
-brought the partner in.
+**Superseded 26 Aug 2026.** The first version of this page composed everything into the demo form's
+free-text field under a `PARTNER APPLICATION` prefix, because one Zoho web form existed. A real
+"Website Partner Form" now exists, with its own tokens, `Lead Source = Channel Partner`,
+`Form Type = Partner`, and a workflow that sets the lead's stage and creates a Channel Partners
+record on arrival. The prefix is gone — `Form Type` differentiates now, and it does it where
+automation can see it.
 
-**The proper fix** is a dedicated Zoho web form with real fields for track, region and accounts,
-and a Lead Source of Partner rather than Website. Ten minutes in Zoho, then delete the composition
-in `partner-lead.ts` and post the fields directly.
+Track, region and accounts are still composed into LEADCF21, because the Zoho form has no columns
+for them. Full record: [docs/analytics/zoho-partner-form-spec.md](analytics/zoho-partner-form-spec.md).
 
 ## Verifying
 

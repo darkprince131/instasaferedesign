@@ -100,16 +100,83 @@ export function appendAttribution(body: FormData) {
   }
 }
 
-export type DemoLead = {
+/* ============================================================
+   ONE POST SHAPE, MANY FORMS.
+
+   Zoho identifies a web form by two hashed tokens, and every form has
+   its own pair plus its own hidden defaults. Everything else about the
+   request — the endpoint, the contact fields, the attribution
+   passengers, the no-cors constraint, the dev-build skip — is identical
+   across forms, and was copied once already before this config existed.
+
+   HIDDEN DEFAULTS ARE NOT AUTOMATIC. A form's hidden inputs live in the
+   HTML Zoho serves; this code never fetches that HTML, so they are not
+   applied server-side. Anything the form declares as a hidden default
+   has to be sent explicitly in `hidden` below — confirmed the hard way
+   in Zoho's own round-trip test on 25 Aug 2026.
+   ============================================================ */
+export type ZohoFormConfig = {
+  /** The form's two hashed identity tokens, from its served HTML. */
+  xnQsjsdp: string;
+  xmIwtLD: string;
+  /** Where Zoho would redirect a real form POST. Inert here — see the no-cors note above. */
+  returnURL: string;
+  /** Hidden defaults, sent explicitly because the served HTML is bypassed. */
+  hidden?: Record<string, string>;
+  /** Prefix for this form's console lines in a dev build. */
+  label: string;
+};
+
+/** The contact fields every form on this site collects. */
+export type ZohoLead = {
   firstname: string;
   lastname: string;
   company: string;
   email: string;
   phone: string;
+  /** Lands in Requirement Notes (LEADCF21) on every form. */
   notes: string;
 };
 
-export async function submitDemoLead(lead: DemoLead): Promise<boolean> {
+export const DEMO_FORM: ZohoFormConfig = {
+  xnQsjsdp: "3fa7b0dc086e3ff23622b0a2272e55d83b2e8787ffa8c69c437001e8ba8bd648",
+  xmIwtLD: "93c53bf2d6b9e06f0350ec667672f4a08c35e20848edd36b602377da378f5ee1",
+  returnURL: "https://instasafe.com/thank-you-demo/",
+  /* NO Form_Type (LEADCF169) HERE, deliberately. The field exists on the
+     partner form's definition, not the demo form's, and Zoho silently
+     drops a column a form does not declare. Add "Form Type = Demo" to
+     the demo web form in Zoho first, then send it here — not before, or
+     it looks like it is working when nothing is being recorded. */
+  label: "book-a-demo",
+};
+
+/* Created in Zoho on 25 Aug 2026 as "Website Partner Form"
+   (id 1379240000131983001). Lead Source and Form Type are what the
+   "Partner Signup Routing" workflow keys on: it sets the lead's stage to
+   Try Again (0%) and creates a Channel Partners record on arrival. Send
+   the wrong Form Type and the routing silently does not happen. */
+export const PARTNER_FORM: ZohoFormConfig = {
+  xnQsjsdp: "d6edd282ccc1169512df59281ccb3b329cf1f58ab0b926241325061b05764edc",
+  xmIwtLD:
+    "34c942bcb946a7f7b5a333a70f3c3ed2e6db1c3f50331d3f6c0584de9d6ddbfe7ef49dd9e5934d42f85154c8cb14b256",
+  returnURL: "https://instasafe.com/thank-you-partner/",
+  hidden: {
+    "Lead Source": "Channel Partner",
+    /* "Channel Partners" (plural) also exists in the CRM but is an
+       inactive picklist value. The active one is singular. */
+    LEADCF169: "Partner",
+  },
+  label: "partners/apply",
+};
+
+/**
+ * Post one lead to Zoho against one form's configuration.
+ *
+ * Resolves true whenever the request left the browser — see the no-cors
+ * discussion at the top of this file. Genuine failures (offline, DNS,
+ * blocked by an extension) still reject and surface as false.
+ */
+export async function submitLead(cfg: ZohoFormConfig, lead: ZohoLead): Promise<boolean> {
   const body = new FormData();
   body.append("First Name", lead.firstname.trim());
   body.append("Last Name", lead.lastname.trim());
@@ -118,21 +185,19 @@ export async function submitDemoLead(lead: DemoLead): Promise<boolean> {
   body.append("Company", lead.company.trim());
   body.append("LEADCF21", lead.notes.trim());
   body.append("actionType", "TGVhZHM=");
-  body.append("returnURL", "https://instasafe.com/thank-you-demo/");
-  body.append(
-    "xnQsjsdp",
-    "3fa7b0dc086e3ff23622b0a2272e55d83b2e8787ffa8c69c437001e8ba8bd648"
-  );
+  body.append("returnURL", cfg.returnURL);
+  body.append("xnQsjsdp", cfg.xnQsjsdp);
   body.append("zc_gad", "");
-  body.append(
-    "xmIwtLD",
-    "93c53bf2d6b9e06f0350ec667672f4a08c35e20848edd36b602377da378f5ee1"
-  );
+  body.append("xmIwtLD", cfg.xmIwtLD);
+
+  for (const [key, value] of Object.entries(cfg.hidden ?? {})) {
+    body.append(key, value);
+  }
 
   appendAttribution(body);
 
   if (process.env.NODE_ENV !== "production") {
-    console.info("[book-a-demo] dev build — lead not sent:", lead, Object.fromEntries(body));
+    console.info(`[${cfg.label}] dev build — lead not sent:`, lead, Object.fromEntries(body));
     await new Promise((r) => setTimeout(r, 600));
     return true;
   }
@@ -141,7 +206,14 @@ export async function submitDemoLead(lead: DemoLead): Promise<boolean> {
     await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body });
     return true;
   } catch (err) {
-    console.error("[book-a-demo] lead submit failed:", err);
+    console.error(`[${cfg.label}] lead submit failed:`, err);
     return false;
   }
+}
+
+/** Kept so /book-a-demo and anything else importing it are untouched. */
+export type DemoLead = ZohoLead;
+
+export function submitDemoLead(lead: DemoLead): Promise<boolean> {
+  return submitLead(DEMO_FORM, lead);
 }

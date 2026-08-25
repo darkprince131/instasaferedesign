@@ -1063,3 +1063,11 @@
     padding: var(--sp-6);
   }
 }
+
+/* Single-column variant of the apply stage, for /thank-you-partner —
+   there is no form to sit beside, so the copy keeps the measure it
+   would have had in the left column rather than running the full rail
+   width. */
+.ptra-thanks {
+  max-width: 46rem;
+}
