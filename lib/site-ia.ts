@@ -42,14 +42,11 @@ export const NEW_IA: PageDef[] = [
     h1: "Clientless / Agentless Access",
     sub: "Browser-only secure access to web apps, with no agent, on any OS and any device. Built for third parties, BYOD, and instant scale.",
   }),
-  P({
-    path: "/platform/contextual-access",
-    kind: "platform",
-    eyebrow: "Platform",
-    title: "Contextual Access Control",
-    h1: "Contextual Access",
-    sub: "Access decisions from context: IP, geolocation, time, device, role. The same credentials mean different things at 3 a.m. from a new country.",
-  }),
+  /* /platform/contextual-access is BESPOKE — app/platform/contextual-access,
+     backed by components/izpages/contextual. Its registry entry was removed
+     when that route landed; leaving it here would put the path in
+     generateStaticParams as well and collide. It also ABSORBED
+     /platform/geofencing — see the note where that entry used to be. */
   P({
     path: "/platform/device-binding",
     kind: "platform",
@@ -75,14 +72,17 @@ export const NEW_IA: PageDef[] = [
     sub: "Join remote devices to your corporate AD domain over ZTNA. Push GPO and enforce compliance, with no VPN and no office visit.",
   }),
   /* /platform/endpoint-controls is BESPOKE — app/platform/endpoint-controls. */
-  P({
-    path: "/platform/geofencing",
-    kind: "platform",
-    eyebrow: "Platform",
-    title: "Geofencing Access Control",
-    h1: "Geofencing",
-    sub: "Draw the map your access respects. Country, region, and radius conditions on every session, with a drag-the-pin live demo.",
-  }),
+  /* /platform/geofencing is RETIRED, not merely unbuilt. It is now a 301
+     into /platform/contextual-access#geofencing (lib/redirects.ts), where
+     geofencing is a full section with its own anchor rather than a
+     paragraph — a redirect has to land on something that answers the query
+     it came from.
+
+     Do not re-add this entry. A registry record here would generate a page
+     at a path the redirect already claims, and the two would disagree about
+     which one Google should hold. The reasoning for merging rather than
+     keeping a thin standalone page is in
+     docs/contextual-access-open-items.md. */
   P({
     path: "/platform/integrations",
     kind: "platform",

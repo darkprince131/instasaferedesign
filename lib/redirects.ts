@@ -74,6 +74,21 @@ export const REDIRECTS: Redirect[] = [
      and the section is on the page either way. */
   { source: "/partner", destination: "/partners/", permanent: true },
   { source: "/partners/apply", destination: "/partners/", permanent: true },
+
+  /* THE GEOFENCING MERGE. /platform/geofencing was a planned standalone
+     page; it is now a section of /platform/contextual-access with its own
+     anchor, and this is how the query keeps a landing target.
+
+     The fragment is deliberate. A 301 to the page top would drop someone
+     who searched "geofencing access control" at a hero about contextual
+     access and make them hunt — which is the behaviour that makes merges
+     lose the traffic they were supposed to consolidate. Landing on the
+     heading is the whole point of having built that section properly. */
+  {
+    source: "/platform/geofencing",
+    destination: "/platform/contextual-access/#geofencing",
+    permanent: true,
+  },
 ];
 
 
