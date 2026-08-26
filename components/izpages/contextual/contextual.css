@@ -727,9 +727,10 @@
 
 .ctx-tracegrid {
   display: grid;
-  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
-  gap: var(--sp-8);
-  margin-block-start: var(--sp-8);
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: var(--sp-6);
+  margin-block-start: var(--sp-6);
+  align-items: start;
 }
 
 .ctx-panel {
@@ -827,13 +828,26 @@
    about where the office is, and inverted on dark for the same reason
    .izpro-mapimg is: a light basemap on a near-black panel is a bright
    rectangle punched into the page. */
+/* FULL WIDTH, and wide. It sat in a narrow column beside the trace and
+   spent the one dimension a map actually needs; the controls moved
+   below it instead. The ratio is deliberately cinematic — a tall map
+   would push the outcome off a laptop screen, which is the thing the
+   reader came to see. */
+.ctx-mappanel {
+  margin-block-start: var(--sp-8);
+}
+
 .ctx-mapwrap {
   position: relative;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 21 / 8;
   overflow: hidden;
-  touch-action: none;
-  cursor: crosshair;
   background: var(--bg-2);
+}
+
+@media (max-width: 860px) {
+  .ctx-mapwrap {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .ctx-mapimg {
@@ -881,32 +895,78 @@
   pointer-events: none;
 }
 
-.ctx-mappin {
+/* ---------- the four requests ----------
+   People, not pins. A map with four faces on it is read as four
+   colleagues having four different mornings; a map with four dots is
+   read as a diagram. The ring carries the verdict, so the map answers
+   "who is stuck" before anything is clicked. */
+.ctx-face {
   position: absolute;
-  transform: translate(-50%, -100%);
-  pointer-events: none;
-  transition: color 0.12s ease;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
 }
 
-.ctx-mappin svg {
-  width: 22px;
-  height: 22px;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+.ctx-face img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
-.ctx-mappin.is-in {
-  color: var(--allow);
+.ctx-face.is-allow img { border-color: var(--allow); }
+.ctx-face.is-deny img { border-color: var(--deny); }
+.ctx-face.is-restrict img,
+.ctx-face.is-stepup img { border-color: var(--accent); }
+
+.ctx-face:hover img {
+  transform: scale(1.06);
 }
 
-/* Outside the fence is the composition's loud state — it is the only
-   thing on the panel that can refuse the request outright. */
-.ctx-mappin.is-out {
-  color: var(--deny);
+/* The selected face gets a halo rather than a bigger ring — growing the
+   ring would make the verdict colours read as different weights. */
+.ctx-face.is-on img {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px currentColor, 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.ctx-face.is-allow { color: var(--allow); }
+.ctx-face.is-deny { color: var(--deny); }
+.ctx-face.is-restrict,
+.ctx-face.is-stepup { color: var(--accent); }
+
+.ctx-face:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.ctx-facetag {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: calc(100% + 5px);
+  transform: translateX(-50%);
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--tx);
 }
 
 .ctx-maphint {
   position: absolute;
-  inset-inline-start: var(--sp-3);
+  inset-inline-end: var(--sp-3);
   inset-block-end: var(--sp-3);
   padding: var(--sp-1) var(--sp-3);
   border-radius: var(--r-pill);
@@ -921,10 +981,10 @@
 
 /* ---------- city · IP, and the binding ---------- */
 .ctx-mapfoot {
-  display: grid;
-  gap: var(--sp-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-8);
   padding: var(--sp-4) var(--sp-5);
-  border-block-end: var(--bw) solid var(--line);
 }
 
 .ctx-mapfoot span {
@@ -949,13 +1009,121 @@
   color: var(--deny);
 }
 
-.ctx-controls {
+.ctx-reset {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.ctx-reset svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ctx-reset:disabled {
+  color: var(--tx-dim);
+  cursor: default;
+}
+
+.ctx-whobox {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
   padding: var(--sp-5);
+  border-block-end: var(--bw) solid var(--line);
+}
+
+.ctx-whopic {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: var(--bw) solid var(--line-strong);
+}
+
+.ctx-whoname {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.ctx-whorole {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-fixbox {
+  padding: var(--sp-5);
+  border-block-end: var(--bw) solid var(--line);
+}
+
+.ctx-fixlabel {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-fixnote {
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+.ctx-fixbtn {
+  appearance: none;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 var(--sp-5);
+  border: var(--bw) solid var(--accent);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.ctx-fixbtn:hover {
+  filter: brightness(1.06);
+}
+
+.ctx-fixbtn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.ctx-range em {
+  display: block;
+  margin-block-start: var(--sp-3);
+  font-style: normal;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--tx-dim);
 }
 
 .ctx-range {
   display: block;
-  margin-block-start: var(--sp-6);
+  padding: var(--sp-5);
 }
 
 .ctx-range > span {
@@ -1448,4 +1616,39 @@
   .ctx-tresult {
     grid-column: 2;
   }
+}
+
+/* ============================================================
+   THE PAYOFF
+
+   Appears only for a fix the visitor actually applied — a request that
+   was already allowed is a baseline, not a win. It is the one place on
+   the page that asks for the demo in the middle rather than at the end,
+   because it asks at the moment the argument has just landed.
+   ============================================================ */
+.ctx-win {
+  margin: 0 var(--sp-5) var(--sp-5);
+  padding: var(--sp-6);
+  border: var(--bw) solid var(--allow);
+  border-radius: var(--r-sm);
+  background: var(--allow-bg);
+}
+
+.ctx-winh {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+.ctx-winp {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+.ctx-win .iz-btn {
+  margin-block-start: var(--sp-2);
 }
