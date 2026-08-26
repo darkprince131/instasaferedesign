@@ -301,12 +301,23 @@
   overflow: hidden;
 }
 .iph-mapwrap { position: relative; }
-.iph-map { display: block; width: 100%; height: auto; }
 /* MEASURED: --line-strong is itself rgba(20,18,12,0.17) — correct for
-   a hairline, far too faint for a field of 415 dots that is supposed
-   to read as a map. Mixed from --tx instead, so it lands at a real
-   grey on paper and a real light dot on dark. */
-.iph-land circle { fill: color-mix(in srgb, var(--tx) 26%, transparent); }
+   a hairline, far too faint for a field of dots that is supposed to
+   read as a map. Mixed from --tx instead, so it lands at a real grey
+   on paper and a real light dot on dark.
+
+   The dots are an ALPHA MASK over that colour rather than an image, so
+   there is one file for both themes. `cover` keeps the world's own
+   proportions and crops the empty polar bands instead of squashing
+   them into the strip the flow curves need. */
+.iph-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 600 / 230;
+  background-color: color-mix(in srgb, var(--tx) 26%, transparent);
+  -webkit-mask: url("/maps/world-dots.svg") center 38% / cover no-repeat;
+  mask: url("/maps/world-dots.svg") center 38% / cover no-repeat;
+}
 
 .iph-flow {
   position: absolute;

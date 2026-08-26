@@ -74,7 +74,8 @@ const EVAL_ROWS: EvalRow[] = [
    headline's claim rendered rather than restated. */
 const REQUESTS = [
   {
-    id: "01",
+    id: "day",
+    label: "Same person, office hours",
     time: "11:02 IST",
     verdict: "Access allowed",
     detail: "Session started",
@@ -82,7 +83,8 @@ const REQUESTS = [
     facts: ["Bengaluru, India", "Managed device", "Finance team"],
   },
   {
-    id: "02",
+    id: "night",
+    label: "Same person, 03:17",
     time: "03:17 IST",
     verdict: "Step-up required",
     detail: "One more factor",
@@ -148,7 +150,7 @@ export function ContextualHeroScene() {
         {REQUESTS.map((q) => (
           <div className={`ctx-hs-card is-${q.state}`} key={q.id}>
             <div className="ctx-hs-cardhead">
-              <span>Request {q.id}</span>
+              <span>{q.label}</span>
               <i>{q.time}</i>
             </div>
             <ul>

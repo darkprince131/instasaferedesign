@@ -26,25 +26,21 @@ type Face = { src: string; name: string; sub: string };
 
 const PANELS = [
   {
-    n: "01",
     id: "outlived",
     title: "The outlived credential",
     body: "An offboarded contractor's account was disabled in the directory on Friday. The service account they were also using was not. Every credential presented on Monday is valid — only an access window that ended with the engagement catches it.",
   },
   {
-    n: "02",
     id: "travel",
     title: "The session in two countries",
     body: "A user authenticates from Pune at 09:14 and again from another continent at 09:41. Both logins are legitimate on their own. The sequence is not physically possible, and only a system watching location across requests notices.",
   },
   {
-    n: "03",
     id: "shared",
     title: "The shared login",
     body: "One set of credentials, four people on a BPO floor, four concurrent sessions. Every one of them authenticates correctly. The audit trail becomes worthless the moment you cannot say which human did which thing.",
   },
   {
-    n: "04",
     id: "byod",
     title: "The personal laptop on the finance app",
     body: "A valid user, a valid password, a valid OTP — on an unmanaged device with no disk encryption and an antivirus definition file six weeks old. Authentication has no opinion about this. Context does.",
@@ -119,59 +115,89 @@ function DiagramOutlived() {
   );
 }
 
-/* ---------- 02 · a journey nobody made ---------- */
+/* ---------- 02 · a journey nobody made ----------
+
+   PROJECTED, NOT EYEBALLED. /maps/world-outline.svg turned out to be a
+   Mercator, which was worth establishing rather than guessing: pins
+   placed by eye landed Pune in the Arabian Sea. The constants below
+   were fitted from the bounding boxes of three identifiable paths in
+   the artwork — Australia, New Guinea and Svalbard — and reproduce all
+   three to within two units of its 800 x 600 space.
+
+   So `project()` takes real coordinates and the map decides where they
+   go. Adding a third city is a lat/long, not another round of nudging.
+
+   CROP is the window of the artwork the box shows: full longitude, and
+   latitude from about 80N to 47S, which drops the empty Antarctic band
+   and the dead margins either side. The mask numbers in
+   contextual.css are derived from exactly this rectangle. */
+const LON0 = 398.5; // x of the prime meridian
+const PPD = 1.695; // artwork units per degree of longitude
+const EQ = 308.9; // y of the equator
+const R = (PPD * 180) / Math.PI; // Mercator radius implied by PPD
+const CROP = { x: 95, y: 60, w: 610, h: 340 };
+
+function project(lon: number, lat: number) {
+  return {
+    x: LON0 + PPD * lon,
+    y: EQ - R * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)),
+  };
+}
+
+const PLACES = {
+  pune: project(73.856, 18.516),
+  ams: project(4.895, 52.37),
+};
+
+const box = (p: { x: number; y: number }) => ({
+  left: `${((p.x - CROP.x) / CROP.w) * 100}%`,
+  top: `${((p.y - CROP.y) / CROP.h) * 100}%`,
+});
+
 function DiagramTravel() {
+  const a = PLACES.pune;
+  const b = PLACES.ams;
   return (
     <div
       className="ctxm-dia"
       role="img"
-      aria-label="The same person logs in from Pune at 09:14 and from another continent at 09:41 — an implied speed of 41,200 km/h"
+      aria-label="The same person logs in from Pune at 09:14 and from Amsterdam at 09:41 — an implied speed of 41,200 km/h"
     >
       {/* The same face at both ends. That is the whole picture: identity
           is not the thing that is wrong here, the pair of places is. */}
-      <div className="ctxm-map">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="ctxm-map-face"
-          src="/people/arjun-m-256.webp"
-          alt=""
-          aria-hidden="true"
-          width={40}
-          height={40}
-        />
-        <svg viewBox="0 0 320 96" className="ctxm-map-svg" aria-hidden="true">
-          <path d="M34 74 C110 4 210 4 286 44" className="ctxm-arc" />
-          <circle cx="34" cy="74" r="14" className="ctxm-halo" />
-          <circle cx="34" cy="74" r="5" className="ctxm-pin" />
-          <circle cx="286" cy="44" r="14" className="ctxm-halo is-b" />
-          <circle cx="286" cy="44" r="5" className="ctxm-pin is-b" />
-          <path d="M154 11 l11 5 -11 5 2.5-5z" className="ctxm-plane" />
-        </svg>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="ctxm-map-face is-b"
-          src="/people/arjun-m-256.webp"
-          alt=""
-          aria-hidden="true"
-          width={40}
-          height={40}
-        />
-      </div>
+      <div className="ctxm-world">
+        <span className="ctxm-worldmap" aria-hidden="true" />
 
-      <div className="ctxm-map-labels">
-        <p>
+        {/* the overlay shares the artwork's coordinates, so the arc can
+            be written straight from the projected points */}
+        <svg
+          className="ctxm-worldarc"
+          viewBox={`${CROP.x} ${CROP.y} ${CROP.w} ${CROP.h}`}
+          aria-hidden="true"
+        >
+          <path
+            d={`M${a.x} ${a.y} C ${a.x - 20} ${a.y - 90}, ${b.x + 30} ${b.y - 70}, ${b.x} ${b.y}`}
+            className="ctxm-arc"
+          />
+        </svg>
+
+        <span className="ctxm-wpin" style={box(a)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/people/arjun-m-256.webp" alt="" aria-hidden="true" width={34} height={34} />
           <b>Pune, IN</b>
-          <i>09:14</i>
-        </p>
-        <p className="ctxm-map-gap">41,200 km/h implied</p>
-        <p className="is-end">
-          <b>203.0.113.54</b>
-          <i>09:41</i>
-        </p>
+          <i>09:14 · allowed</i>
+        </span>
+
+        <span className="ctxm-wpin is-b" style={box(b)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/people/arjun-m-256.webp" alt="" aria-hidden="true" width={34} height={34} />
+          <b>Amsterdam, NL</b>
+          <i>09:41 · 203.0.113.54</i>
+        </span>
       </div>
 
       <p className="ctxm-flag">
-        Impossible travel<i>sequence flagged</i>
+        Impossible travel<i>41,200 km/h implied · sequence flagged</i>
       </p>
     </div>
   );
@@ -307,9 +333,6 @@ export function ContextualMisses() {
         const Diagram = DIAGRAMS[p.id];
         return (
           <article className="ctxm-panel" key={p.id}>
-            <p className="ctxm-n" aria-hidden="true">
-              {p.n}
-            </p>
             <h3>{p.title}</h3>
             <p className="ctxm-body">{p.body}</p>
             <Diagram />

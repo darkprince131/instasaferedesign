@@ -54,52 +54,21 @@ import { LogoMark } from "@/components/brand/Logo";
    costs nothing to load on a page whose LCP this is.
    ============================================================ */
 
-/* A 60 x 23 land mask: one column per 6° of longitude, one row per
-   ~5° of latitude from about 75N down to 55S. Deliberately coarse —
-   at this size a dot grid reads as "the world" and an accurate
-   coastline reads as noise. */
-const WORLD = [
-  "....................####....................................",
-  "..........########..#####.........####......................",
-  ".......###############...........#####.####################.",
-  "......################...........######.###################.",
-  "......###############..........########.####################",
-  ".......#############...........#######..###################.",
-  "........###########.............#####...##################..",
-  ".........#########..............####....#################...",
-  "..........#######................###....###.####.#####......",
-  "............####.................####...####..###..####.....",
-  ".............###.................#####..####...##...##......",
-  "..............####...............#####...###....#....#......",
-  "...............#####.............#####...##.....##..........",
-  "................#####............#####..........##..........",
-  "................#####............####...........#...........",
-  ".................####............####.................####..",
-  ".................####............###.................######.",
-  ".................####............###.................######.",
-  "..................###.............##.................#####..",
-  "..................###..............#..................###...",
-  "..................##........................................",
-  "..................##........................................",
-  "...................#........................................",
-];
+/* THE MAP IS THE REAL COASTLINE NOW.
 
-const COLS = 60;
-const ROWS = WORLD.length;
+   It used to be a 60 x 23 land mask typed by hand, on the theory that
+   at this size a coarse dot grid reads as "the world". It did not — it
+   read as a vague blob that happened to be near where continents are.
+   /maps/world-dots.svg is the real thing at 2,790 dots, shipped as an
+   alpha mask so it still takes a token colour and still flips with the
+   theme; it is a background-image, so it costs one cached request and
+   no DOM.
 
+   The box keeps the old 600 x 230 aspect because the flow curves are
+   drawn over it in their own fixed viewBox, and `cover` crops the
+   polar bands rather than squashing the world to fit. */
 function WorldMap() {
-  const dots: React.JSX.Element[] = [];
-  for (let y = 0; y < ROWS; y++) {
-    for (let x = 0; x < COLS; x++) {
-      if (WORLD[y][x] !== "#") continue;
-      dots.push(<circle key={`${x}-${y}`} cx={x * 10 + 5} cy={y * 10 + 5} r={2.6} />);
-    }
-  }
-  return (
-    <svg className="iph-map" viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} aria-hidden="true">
-      <g className="iph-land">{dots}</g>
-    </svg>
-  );
+  return <div className="iph-map" aria-hidden="true" />;
 }
 
 /* The flow curves. Four routes leave the identity column on the left

@@ -1519,8 +1519,6 @@
   outline-offset: 2px;
 }
 
-
-
 .ctx-range {
   display: block;
   padding: var(--sp-3) var(--sp-5);
@@ -1960,7 +1958,6 @@
 .ctx-table tbody tr:last-child td {
   border-block-end: 0;
 }
-
 
 /* ============================================================
    RESPONSIVE
@@ -2733,13 +2730,6 @@
   border-radius: var(--r-md);
   background: var(--surface);
 }
-.ctxm-n {
-  margin: 0 0 var(--sp-3);
-  font-family: var(--mono);
-  font-size: var(--fs-mono-xs);
-  letter-spacing: var(--ls-mono);
-  color: var(--accent-text);
-}
 .ctxm-panel h3 {
   margin: 0 0 var(--sp-3);
   max-width: 24ch;
@@ -2871,57 +2861,11 @@
   color: var(--deny);
 }
 
-/* ---------- 02 - the journey nobody made ---------- */
-.ctxm-map-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .ctxm-arc {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.5;
   stroke-dasharray: 4 3;
-}
-.ctxm-pin { fill: var(--accent); }
-.ctxm-pin.is-b { fill: var(--deny); }
-.ctxm-halo { fill: var(--accent); opacity: 0.16; }
-.ctxm-halo.is-b { fill: var(--deny); }
-.ctxm-plane { fill: var(--accent); }
-.ctxm-map-labels {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--sp-3);
-  margin-block-start: var(--sp-3);
-}
-.ctxm-map-labels p {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-}
-.ctxm-map-labels p.is-end {
-  justify-items: end;
-  text-align: end;
-}
-.ctxm-map-labels b {
-  font-size: var(--fs-sm);
-  color: var(--tx);
-}
-.ctxm-map-labels i {
-  font-style: normal;
-  font-family: var(--mono);
-  font-size: var(--fs-mono-xs);
-  letter-spacing: var(--ls-mono);
-  color: var(--tx-dim);
-}
-.ctxm-map-gap {
-  justify-self: center;
-  font-family: var(--mono);
-  font-size: var(--fs-mono-xs);
-  letter-spacing: var(--ls-mono);
-  text-transform: uppercase;
-  color: var(--tx-dim);
 }
 
 /* The verdict strip shared by panels 02 and 04. */
@@ -3192,25 +3136,6 @@
   color: var(--tx-dim);
 }
 
-/* Same face at both ends of the arc: the pair of places is the fault,
-   not the identity, so the identity must visibly be the same one. */
-.ctxm-map {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--sp-2);
-}
-.ctxm-map-face {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  object-fit: cover;
-}
-.ctxm-map-face.is-b {
-  border-color: var(--deny);
-}
-
 /* Four faces on four sessions behind one credential. */
 .ctxm-sessions li img {
   width: 22px;
@@ -3283,4 +3208,112 @@
     max-width: 156px;
     margin-inline-start: 0;
   }
+}
+
+/* ---------- the real world, masked so it takes a token colour ----------
+   /maps/world-outline.svg is painted solid black and used as an ALPHA
+   MASK, not as a picture. The page paints it with background-color, so
+   one file serves light, dark and any accent without a second export
+   and without the invert filter .ctx-mapimg needs.
+
+   The box is 800 x 480 of the artwork's 800 x 600, which crops the
+   empty Antarctic band. ContextualMisses.tsx places its pins as
+   percentages of exactly that box, so changing the crop means changing
+   the four numbers there too. */
+.ctxm-world {
+  position: relative;
+  /* the CROP rectangle in ContextualMisses.tsx, 610 x 340 of the
+     artwork's 800 x 600 */
+  aspect-ratio: 610 / 340;
+  margin-block-end: var(--sp-2);
+}
+
+/* THE MASK NUMBERS ARE DERIVED, NOT TUNED.
+   The artwork is 800 wide and the crop is 610 of it, so the image must
+   be scaled to 800 / 610 = 131.15% of the box. Percentage positioning
+   resolves against (box - image), which works out at 50% horizontally
+   (the land is centred in the artwork) and 23.1% vertically for a crop
+   starting at y = 60. Change CROP and these three numbers change. */
+.ctxm-worldmap {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--tx) 38%, transparent);
+  -webkit-mask: url("/maps/world-outline.svg") 50% 23.1% / 131.15% auto no-repeat;
+  mask: url("/maps/world-outline.svg") 50% 23.1% / 131.15% auto no-repeat;
+}
+
+.ctxm-worldarc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ctxm-wpin {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ctxm-wpin img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg-2);
+  object-fit: cover;
+}
+
+.ctxm-wpin.is-b img {
+  border-color: var(--deny);
+}
+
+.ctxm-wpin b {
+  margin-block-start: 2px;
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  /* the label sits on top of coastlines, so it carries its own ground */
+  background: var(--bg-2);
+  font-size: var(--fs-sm);
+  color: var(--tx);
+}
+
+.ctxm-wpin i {
+  padding: 0 4px;
+  border-radius: var(--r-xs);
+  background: var(--bg-2);
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-dim);
+}
+
+/* Amsterdam sits high on the map; its label would leave the box. */
+.ctxm-wpin.is-b {
+  transform: translate(-50%, -50%) translateY(-6px);
+}
+
+/* ---------- outcomes: one frame, not two ----------
+   MEASURED: .fc-media brings 18px of its own padding and .ctx-om added
+   24px inside that, so every outcome picture sat in a 42px mat. Worse,
+   .fc-media.grow takes whatever height the card has left, which ran
+   from 230px to 381px across the four cards — so the shortest artwork
+   floated in 212px of empty grey.
+
+   The media panel gives up its padding, the artwork keeps its own and
+   fills the panel. One inset, and the ground under each picture is the
+   picture's own. */
+.ctx-outgrid .fc-media {
+  padding: 0;
+}
+
+.ctx-outgrid .ctx-om {
+  height: 100%;
+  padding: var(--sp-5);
 }

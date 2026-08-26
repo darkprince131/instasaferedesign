@@ -95,3 +95,38 @@ npm run dev
   clipped by the map frame.
 - `/platform/geofencing` — one hop to `#geofencing`, landing on the heading.
 - Mobile: the comparison table scrolls inside its own container; the body does not scroll sideways.
+
+---
+
+## MAP ARTWORK — LICENCE, UNRESOLVED
+
+Two world maps now ship in `public/maps/`, both processed from files
+supplied on 2026-08-27 and both used as CSS alpha masks:
+
+| File | Source | Used by |
+|---|---|---|
+| `world-outline.svg` | `wrld-01` from **Vemaps.com** | contextual-access, "The session in two countries" |
+| `world-dots.svg` | `World_map_(blue_dots).svg`, Wikimedia-style Inkscape file | `/platform` hero, "Access flow (live)" |
+
+**Vemaps requires attribution and we are not giving it.** The bundled
+licence says free downloads need a note and a dofollow link on the
+website — "Map by Vemaps.com" or similar — and that modifying a map
+does not release it. We have modified it (decimated to 160KB and
+recoloured) and shipped it with no credit.
+
+Two ways to close this, both need a decision:
+
+1. Add the credit — a line in the footer or a `/credits` page with a
+   dofollow link to vemaps.com. Cheapest, but it puts another
+   company's name in our footer.
+2. Buy the commercial licence from Vemaps, which drops the attribution
+   requirement.
+
+**The dots map has no licence metadata in the file at all.** It carries
+an empty `<dc:title>` and no `cc:License`, so the terms have to come
+from wherever it was downloaded. If it is the Wikimedia Commons file of
+that name, the Commons page states the licence and whether attribution
+is required — someone needs to check the page it came from before this
+goes to production.
+
+Until both are settled, treat these two files as **staging-only**.
