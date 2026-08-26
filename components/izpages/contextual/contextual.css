@@ -1188,28 +1188,37 @@
   color: var(--bg);
 }
 
+/* THE STATE IS THE WHOLE FRAME, not a stripe down one edge.
+
+   This carried a 3px accent border-inline-start until a design scan
+   caught it, correctly: a thick coloured bar on one side of a card is
+   the most recognisable tell of a generated interface, and this site
+   has a standing rule against looking like one. It was redundant on top
+   of that — the tint and the coloured outcome name were already saying
+   the same thing twice. The hairline border takes the state colour
+   instead, so the panel reads as one object rather than an object with
+   a tab stuck to it. */
 .ctx-outcome {
   margin: var(--sp-5);
   padding: var(--sp-5);
   border: var(--bw) solid var(--line-strong);
-  border-inline-start: 3px solid var(--line-strong);
   border-radius: var(--r-sm);
   background: var(--bg-2);
 }
 
 .ctx-outcome.is-allow {
-  border-inline-start-color: var(--allow);
+  border-color: var(--allow);
   background: var(--allow-bg);
 }
 
 .ctx-outcome.is-deny {
-  border-inline-start-color: var(--deny);
+  border-color: var(--deny);
   background: var(--deny-bg);
 }
 
 .ctx-outcome.is-stepup,
 .ctx-outcome.is-restrict {
-  border-inline-start-color: var(--accent);
+  border-color: var(--accent);
 }
 
 .ctx-outcomename {
