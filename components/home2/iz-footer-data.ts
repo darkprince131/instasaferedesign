@@ -39,6 +39,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Single Sign-On", href: "/zero-trust-features/single-sign-on" },
       { label: "Device Binding", href: "/zero-trust-features/device-binding" },
       { label: "Device Posture Check", href: "/zero-trust-features/device-posture-check" },
+      { label: "Always-On Connectivity", href: "/zero-trust-features/always-on" },
       { label: "Identity & Access Management", href: "/platform/iam" },
       { label: "Contextual Access", href: "/platform/contextual-access" },
       { label: "Zero Trust Network Access", href: "/zero-trust-network-access" },
@@ -54,6 +55,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "Resource Center", href: "/resource-center" },
       { label: "Blog", href: "/blog" },
+      { label: "Glossary", href: "/glossary" },
       { label: "Awards", href: "/awards" },
       { label: "Newsroom", href: "/instasafe-newsroom" },
     ],

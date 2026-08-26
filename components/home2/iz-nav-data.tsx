@@ -3,6 +3,7 @@ import {
   SlidersHorizontal,
   AppWindow,
   Article,
+  BookOpenText,
   Briefcase,
   Compass,
   DeviceMobile,
@@ -11,6 +12,7 @@ import {
   ClipboardText,
   Lock,
   Newspaper,
+  PlugsConnected,
   SignIn,
   Trophy,
   type Icon,
@@ -155,6 +157,7 @@ export const PANES: Pane[] = [
           { t: "Single Sign-On", d: "One login across every app you run", href: "/zero-trust-features/single-sign-on", Icon: SignIn },
           { t: "Device Binding", d: "Every account tied to hardware you have approved", href: "/zero-trust-features/device-binding", Icon: DeviceMobile },
           { t: "Device Posture Check", d: "25 posture checks across 1,500+ OS and device combinations", href: "/zero-trust-features/device-posture-check", Icon: Devices },
+          { t: "Always-On Connectivity", d: "Tunnel up at boot, off the device certificate", href: "/zero-trust-features/always-on", Icon: PlugsConnected },
           { t: "Identity & Access Management", d: "Directories, protocols and lifecycle in one console", href: "/platform/iam", Icon: IdentificationCard },
         ],
       },
@@ -206,6 +209,7 @@ export const PANES: Pane[] = [
         items: [
           { t: "Resource Center", d: "Whitepapers, datasheets and webinars", href: "/resource-center", Icon: ClipboardText },
           { t: "Blog", d: "Zero Trust, access and India compliance", href: "/blog", Icon: Article },
+          { t: "Glossary", d: "The vocabulary of zero trust, defined without jargon", href: "/glossary", Icon: BookOpenText },
         ],
       },
       {

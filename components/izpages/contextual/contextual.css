@@ -3317,3 +3317,50 @@
   height: 100%;
   padding: var(--sp-5);
 }
+
+/* ---------- all four diagram boxes the same height ----------
+   The panels were already equal (grid stretch) but the diagrams were
+   not: each one was only as tall as its own contents and pushed to the
+   bottom with an auto margin, so "The outlived credential" — the one
+   with the least in it — sat in a visibly shorter frame than the map
+   beside it and broke the row.
+
+   Equal ROWS on the outer grid make all four panels equal, and giving
+   each panel a 1fr last row makes the diagram fill whatever is left.
+   No fixed height: the map inside keeps its own aspect ratio and the
+   contents centre in the space, so this holds at any width.
+
+   Two columns only. Stacked on a narrow screen there is no row to
+   break, and forcing four panels to the tallest one there would just
+   be four screens of padding. */
+@media (min-width: 1061px) {
+  .ctxm-grid {
+    grid-auto-rows: 1fr;
+  }
+
+  .ctxm-panel {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .ctxm-dia {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-block-start: 0;
+  }
+
+  /* MEASURED: the 1fr row alone left panel four six pixels short,
+     because its title takes two lines where the others take one and
+     its body three where the others take four — 128px of text against
+     122px. Reserving the taller of each makes every text block the
+     same height, so the 1fr rows below them match exactly. Set in em
+     and lines, so it survives the clamp on --fs-h3. */
+  .ctxm-panel h3 {
+    min-height: 2.4em;
+  }
+
+  .ctxm-body {
+    min-height: calc(4 * 1.6 * var(--fs-body-sm));
+  }
+}
