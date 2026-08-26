@@ -367,12 +367,29 @@ export const FAQ = [
   },
 ];
 
+/* The cards variant of IzRelatedRail wants a descriptor per card — that
+   line is what earns the click, and a grid of bare titles is a list of
+   things the reader has to guess at. Four, not seven: the rail renders
+   four across, and a fifth wraps to a second row holding three gaps. */
 export const RELATED = [
-  { label: "The Trust Engine", href: "/platform/trust-engine" },
-  { label: "Device posture check", href: "/platform/device-posture" },
-  { label: "Device binding", href: "/platform/device-binding" },
-  { label: "IAM", href: "/platform/iam" },
-  { label: "Behavioural authentication", href: "/platform/behavioural-authentication" },
-  { label: "Endpoint controls", href: "/platform/endpoint-controls" },
-  { label: "Compliance and regulatory", href: "/solutions/compliance" },
+  {
+    label: "Device posture check",
+    href: "/platform/device-posture",
+    desc: "The 25 health checks behind one of the five signals, and what each one reads.",
+  },
+  {
+    label: "Device binding",
+    href: "/platform/device-binding",
+    desc: "How a session gets tied to an approved, certificated machine in the first place.",
+  },
+  {
+    label: "The Trust Engine",
+    href: "/platform/trust-engine",
+    desc: "The policy engine these conditions are written into, seen from the console side.",
+  },
+  {
+    label: "Compliance and regulatory",
+    href: "/solutions/compliance",
+    desc: "What an auditor asks for, and which of these decisions answer it.",
+  },
 ];

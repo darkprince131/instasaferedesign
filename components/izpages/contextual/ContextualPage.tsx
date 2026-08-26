@@ -623,11 +623,22 @@ export function ContextualPage() {
         </div>
       </section>
 
-      <IzRelatedRail
-        variant="cards"
-        label="Related"
-        links={RELATED.map((r) => ({ kind: "platform", title: r.label, href: r.href }))}
-      />
+      {/* Wrapped, like every other page that uses it. Rendered bare the
+          rail has no gutter and its cards run to the window edge. */}
+      <section className="ctx-sec ctx-sec--tight">
+        <div className="iz-wrap">
+          <IzRelatedRail
+            variant="cards"
+            label="Related"
+            links={RELATED.map((r) => ({
+              kind: "platform",
+              title: r.label,
+              href: r.href,
+              desc: r.desc,
+            }))}
+          />
+        </div>
+      </section>
 
       <IzFinalCta
         reveal={false}
