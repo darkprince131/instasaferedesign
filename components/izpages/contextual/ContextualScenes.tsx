@@ -11,6 +11,8 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 
+import { LOG_FACTS, LOG_LINES } from "./contextual-data";
+
 /* ============================================================
    ContextualScenes — the static furniture for the page.
 
@@ -315,5 +317,125 @@ export function SessionTimeline() {
         </li>
       ))}
     </ol>
+  );
+}
+
+/* ============================================================
+   OUTCOME MEDIA — one small picture per outcome.
+
+   The outcomes were four bordered paragraphs. GridCards gives each a
+   media panel, and a panel with nothing in it is worse than no panel,
+   so each of these draws what the outcome actually does to a session:
+   a full app row, a challenge, a thinned app row, a refusal with its
+   reason. Same four marks the trace uses, so the two sections agree.
+   ============================================================ */
+
+const OUT_APPS = ["sap", "salesforce", "workday", "github"];
+
+export function OutcomeMediaAllow() {
+  return (
+    <div className="ctx-om is-allow">
+      <p className="ctx-om-cap">Session · full</p>
+      <ul className="ctx-om-apps">
+        {OUT_APPS.map((a) => (
+          <li key={a}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/logos/integrations/${a}.svg`} alt="" aria-hidden="true" />
+          </li>
+        ))}
+      </ul>
+      <p className="ctx-om-note">Nothing happens, which is the point</p>
+    </div>
+  );
+}
+
+export function OutcomeMediaStepUp() {
+  return (
+    <div className="ctx-om is-stepup">
+      <p className="ctx-om-cap">One more factor</p>
+      <div className="ctx-om-otp" aria-hidden="true">
+        {["4", "1", "9", "2", "0", "6"].map((d, i) => (
+          <span key={i}>{d}</span>
+        ))}
+      </div>
+      <p className="ctx-om-note">Verified, then continues</p>
+    </div>
+  );
+}
+
+export function OutcomeMediaRestrict() {
+  return (
+    <div className="ctx-om is-restrict">
+      <p className="ctx-om-cap">Session · reduced</p>
+      <ul className="ctx-om-apps">
+        {OUT_APPS.map((a, i) => (
+          <li key={a} className={i > 1 ? "is-off" : undefined}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/logos/integrations/${a}.svg`} alt="" aria-hidden="true" />
+          </li>
+        ))}
+      </ul>
+      <p className="ctx-om-note">Browser-only · no local data</p>
+    </div>
+  );
+}
+
+export function OutcomeMediaDeny() {
+  return (
+    <div className="ctx-om is-deny">
+      <p className="ctx-om-cap">Refused</p>
+      <p className="ctx-om-reason" aria-hidden="true">
+        denied: origin outside bound countries
+      </p>
+      <p className="ctx-om-note">Logged with the reason</p>
+    </div>
+  );
+}
+
+/* ============================================================
+   AuditLog — S11.
+
+   The section claimed the log names the condition and then did not show
+   one, which is the failure this page criticises its competitors for.
+   Five real decisions, in the shape they leave the platform in, and the
+   condition is the last thing on every line because it is the thing the
+   section is about.
+   ============================================================ */
+
+
+const VERDICT_LABEL: Record<string, string> = {
+  allow: "ALLOW",
+  stepup: "STEP-UP",
+  restrict: "RESTRICT",
+  deny: "DENY",
+};
+
+export function AuditLog() {
+  return (
+    <div className="ctx-log">
+      <div className="ctx-log-head">
+        <span>Access decisions · today</span>
+        <i>streaming to your SIEM</i>
+      </div>
+      <ol className="ctx-log-lines">
+        {LOG_LINES.map((l) => (
+          <li key={l.t} className={`is-${l.verdict}`}>
+            <span className="ctx-log-t">{l.t}</span>
+            <span className="ctx-log-v">{VERDICT_LABEL[l.verdict]}</span>
+            <span className="ctx-log-who">{l.who}</span>
+            <span className="ctx-log-app">{l.app}</span>
+            <span className="ctx-log-why">{l.reason}</span>
+          </li>
+        ))}
+      </ol>
+      <ul className="ctx-log-facts">
+        {LOG_FACTS.map((f) => (
+          <li key={f.l}>
+            <b>{f.n}</b>
+            <span>{f.l}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

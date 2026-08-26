@@ -1,22 +1,31 @@
 /* ============================================================
    alwaysondemo.css — the stolen-laptop signature interactive.
 
-   TWO WORLDS, ONE SHEET.
+   THREE WORLDS, ONE SHEET, and knowing which one you are in is the
+   whole discipline of this file.
 
-   Outside the screen (`.ao-rail`, the captions) is ordinary `.iz`
-   surface and follows the page theme.
+   1. THE PAGE (`.ao-rail`, the captions) is ordinary `.iz` surface
+      and follows the page theme. Tokens only.
 
-   Inside `.ao-screen` is a PICTURE OF A MACHINE, and it paints from
-   screen-local `--s-*` tokens that are always dark — the same call
-   `.pos-term` makes on the posture page. A white desktop inside a
-   photographed dark laptop reads as a rendering bug, not as a light
-   theme. `--s-accent` still points at `--accent-d`, so the
-   data-system switcher reaches the screen; only the neutrals are
-   frozen.
+   2. THE LAPTOP BODY (`.ao-bezel`, `.ao-hinge`, `.ao-base`) is a
+      physical object sitting on the page, so it is ALSO theme-aware —
+      mixed out of `--tx` into `--surface`, which lands as brushed
+      light metal on paper and graphite in dark. Ported from the v3
+      shell: rounded bezel, camera dot, hinge bar, wider base, a
+      trackpad lip, and the whole assembly hinged from its bottom
+      edge. No motion library — one class and a CSS `rotateX`.
+
+   3. INSIDE `.ao-screen` is a DEPICTED WINDOWS DESKTOP. It is lit,
+      always dark, and painted in literal colour under the
+      depicted-screen exemption — the same wallpaper, app artwork and
+      Windows-11 window palette the endpoint sim and the homepage
+      mini-desktop use, so all three read as one machine. Only
+      `--scr-accent` reaches back out to `--accent-d`, so the
+      data-system switcher still touches the interactive bits.
 
    Everything inside the screen is sized in `cqw` against `.ao-screen`
-   itself (the container), so the desktop fills the panel identically
-   at 1440, at 1024 and in the phone fallback below.
+   itself (the container), so the desktop keeps its proportions at
+   1440, at 1024 and on a phone.
    ============================================================ */
 
 .ao-demo {
@@ -43,172 +52,321 @@
   border: 0;
 }
 
-/* ---------- the shell ---------- */
+/* ============================================================
+   THE LAPTOP BODY — theme-aware, drawn, ported from v3
+   ============================================================ */
 
 .ao-lap {
   position: relative;
   min-width: 0;
+  perspective: 1700px;
 }
-.ao-lap-img {
-  display: block;
-  width: 100%;
-  height: auto;
+
+.ao-lid {
+  /* one metal ramp, four stops, mixed out of the page's own ink so the
+     shell is a light alloy on paper and graphite in dark */
+  --lap-hi: color-mix(in srgb, var(--tx) 9%, var(--surface));
+  --lap-mid: color-mix(in srgb, var(--tx) 18%, var(--surface));
+  --lap-lo: color-mix(in srgb, var(--tx) 27%, var(--surface));
+  --lap-edge: color-mix(in srgb, var(--tx) 34%, var(--surface));
+  --lap-deep: color-mix(in srgb, var(--tx) 46%, var(--surface));
+
+  transform-origin: bottom center;
+  transform: rotateX(-80deg);
+  transition: transform 0.95s cubic-bezier(0.34, 1.24, 0.5, 1);
 }
-/* The inset percentages were measured off the asset (a 1254px square)
-   by scanning for the black panel: it starts at 11.08% / 12.28% and
-   runs 77.83% wide by 48.72% tall. If the asset is re-exported,
-   re-measure — these four numbers are the only thing holding the
-   desktop inside the screen. */
-.ao-screen {
+.ao-lid.is-up {
+  transform: rotateX(0deg);
+}
+
+.ao-bezel {
+  position: relative;
+  /* a slightly deeper chin than the other three sides: it is the one
+     proportion that separates a laptop lid from a picture frame */
+  padding: clamp(6px, 1.1%, 11px) clamp(6px, 1.1%, 11px) clamp(9px, 1.7%, 17px);
+  border: 1px solid var(--lap-edge);
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--lap-mid), var(--lap-lo));
+  box-shadow: 0 26px 52px -30px rgba(0, 0, 0, 0.55);
+}
+.ao-cam {
   position: absolute;
-  left: 11.08%;
-  top: 12.28%;
-  width: 77.83%;
-  height: 48.72%;
+  left: 50%;
+  top: 2.5px;
+  translate: -50% 0;
+  width: 3px;
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--tx) 55%, var(--surface));
+}
+
+/* the hinge bar, the wider base and the trackpad lip — the three
+   pieces that make the silhouette read as a laptop rather than as a
+   framed picture */
+.ao-hinge {
+  width: 101%;
+  height: 7px;
+  margin: 0 auto;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(var(--lap-edge), var(--lap-lo));
+}
+.ao-base {
+  width: 108%;
+  height: 13px;
+  margin-left: -4%;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, var(--lap-hi), var(--lap-deep));
+  box-shadow: 0 20px 34px -20px rgba(0, 0, 0, 0.5);
+}
+.ao-lip {
+  width: 20%;
+  height: 4px;
+  margin: 0 auto;
+  border-radius: 0 0 5px 5px;
+  background: var(--lap-deep);
+}
+
+@media (max-width: 600px) {
+  .ao-bezel {
+    border-radius: 10px;
+  }
+  .ao-base {
+    height: 10px;
+    border-radius: 0 0 10px 10px;
+  }
+  .ao-hinge {
+    height: 5px;
+  }
+}
+
+/* ============================================================
+   THE SCREEN — a depicted Windows desktop. Literal colour.
+   ============================================================ */
+
+.ao-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
   container-type: inline-size;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 6px;
   isolation: isolate;
 
-  --s-bg: #0b0d10;
-  --s-surface: #14171b;
-  --s-surface-2: #1a1e24;
-  --s-line: rgba(255, 255, 255, 0.11);
-  --s-line-2: rgba(255, 255, 255, 0.2);
-  --s-tx: #eceef1;
-  --s-dim: rgba(236, 238, 241, 0.72);
-  --s-mute: rgba(236, 238, 241, 0.48);
-  --s-ok: #46d38a;
-  --s-no: #ff6178;
-  --s-accent: var(--accent-d);
+  --scr-ink: #f3f1ef;
+  --scr-dim: rgba(243, 241, 239, 0.74);
+  --scr-mute: rgba(243, 241, 239, 0.54);
+  --scr-line: rgba(243, 241, 239, 0.16);
+  --scr-glass: rgba(17, 13, 23, 0.8);
+  --scr-panel: rgba(28, 23, 36, 0.92);
+  --scr-ok: #5ee39b;
+  --scr-no: #ff6b7f;
+  /* the one hook back into the page: the switcher still reaches the
+     interactive accents, while the wallpaper stays brand-orange like
+     the sim's */
+  --scr-accent: var(--accent-d, #ff6a2c);
 
-  background:
-    radial-gradient(110% 88% at 26% 0%, color-mix(in srgb, var(--s-accent) 26%, transparent), transparent 62%),
-    var(--s-bg);
-  color: var(--s-tx);
+  color: var(--scr-ink);
   font-family: var(--body);
+  background: #1b1622;
 }
 
-/* Below the tablet break the photograph stops earning its pixels — a
-   260px-wide screen cannot hold a draggable window — so the shell is
-   dropped and the desktop becomes its own framed panel at full width. */
-@media (max-width: 860px) {
-  .ao-lap-img {
-    display: none;
-  }
-  .ao-screen {
-    position: static;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 5 / 4;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r-lg);
-  }
+/* ---------- wallpaper: smooth blooms, no flat void ---------- */
+
+.ao-wall {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, #1b1622 0%, #2a2030 52%, #191521 100%);
+}
+.ao-bloom {
+  position: absolute;
+  border-radius: 50%;
+  /* the blur is proportional so the field survives the phone, but a
+     6cqw blur on a 928px screen smeared the orange across the whole
+     lower half and the plum went brown */
+  filter: blur(4cqw);
+}
+.ao-bloom.b1 {
+  width: 52%;
+  aspect-ratio: 1;
+  left: -13%;
+  bottom: -20%;
+  background: radial-gradient(circle, rgba(255, 106, 44, 0.3), transparent 70%);
+}
+.ao-bloom.b2 {
+  width: 46%;
+  aspect-ratio: 1;
+  right: -10%;
+  top: -18%;
+  background: radial-gradient(circle, rgba(180, 150, 210, 0.3), transparent 70%);
+}
+.ao-bloom.b3 {
+  width: 40%;
+  aspect-ratio: 1;
+  left: 40%;
+  top: 26%;
+  background: radial-gradient(circle, rgba(255, 106, 44, 0.11), transparent 72%);
+}
+.ao-arc {
+  position: absolute;
+  width: 76%;
+  aspect-ratio: 1;
+  right: -22%;
+  bottom: -30%;
+  border: 1px solid rgba(243, 241, 239, 0.1);
+  border-radius: 50%;
 }
 
-/* ---------- menu bar ---------- */
+/* ---------- shared artwork rule ----------
+   Real product marks carry their own alpha and their own padding, so
+   they fill whatever box they are handed and never get a chip of
+   their own. */
+.ao-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
 
-.ao-menubar {
+/* ---------- the managed-device notification ---------- */
+
+.ao-notif {
+  position: absolute;
+  left: 50%;
+  top: 2.2cqw;
+  z-index: 6;
+  translate: -50% 0;
   display: flex;
   align-items: center;
-  gap: 1.6cqw;
-  padding: 1.2cqw 2.4cqw;
-  background: rgba(10, 12, 15, 0.62);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--s-line);
-  font-family: var(--mono);
-  font-size: 2.05cqw;
-  letter-spacing: 0.05em;
-  color: var(--s-mute);
+  gap: 1.4cqw;
+  padding: 1.1cqw 1.8cqw;
+  border: 1px solid var(--scr-line);
+  border-radius: 1.2cqw;
+  background: var(--scr-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1.6cqw 3.4cqw -1.4cqw rgba(0, 0, 0, 0.6);
+  pointer-events: none;
 }
-.ao-menubar svg {
-  width: 2.6cqw;
-  height: 2.6cqw;
-  color: var(--s-ok);
+.ao-notif-ic {
   flex: none;
+  display: grid;
+  place-items: center;
+  width: 3cqw;
+  height: 3cqw;
+  padding: 0.36cqw;
+  border-radius: 0.7cqw;
+  background: #fff;
 }
-.ao-menubar b {
-  font-weight: 500;
-  color: var(--s-tx);
+.ao-notif-tx {
+  display: grid;
+  gap: 0.15cqw;
+  line-height: 1.3;
 }
-.ao-menubar em {
-  margin-left: auto;
+.ao-notif-tx b {
+  font-size: 1.35cqw;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--scr-ink);
+}
+.ao-notif-tx em {
   font-style: normal;
-  color: var(--s-no);
-  white-space: nowrap;
+  font-size: 1.18cqw;
+  color: var(--scr-dim);
 }
-@container (max-width: 420px) {
-  .ao-menubar span {
-    display: none;
-  }
+.ao-notif-dot {
+  flex: none;
+  width: 1.1cqw;
+  height: 1.1cqw;
+  border-radius: var(--r-pill);
+  background: var(--scr-no);
+  box-shadow: 0 0 0 0.4cqw rgba(255, 107, 127, 0.18);
 }
 
 /* ---------- desktop icons ---------- */
 
 .ao-icons {
+  position: absolute;
+  left: 1.4cqw;
+  top: 8cqw;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.6cqw;
-  padding: 2cqw 1.4cqw;
+  gap: 1cqw;
 }
+/* fixed box, so four icons of three different artwork kinds sit on one
+   even rhythm instead of drifting apart by however tall each mark is */
 .ao-icon {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9cqw;
-  width: 13cqw;
-  padding: 1cqw 0.4cqw;
+  justify-content: flex-start;
+  gap: 0.8cqw;
+  width: 10.4cqw;
+  height: 8.6cqw;
+  padding: 0.6cqw 0.3cqw;
   border: 1px solid transparent;
-  border-radius: 1.2cqw;
+  border-radius: 0.8cqw;
   background: transparent;
   cursor: pointer;
   transition:
     background-color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease),
-    transform var(--dur) var(--ease);
+    border-color var(--dur) var(--ease);
 }
 .ao-icon:hover {
-  transform: translateY(-1px);
+  background: rgba(243, 241, 239, 0.09);
 }
 .ao-icon.is-sel {
-  background: color-mix(in srgb, var(--s-accent) 20%, transparent);
-  border-color: color-mix(in srgb, var(--s-accent) 48%, transparent);
+  background: color-mix(in srgb, var(--scr-accent) 26%, transparent);
+  border-color: color-mix(in srgb, var(--scr-accent) 52%, transparent);
 }
 .ao-icon:focus-visible {
-  outline: 2px solid var(--s-accent);
+  outline: 2px solid var(--scr-accent);
   outline-offset: 2px;
 }
+
 .ao-icon-t {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 7.2cqw;
-  height: 7.2cqw;
-  border: 1px solid var(--s-line-2);
-  border-radius: 1.6cqw;
-  background: var(--s-surface);
+  flex: none;
+  width: 4.4cqw;
+  height: 4.4cqw;
 }
-.ao-icon-t svg {
-  width: 4cqw;
-  height: 4cqw;
-  color: var(--s-dim);
+/* the brand mark gets the one solid white app tile on this desktop:
+   it is the thing that has to be found immediately, and our mark on a
+   plum wallpaper without a tile disappears */
+.ao-icon[data-kind="brand"] .ao-icon-t {
+  padding: 0.5cqw;
+  border-radius: 0.8cqw;
+  background: #fff;
+  box-shadow: 0 0.3cqw 0.9cqw -0.3cqw rgba(0, 0, 0, 0.55);
 }
-.ao-icon[data-tone="accent"] .ao-icon-t svg {
-  color: var(--s-accent);
+/* real artwork sits straight on the wallpaper — that is what a Windows
+   desktop icon is, and a chip around Chrome is the detail that would
+   give the whole mock away */
+.ao-icon[data-kind="app"] .ao-icon-t {
+  background: none;
 }
-.ao-icon[data-tone="ok"] .ao-icon-t svg {
-  color: var(--s-ok);
+/* only the two we hold no artwork for keep a drawn glyph, and they get
+   the Windows-style translucent tile so they still read as apps */
+.ao-icon[data-kind="tile"] .ao-icon-t {
+  border: 1px solid rgba(243, 241, 239, 0.16);
+  border-radius: 0.9cqw;
+  background: rgba(243, 241, 239, 0.12);
 }
-.ao-icon[data-tone="no"] .ao-icon-t svg {
-  color: var(--s-no);
+.ao-icon[data-kind="tile"] .ao-icon-t svg {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  color: var(--scr-ink);
 }
 .ao-icon-n {
   max-width: 100%;
-  font-family: var(--mono);
-  font-size: 2cqw;
-  letter-spacing: 0.03em;
-  color: var(--s-tx);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  font-size: 1.26cqw;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--scr-ink);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -217,40 +375,43 @@
 /* the pulsing ring that says "start here" — dies with the first open,
    and never runs under reduced motion */
 .ao-icon.is-hint .ao-icon-t {
-  border-color: color-mix(in srgb, var(--s-accent) 70%, transparent);
+  border-color: color-mix(in srgb, var(--scr-accent) 70%, transparent);
   animation: ao-pulse 1.9s var(--ease-linear) infinite;
 }
 @keyframes ao-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--s-accent) 55%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--scr-accent) 55%, transparent);
   }
   60% {
-    box-shadow: 0 0 0 1.4cqw color-mix(in srgb, var(--s-accent) 0%, transparent);
+    box-shadow: 0 0 0 1.4cqw color-mix(in srgb, var(--scr-accent) 0%, transparent);
   }
 }
 
+/* ---------- the two coach marks ---------- */
+
 .ao-callout {
   position: absolute;
-  left: 15.5cqw;
-  top: 12cqw;
+  left: 12.6cqw;
+  top: 18.5cqw;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
-  gap: 1cqw;
-  padding: 1cqw 1.8cqw;
-  border-radius: 1cqw;
-  background: var(--s-accent);
+  gap: 0.9cqw;
+  padding: 0.9cqw 1.5cqw;
+  border-radius: 0.9cqw;
+  background: var(--scr-accent);
   color: #10120f;
-  font-family: var(--mono);
-  font-size: 2cqw;
+  font-size: 1.32cqw;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   white-space: nowrap;
+  box-shadow: 0 1.4cqw 3cqw -1.2cqw rgba(0, 0, 0, 0.6);
   pointer-events: none;
 }
 .ao-callout svg {
-  width: 2.6cqw;
-  height: 2.6cqw;
+  width: 1.8cqw;
+  height: 1.8cqw;
 }
 .ao-callout b {
   font-weight: 600;
@@ -272,49 +433,71 @@
   right: 100%;
   top: 50%;
   translate: 0 -50%;
-  border: 0.9cqw solid transparent;
-  border-right-color: var(--s-accent);
+  border: 0.8cqw solid transparent;
+  border-right-color: var(--scr-accent);
+}
+
+/* the hint chip, borrowed from the endpoint sim's chips: glass pill,
+   one hairline, sitting clear of the taskbar */
+.ao-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 5.6cqw;
+  z-index: 6;
+  translate: -50% 0;
+  padding: 0.85cqw 1.8cqw;
+  border: 1px solid var(--scr-line);
+  border-radius: var(--r-pill);
+  background: var(--scr-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 1.24cqw;
+  color: var(--scr-dim);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* ---------- the agent's desktop widget ---------- */
 
 .ao-widget {
   position: absolute;
-  right: 2.4cqw;
-  top: 9cqw;
+  right: 1.8cqw;
+  top: 8cqw;
+  z-index: 3;
   display: grid;
-  gap: 1cqw;
-  width: 27cqw;
-  padding: 2cqw;
-  border: 1px solid var(--s-line);
-  border-radius: 1.4cqw;
-  background: rgba(14, 17, 21, 0.72);
-  backdrop-filter: blur(8px);
-  font-family: var(--mono);
-  font-size: 1.85cqw;
-  letter-spacing: 0.04em;
+  gap: 0.9cqw;
+  width: 21cqw;
+  padding: 1.4cqw;
+  border: 1px solid var(--scr-line);
+  border-radius: 1.2cqw;
+  background: var(--scr-panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1.6cqw 3.4cqw -1.6cqw rgba(0, 0, 0, 0.6);
+  font-size: 1.22cqw;
   pointer-events: none;
 }
 .ao-widget-h {
   display: flex;
   align-items: center;
-  gap: 1cqw;
-  padding-bottom: 1.2cqw;
-  border-bottom: 1px solid var(--s-line);
-  color: var(--s-tx);
+  gap: 0.9cqw;
+  padding-bottom: 1cqw;
+  border-bottom: 1px solid var(--scr-line);
+  font-weight: 600;
+  color: var(--scr-ink);
   white-space: nowrap;
 }
-.ao-widget-h svg {
-  width: 2.2cqw;
-  height: 2.2cqw;
-  color: var(--s-accent);
+.ao-widget-h .ao-art {
+  flex: none;
+  width: 1.8cqw;
+  height: 1.8cqw;
 }
 .ao-widget-h i {
   margin-left: auto;
-  width: 1.2cqw;
-  height: 1.2cqw;
+  width: 1cqw;
+  height: 1cqw;
   border-radius: var(--r-pill);
-  background: var(--s-ok);
+  background: var(--scr-ok);
 }
 .ao-widget-row {
   display: flex;
@@ -325,212 +508,178 @@
 }
 .ao-widget-row b {
   font-weight: 400;
-  color: var(--s-mute);
+  color: var(--scr-mute);
 }
 .ao-widget-row em {
   font-style: normal;
-  color: var(--s-tx);
+  font-variant-numeric: tabular-nums;
+  color: var(--scr-ink);
 }
 .ao-widget-row em.ok {
-  color: var(--s-ok);
+  color: var(--scr-ok);
 }
 .ao-widget-row em.no {
-  color: var(--s-no);
+  color: var(--scr-no);
 }
 .ao-widget-f {
-  padding-top: 1.2cqw;
-  border-top: 1px solid var(--s-line);
-  color: var(--s-mute);
+  padding-top: 1cqw;
+  border-top: 1px solid var(--scr-line);
+  color: var(--scr-mute);
 }
 
-.ao-hint {
+/* ---------- the taskbar ---------- */
+
+.ao-task {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  height: 3.6cqw;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(243, 241, 239, 0.1);
+  background: var(--scr-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.ao-task-mid {
   position: absolute;
   left: 50%;
-  bottom: 2.6cqw;
   translate: -50% 0;
-  padding: 1cqw 2cqw;
-  border: 1px solid var(--s-line);
-  border-radius: 999px;
-  background: rgba(14, 17, 21, 0.76);
-  backdrop-filter: blur(8px);
-  font-family: var(--mono);
-  font-size: 1.85cqw;
-  letter-spacing: 0.04em;
-  color: var(--s-dim);
-  white-space: nowrap;
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+}
+.ao-task-b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  padding: 0.3cqw;
+  border-radius: 0.5cqw;
+}
+.ao-task-b--start {
+  padding: 0.6cqw;
+}
+.ao-start-g {
+  width: 100%;
+  height: 100%;
+  fill: #4fa3e3;
+}
+.ao-task-b--brand {
+  padding: 0.5cqw;
+  border-radius: 0.5cqw;
+  background: #fff;
+}
+/* the running app carries the underline Windows 11 draws under it */
+.ao-task-b.is-run::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.5cqw;
+  translate: -50% 0;
+  width: 1.4cqw;
+  height: 0.24cqw;
+  border-radius: var(--r-pill);
+  background: #4fa3e3;
+}
+.ao-task-tray {
+  position: absolute;
+  right: 8.6cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+}
+.ao-task-tray svg {
+  width: 1.6cqw;
+  height: 1.6cqw;
+  color: var(--scr-dim);
+}
+.ao-task-clock {
+  position: absolute;
+  right: 1.4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--scr-dim);
+}
+.ao-task-clock b {
+  font-size: 1.14cqw;
+  font-weight: 500;
+  color: var(--scr-ink);
+}
+.ao-task-clock span {
+  font-size: 1cqw;
 }
 
-/* ---------- the small screen ----------
-   Below 420px of CONTAINER (not viewport) the desktop is roughly a
-   third of its desktop size, so every cqw-sized label lands under 7px.
-   The type is scaled back up against the smaller box and the widget —
-   the one element that is context rather than content — is dropped. */
-@container (max-width: 420px) {
-  .ao-widget {
-    display: none;
-  }
-  .ao-menubar {
-    gap: 1.2cqw;
-    font-size: 2.9cqw;
-  }
-  .ao-menubar svg {
-    width: 3.4cqw;
-    height: 3.4cqw;
-  }
-  /* four icons in one column eat the whole height of a 250px screen,
-     so on a small container they go two-up — the horizontal room is
-     the room this box actually has */
-  .ao-icons {
-    flex-flow: row wrap;
-    /* the box has to hold TWO items plus the gap INSIDE its padding:
-       46 - 2×1.6 = 42.8 against 2×19 + 1 = 39. It was 44 wide with
-       20-wide items, which came to 0.7px over and silently reverted
-       the whole grid to one column. */
-    width: 46cqw;
-    gap: 1cqw;
-    padding: 2cqw 1.6cqw;
-  }
-  .ao-icon {
-    width: 19cqw;
-    padding: 0.8cqw 0.4cqw;
-  }
-  .ao-icon-t {
-    width: 9.5cqw;
-    height: 9.5cqw;
-    border-radius: 2.2cqw;
-  }
-  .ao-icon-t svg {
-    width: 5.6cqw;
-    height: 5.6cqw;
-  }
-  .ao-icon-n {
-    font-size: 2.9cqw;
-  }
-  .ao-callout,
-  .ao-hint {
-    font-size: 2.7cqw;
-  }
-  .ao-callout {
-    left: 48cqw;
-    top: 13cqw;
-  }
-  .ao-win {
-    width: 66cqw;
-  }
-  .ao-win--wide {
-    width: 84cqw;
-  }
-  .ao-win-t {
-    font-size: 2.9cqw;
-  }
-  .ao-win-bar > svg {
-    width: 3.4cqw;
-    height: 3.4cqw;
-  }
-  .ao-win-x {
-    width: 4.6cqw;
-    height: 4.6cqw;
-  }
-  .ao-win-x svg {
-    width: 2.8cqw;
-    height: 2.8cqw;
-  }
-  .ao-body {
-    font-size: 3cqw;
-  }
-  .ao-note svg,
-  .ao-rows svg {
-    width: 3.6cqw;
-    height: 3.6cqw;
-  }
-  .ao-fine,
-  .ao-deny-p,
-  .ao-view-deny p,
-  .ao-view-empty p {
-    font-size: 3.1cqw;
-  }
-  .ao-deny-h {
-    font-size: 4cqw;
-  }
-  .ao-deny-mark {
-    width: 9cqw;
-    height: 9cqw;
-  }
-  .ao-deny-mark svg {
-    width: 4.6cqw;
-    height: 4.6cqw;
-  }
-  .ao-deny-mark.sm {
-    width: 7cqw;
-    height: 7cqw;
-  }
-  .ao-deny-mark.sm svg {
-    width: 3.6cqw;
-    height: 3.6cqw;
-  }
-  .ao-ask,
-  .ao-sent,
-  .ao-ask.sm,
-  .ao-sent.sm {
-    font-size: 3.1cqw;
-  }
-  .ao-ask svg,
-  .ao-sent svg {
-    width: 3.2cqw;
-    height: 3.2cqw;
-  }
-  .ao-addr input,
-  .ao-sugs button,
-  .ao-strip,
-  .ao-view-deny code {
-    font-size: 3.1cqw;
-  }
-  .ao-bbar > svg,
-  .ao-addr > svg,
-  .ao-addr button svg,
-  .ao-strip svg {
-    width: 3.2cqw;
-    height: 3.2cqw;
-  }
-  .ao-view-deny b {
-    font-size: 3.6cqw;
-  }
-  .ao-site,
-  .ao-site-cta,
-  .ao-site-hero p,
-  .ao-site-tiles span {
-    font-size: 2.8cqw;
-  }
-  .ao-site-hero b {
-    font-size: 4.2cqw;
-  }
-}
-
-/* ---------- windows ---------- */
+/* ============================================================
+   WINDOWS INSIDE THE SCENE — Windows 11 light, literal palette
+   ============================================================ */
 
 .ao-win {
   position: absolute;
   display: flex;
   flex-direction: column;
   width: 44cqw;
-  border: 1px solid var(--s-line-2);
-  border-radius: 1.4cqw;
-  background: var(--s-surface);
-  box-shadow: 0 2.4cqw 5cqw -1.6cqw rgba(0, 0, 0, 0.7);
   overflow: hidden;
+
+  /* geometry the container query can move as one block. `--i` is the
+     stack index handed down from the component; the height cap is
+     derived FROM the top rather than fixed, because a fixed cap plus a
+     staggered top is how the third window's footer ended up below the
+     screen edge. */
+  --wx: 20%;
+  --wy: 15%;
+  --wstep: 4%;
+  --wystep: 3.5%;
+  --wfloor: 89%;
+  left: calc(var(--wx) + var(--i) * var(--wstep));
+  top: calc(var(--wy) + var(--i) * var(--wystep));
+  max-height: calc(var(--wfloor) - var(--wy) - var(--i) * var(--wystep));
+
+  --w11-bar: #f3f3f3;
+  --w11-body: #ffffff;
+  --w11-ink: #1b1b1b;
+  --w11-dim: #5d5d5d;
+  --w11-mute: #767676;
+  --w11-line: #e5e5e5;
+  --w11-rule: #d6d6d6;
+  --w11-red: #d13438;
+  --w11-green: #0f7b0f;
+
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 1cqw 1cqw 0.7cqw 0.7cqw;
+  background: var(--w11-body);
+  color: var(--w11-ink);
+  box-shadow:
+    0 2.4cqw 4.8cqw -1.8cqw rgba(0, 0, 0, 0.55),
+    0 0.4cqw 1.2cqw -0.6cqw rgba(0, 0, 0, 0.4);
 }
-.ao-win--wide {
-  width: 62cqw;
+.ao-win--chrome {
+  width: 60cqw;
+
+  --crm-strip: #dee1e6;
+  --crm-tab: #ffffff;
+  --crm-bar: #ffffff;
+  --crm-omni: #f1f3f4;
+  --crm-ink: #202124;
+  --crm-dim: #5f6368;
+  --crm-line: #dadce0;
 }
+
 .ao-win-bar {
   display: flex;
   align-items: center;
-  gap: 1.2cqw;
+  gap: 0.8cqw;
   flex: none;
-  padding: 1.2cqw 1.6cqw;
-  border-bottom: 1px solid var(--s-line);
-  background: var(--s-surface-2);
+  height: 2.9cqw;
+  padding: 0 0.5cqw 0 1cqw;
+  border-bottom: 1px solid var(--w11-line);
+  background: var(--w11-bar);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -538,217 +687,318 @@
 .ao-win-bar:active {
   cursor: grabbing;
 }
-.ao-win-bar > svg {
-  width: 2.6cqw;
-  height: 2.6cqw;
+.ao-win-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  min-width: 0;
+}
+.ao-win-ic {
   flex: none;
-  color: var(--s-dim);
+  display: grid;
+  place-items: center;
+  width: 1.7cqw;
+  height: 1.7cqw;
 }
-.ao-win-bar > svg[data-tone="accent"] {
-  color: var(--s-accent);
-}
-.ao-win-bar > svg[data-tone="no"] {
-  color: var(--s-no);
-}
-.ao-win-bar > svg[data-tone="ok"] {
-  color: var(--s-ok);
+.ao-win-ic svg {
+  width: 100%;
+  height: 100%;
+  color: var(--w11-dim);
 }
 .ao-win-t {
-  font-family: var(--mono);
-  font-size: 2.05cqw;
-  letter-spacing: 0.05em;
-  color: var(--s-tx);
+  font-size: 1.26cqw;
+  letter-spacing: 0;
+  color: var(--w11-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* minimise / maximise, drawn as the Windows glyphs — three coloured
+   circles would be a Mac and this is not one */
+.ao-win-wc {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 0 1cqw 0 1.4cqw;
+}
+.ao-win-wc i {
+  position: relative;
+  display: block;
+  width: 1.1cqw;
+  height: 1.1cqw;
+}
+.ao-win-wc i.min::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--w11-dim);
+}
+.ao-win-wc i.max::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--w11-dim);
 }
 .ao-win-x {
   display: grid;
   place-items: center;
-  margin-left: auto;
-  width: 3.4cqw;
-  height: 3.4cqw;
+  flex: none;
+  width: 2.9cqw;
+  height: 2.9cqw;
+  margin-right: -0.5cqw;
   border: 0;
-  border-radius: 0.8cqw;
+  border-radius: 0;
   background: transparent;
-  color: var(--s-mute);
+  color: var(--w11-dim);
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 .ao-win-x svg {
-  width: 2cqw;
-  height: 2cqw;
+  width: 1.3cqw;
+  height: 1.3cqw;
 }
 .ao-win-x:hover {
-  background: var(--s-line);
-  color: var(--s-tx);
+  background: #e81123;
+  color: #fff;
 }
 .ao-win-b {
   min-height: 0;
   overflow: auto;
+  background: var(--w11-body);
 }
 
 /* ---------- window bodies ---------- */
 
 .ao-body {
-  padding: 2.4cqw;
-  font-size: 2.15cqw;
+  padding: 2cqw;
+  font-size: 1.35cqw;
   line-height: 1.55;
+  color: var(--w11-dim);
 }
 .ao-note {
   display: flex;
   align-items: center;
-  gap: 1.2cqw;
-  padding: 1.4cqw 1.8cqw;
-  border-radius: 1cqw;
-  background: color-mix(in srgb, var(--s-accent) 15%, transparent);
-  color: var(--s-accent);
+  gap: 1cqw;
+  padding: 1.1cqw 1.4cqw;
+  border: 1px solid #ffd9c6;
+  border-radius: 0.8cqw;
+  background: #fff4ee;
+  color: #8a3703;
   font-weight: 500;
 }
-.ao-note svg {
-  width: 2.8cqw;
-  height: 2.8cqw;
+.ao-note .ao-art {
   flex: none;
+  width: 2cqw;
+  height: 2cqw;
 }
 .ao-rows {
   list-style: none;
-  margin: 1.8cqw 0 0;
+  margin: 1.5cqw 0 0;
   padding: 0;
   display: grid;
-  gap: 1.2cqw;
+  gap: 1cqw;
 }
 .ao-rows li {
   display: flex;
   align-items: center;
-  gap: 1.2cqw;
-  color: var(--s-dim);
+  gap: 1cqw;
+  color: var(--w11-ink);
 }
 .ao-rows svg {
-  width: 2.4cqw;
-  height: 2.4cqw;
+  width: 1.7cqw;
+  height: 1.7cqw;
   flex: none;
-  color: var(--s-ok);
+  color: var(--w11-green);
 }
 .ao-fine {
-  margin: 1.8cqw 0 0;
-  font-size: 1.95cqw;
+  margin: 1.5cqw 0 0;
+  padding-top: 1.4cqw;
+  border-top: 1px solid var(--w11-line);
+  font-size: 1.24cqw;
   line-height: 1.6;
-  color: var(--s-mute);
+  color: var(--w11-mute);
 }
 
 .ao-body--deny {
   display: grid;
   justify-items: center;
   text-align: center;
-  gap: 1.4cqw;
-  padding: 3cqw 2.4cqw;
+  gap: 1.2cqw;
+  padding: 2.6cqw 2cqw;
 }
 .ao-deny-mark {
   display: grid;
   place-items: center;
-  width: 7cqw;
-  height: 7cqw;
-  border-radius: 1.6cqw;
-  background: color-mix(in srgb, var(--s-no) 18%, transparent);
-  color: var(--s-no);
+  width: 4.8cqw;
+  height: 4.8cqw;
+  border-radius: 1.2cqw;
+  background: #fdeaea;
+  color: var(--w11-red);
 }
 .ao-deny-mark svg {
-  width: 3.6cqw;
-  height: 3.6cqw;
+  width: 2.5cqw;
+  height: 2.5cqw;
 }
 .ao-deny-mark.sm {
-  width: 4.6cqw;
-  height: 4.6cqw;
+  width: 4cqw;
+  height: 4cqw;
+  border-radius: 0.9cqw;
 }
 .ao-deny-mark.sm svg {
-  width: 2.4cqw;
-  height: 2.4cqw;
+  width: 2.1cqw;
+  height: 2.1cqw;
 }
 .ao-deny-h {
   font-family: var(--disp);
   font-weight: 600;
-  font-size: 2.9cqw;
+  font-size: 1.94cqw;
   letter-spacing: -0.01em;
+  color: var(--w11-ink);
 }
 .ao-deny-p {
   margin: 0;
-  max-width: 34ch;
-  font-size: 2cqw;
+  max-width: 36ch;
+  font-size: 1.27cqw;
   line-height: 1.6;
-  color: var(--s-mute);
+  color: var(--w11-dim);
 }
 .ao-deny-p em {
   font-style: normal;
-  font-weight: 500;
-  color: var(--s-tx);
+  font-weight: 600;
+  color: var(--w11-ink);
 }
 
 .ao-ask,
 .ao-sent {
   display: inline-flex;
   align-items: center;
-  gap: 1cqw;
+  gap: 0.8cqw;
   margin-top: 0.4cqw;
-  padding: 1.2cqw 2cqw;
+  padding: 1cqw 1.7cqw;
   border: 0;
-  border-radius: 1cqw;
+  border-radius: 0.7cqw;
   font-family: var(--body);
-  font-size: 2cqw;
-  font-weight: 500;
+  font-size: 1.27cqw;
+  font-weight: 600;
   cursor: pointer;
 }
 .ao-ask svg,
 .ao-sent svg {
-  width: 2.3cqw;
-  height: 2.3cqw;
+  width: 1.5cqw;
+  height: 1.5cqw;
 }
 .ao-ask {
-  background: var(--s-accent);
+  background: var(--scr-accent);
   color: #10120f;
 }
 .ao-ask:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.06);
 }
 .ao-sent {
-  background: color-mix(in srgb, var(--s-ok) 16%, transparent);
-  color: var(--s-ok);
+  background: #e8f5e9;
+  color: var(--w11-green);
   cursor: default;
 }
 
-/* ---------- the browser ---------- */
+/* ---------- Chrome ---------- */
+
+.ao-win--chrome .ao-win-bar {
+  align-items: flex-end;
+  height: 3.1cqw;
+  padding: 0 0.4cqw 0 0.9cqw;
+  border-bottom: 0;
+  background: var(--crm-strip);
+}
+/* the rounded-top tab with the two flared feet — the one silhouette
+   everybody recognises as Chrome */
+.ao-win--chrome .ao-win-tab {
+  height: 2.5cqw;
+  max-width: 46%;
+  padding: 0 1.2cqw;
+  border-radius: 0.9cqw 0.9cqw 0 0;
+  background: var(--crm-tab);
+}
+.ao-win--chrome .ao-win-tab::before,
+.ao-win--chrome .ao-win-tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 0.9cqw;
+  height: 0.9cqw;
+}
+.ao-win--chrome .ao-win-tab::before {
+  left: -0.9cqw;
+  background: radial-gradient(circle at 0 0, transparent 0 0.9cqw, var(--crm-tab) 0.9cqw);
+}
+.ao-win--chrome .ao-win-tab::after {
+  right: -0.9cqw;
+  background: radial-gradient(circle at 100% 0, transparent 0 0.9cqw, var(--crm-tab) 0.9cqw);
+}
+.ao-win--chrome .ao-win-t {
+  font-size: 1.2cqw;
+  color: var(--crm-ink);
+}
+.ao-win--chrome .ao-win-wc,
+.ao-win--chrome .ao-win-x {
+  align-self: center;
+  margin-bottom: 0.5cqw;
+}
+.ao-win--chrome .ao-win-wc i.min::before,
+.ao-win--chrome .ao-win-wc i.max::before {
+  border-color: var(--crm-dim);
+  background: var(--crm-dim);
+}
+.ao-win--chrome .ao-win-wc i.max::before {
+  background: none;
+}
+.ao-win--chrome .ao-win-x {
+  color: var(--crm-dim);
+}
 
 .ao-browser {
-  background: var(--s-bg);
+  background: var(--crm-bar);
 }
 .ao-bbar {
   display: flex;
   align-items: center;
-  gap: 1.2cqw;
-  padding: 1.4cqw 1.6cqw;
-  border-bottom: 1px solid var(--s-line);
-  background: var(--s-surface-2);
+  gap: 1cqw;
+  padding: 0.9cqw 1cqw;
+  background: var(--crm-bar);
+  border-bottom: 1px solid var(--crm-line);
 }
 .ao-bbar > svg {
-  width: 2.3cqw;
-  height: 2.3cqw;
+  width: 1.9cqw;
+  height: 1.9cqw;
   flex: none;
-  color: var(--s-mute);
+  color: var(--crm-dim);
 }
 .ao-addr {
   display: flex;
   align-items: center;
-  gap: 1cqw;
+  gap: 0.9cqw;
   flex: 1;
   min-width: 0;
-  padding: 0.9cqw 1.6cqw;
-  border: 1px solid var(--s-line-2);
-  border-radius: 999px;
-  background: var(--s-bg);
+  height: 2.4cqw;
+  padding: 0 1.2cqw;
+  border-radius: var(--r-pill);
+  background: var(--crm-omni);
 }
 .ao-addr > svg {
-  width: 2cqw;
-  height: 2cqw;
+  width: 1.5cqw;
+  height: 1.5cqw;
   flex: none;
-  color: var(--s-mute);
+  color: var(--crm-dim);
 }
 .ao-addr.is-ok > svg {
-  color: var(--s-ok);
+  color: var(--w11-green);
 }
 .ao-addr input {
   flex: 1;
@@ -756,48 +1006,49 @@
   border: 0;
   background: transparent;
   outline: none;
-  font-family: var(--mono);
-  font-size: 2cqw;
-  color: var(--s-tx);
+  font-family: var(--body);
+  font-size: 1.26cqw;
+  color: var(--crm-ink);
 }
 .ao-addr input::placeholder {
-  color: var(--s-mute);
+  color: var(--crm-dim);
 }
 .ao-addr button {
   display: grid;
   place-items: center;
   border: 0;
+  padding: 0;
   background: transparent;
-  color: var(--s-dim);
+  color: var(--crm-dim);
   cursor: pointer;
 }
 .ao-addr button svg {
-  width: 2.1cqw;
-  height: 2.1cqw;
+  width: 1.6cqw;
+  height: 1.6cqw;
 }
 
+/* the verdict infobar Chrome drops under the toolbar */
 .ao-strip {
   display: flex;
   align-items: center;
-  gap: 1cqw;
-  padding: 1cqw 2cqw;
-  font-family: var(--mono);
-  font-size: 1.95cqw;
+  gap: 0.9cqw;
+  padding: 0.9cqw 1.6cqw;
+  border-bottom: 1px solid var(--crm-line);
+  font-size: 1.24cqw;
   font-weight: 600;
-  letter-spacing: 0.04em;
   animation: ao-drop 0.34s cubic-bezier(0.34, 1.24, 0.5, 1) both;
 }
 .ao-strip svg {
-  width: 2.2cqw;
-  height: 2.2cqw;
+  width: 1.5cqw;
+  height: 1.5cqw;
 }
 .ao-strip.granted {
-  background: color-mix(in srgb, var(--s-ok) 17%, transparent);
-  color: var(--s-ok);
+  background: #e8f5e9;
+  color: var(--w11-green);
 }
 .ao-strip.denied {
-  background: color-mix(in srgb, var(--s-no) 17%, transparent);
-  color: var(--s-no);
+  background: #fdeaea;
+  color: #b0272b;
 }
 @keyframes ao-drop {
   from {
@@ -807,141 +1058,362 @@
 }
 
 .ao-view {
-  min-height: 24cqw;
+  min-height: 20cqw;
+  background: var(--crm-bar);
 }
 .ao-view-empty {
   display: grid;
   justify-items: center;
-  gap: 1.4cqw;
-  padding: 4cqw 2.4cqw;
+  gap: 1.2cqw;
+  padding: 3cqw 2cqw;
   text-align: center;
 }
-.ao-view-empty > svg {
-  width: 5cqw;
-  height: 5cqw;
-  color: var(--s-mute);
+.ao-view-empty .ao-art--lg {
+  width: 4.4cqw;
+  height: 4.4cqw;
 }
 .ao-view-empty p {
   margin: 0;
-  font-size: 2.05cqw;
-  color: var(--s-dim);
+  font-size: 1.32cqw;
+  color: var(--w11-dim);
 }
 .ao-sugs {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1cqw;
+  gap: 0.9cqw;
 }
 .ao-sugs button {
-  padding: 0.9cqw 1.6cqw;
-  border: 1px solid var(--s-line-2);
-  border-radius: 999px;
-  background: transparent;
-  font-family: var(--mono);
-  font-size: 1.9cqw;
-  color: var(--s-dim);
+  padding: 0.8cqw 1.4cqw;
+  border: 1px solid var(--crm-line);
+  border-radius: var(--r-pill);
+  background: var(--crm-bar);
+  font-family: var(--body);
+  font-size: 1.24cqw;
+  color: var(--crm-dim);
   cursor: pointer;
   transition:
     border-color var(--dur) var(--ease),
     color var(--dur) var(--ease);
 }
 .ao-sugs button:hover {
-  border-color: var(--s-accent);
-  color: var(--s-accent);
+  border-color: var(--crm-dim);
+  color: var(--crm-ink);
 }
 
 .ao-view-deny {
   display: grid;
   justify-items: center;
-  gap: 0.8cqw;
+  gap: 0.7cqw;
   padding: 2cqw;
   text-align: center;
 }
 .ao-view-deny b {
   font-family: var(--disp);
   font-weight: 600;
-  font-size: 2.6cqw;
+  font-size: 1.78cqw;
+  color: var(--w11-ink);
 }
 .ao-view-deny p {
   margin: 0;
-  max-width: 44ch;
-  font-size: 1.95cqw;
+  max-width: 46ch;
+  font-size: 1.26cqw;
   line-height: 1.6;
-  color: var(--s-mute);
+  color: var(--w11-dim);
 }
 .ao-view-deny code {
   display: inline-block;
-  padding: 0.5cqw 1.2cqw;
-  border-radius: 0.7cqw;
-  background: color-mix(in srgb, var(--s-no) 14%, transparent);
+  padding: 0.4cqw 1cqw;
+  border-radius: 0.5cqw;
+  background: #f1f3f4;
   font-family: var(--mono);
-  font-size: 1.95cqw;
-  color: var(--s-tx);
+  font-size: 1.22cqw;
+  color: var(--crm-ink);
 }
 
 /* the granted page — a snapshot, not a screenshot */
 .ao-site {
-  font-size: 2cqw;
+  font-size: 1.32cqw;
+  background: #fff;
+  color: var(--crm-ink);
 }
 .ao-site-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.6cqw 2.4cqw;
-  border-bottom: 1px solid var(--s-line);
+  padding: 1.3cqw 2cqw;
+  border-bottom: 1px solid var(--crm-line);
 }
 .ao-site-mark {
   display: inline-flex;
   align-items: center;
-  gap: 1cqw;
+  gap: 0.8cqw;
   font-weight: 600;
 }
-.ao-site-mark svg {
-  width: 2.4cqw;
-  height: 2.4cqw;
-  color: var(--s-accent);
+.ao-site-mark .ao-art {
+  width: 1.8cqw;
+  height: 1.8cqw;
 }
 .ao-site-cta {
-  padding: 0.8cqw 1.6cqw;
-  border-radius: 999px;
-  background: var(--s-tx);
-  color: var(--s-bg);
-  font-size: 1.8cqw;
+  padding: 0.7cqw 1.4cqw;
+  border-radius: var(--r-pill);
+  background: var(--crm-ink);
+  color: #fff;
+  font-size: 1.2cqw;
   font-weight: 600;
 }
 .ao-site-hero {
-  padding: 3cqw 2.4cqw 2cqw;
+  padding: 2.4cqw 2cqw 1.6cqw;
   text-align: center;
 }
 .ao-site-hero b {
   font-family: var(--disp);
   font-weight: 600;
-  font-size: 3cqw;
+  font-size: 2.12cqw;
   letter-spacing: -0.015em;
 }
 .ao-site-hero p {
-  margin: 1.2cqw auto 0;
-  max-width: 38ch;
-  font-size: 1.95cqw;
+  margin: 1cqw auto 0;
+  max-width: 40ch;
+  font-size: 1.26cqw;
   line-height: 1.55;
-  color: var(--s-mute);
+  color: var(--w11-dim);
 }
 .ao-site-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2cqw;
-  padding: 0 2.4cqw 2.8cqw;
+  gap: 1cqw;
+  padding: 0 2cqw 2.2cqw;
 }
 .ao-site-tiles span {
-  padding: 1.6cqw 0;
-  border: 1px solid var(--s-line);
-  border-radius: 1cqw;
-  background: var(--s-surface);
+  padding: 1.2cqw 0;
+  border: 1px solid var(--crm-line);
+  border-radius: 0.7cqw;
+  background: #fafafa;
   text-align: center;
-  font-family: var(--mono);
-  font-size: 1.9cqw;
-  letter-spacing: 0.05em;
-  color: var(--s-dim);
+  font-size: 1.22cqw;
+  font-weight: 500;
+  color: var(--w11-dim);
+}
+
+/* ============================================================
+   THE SMALL SCREEN
+   Below 460px of CONTAINER (not viewport) the desktop is roughly half
+   its desktop size, so every cqw-sized label lands under 8px. The type
+   is scaled back up against the smaller box, the icons go two-up, and
+   the widget — the one element that is context rather than content —
+   is dropped.
+   ============================================================ */
+
+@container (max-width: 460px) {
+  .ao-widget {
+    display: none;
+  }
+  .ao-notif {
+    top: 1.6cqw;
+    gap: 1cqw;
+    padding: 0.9cqw 1.4cqw;
+  }
+  .ao-notif-ic {
+    width: 4.4cqw;
+    height: 4.4cqw;
+  }
+  .ao-notif-tx b {
+    font-size: 2.1cqw;
+  }
+  .ao-notif-tx em {
+    font-size: 1.85cqw;
+  }
+
+  /* four icons in one column eat the whole height of a small screen,
+     so they go two-up — the horizontal room is the room this box
+     actually has. The box has to hold TWO items plus the gap INSIDE
+     its padding. */
+  .ao-icons {
+    flex-flow: row wrap;
+    top: 9.6cqw;
+    left: 1.2cqw;
+    width: 36cqw;
+    gap: 1cqw;
+  }
+  .ao-icon {
+    width: 17cqw;
+    height: 13cqw;
+    gap: 1cqw;
+  }
+  .ao-icon-t {
+    width: 7cqw;
+    height: 7cqw;
+  }
+  .ao-icon[data-kind="tile"] .ao-icon-t svg {
+    width: 4.2cqw;
+    height: 4.2cqw;
+  }
+  .ao-icon-n {
+    font-size: 2.1cqw;
+  }
+
+  .ao-callout {
+    left: 38cqw;
+    top: 12cqw;
+    font-size: 2cqw;
+  }
+  .ao-callout svg {
+    width: 2.6cqw;
+    height: 2.6cqw;
+  }
+  .ao-hint {
+    bottom: 7.4cqw;
+    font-size: 1.95cqw;
+  }
+
+  .ao-task {
+    height: 5cqw;
+  }
+  .ao-task-b {
+    width: 3.8cqw;
+    height: 3.8cqw;
+  }
+  .ao-task-tray {
+    display: none;
+  }
+  .ao-task-clock b {
+    font-size: 1.8cqw;
+  }
+  .ao-task-clock span {
+    font-size: 1.6cqw;
+  }
+
+  .ao-win {
+    width: 68cqw;
+  }
+  .ao-win--chrome {
+    width: 86cqw;
+  }
+  .ao-win-bar {
+    height: 4.4cqw;
+  }
+  .ao-win-ic {
+    width: 2.8cqw;
+    height: 2.8cqw;
+  }
+  .ao-win-t {
+    font-size: 2.05cqw;
+  }
+  .ao-win-wc {
+    gap: 2cqw;
+  }
+  .ao-win-wc i {
+    width: 1.6cqw;
+    height: 1.6cqw;
+  }
+  .ao-win-x {
+    width: 4.4cqw;
+    height: 4.4cqw;
+  }
+  .ao-win-x svg {
+    width: 1.9cqw;
+    height: 1.9cqw;
+  }
+
+  .ao-body {
+    font-size: 2.1cqw;
+  }
+  .ao-note .ao-art,
+  .ao-rows svg {
+    width: 2.7cqw;
+    height: 2.7cqw;
+  }
+  .ao-fine,
+  .ao-deny-p,
+  .ao-view-deny p,
+  .ao-view-empty p {
+    font-size: 2cqw;
+  }
+  .ao-deny-h {
+    font-size: 3cqw;
+  }
+  .ao-deny-mark {
+    width: 7.4cqw;
+    height: 7.4cqw;
+  }
+  .ao-deny-mark svg {
+    width: 3.8cqw;
+    height: 3.8cqw;
+  }
+  .ao-deny-mark.sm {
+    width: 5.6cqw;
+    height: 5.6cqw;
+  }
+  .ao-deny-mark.sm svg {
+    width: 2.9cqw;
+    height: 2.9cqw;
+  }
+  .ao-ask,
+  .ao-sent,
+  .ao-ask.sm,
+  .ao-sent.sm {
+    font-size: 2cqw;
+  }
+  .ao-ask svg,
+  .ao-sent svg {
+    width: 2.2cqw;
+    height: 2.2cqw;
+  }
+
+  .ao-win--chrome .ao-win-bar {
+    height: 4.6cqw;
+  }
+  .ao-win--chrome .ao-win-tab {
+    height: 3.7cqw;
+  }
+  .ao-win--chrome .ao-win-t {
+    font-size: 1.95cqw;
+  }
+  .ao-addr {
+    height: 3.6cqw;
+  }
+  .ao-addr input,
+  .ao-sugs button,
+  .ao-strip,
+  .ao-view-deny code {
+    font-size: 2cqw;
+  }
+  .ao-bbar > svg,
+  .ao-addr > svg,
+  .ao-addr button svg,
+  .ao-strip svg {
+    width: 2.4cqw;
+    height: 2.4cqw;
+  }
+  .ao-view-empty .ao-art--lg {
+    width: 6cqw;
+    height: 6cqw;
+  }
+  .ao-view-deny b {
+    font-size: 2.8cqw;
+  }
+  .ao-site,
+  .ao-site-cta,
+  .ao-site-hero p,
+  .ao-site-tiles span {
+    font-size: 1.95cqw;
+  }
+  .ao-site-hero b {
+    font-size: 3.2cqw;
+  }
+  .ao-site-mark .ao-art {
+    width: 2.8cqw;
+    height: 2.8cqw;
+  }
+}
+
+/* the in-browser chip is one tier smaller than the window one — it sits
+   inside an already-nested surface */
+.ao-ask.sm,
+.ao-sent.sm {
+  padding: 0.85cqw 1.5cqw;
+  font-size: 1.22cqw;
 }
 
 /* ============================================================
@@ -965,6 +1437,18 @@
   padding: var(--sp-4) var(--sp-5);
   border-bottom: 1px solid var(--line);
   background: var(--surface-2);
+}
+/* the rail's own label — `.ao-mono`/`.ao-dim` had never been defined,
+   so "Decision log" was rendering as unstyled body copy opposite a
+   mono "live" chip */
+.ao-rail-h .ao-mono {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+.ao-rail-h .ao-dim {
+  color: var(--tx-mute);
 }
 .ao-rail-live {
   display: inline-flex;
@@ -1042,31 +1526,30 @@
   color: var(--tx-mute);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ao-icon.is-hint .ao-icon-t,
-  .ao-rail-row,
-  .ao-strip {
-    animation: none;
-  }
-  .ao-icon,
-  .ao-sugs button {
-    transition: none;
-  }
-}
-
-/* the in-browser chip is one tier smaller than the window one — it sits
-   inside an already-nested surface */
-.ao-ask.sm,
-.ao-sent.sm {
-  padding: 1cqw 1.7cqw;
-  font-size: 1.85cqw;
-}
-
 /* the log is a live readout beside a big picture on desktop; stacked
    under it on a phone a 300px empty box is just a hole */
 @media (max-width: 1080px) {
   .ao-rail-b {
     min-height: 0;
     max-height: 300px;
+  }
+}
+
+/* ---------- reduced motion: the lid is simply already open ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ao-lid {
+    transform: none;
+    transition: none;
+  }
+  .ao-icon.is-hint .ao-icon-t,
+  .ao-rail-row,
+  .ao-strip {
+    animation: none;
+  }
+  .ao-icon,
+  .ao-sugs button,
+  .ao-win-x {
+    transition: none;
   }
 }

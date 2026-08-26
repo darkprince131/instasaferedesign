@@ -23,17 +23,28 @@ import { IzLogoMarquee } from "@/components/home2/IzLogoMarquee";
 import { IzNav } from "@/components/home2/IzNav";
 import { IzRelatedRail } from "@/components/home2/IzRelatedRail";
 import { IzSideNav } from "@/components/home2/IzSideNav";
+import { IzUseCaseSwitch } from "@/components/home2/IzUseCaseSwitch";
+import { FeatureCard } from "@/components/home2/GridCards";
 import { IzOutcomes } from "@/components/izpages/pro/IzOutcomes";
 import { Magnetic } from "@/components/v2/Magnetic";
 import { izFontVars } from "@/lib/iz-fonts";
 
 import { ContextualPolicyTrace } from "./ContextualPolicyTrace";
-import { ContextualHeroScene, DecisionFlow, SessionTimeline } from "./ContextualScenes";
+import {
+  AuditLog,
+  ContextualHeroScene,
+  DecisionFlow,
+  OutcomeMediaAllow,
+  OutcomeMediaDeny,
+  OutcomeMediaRestrict,
+  OutcomeMediaStepUp,
+  SessionTimeline,
+} from "./ContextualScenes";
 import {
   COMPARISON,
   FAQ,
   GEO_CONTROLS,
-  MISSES,
+  MISS_CASES,
   OUTCOMES,
   POLICIES,
   RELATED,
@@ -228,30 +239,26 @@ export function ContextualPage() {
         </div>
       </section>
 
-      {/* ---------------- WHAT IDENTITY MISSES ---------------- */}
-      <section className="ctx-sec ctx-sec--alt" id="misses">
-        <div className="iz-wrap">
-          <div className="ctx-head">
-            <span className="iz-ey">What identity alone misses</span>
-            <h2 className="iz-h2">
-              Four requests that pass authentication and <em>should not pass access</em>.
-            </h2>
-          </div>
-          <div className="ctx-missgrid">
-            {MISSES.map((m) => (
-              <article className="ctx-miss" key={m.title}>
-                <m.Icon className="ctx-missicon" weight="light" aria-hidden="true" />
-                <h3>{m.title}</h3>
-                <p>{m.body}</p>
-              </article>
-            ))}
-          </div>
-          <p className="ctx-closer">
-            In all four cases authentication succeeds. In all four, access should not be granted on
-            the same terms. That is the entire job of contextual access.
-          </p>
-        </div>
-      </section>
+      {/* ---------------- WHAT IDENTITY MISSES ----------------
+          Four scenes, not four paragraphs. Each failure is a device, a
+          moment and a set of readings, and IzUseCaseSwitch already
+          carries exactly that furniture — an outline of the machine, a
+          headline fact, a score, and rows that can be toned. The
+          damning row in each case is the only one coloured. */}
+      <div id="misses">
+        <IzUseCaseSwitch
+          cases={MISS_CASES}
+          kicker="What identity alone misses"
+          title={
+            <>
+              Four requests that pass authentication and{" "}
+              <mark>should not pass access</mark>.
+            </>
+          }
+          sub="Every one of these authenticates correctly. In every one, access should not be granted on the same terms — which is the entire job of contextual access."
+          cta={{ label: "Build a policy that catches them", href: "#trace" }}
+        />
+      </div>
 
       {/* ---------------- THE FIVE SIGNALS ---------------- */}
       <section className="ctx-sec" id="signals">
@@ -401,7 +408,12 @@ export function ContextualPage() {
       {/* ---------------- SIGNATURE ---------------- */}
       <ContextualPolicyTrace />
 
-      {/* ---------------- FOUR OUTCOMES ---------------- */}
+      {/* ---------------- FOUR OUTCOMES ----------------
+          Cards with a picture each, rather than four bordered
+          paragraphs. The media shows what the outcome does to a
+          session — a full app row, a challenge, a thinned app row, a
+          refusal carrying its reason — so the difference between the
+          four is visible before any of them is read. */}
       <section className="ctx-sec ctx-sec--alt">
         <div className="iz-wrap">
           <div className="ctx-head">
@@ -412,19 +424,26 @@ export function ContextualPage() {
           </div>
           <div className="ctx-outgrid">
             {OUTCOMES.map((o) => (
-              <article className="ctx-out" key={o.id}>
-                <h3>{o.name}</h3>
-                <p>{o.body}</p>
-                {o.links ? (
-                  <p className="ctx-links">
-                    {o.links.map((l) => (
-                      <a key={l.href} href={l.href}>
-                        {l.label} →
-                      </a>
-                    ))}
-                  </p>
-                ) : null}
-              </article>
+              <FeatureCard
+                key={o.id}
+                variant={o.links ? "text-top-link" : "text-top"}
+                title={o.name}
+                desc={o.body}
+                link={o.links ? { label: o.links[0].label, href: o.links[0].href } : undefined}
+                media={{
+                  kind: "node",
+                  node:
+                    o.id === "allow" ? (
+                      <OutcomeMediaAllow />
+                    ) : o.id === "stepup" ? (
+                      <OutcomeMediaStepUp />
+                    ) : o.id === "restrict" ? (
+                      <OutcomeMediaRestrict />
+                    ) : (
+                      <OutcomeMediaDeny />
+                    ),
+                }}
+              />
             ))}
           </div>
           <p className="ctx-closer">
@@ -519,6 +538,18 @@ export function ContextualPage() {
               <article className="ctx-pol" key={p.title}>
                 <p.Icon className="ctx-policon" weight="light" aria-hidden="true" />
                 <h3>{p.title}</h3>
+                {/* The policy's shape, above its prose — this is what a
+                    reader has to reproduce in a console, and a
+                    paragraph makes them extract it themselves. */}
+                <dl className="ctx-polchips">
+                  {p.chips.map((c) => (
+                    <div key={c.k}>
+                      <dt>{c.k}</dt>
+                      <dd>{c.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="ctx-polthen">{p.then}</p>
                 <p>{p.body}</p>
                 {p.links ? (
                   <p className="ctx-links">
@@ -546,15 +577,14 @@ export function ContextualPage() {
             <p>
               Each evaluation is logged with the identity, the request context, the policy that
               applied, the outcome, and the specific condition that produced it — not
-              &ldquo;access denied&rdquo; but &ldquo;denied: request originated outside permitted
-              region&rdquo;. 202 event log types export in 7 SIEM formats, so the record lands in
-              the tooling your SOC already runs.
+              &ldquo;access denied&rdquo; but &ldquo;denied: origin outside bound countries&rdquo;.
             </p>
             <p>
               DPDP full compliance lands 13 May 2027, and RBI, SEBI and IRDAI frameworks already
               expect demonstrable access control with an evidence trail. &ldquo;We have
               policies&rdquo; is not an answer to an auditor.
             </p>
+            <AuditLog />
             <p className="ctx-links">
               <a href="/solutions/compliance">Compliance →</a>
               <a href="/trust-center">Trust Center →</a>

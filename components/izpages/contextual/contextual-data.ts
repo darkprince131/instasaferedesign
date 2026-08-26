@@ -96,9 +96,83 @@ export const SIGNALS: Signal[] = [
   },
 ];
 
-/* S3 — the four requests. Every one authenticates correctly, which is
-   the whole point: this is the section that answers "why should I care"
-   before the page starts naming features. */
+/* S3 — the four requests, as IzUseCaseSwitch cases.
+
+   They were four cards of prose and fell flat, which is fair: each one
+   is a SCENE — a device, a moment, a set of readings — and prose is the
+   worst way to show a set of readings. The switch already carries the
+   right furniture: an outline of the machine, a headline fact, a score,
+   and rows that can be toned.
+
+   `art` picks the drawing: the service account gets a server, the
+   impossible travel a phone, the shared login and the personal laptop a
+   laptop and a browser. The damning row in each case carries tone
+   "deny", so the thing that should have stopped the request is the one
+   thing coloured. */
+export const MISS_CASES = [
+  {
+    id: "outlived",
+    title: "The outlived credential",
+    desc: "An offboarded contractor's account was disabled in the directory on Friday. The service account they were also using was not. Every credential presented on Monday is valid — only an access window that ended with the engagement catches it.",
+    Icon: IdentificationBadge,
+    art: "server" as const,
+    headline: { label: "Principal", value: "svc_reporting_ext" },
+    score: { label: "Days past end date", value: "3" },
+    rows: [
+      { label: "Credential", value: "Valid", tone: "allow" as const },
+      { label: "Directory account", value: "Disabled Friday" },
+      { label: "Service account", value: "Still live", tone: "deny" as const },
+      { label: "Access window", value: "Ended 3 days ago", tone: "deny" as const },
+    ],
+  },
+  {
+    id: "travel",
+    title: "The session in two countries",
+    desc: "A user authenticates from Pune at 09:14 and again from another continent at 09:41. Both logins are legitimate on their own. The sequence is not physically possible, and only a system watching location across requests notices.",
+    Icon: MapPin,
+    art: "phone" as const,
+    headline: { label: "Second origin", value: "203.0.113.54" },
+    score: { label: "Implied speed", value: "41,200 km/h" },
+    rows: [
+      { label: "09:14", value: "Pune, IN", tone: "allow" as const },
+      { label: "09:41", value: "Another continent", tone: "deny" as const },
+      { label: "Credential", value: "Correct both times" },
+      { label: "Physically possible", value: "No", tone: "deny" as const },
+    ],
+  },
+  {
+    id: "shared",
+    title: "The shared login",
+    desc: "One set of credentials, four people on a BPO floor, four concurrent sessions. Every one of them authenticates correctly. The audit trail becomes worthless the moment you cannot say which human did which thing.",
+    Icon: UsersThree,
+    art: "laptop" as const,
+    headline: { label: "Identity", value: "ops.floor2@veno.co.in" },
+    score: { label: "Concurrent sessions", value: "4" },
+    rows: [
+      { label: "Authentication", value: "Passed ×4", tone: "allow" as const },
+      { label: "Distinct humans", value: "Unknown", tone: "deny" as const },
+      { label: "Attributable actions", value: "None", tone: "deny" as const },
+      { label: "Audit value", value: "Zero" },
+    ],
+  },
+  {
+    id: "byod",
+    title: "The personal laptop on the finance app",
+    desc: "A valid user, a valid password, a valid OTP — on an unmanaged device with no disk encryption and an antivirus definition file six weeks old. Authentication has no opinion about this. Context does.",
+    Icon: Desktop,
+    art: "browser" as const,
+    headline: { label: "Requesting", value: "Finance Portal" },
+    score: { label: "Posture", value: "9/25" },
+    rows: [
+      { label: "Identity + MFA", value: "Passed", tone: "allow" as const },
+      { label: "Device", value: "Unmanaged", tone: "deny" as const },
+      { label: "Disk encryption", value: "Off", tone: "deny" as const },
+      { label: "AV definitions", value: "42 days old", tone: "deny" as const },
+    ],
+  },
+];
+
+/* Kept for the closing line under the switch. */
 export const MISSES = [
   {
     Icon: IdentificationBadge,
@@ -198,38 +272,60 @@ export const GEO_CONTROLS = [
 ];
 
 /* S10 — the recipes. Highest-utility content on the page: a reader can
-   take these into a console and write them. */
+   take these into a console and write them.
+
+   Each one now carries the SHAPE of the policy as well as the prose —
+   who it applies to, the conditions on it, and what it does — because
+   that shape is what a reader is going to have to reproduce, and a
+   paragraph makes them extract it themselves. Rendered as chips, a
+   recipe reads the way it would look in the console.
+
+   NOT a Q&A triptych, which was considered: these are configurations,
+   not questions, and the page already carries one chat-style component
+   in ChatFaq. Two would read as a house style rather than a choice. */
 export const POLICIES = [
   {
     Icon: Clock,
     title: "Contractor, time-boxed",
+    chips: [{ k: "Group", v: "contractors" }, { k: "Window", v: "Mon–Fri, 09:00–18:00" }, { k: "Expires", v: "engagement end date" }, { k: "Device", v: "managed or passing" }],
+    then: "Outside the window: deny, not step-up",
     body: "Group: contractors. Window: weekday business hours, expiring on the engagement end date. Device: managed, or passing posture. Anything outside the window is denied rather than escalated — a contractor at midnight is not a step-up case.",
   },
   {
     Icon: UsersThree,
     title: "Shared-credential shutdown",
+    chips: [{ k: "Scope", v: "all identities" }, { k: "Sessions", v: "one at a time" }, { k: "Second login", v: "displace or refuse" }],
+    then: "Every action attributable to a person",
     body: "One active session per identity. A second concurrent login either displaces the first or is refused. Ends shared-login sprawl on BPO and shop floors, and makes the audit trail attributable to a person.",
   },
   {
     Icon: Desktop,
     title: "BYOD containment",
+    chips: [{ k: "Device", v: "unmanaged" }, { k: "Session", v: "browser-only" }, { k: "Clipboard", v: "blocked" }, { k: "Download", v: "blocked" }],
+    then: "Managed device: full access, same user",
     body: "Unmanaged device: access permitted, but browser-only, with clipboard and download controls and no local data at rest. Managed device: full access. Same user, same credentials, two different sessions.",
   },
   {
     Icon: UserGear,
     title: "Admin out-of-hours",
+    chips: [{ k: "Role", v: "administrative" }, { k: "Target", v: "production" }, { k: "Time", v: "outside business hours" }],
+    then: "Allowed, with step-up and session recording",
     body: "Administrative roles reaching production outside business hours: allowed, with step-up MFA and privileged session recording on. The work is not blocked; it is witnessed.",
     links: [{ label: "Privileged access", href: "/solutions/privileged-access" }],
   },
   {
     Icon: Detective,
     title: "Third-party vendor, scoped",
+    chips: [{ k: "Group", v: "vendor" }, { k: "Apps", v: "named only" }, { k: "Source", v: "declared IP range" }, { k: "Window", v: "maintenance only" }],
+    then: "Application access, never network access",
     body: "Vendor group, restricted to named applications only, from a declared IP range, inside a stated maintenance window. No network access — application access. The vendor never sees anything they were not scoped to.",
     links: [{ label: "Third-party and vendor access", href: "/solutions/third-party-access" }],
   },
   {
     Icon: ShieldWarning,
     title: "Country binding, with an exception path",
+    chips: [{ k: "Bound to", v: "operating countries" }, { k: "Travel", v: "time-limited exception" }, { k: "Expiry", v: "automatic" }],
+    then: "The policy itself is never edited",
     body: "Access bound to your operating countries. Travel handled by a time-limited exception on the user's group rather than by disabling the policy — so the exception expires by itself and appears in the audit record.",
     links: [{ label: "Geo-binding and geofencing", href: "#geofencing" }],
   },
@@ -392,4 +488,61 @@ export const RELATED = [
     href: "/solutions/compliance",
     desc: "What an auditor asks for, and which of these decisions answer it.",
   },
+];
+
+/* S11 — what the auditor actually reads.
+
+   The section claimed the log names the condition; it did not show one,
+   which is the same failure the page criticises its competitors for.
+   These are the five decisions the interactive produces, in the shape
+   they leave the platform in.
+
+   A ROTATING DIAL WAS CONSIDERED AND REJECTED for this section: the
+   dial (components/home2/ScrollSteps.tsx) is a scroll-pinned sequence
+   for a how-it-works, and a log is not a sequence — it is a record, and
+   the only convincing way to show a record is to show the record. The
+   dial also pins the viewport for several screens, which this page
+   cannot afford at section eleven of fourteen. */
+export const LOG_LINES = [
+  {
+    t: "09:02:14",
+    verdict: "allow" as const,
+    who: "sophia.s@veno.co.in",
+    app: "Finance Portal",
+    reason: "all five conditions matched",
+  },
+  {
+    t: "11:40:07",
+    verdict: "restrict" as const,
+    who: "alen.joseph@veno.co.in",
+    app: "prod-bastion",
+    reason: "posture: firewall disabled mid-session",
+  },
+  {
+    t: "14:18:55",
+    verdict: "deny" as const,
+    who: "arjun.m@veno.co.in",
+    app: "Finance Portal",
+    reason: "location: origin outside bound countries",
+  },
+  {
+    t: "16:20:31",
+    verdict: "stepup" as const,
+    who: "sophia.s@veno.co.in",
+    app: "Finance Portal",
+    reason: "network: device moved to an unrecognised network",
+  },
+  {
+    t: "23:41:02",
+    verdict: "stepup" as const,
+    who: "neha.v@veno.co.in",
+    app: "Design Library",
+    reason: "access window: request outside the group's hours",
+  },
+];
+
+export const LOG_FACTS = [
+  { n: "202", l: "event log types" },
+  { n: "7", l: "SIEM export formats" },
+  { n: "1", l: "condition named per decision" },
 ];

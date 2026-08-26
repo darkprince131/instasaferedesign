@@ -2159,3 +2159,256 @@
     margin-block: var(--sp-3);
   }
 }
+
+/* ============================================================
+   OUTCOME MEDIA · POLICY CHIPS · THE LOG
+   ============================================================ */
+
+/* Each outcome's media shows what it does to a session. Same four
+   marks the trace uses, so the two sections agree with each other. */
+.ctx-om {
+  display: grid;
+  align-content: center;
+  gap: var(--sp-3);
+  min-height: 132px;
+  padding: var(--sp-5);
+  background: var(--bg-2);
+}
+
+.ctx-om-cap,
+.ctx-om-note {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-om-cap {
+  color: var(--tx);
+}
+
+.ctx-om.is-allow .ctx-om-cap { color: var(--allow); }
+.ctx-om.is-deny .ctx-om-cap { color: var(--deny); }
+.ctx-om.is-stepup .ctx-om-cap,
+.ctx-om.is-restrict .ctx-om-cap { color: var(--accent-text); }
+
+.ctx-om-apps {
+  display: flex;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctx-om-apps li {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+}
+
+.ctx-om-apps img {
+  max-width: 20px;
+  max-height: 15px;
+  object-fit: contain;
+}
+
+/* Withdrawn, not deleted — restrict narrows a session rather than
+   ending it, and a greyed tile says that better than a missing one. */
+.ctx-om-apps li.is-off {
+  opacity: 0.3;
+}
+
+.ctx-om-otp {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.ctx-om-otp span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 32px;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--tx);
+}
+
+.ctx-om-reason {
+  margin: 0;
+  padding: var(--sp-3);
+  border: var(--bw) solid var(--deny);
+  border-radius: var(--r-xs);
+  background: var(--deny-bg);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--deny);
+}
+
+/* ---------- the recipe's shape ---------- */
+.ctx-polchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+}
+
+.ctx-polchips > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: 2px var(--sp-3);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--bg-2);
+}
+
+.ctx-polchips dt {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-polchips dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--tx);
+}
+
+.ctx-polthen {
+  margin: 0 0 var(--sp-4) !important;
+  padding-inline-start: var(--sp-4);
+  border-inline-start: 2px solid var(--accent);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--accent-text) !important;
+}
+
+/* ---------- the log ----------
+   The section claimed the log names the condition and then did not show
+   one. This is that claim, shown. */
+.ctx-log {
+  margin-block-start: var(--sp-6);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ctx-log-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  border-block-end: var(--bw) solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-log-head i {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+.ctx-log-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.ctx-log-lines li {
+  display: grid;
+  grid-template-columns: 5.4rem 5rem minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  line-height: 1.6;
+}
+
+.ctx-log-lines li + li {
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.ctx-log-t {
+  color: var(--tx-dim);
+}
+
+.ctx-log-v {
+  font-weight: 600;
+}
+
+.ctx-log-lines .is-allow .ctx-log-v { color: var(--allow); }
+.ctx-log-lines .is-deny .ctx-log-v { color: var(--deny); }
+.ctx-log-lines .is-stepup .ctx-log-v,
+.ctx-log-lines .is-restrict .ctx-log-v { color: var(--accent-text); }
+
+.ctx-log-who {
+  color: var(--tx);
+}
+
+.ctx-log-app {
+  grid-column: 3;
+  color: var(--tx-dim);
+}
+
+/* The reason is the last thing on every line because it is the thing
+   the whole section is about. */
+.ctx-log-why {
+  grid-column: 3;
+  color: var(--accent-text);
+}
+
+.ctx-log-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6);
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5);
+  border-block-start: var(--bw) solid var(--line);
+  background: var(--bg-2);
+  list-style: none;
+}
+
+.ctx-log-facts b {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.ctx-log-facts span {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+@media (max-width: 720px) {
+  .ctx-log-lines li {
+    grid-template-columns: 5.4rem minmax(0, 1fr);
+  }
+  .ctx-log-app,
+  .ctx-log-why {
+    grid-column: 2;
+  }
+}

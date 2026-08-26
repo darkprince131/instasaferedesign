@@ -9,11 +9,12 @@ import {
   Code,
   CursorClick,
   Database,
-  GlobeSimple,
+  DotsThreeVertical,
   LockSimple,
-  MagnifyingGlass,
   PaperPlaneTilt,
-  ShieldCheck,
+  SpeakerHigh,
+  Star,
+  WifiHigh,
   X,
   type Icon,
 } from "@phosphor-icons/react";
@@ -26,45 +27,71 @@ import {
    STATE MACHINE is carried over unchanged, because it is the good
    part: four desktop apps, double-click to open, windows that stack
    and close, one informational window (the agent) and two refusals,
-   plus a browser where only InstaSafe URLs resolve. What did not
-   carry over is every line of its skin — framer-motion, Tailwind
-   utilities, the drawn plastic bezel and the blue `--accent-blue`
-   palette are all gone.
+   plus a browser where only InstaSafe URLs resolve.
 
-   TWO DELIBERATE DEPARTURES FROM THE ORIGINAL:
+   THREE THINGS DECIDE HOW THIS LOOKS.
 
-   1. THE SHELL IS THE PHOTOGRAPH, not a drawn rectangle. Same asset
-      and same measured screen bounds as the posture hero
-      (`/hero/laptop-open.png`, panel at 11.08% / 12.28%, 77.83% ×
-      48.72%). A page arguing about a real stolen laptop should not
-      open with a cartoon of one.
+   1. THE SHELL IS DRAWN, NOT PHOTOGRAPHED. It went through a
+      photographic composite (`/hero/laptop-open.png` with the desktop
+      pinned into measured screen bounds) and came back: a vector
+      desktop pasted onto a photograph reads as a pasted screenshot,
+      not as a machine. The v3 shell is back — rounded bezel, camera
+      dot, hinge, base, trackpad lip — ported to `.iz` tokens so the
+      aluminium is light on paper and graphite in dark, and opened
+      with a CSS `rotateX` on an in-view class instead of
+      framer-motion.
 
-   2. THE SCREEN DOES NOT FOLLOW THE PAGE THEME. Everything inside
-      `.ao-screen` paints from screen-local `--s-*` tokens that are
-      always dark, exactly like `.pos-term` on the posture page. It
-      is a picture of a machine, not a panel of the site — a white
-      desktop inside a photographed dark laptop reads as a bug. The
-      accent still comes from `--accent-d`, so the data-system
-      switcher still reaches it. Everything AROUND the laptop is
-      fully theme-aware.
+   2. INSIDE THE SCREEN IS A DEPICTED WINDOWS MACHINE, so it is
+      literal and theme-constant, exactly like the endpoint sim and
+      the homepage mini-desktop: the same plum wallpaper with orange
+      and violet blooms, real app artwork (Chrome is Chrome, the
+      agent is our own mark), Windows-11 light windows with drawn
+      window controls, and a taskbar. A screen is a lit object; a
+      paper-coloured desktop inside a laptop is a diagram of a
+      computer, not a computer.
 
-   3. THE DECISION LOG is new. Every open, refusal and URL is written
-      to a rail beside the laptop with a timestamp, because the claim
-      on this page is that decisions keep happening — showing them
-      accumulate is cheaper than saying so.
+   3. THE DECISION LOG beside the laptop is `.iz` surface and fully
+      theme-aware. Every open, refusal and URL is written to it with
+      a timestamp, because the claim on this page is that decisions
+      keep happening — showing them accumulate is cheaper than
+      saying so.
    ============================================================ */
 
 type AppId = "instasafe" | "codebase" | "database" | "chrome";
 
+const ART = {
+  brand: "/brand/instasafe-mark-color.svg",
+  chrome: "/apps/chrome-64.webp",
+  explorer: "/apps/file-explorer-48.webp",
+} as const;
+
 /* `short` is the desktop label, `name` the window title: "Production
-   DB" is the honest name but it truncates in a 13cqw icon, and a
+   DB" is the honest name but it truncates under an icon, and a
    truncated icon label is the one thing on this desktop a reader has
-   to be able to read. */
-const APPS: { id: AppId; name: string; short: string; sub: string; Icon: Icon; tone: "accent" | "no" | "ok" | "dim" }[] = [
-  { id: "instasafe", name: "InstaSafe", short: "InstaSafe", sub: "Zero Trust agent", Icon: ShieldCheck, tone: "accent" },
-  { id: "codebase", name: "Codebase", short: "Codebase", sub: "Source · Git", Icon: Code, tone: "no" },
-  { id: "database", name: "Production DB", short: "Prod DB", sub: "PostgreSQL", Icon: Database, tone: "dim" },
-  { id: "chrome", name: "Browser", short: "Browser", sub: "Web", Icon: GlobeSimple, tone: "ok" },
+   to be able to read.
+
+   `kind` decides the icon treatment, and it is the same rule the
+   homepage mini-desktop settled on: real artwork sits straight on the
+   wallpaper with NO tile (that is what a Windows desktop icon is), the
+   brand mark gets a solid white app tile so it reads as itself, and
+   only the two things we hold no artwork for keep a drawn glyph in a
+   translucent Windows-style chip. */
+type App = {
+  id: AppId;
+  name: string;
+  short: string;
+  sub: string;
+  kind: "brand" | "app" | "tile";
+  art?: string;
+  Icon?: Icon;
+  tone: "accent" | "no" | "ok" | "dim";
+};
+
+const APPS: App[] = [
+  { id: "instasafe", name: "InstaSafe Agent", short: "InstaSafe", sub: "Zero Trust agent", kind: "brand", art: ART.brand, tone: "accent" },
+  { id: "codebase", name: "Codebase", short: "Codebase", sub: "Source · Git", kind: "tile", Icon: Code, tone: "no" },
+  { id: "database", name: "Production DB", short: "Prod DB", sub: "PostgreSQL", kind: "tile", Icon: Database, tone: "dim" },
+  { id: "chrome", name: "Google Chrome", short: "Chrome", sub: "Web browser", kind: "app", art: ART.chrome, tone: "ok" },
 ];
 
 type LogTone = "ok" | "no" | "dim";
@@ -77,6 +104,22 @@ const CLOCK_START = 10 * 3600 + 2 * 60 + 14;
 const fmt = (s: number) =>
   [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, "0")).join(":");
 
+/* ---------------- artwork ---------------- */
+
+function Art({ src, cls }: { src: string; cls?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className={`ao-art${cls ? ` ${cls}` : ""}`} src={src} alt="" draggable={false} />
+  );
+}
+
+/** the app's own face, at whatever size the caller's box gives it */
+function AppFace({ app }: { app: App }) {
+  if (app.art) return <Art src={app.art} />;
+  const I = app.Icon;
+  return I ? <I weight="regular" aria-hidden="true" /> : null;
+}
+
 /* ---------------- desktop icon ---------------- */
 
 function DesktopIcon({
@@ -86,7 +129,7 @@ function DesktopIcon({
   onSelect,
   onOpen,
 }: {
-  app: (typeof APPS)[number];
+  app: App;
   selected: boolean;
   hint: boolean;
   onSelect: () => void;
@@ -97,6 +140,7 @@ function DesktopIcon({
     <button
       type="button"
       className={`ao-icon${selected ? " is-sel" : ""}${hint ? " is-hint" : ""}`}
+      data-kind={app.kind}
       data-tone={app.tone}
       aria-label={`${app.name} — ${app.sub}. Press Enter to open.`}
       onClick={() => {
@@ -114,7 +158,7 @@ function DesktopIcon({
       }}
     >
       <span className="ao-icon-t">
-        <app.Icon weight="regular" aria-hidden="true" />
+        <AppFace app={app} />
       </span>
       <span className="ao-icon-n">{app.short}</span>
     </button>
@@ -134,7 +178,7 @@ function AgentBody() {
   return (
     <div className="ao-body">
       <div className="ao-note">
-        <ShieldCheck weight="fill" aria-hidden="true" />
+        <Art src={ART.brand} />
         <span>Agent already running — this machine is being watched.</span>
       </div>
       <ul className="ao-rows">
@@ -189,7 +233,7 @@ function SiteSnapshot() {
     <div className="ao-site">
       <div className="ao-site-bar">
         <span className="ao-site-mark">
-          <ShieldCheck weight="fill" aria-hidden="true" /> InstaSafe
+          <Art src={ART.brand} /> InstaSafe
         </span>
         <span className="ao-site-cta">Book a demo</span>
       </div>
@@ -206,6 +250,10 @@ function SiteSnapshot() {
   );
 }
 
+/* The browser is Chrome, and it is drawn as Chrome — the flared tab
+   with the real favicon, the pill omnibox, the three drawn Windows
+   controls. Only the resolving rule is ours: an instasafe host loads,
+   everything else never resolves. */
 function BrowserBody({ onDecide }: { onDecide: (label: string, result: string, tone: LogTone) => void }) {
   const [url, setUrl] = useState("");
   const [view, setView] = useState<"new" | "granted" | "denied">("new");
@@ -224,9 +272,9 @@ function BrowserBody({ onDecide }: { onDecide: (label: string, result: string, t
   return (
     <div className="ao-browser">
       <div className="ao-bbar">
-        <ArrowLeft weight="bold" aria-hidden="true" />
-        <ArrowRight weight="bold" aria-hidden="true" />
-        <ArrowClockwise weight="bold" aria-hidden="true" />
+        <ArrowLeft weight="regular" aria-hidden="true" />
+        <ArrowRight weight="regular" aria-hidden="true" />
+        <ArrowClockwise weight="regular" aria-hidden="true" />
         <form
           className={`ao-addr${view === "granted" ? " is-ok" : ""}`}
           onSubmit={(e) => {
@@ -242,15 +290,16 @@ function BrowserBody({ onDecide }: { onDecide: (label: string, result: string, t
             id="ao-url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder="Type a URL"
+            placeholder="Search Google or type a URL"
             inputMode="url"
             autoComplete="off"
             spellCheck={false}
           />
           <button type="submit" aria-label="Go">
-            <MagnifyingGlass weight="bold" aria-hidden="true" />
+            <Star weight="regular" aria-hidden="true" />
           </button>
         </form>
+        <DotsThreeVertical weight="bold" aria-hidden="true" />
       </div>
 
       {view !== "new" && (
@@ -263,7 +312,7 @@ function BrowserBody({ onDecide }: { onDecide: (label: string, result: string, t
       <div className="ao-view">
         {view === "new" && (
           <div className="ao-view-empty">
-            <GlobeSimple weight="regular" aria-hidden="true" />
+            <Art src={ART.chrome} cls="ao-art--lg" />
             <p>Only what the policy allows resolves. Try one.</p>
             <span className="ao-sugs">
               {SUGGESTIONS.map((s) => (
@@ -333,29 +382,45 @@ function WindowFrame({
     start.current = null;
   };
 
+  const chrome = win.id === "chrome";
+
   return (
     <div
-      className={`ao-win${win.id === "chrome" ? " ao-win--wide" : ""}`}
+      className={`ao-win${chrome ? " ao-win--chrome" : ""}`}
       role="dialog"
       aria-label={app.name}
-      /* windows open clear of the icon column and below the menu bar,
-         then stagger — a window landing on top of the icons hides the
-         one control the reader has been told to use */
-      style={{
-        zIndex: win.z,
-        left: `${19 + index * 4}%`,
-        top: `${10 + index * 3.5}%`,
-        /* the cap is derived from the top, not fixed: a fixed 84% plus a
-           staggered top is how the third window's footer ended up below
-           the screen edge */
-        maxHeight: `${92 - (10 + index * 3.5)}%`,
-        transform: `translate(${win.dx}px, ${win.dy}px)`,
-      }}
+      /* windows open clear of the icon column and below the notification
+         bar, then stagger — a window landing on top of the icons hides
+         the one control the reader has been told to use */
+      /* The stagger is handed to CSS as a step count rather than as
+         finished coordinates, so the small-screen container query can
+         move the whole stack below the two-up icon grid without having
+         to fight an inline `left`/`top`. */
+      style={
+        {
+          zIndex: win.z,
+          "--i": index,
+          transform: `translate(${win.dx}px, ${win.dy}px)`,
+        } as React.CSSProperties
+      }
       onPointerDown={onFocus}
     >
       <div className="ao-win-bar" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-        <app.Icon weight="fill" aria-hidden="true" data-tone={app.tone} />
-        <span className="ao-win-t">{app.name}</span>
+        {/* one tab element for every window: transparent furniture in a
+            normal Windows title bar, the flared white Chrome tab on the
+            grey strip when the window is the browser */}
+        <span className="ao-win-tab">
+          <span className="ao-win-ic">
+            <AppFace app={app} />
+          </span>
+          <span className="ao-win-t">{app.name}</span>
+        </span>
+        {/* minimise / maximise drawn as Windows glyphs, not three
+            coloured Mac dots — the whole point is that this is a PC */}
+        <span className="ao-win-wc" aria-hidden="true">
+          <i className="min" />
+          <i className="max" />
+        </span>
         <button
           type="button"
           className="ao-win-x"
@@ -371,6 +436,19 @@ function WindowFrame({
   );
 }
 
+/* ---------------- the Windows start glyph ---------------- */
+
+function StartGlyph() {
+  return (
+    <svg viewBox="0 0 12 12" aria-hidden="true" className="ao-start-g">
+      <rect x="0" y="0" width="5.2" height="5.2" rx="0.6" />
+      <rect x="6.8" y="0" width="5.2" height="5.2" rx="0.6" />
+      <rect x="0" y="6.8" width="5.2" height="5.2" rx="0.6" />
+      <rect x="6.8" y="6.8" width="5.2" height="5.2" rx="0.6" />
+    </svg>
+  );
+}
+
 /* ===================== the demo ===================== */
 
 export function AlwaysOnDemo() {
@@ -379,9 +457,34 @@ export function AlwaysOnDemo() {
   const [log, setLog] = useState<LogLine[]>([]);
   const [touched, setTouched] = useState(false);
   const [live, setLive] = useState("");
+  const [lidUp, setLidUp] = useState(false);
   const zTop = useRef(20);
   const clock = useRef(CLOCK_START);
   const logRef = useRef<HTMLDivElement>(null);
+  const lapRef = useRef<HTMLDivElement>(null);
+
+  /* The lid opens once, when the laptop first comes into view. No motion
+     library: one class, one CSS transition on rotateX, and reduced
+     motion is handled in the sheet by starting open. */
+  useEffect(() => {
+    const el = lapRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setLidUp(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setLidUp(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const write = useCallback((label: string, result: string, tone: LogTone) => {
     clock.current += 6 + Math.floor(Math.random() * 15);
@@ -405,7 +508,7 @@ export function AlwaysOnDemo() {
       instasafe: ["InstaSafe agent", "Already running", "dim"],
       codebase: ["Codebase", "Denied · out of scope", "no"],
       database: ["Production DB", "Denied · out of scope", "no"],
-      chrome: ["Browser", "Opened · policy applies", "dim"],
+      chrome: ["Chrome", "Opened · policy applies", "dim"],
     };
     const [label, result, tone] = said[id];
     write(label, result, tone);
@@ -423,92 +526,142 @@ export function AlwaysOnDemo() {
         {live}
       </p>
 
-      <div className="ao-lap">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="ao-lap-img"
-          src="/hero/laptop-open.png"
-          alt=""
-          width={1254}
-          height={1254}
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="ao-screen" onClick={(e) => e.target === e.currentTarget && setSelected(null)}>
-          <div className="ao-menubar">
-            <ShieldCheck weight="fill" aria-hidden="true" />
-            <b>Protected by InstaSafe</b>
-            <span>device WORKSTATION-07</span>
-            <em>reported stolen 10:02</em>
+      {/* ---------------- the laptop ----------------
+          Ported from the v3 shell: bezel with a camera dot, the screen
+          inset, a hinge bar, a wider base and a trackpad lip, the whole
+          assembly hinged from its bottom edge. Painted from `.iz`
+          tokens, so it is brushed light metal on paper and graphite in
+          dark. */}
+      <div className="ao-lap" ref={lapRef}>
+        <div className={`ao-lid${lidUp ? " is-up" : ""}`}>
+          <div className="ao-bezel">
+            <span className="ao-cam" aria-hidden="true" />
+            <div className="ao-screen" onClick={(e) => e.target === e.currentTarget && setSelected(null)}>
+              {/* wallpaper — the same plum field with an orange bloom
+                  low-left that the mini-desktop and the endpoint sim
+                  use, so all three read as one machine */}
+              <div className="ao-wall" aria-hidden="true">
+                <span className="ao-bloom b1" />
+                <span className="ao-bloom b2" />
+                <span className="ao-bloom b3" />
+                <span className="ao-arc" />
+              </div>
+
+              {/* the managed-device banner. It used to be a full-width
+                  console strip across the top; it is now the notification
+                  an MDM'd Windows machine actually shows. */}
+              <div className="ao-notif">
+                <span className="ao-notif-ic">
+                  <Art src={ART.brand} />
+                </span>
+                <span className="ao-notif-tx">
+                  <b>Protected by InstaSafe</b>
+                  <em>WORKSTATION-07 · reported stolen 10:02</em>
+                </span>
+                <i className="ao-notif-dot" aria-hidden="true" />
+              </div>
+
+              <div className="ao-icons">
+                {APPS.map((a) => (
+                  <DesktopIcon
+                    key={a.id}
+                    app={a}
+                    selected={selected === a.id}
+                    hint={!touched && a.id === "codebase"}
+                    onSelect={() => setSelected(a.id)}
+                    onOpen={() => open(a.id)}
+                  />
+                ))}
+              </div>
+
+              {/* The agent's own desktop widget. It is not interactive — it
+                  exists because an empty wallpaper is the one thing this
+                  scene cannot afford: the claim is that decisions are being
+                  taken constantly, so the desktop has to look like a machine
+                  where that is happening. */}
+              <aside className="ao-widget">
+                <span className="ao-widget-h">
+                  <Art src={ART.brand} />
+                  InstaSafe agent
+                  <i />
+                </span>
+                <span className="ao-widget-row">
+                  <b>Requests</b>
+                  <em>1,284</em>
+                </span>
+                <span className="ao-widget-row">
+                  <b>Granted</b>
+                  <em className="ok">1,282</em>
+                </span>
+                <span className="ao-widget-row">
+                  <b>Refused</b>
+                  <em className="no">2</em>
+                </span>
+                <span className="ao-widget-f">Last check 10:02:14</span>
+              </aside>
+
+              {!touched && (
+                <>
+                  <span className="ao-callout">
+                    <CursorClick weight="fill" aria-hidden="true" />
+                    {/* the instruction has to match the input device — "double
+                        click" on a phone is an instruction nobody can follow */}
+                    <b className="ao-fine-only">Double-click an app</b>
+                    <b className="ao-touch-only">Tap an app twice</b>
+                  </span>
+                  <span className="ao-hint">See what a stolen laptop still cannot reach</span>
+                </>
+              )}
+
+              {wins.map((w, i) => (
+                <WindowFrame
+                  key={w.id}
+                  win={w}
+                  index={i}
+                  onClose={() => close(w.id)}
+                  onFocus={() => focus(w.id)}
+                  onDrag={(dx, dy) => drag(w.id, dx, dy)}
+                >
+                  {w.id === "instasafe" && <AgentBody />}
+                  {w.id === "codebase" && <DeniedBody name="Codebase" scope="the source repository" />}
+                  {w.id === "database" && <DeniedBody name="Production DB" scope="the database" />}
+                  {w.id === "chrome" && <BrowserBody onDecide={write} />}
+                </WindowFrame>
+              ))}
+
+              {/* the taskbar. Inert furniture — but a Windows desktop
+                  without one is the giveaway that this is a diagram. */}
+              <div className="ao-task" aria-hidden="true">
+                <span className="ao-task-mid">
+                  <i className="ao-task-b ao-task-b--start">
+                    <StartGlyph />
+                  </i>
+                  <i className="ao-task-b ao-task-b--brand">
+                    <Art src={ART.brand} />
+                  </i>
+                  <i className="ao-task-b">
+                    <Art src={ART.explorer} />
+                  </i>
+                  <i className="ao-task-b is-run">
+                    <Art src={ART.chrome} />
+                  </i>
+                </span>
+                <span className="ao-task-tray">
+                  <WifiHigh weight="regular" />
+                  <SpeakerHigh weight="regular" />
+                </span>
+                <span className="ao-task-clock">
+                  <b>10:06</b>
+                  <span>14-08-2026</span>
+                </span>
+              </div>
+            </div>
           </div>
 
-          <div className="ao-icons">
-            {APPS.map((a) => (
-              <DesktopIcon
-                key={a.id}
-                app={a}
-                selected={selected === a.id}
-                hint={!touched && a.id === "codebase"}
-                onSelect={() => setSelected(a.id)}
-                onOpen={() => open(a.id)}
-              />
-            ))}
-          </div>
-
-          {/* The agent's own desktop widget. It is not interactive — it
-              exists because an empty wallpaper is the one thing this
-              scene cannot afford: the claim is that decisions are being
-              taken constantly, so the desktop has to look like a machine
-              where that is happening. */}
-          <aside className="ao-widget">
-            <span className="ao-widget-h">
-              <ShieldCheck weight="fill" aria-hidden="true" />
-              InstaSafe agent
-              <i />
-            </span>
-            <span className="ao-widget-row">
-              <b>Requests</b>
-              <em>1,284</em>
-            </span>
-            <span className="ao-widget-row">
-              <b>Granted</b>
-              <em className="ok">1,282</em>
-            </span>
-            <span className="ao-widget-row">
-              <b>Refused</b>
-              <em className="no">2</em>
-            </span>
-            <span className="ao-widget-f">Last check 10:02:14</span>
-          </aside>
-
-          {!touched && (
-            <>
-              <span className="ao-callout">
-                <CursorClick weight="fill" aria-hidden="true" />
-                {/* the instruction has to match the input device — "double
-                    click" on a phone is an instruction nobody can follow */}
-                <b className="ao-fine-only">Double-click an app</b>
-                <b className="ao-touch-only">Tap an app twice</b>
-              </span>
-              <span className="ao-hint">See what a stolen laptop still cannot reach</span>
-            </>
-          )}
-
-          {wins.map((w, i) => (
-            <WindowFrame
-              key={w.id}
-              win={w}
-              index={i}
-              onClose={() => close(w.id)}
-              onFocus={() => focus(w.id)}
-              onDrag={(dx, dy) => drag(w.id, dx, dy)}
-            >
-              {w.id === "instasafe" && <AgentBody />}
-              {w.id === "codebase" && <DeniedBody name="Codebase" scope="the source repository" />}
-              {w.id === "database" && <DeniedBody name="Production DB" scope="the database" />}
-              {w.id === "chrome" && <BrowserBody onDecide={write} />}
-            </WindowFrame>
-          ))}
+          {/* hinge, base and trackpad lip — the v3 silhouette */}
+          <div className="ao-hinge" aria-hidden="true" />
+          <div className="ao-base" aria-hidden="true" />
+          <div className="ao-lip" aria-hidden="true" />
         </div>
       </div>
 
