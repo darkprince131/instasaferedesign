@@ -189,7 +189,7 @@
   aspect-ratio: 1;
   left: -13%;
   bottom: -20%;
-  background: radial-gradient(circle, rgba(255, 106, 44, 0.3), transparent 70%);
+  background: radial-gradient(circle, rgba(255, 106, 44, 0.24), transparent 70%);
 }
 .ao-bloom.b2 {
   width: 46%;
@@ -231,10 +231,16 @@
 
 .ao-notif {
   position: absolute;
-  left: 50%;
+  /* left:50% + translate would shrink-wrap this box against HALF the
+     screen, which is how the banner silently wrapped onto two lines on
+     a phone. Auto margins between both edges centre it at full width. */
+  left: 0;
+  right: 0;
   top: 2.2cqw;
   z-index: 6;
-  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 5cqw);
+  margin: 0 auto;
   display: flex;
   align-items: center;
   gap: 1.4cqw;
@@ -441,10 +447,13 @@
    one hairline, sitting clear of the taskbar */
 .ao-hint {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 5.6cqw;
   z-index: 6;
-  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 5cqw);
+  margin: 0 auto;
   padding: 0.85cqw 1.8cqw;
   border: 1px solid var(--scr-line);
   border-radius: var(--r-pill);
@@ -578,10 +587,10 @@
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -0.5cqw;
+  bottom: -0.2cqw;
   translate: -50% 0;
   width: 1.4cqw;
-  height: 0.24cqw;
+  height: 0.26cqw;
   border-radius: var(--r-pill);
   background: #4fa3e3;
 }
@@ -908,6 +917,14 @@
   cursor: default;
 }
 
+/* the in-browser chip is one tier smaller than the window one — it sits
+   inside an already-nested surface */
+.ao-ask.sm,
+.ao-sent.sm {
+  padding: 0.85cqw 1.5cqw;
+  font-size: 1.22cqw;
+}
+
 /* ---------- Chrome ---------- */
 
 .ao-win--chrome .ao-win-bar {
@@ -1198,222 +1215,367 @@
 
 /* ============================================================
    THE SMALL SCREEN
-   Below 460px of CONTAINER (not viewport) the desktop is roughly half
-   its desktop size, so every cqw-sized label lands under 8px. The type
-   is scaled back up against the smaller box, the icons go two-up, and
-   the widget — the one element that is context rather than content —
-   is dropped.
+
+   Two moves, and they answer two different questions.
+
+   The SHAPE is a media query, because a container query written
+   against `.ao-screen` styles its DESCENDANTS and can never restyle
+   the container itself. On a phone the screen goes 4:3: a 16:10 panel
+   320px wide is 200px tall, and 200px cannot hold a title bar, a
+   refusal and a button without the type going under 7px. 5:4 buys the
+   40px that lets the blocked-URL window close over its own button
+   instead of scrolling.
+
+   The CONTENT is the container query. Below 460px of CONTAINER the
+   desktop is roughly a third of its desktop size, so every cqw label
+   lands under 8px unless it is scaled back up against the smaller box.
+   The icons go two-up, the windows move up and widen, and the widget —
+   the one element that is context rather than content — is dropped.
    ============================================================ */
+
+@media (max-width: 600px) {
+  .ao-screen {
+    aspect-ratio: 5 / 4;
+  }
+}
 
 @container (max-width: 460px) {
   .ao-widget {
     display: none;
   }
+
   .ao-notif {
-    top: 1.6cqw;
-    gap: 1cqw;
-    padding: 0.9cqw 1.4cqw;
+    top: 2cqw;
+    gap: 1.4cqw;
+    padding: 1.3cqw 1.8cqw;
+    border-radius: 1.8cqw;
   }
   .ao-notif-ic {
-    width: 4.4cqw;
-    height: 4.4cqw;
-  }
-  .ao-notif-tx b {
-    font-size: 2.1cqw;
-  }
-  .ao-notif-tx em {
-    font-size: 1.85cqw;
-  }
-
-  /* four icons in one column eat the whole height of a small screen,
-     so they go two-up — the horizontal room is the room this box
-     actually has. The box has to hold TWO items plus the gap INSIDE
-     its padding. */
-  .ao-icons {
-    flex-flow: row wrap;
-    top: 9.6cqw;
-    left: 1.2cqw;
-    width: 36cqw;
-    gap: 1cqw;
-  }
-  .ao-icon {
-    width: 17cqw;
-    height: 13cqw;
-    gap: 1cqw;
-  }
-  .ao-icon-t {
-    width: 7cqw;
-    height: 7cqw;
-  }
-  .ao-icon[data-kind="tile"] .ao-icon-t svg {
     width: 4.2cqw;
     height: 4.2cqw;
+    padding: 0.5cqw;
+    border-radius: 1cqw;
+  }
+  .ao-notif-tx b {
+    font-size: 3.1cqw;
+  }
+  .ao-notif-tx em {
+    font-size: 2.6cqw;
+  }
+  .ao-notif-dot {
+    width: 1.8cqw;
+    height: 1.8cqw;
+  }
+
+  /* four icons in one column eat the whole height of a small screen, so
+     they go two-up — the horizontal room is the room this box actually
+     has. The box has to hold TWO items plus the gap: 20 + 20 + 1.4 =
+     41.4 against 42, and a box a hair too narrow silently reverts the
+     whole grid to one column. */
+  .ao-icons {
+    flex-flow: row wrap;
+    left: 2cqw;
+    top: 15cqw;
+    width: 42cqw;
+    gap: 1.2cqw;
+  }
+  .ao-icon {
+    width: 20cqw;
+    height: 16cqw;
+    gap: 1.2cqw;
+    padding: 1cqw 0.4cqw;
+    border-radius: 1.4cqw;
+  }
+  .ao-icon-t {
+    width: 8.5cqw;
+    height: 8.5cqw;
+    flex: none;
+  }
+  .ao-icon[data-kind="brand"] .ao-icon-t {
+    padding: 1cqw;
+    border-radius: 1.8cqw;
+  }
+  .ao-icon[data-kind="tile"] .ao-icon-t {
+    border-radius: 1.8cqw;
+  }
+  .ao-icon[data-kind="tile"] .ao-icon-t svg {
+    width: 5cqw;
+    height: 5cqw;
   }
   .ao-icon-n {
-    font-size: 2.1cqw;
+    flex: none;
+    font-size: 2.9cqw;
   }
 
   .ao-callout {
-    left: 38cqw;
-    top: 12cqw;
-    font-size: 2cqw;
+    left: 45cqw;
+    top: 16.6cqw;
+    gap: 1.2cqw;
+    padding: 1.4cqw 2.2cqw;
+    border-radius: 1.6cqw;
+    font-size: 2.8cqw;
   }
   .ao-callout svg {
-    width: 2.6cqw;
-    height: 2.6cqw;
+    width: 3.2cqw;
+    height: 3.2cqw;
+  }
+  .ao-callout::before {
+    border-width: 1.5cqw;
   }
   .ao-hint {
-    bottom: 7.4cqw;
-    font-size: 1.95cqw;
+    bottom: 8.4cqw;
+    padding: 1.2cqw 2.4cqw;
+    font-size: 2.6cqw;
   }
 
   .ao-task {
-    height: 5cqw;
+    height: 6cqw;
+  }
+  .ao-task-mid {
+    gap: 1.4cqw;
   }
   .ao-task-b {
-    width: 3.8cqw;
-    height: 3.8cqw;
+    width: 4.6cqw;
+    height: 4.6cqw;
+    padding: 0.5cqw;
+    border-radius: 0.9cqw;
+  }
+  .ao-task-b--start {
+    padding: 1cqw;
+  }
+  .ao-task-b.is-run::after {
+    bottom: -0.4cqw;
+    width: 2.4cqw;
+    height: 0.5cqw;
   }
   .ao-task-tray {
     display: none;
   }
+  .ao-task-clock {
+    right: 2.4cqw;
+  }
   .ao-task-clock b {
-    font-size: 1.8cqw;
+    font-size: 2.7cqw;
   }
   .ao-task-clock span {
-    font-size: 1.6cqw;
+    font-size: 2.4cqw;
   }
 
+  /* the windows move up and widen: on a phone an app covers the desktop
+     it was launched from, which is exactly what a real one does */
   .ao-win {
-    width: 68cqw;
+    --wx: 5%;
+    --wy: 14%;
+    --wstep: 2.5%;
+    --wystep: 2.5%;
+    /* clear of the taskbar: a window lying over it is the one thing on
+       this desktop that would read as a rendering bug */
+    --wfloor: 92%;
+    width: 70cqw;
+    border-radius: 2cqw 2cqw 1.4cqw 1.4cqw;
   }
   .ao-win--chrome {
-    width: 86cqw;
+    width: 88cqw;
   }
   .ao-win-bar {
-    height: 4.4cqw;
+    height: 5cqw;
+    gap: 1.4cqw;
+    padding: 0 1cqw 0 1.8cqw;
+  }
+  .ao-win-tab {
+    gap: 1.6cqw;
   }
   .ao-win-ic {
-    width: 2.8cqw;
-    height: 2.8cqw;
+    width: 3.4cqw;
+    height: 3.4cqw;
   }
   .ao-win-t {
-    font-size: 2.05cqw;
+    font-size: 2.8cqw;
   }
   .ao-win-wc {
-    gap: 2cqw;
+    gap: 3cqw;
+    padding: 0 2cqw 0 2.4cqw;
   }
   .ao-win-wc i {
-    width: 1.6cqw;
-    height: 1.6cqw;
+    width: 2.2cqw;
+    height: 2.2cqw;
   }
   .ao-win-x {
-    width: 4.4cqw;
-    height: 4.4cqw;
+    width: 5cqw;
+    height: 5cqw;
   }
   .ao-win-x svg {
-    width: 1.9cqw;
-    height: 1.9cqw;
+    width: 2.6cqw;
+    height: 2.6cqw;
   }
 
   .ao-body {
-    font-size: 2.1cqw;
+    padding: 2.6cqw;
+    font-size: 2.9cqw;
+  }
+  .ao-note {
+    gap: 1.4cqw;
+    padding: 1.6cqw 2cqw;
+    border-radius: 1.4cqw;
   }
   .ao-note .ao-art,
   .ao-rows svg {
-    width: 2.7cqw;
-    height: 2.7cqw;
+    width: 3.6cqw;
+    height: 3.6cqw;
   }
-  .ao-fine,
+  .ao-rows {
+    margin-top: 2cqw;
+    gap: 1.4cqw;
+  }
   .ao-deny-p,
   .ao-view-deny p,
   .ao-view-empty p {
-    font-size: 2cqw;
+    font-size: 2.7cqw;
+  }
+  .ao-fine {
+    margin-top: 2cqw;
+    padding-top: 1.8cqw;
+    font-size: 2.5cqw;
   }
   .ao-deny-h {
-    font-size: 3cqw;
+    font-size: 3.9cqw;
+  }
+  .ao-body--deny {
+    gap: 1.5cqw;
+    padding: 3cqw 2.6cqw;
   }
   .ao-deny-mark {
-    width: 7.4cqw;
-    height: 7.4cqw;
+    width: 9cqw;
+    height: 9cqw;
+    border-radius: 2cqw;
   }
   .ao-deny-mark svg {
-    width: 3.8cqw;
-    height: 3.8cqw;
+    width: 4.6cqw;
+    height: 4.6cqw;
   }
   .ao-deny-mark.sm {
-    width: 5.6cqw;
-    height: 5.6cqw;
+    width: 6.4cqw;
+    height: 6.4cqw;
+    border-radius: 1.6cqw;
   }
   .ao-deny-mark.sm svg {
-    width: 2.9cqw;
-    height: 2.9cqw;
+    width: 3.4cqw;
+    height: 3.4cqw;
   }
   .ao-ask,
   .ao-sent,
   .ao-ask.sm,
   .ao-sent.sm {
-    font-size: 2cqw;
+    gap: 1.2cqw;
+    padding: 1.6cqw 2.4cqw;
+    border-radius: 1.2cqw;
+    font-size: 2.6cqw;
   }
   .ao-ask svg,
   .ao-sent svg {
-    width: 2.2cqw;
-    height: 2.2cqw;
+    width: 2.9cqw;
+    height: 2.9cqw;
   }
 
   .ao-win--chrome .ao-win-bar {
-    height: 4.6cqw;
+    height: 5.4cqw;
+    padding: 0 0.8cqw 0 1.4cqw;
   }
   .ao-win--chrome .ao-win-tab {
-    height: 3.7cqw;
+    height: 4.2cqw;
+    padding: 0 1.6cqw;
+    border-radius: 1.6cqw 1.6cqw 0 0;
+  }
+  .ao-win--chrome .ao-win-tab::before,
+  .ao-win--chrome .ao-win-tab::after {
+    width: 1.8cqw;
+    height: 1.8cqw;
+  }
+  .ao-win--chrome .ao-win-tab::before {
+    left: -1.8cqw;
+    background: radial-gradient(circle at 0 0, transparent 0 1.8cqw, var(--crm-tab) 1.8cqw);
+  }
+  .ao-win--chrome .ao-win-tab::after {
+    right: -1.8cqw;
+    background: radial-gradient(circle at 100% 0, transparent 0 1.8cqw, var(--crm-tab) 1.8cqw);
   }
   .ao-win--chrome .ao-win-t {
-    font-size: 1.95cqw;
+    font-size: 2.5cqw;
+  }
+  .ao-bbar {
+    gap: 1.4cqw;
+    padding: 1cqw 1.4cqw;
   }
   .ao-addr {
-    height: 3.6cqw;
+    height: 4.4cqw;
+    gap: 1.2cqw;
+    padding: 0 1.8cqw;
   }
   .ao-addr input,
   .ao-sugs button,
   .ao-strip,
   .ao-view-deny code {
-    font-size: 2cqw;
+    font-size: 2.6cqw;
   }
   .ao-bbar > svg,
   .ao-addr > svg,
   .ao-addr button svg,
   .ao-strip svg {
-    width: 2.4cqw;
-    height: 2.4cqw;
+    width: 3cqw;
+    height: 3cqw;
+  }
+  .ao-strip {
+    padding: 1cqw 2cqw;
+  }
+  .ao-view-empty {
+    gap: 1.8cqw;
+    padding: 4cqw 3cqw;
   }
   .ao-view-empty .ao-art--lg {
-    width: 6cqw;
-    height: 6cqw;
+    width: 8cqw;
+    height: 8cqw;
+  }
+  .ao-sugs button {
+    padding: 1.2cqw 2.2cqw;
+  }
+  .ao-view-deny {
+    gap: 0.8cqw;
+    padding: 2cqw;
   }
   .ao-view-deny b {
-    font-size: 2.8cqw;
+    font-size: 3.4cqw;
   }
+  .ao-view-deny code {
+    padding: 0.7cqw 1.6cqw;
+    border-radius: 1cqw;
+  }
+
   .ao-site,
   .ao-site-cta,
   .ao-site-hero p,
   .ao-site-tiles span {
-    font-size: 1.95cqw;
+    font-size: 2.8cqw;
+  }
+  .ao-site-bar {
+    padding: 2cqw 3cqw;
+  }
+  .ao-site-hero {
+    padding: 3.4cqw 3cqw 2.4cqw;
   }
   .ao-site-hero b {
-    font-size: 3.2cqw;
+    font-size: 4.6cqw;
   }
   .ao-site-mark .ao-art {
-    width: 2.8cqw;
-    height: 2.8cqw;
+    width: 4cqw;
+    height: 4cqw;
   }
-}
-
-/* the in-browser chip is one tier smaller than the window one — it sits
-   inside an already-nested surface */
-.ao-ask.sm,
-.ao-sent.sm {
-  padding: 0.85cqw 1.5cqw;
-  font-size: 1.22cqw;
+  .ao-site-tiles {
+    padding: 0 3cqw 3cqw;
+  }
+  .ao-site-tiles span {
+    padding: 2cqw 0;
+    border-radius: 1.2cqw;
+  }
 }
 
 /* ============================================================

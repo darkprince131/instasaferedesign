@@ -23,6 +23,7 @@ import { IzLogoMarquee } from "@/components/home2/IzLogoMarquee";
 import { IzNav } from "@/components/home2/IzNav";
 import { IzRelatedRail } from "@/components/home2/IzRelatedRail";
 import { IzSideNav } from "@/components/home2/IzSideNav";
+import { ScrollSteps } from "@/components/home2/ScrollSteps";
 import { IzUseCaseSwitch } from "@/components/home2/IzUseCaseSwitch";
 import { FeatureCard } from "@/components/home2/GridCards";
 import { IzOutcomes } from "@/components/izpages/pro/IzOutcomes";
@@ -566,47 +567,54 @@ export function ContextualPage() {
         </div>
       </section>
 
-      {/* ---------------- THE RECORD + SETUP ---------------- */}
+      {/* ---------------- THE RECORD ---------------- */}
       <section className="ctx-sec ctx-sec--alt">
-        <div className="iz-wrap ctx-recsplit">
-          <div>
+        <div className="iz-wrap ctx-recwrap">
+          <div className="ctx-head">
             <span className="iz-ey">The record</span>
             <h2 className="iz-h2">
               Every decision, with <em>the condition that caused it</em>.
             </h2>
             <p>
               Each evaluation is logged with the identity, the request context, the policy that
-              applied, the outcome, and the specific condition that produced it — not
-              &ldquo;access denied&rdquo; but &ldquo;denied: origin outside bound countries&rdquo;.
-            </p>
-            <p>
-              DPDP full compliance lands 13 May 2027, and RBI, SEBI and IRDAI frameworks already
-              expect demonstrable access control with an evidence trail. &ldquo;We have
-              policies&rdquo; is not an answer to an auditor.
-            </p>
-            <AuditLog />
-            <p className="ctx-links">
-              <a href="/solutions/compliance">Compliance →</a>
-              <a href="/trust-center">Trust Center →</a>
+              applied, the outcome, and the specific condition that produced it. DPDP full
+              compliance lands 13 May 2027, and RBI, SEBI and IRDAI frameworks already expect
+              demonstrable access control with an evidence trail — &ldquo;we have policies&rdquo;
+              is not an answer to an auditor.
             </p>
           </div>
-
-          <div>
-            <span className="iz-ey">Setting it up</span>
-            <ol className="ctx-steps">
-              {SETUP_STEPS.map((s, i) => (
-                <li key={s.title}>
-                  <span className="ctx-stepn" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <AuditLog />
+          <p className="ctx-links">
+            <a href="/solutions/compliance">Compliance →</a>
+            <a href="/trust-center">Trust Center →</a>
+          </p>
         </div>
       </section>
+
+      {/* ---------------- SETTING IT UP ----------------
+          The rotating dial, and the one place on this page it belongs:
+          four steps in a real order, near the end, where a reader who
+          has got this far has already decided they are interested. It
+          pins the viewport for roughly three screens, which is why it
+          is not used anywhere earlier — and why it keeps its own skip
+          link. Full-bleed, so no iz-wrap around it. */}
+      <div id="setup">
+        <ScrollSteps
+          steps={SETUP_STEPS}
+          kicker="Setting it up"
+          title={
+            <>
+              Four steps to <em>a working policy</em>.
+            </>
+          }
+          titleStatic={
+            <>
+              Four steps to <em>a working policy</em>.
+            </>
+          }
+        />
+      </div>
+
 
       {/* ---------------- THREE OUTCOMES ---------------- */}
       <div id="outcomes">

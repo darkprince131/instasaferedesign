@@ -254,7 +254,13 @@ function SiteSnapshot() {
    with the real favicon, the pill omnibox, the three drawn Windows
    controls. Only the resolving rule is ours: an instasafe host loads,
    everything else never resolves. */
-function BrowserBody({ onDecide }: { onDecide: (label: string, result: string, tone: LogTone) => void }) {
+function BrowserBody({
+  onDecide,
+  onTitle,
+}: {
+  onDecide: (label: string, result: string, tone: LogTone) => void;
+  onTitle: (t: string) => void;
+}) {
   const [url, setUrl] = useState("");
   const [view, setView] = useState<"new" | "granted" | "denied">("new");
   const [shown, setShown] = useState("");
@@ -266,6 +272,9 @@ function BrowserBody({ onDecide }: { onDecide: (label: string, result: string, t
     setShown(q);
     const granted = q.toLowerCase().includes("instasafe");
     setView(granted ? "granted" : "denied");
+    /* the tab is labelled with the PAGE, the way a real one is — a tab
+       reading "Google Chrome" is the tell that gives a mock away */
+    onTitle(granted ? "InstaSafe — Zero Trust access" : `${q} is blocked`);
     onDecide(q, granted ? "Resolved" : "Never resolved", granted ? "ok" : "no");
   };
 
@@ -350,6 +359,7 @@ type Win = { id: AppId; z: number; dx: number; dy: number };
 function WindowFrame({
   win,
   index,
+  title,
   onClose,
   onFocus,
   onDrag,
@@ -357,6 +367,7 @@ function WindowFrame({
 }: {
   win: Win;
   index: number;
+  title?: string;
   onClose: () => void;
   onFocus: () => void;
   onDrag: (dx: number, dy: number) => void;
@@ -413,7 +424,7 @@ function WindowFrame({
           <span className="ao-win-ic">
             <AppFace app={app} />
           </span>
-          <span className="ao-win-t">{app.name}</span>
+          <span className="ao-win-t">{title ?? app.name}</span>
         </span>
         {/* minimise / maximise drawn as Windows glyphs, not three
             coloured Mac dots — the whole point is that this is a PC */}
@@ -458,6 +469,7 @@ export function AlwaysOnDemo() {
   const [touched, setTouched] = useState(false);
   const [live, setLive] = useState("");
   const [lidUp, setLidUp] = useState(false);
+  const [tabTitle, setTabTitle] = useState("New Tab");
   const zTop = useRef(20);
   const clock = useRef(CLOCK_START);
   const logRef = useRef<HTMLDivElement>(null);
@@ -618,6 +630,7 @@ export function AlwaysOnDemo() {
                   key={w.id}
                   win={w}
                   index={i}
+                  title={w.id === "chrome" ? tabTitle : undefined}
                   onClose={() => close(w.id)}
                   onFocus={() => focus(w.id)}
                   onDrag={(dx, dy) => drag(w.id, dx, dy)}
@@ -625,7 +638,7 @@ export function AlwaysOnDemo() {
                   {w.id === "instasafe" && <AgentBody />}
                   {w.id === "codebase" && <DeniedBody name="Codebase" scope="the source repository" />}
                   {w.id === "database" && <DeniedBody name="Production DB" scope="the database" />}
-                  {w.id === "chrome" && <BrowserBody onDecide={write} />}
+                  {w.id === "chrome" && <BrowserBody onDecide={write} onTitle={setTabTitle} />}
                 </WindowFrame>
               ))}
 
@@ -636,13 +649,16 @@ export function AlwaysOnDemo() {
                   <i className="ao-task-b ao-task-b--start">
                     <StartGlyph />
                   </i>
-                  <i className="ao-task-b ao-task-b--brand">
+                  {/* the underline goes under the AGENT, not under Chrome:
+                      it is the one thing on this machine that is running
+                      whether or not anybody opened it */}
+                  <i className="ao-task-b ao-task-b--brand is-run">
                     <Art src={ART.brand} />
                   </i>
                   <i className="ao-task-b">
                     <Art src={ART.explorer} />
                   </i>
-                  <i className="ao-task-b is-run">
+                  <i className="ao-task-b">
                     <Art src={ART.chrome} />
                   </i>
                 </span>

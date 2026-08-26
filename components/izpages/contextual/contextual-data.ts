@@ -9,6 +9,7 @@ import {
   Laptop,
   MapPin,
   ShieldWarning,
+  SlidersHorizontal,
   UserGear,
   UsersThree,
   WifiHigh,
@@ -389,20 +390,32 @@ export const COMPARISON = {
   ],
 };
 
+/* S12 — the setup sequence, rendered as the rotating dial
+   (components/home2/ScrollSteps.tsx). It is the one genuine ordered
+   sequence on this page: every other list here is a set, and numbering
+   a set invents an order that does not exist.
+
+   Step two used to say "write the geofence first" and then describe
+   your operating countries, which is geo-BINDING — the confusion this
+   page exists to correct, committed by the page itself. Fixed. */
 export const SETUP_STEPS = [
   {
+    icon: UsersThree,
     title: "Import the structure you already have",
     body: "Roles and groups come from your directory. You are adding conditions to an existing shape, not rebuilding one.",
   },
   {
-    title: "Write the geofence first",
-    body: "It is the one policy every organisation can write from memory — your operating countries — and it is the highest yield for the least argument.",
+    icon: GlobeHemisphereEast,
+    title: "Bind to your operating countries",
+    body: "It is the one rule every organisation can write from memory, and it is the highest yield for the least argument. The geofence around a site comes later, when you know which sites need one.",
   },
   {
+    icon: SlidersHorizontal,
     title: "Add the second signal",
     body: "Time or device class. Two signals cover most of the real risk. Five is where you end up, not where you start.",
   },
   {
+    icon: ShieldWarning,
     title: "Set the default",
     body: "Decide what happens when a signal is unavailable — an unresolvable IP, a device that will not report posture. This is the step most teams skip, and the one that decides whether the policy enforces anything at all.",
   },

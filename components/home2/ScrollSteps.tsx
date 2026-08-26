@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Plugs, SlidersHorizontal, EyeSlash, ShieldCheck, ListChecks, type Icon } from "@phosphor-icons/react";
 
 /* ============================================================
@@ -11,15 +11,23 @@ import { Plugs, SlidersHorizontal, EyeSlash, ShieldCheck, ListChecks, type Icon 
    changes to represent the active step, linked by the bar back
    up to the active number.
 
-   FULLY CUSTOMISABLE — edit the STEPS array (add / remove
-   freely; the dial re-distributes). Tune with GAP / VH_PER_STEP
-   / AUTO_MS and the --cy/--R CSS vars.
+   FULLY CUSTOMISABLE — pass `steps` (add / remove freely; the
+   dial re-distributes), plus `kicker`, `title` and `titleStatic`.
+   Every prop defaults to the original homepage content, so a
+   caller that passes nothing gets exactly what it always got.
+   Tune with GAP / VH_PER_STEP / AUTO_MS and the --cy/--R vars.
+
+   COST OF USING IT: the section pins the viewport for
+   steps.length x VH_PER_STEP of scroll — five steps is roughly
+   four screens. That is the right trade for a page's central
+   "how it works" and the wrong one for a passing aside, so put
+   it where a reader has already decided they are interested.
 
    Accessibility: subtle "Skip" link, reduced-motion fallback to
    a plain list, full step list always in the DOM for SR.
    ============================================================ */
 
-interface Step { title: string; body: string; icon: Icon; }
+export interface Step { title: string; body: string; icon: Icon; }
 
 const STEPS: Step[] = [
   { title: "Connect",  body: "Plug in the identity provider you already use. No agents to image, no network changes — you're set up in minutes.", icon: Plugs },
@@ -35,7 +43,29 @@ const AUTO_MS = 3600;    // autoplay dwell per step
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-export function ScrollSteps() {
+export function ScrollSteps({
+  steps = STEPS,
+  kicker = "How it works",
+  title = (
+    <>
+      Zero-trust access, <em>step by step</em>.
+    </>
+  ),
+  /* The static fallback carries its own wording because it reads as a
+     list rather than as a dial — "five steps to X" makes sense above a
+     numbered list and odd above a wheel. */
+  titleStatic = (
+    <>
+      Five steps to <em>zero-trust access</em>.
+    </>
+  ),
+}: {
+  steps?: Step[];
+  kicker?: string;
+  title?: ReactNode;
+  titleStatic?: ReactNode;
+} = {}) {
+  const STEPS = steps;
   const N = STEPS.length;
   const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -94,8 +124,8 @@ export function ScrollSteps() {
     return (
       <div className="sw-wrap sw-static">
         <div className="sw-head">
-          <span className="iz-ey">How it works</span>
-          <h2 className="iz-h2">Five steps to <em>zero-trust access</em>.</h2>
+          <span className="iz-ey">{kicker}</span>
+          <h2 className="iz-h2">{titleStatic}</h2>
         </div>
         <ol className="sw-list">
           {STEPS.map((s, i) => (
@@ -120,8 +150,8 @@ export function ScrollSteps() {
       <div className="sw-pin" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
         <div className="sw-stage">
           <div className="sw-head">
-            <span className="iz-ey">How it works</span>
-            <h2 className="iz-h2">Zero-trust access, <em>step by step</em>.</h2>
+            <span className="iz-ey">{kicker}</span>
+            <h2 className="iz-h2">{title}</h2>
           </div>
 
           <button className="sw-skip" onClick={skip}>Skip section ↓</button>

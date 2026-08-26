@@ -993,22 +993,15 @@
   color: var(--tx);
 }
 
-.ctx-recsplit {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-12);
-  align-items: start;
+/* The record used to share a two-column split with the setup steps.
+   Setup is the rotating dial now and is full-bleed, so the record has
+   the section to itself and takes a reading measure instead. */
+.ctx-recwrap {
+  max-width: 60rem;
 }
 
-.ctx-recsplit h2 {
+.ctx-recwrap .ctx-head h2 {
   margin: var(--sp-4) 0 0;
-}
-
-.ctx-recsplit p {
-  margin: var(--sp-5) 0 0;
-  font-size: var(--fs-body-sm);
-  line-height: 1.65;
-  color: var(--tx-dim);
 }
 
 .ctx-steps {
@@ -1980,8 +1973,7 @@
 @media (max-width: 1060px) {
   .ctx-hero-in,
   .ctx-strip-in,
-  .ctx-geosplit,
-  .ctx-recsplit {
+  .ctx-geosplit {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-8);
   }

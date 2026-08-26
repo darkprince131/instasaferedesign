@@ -20,6 +20,7 @@ import "@/components/izpages/pro/outcomes.css";
 import "@/components/home2/izfootergrid.css";
 import "@/components/home2/izusecase.css";
 import "@/components/home2/gridcards.css";
+import "@/components/home2/scrollsteps.css";
 import "@/components/izpages/contextual/contextual.css";
 
 /* THIS PAGE ABSORBED /platform/geofencing. The meta below deliberately
