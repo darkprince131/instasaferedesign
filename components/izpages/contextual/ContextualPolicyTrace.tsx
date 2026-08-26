@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { DeviceMobile, GlobeSimple, MapPin, ShieldCheck, ShieldWarning } from "@phosphor-icons/react";
 
 /* ============================================================
    ContextualPolicyTrace — the page's one signature interactive.
@@ -9,18 +10,32 @@ import { useMemo, useRef, useState } from "react";
    in the hero, never a second one competing with it.
 
    WHAT IT IS FOR. Every competitor page in this category describes
-   policy in adjectives — "granular", "flexible", "dynamic". None of
-   them shows a rule. This shows one: you set the circumstances of a
-   request, and the trace resolves through the conditions one row at a
-   time and names the outcome and the reason. It is the closest thing to
-   the console that fits on a marketing page, which is the point — it
-   shortens the technical evaluation rather than decorating the page.
+   policy in adjectives — "granular", "flexible", "dynamic". None shows
+   a rule. This shows one: you set the circumstances of a request, and
+   the trace resolves through the conditions one at a time and names the
+   outcome and the reason. It is the closest thing to the console that
+   fits on a marketing page, which shortens the technical evaluation
+   rather than decorating the page.
 
-   The Drag-the-Pin idea from the retired geofencing page is the MAP MODE
-   here rather than a second widget. Dragging a pin to set a condition
-   and watching the trace re-resolve is a better demonstration than
-   dragging a pin to see a green tick, and one interactive absorbing
-   both beats two competing for attention.
+   ------------------------------------------------------------
+   IT BORROWS STEP 02/04's VOCABULARY on purpose — the platform
+   walkthrough in pro.config.tsx — because a reader who has seen that
+   page should recognise this as the same system rather than a second
+   one:
+
+     · the real Bengaluru basemap, inverted on dark exactly as
+       .izpro-mapimg does, rather than the abstract dot grid this
+       component used to draw
+     · a host + posture-score card above it (WS-FIN-014 · 25/25)
+     · a city · IP footline under it
+     · NN/NN numbering on every condition
+     · corner brackets marking the row that decided the outcome — the
+       same "this is the bit that just resolved" device
+
+   What is added on top is the geofence: a dashed boundary over the map
+   with a draggable request pin. That is the Drag-the-Pin idea from the
+   retired geofencing page, merged in rather than shipped beside this —
+   moving the pin re-resolves the policy instead of showing a tick.
 
    ------------------------------------------------------------
    THE RESOLVER IS DETERMINISTIC AND ORDERED, and the order is the
@@ -28,22 +43,22 @@ import { useMemo, useRef, useState } from "react";
    refusal, not a negotiation), then the ones that degrade rather than
    refuse. That ordering is why the outcome can be `restrict` at all —
    an engine that evaluated everything and OR'd the results could only
-   ever say allow or deny, which is exactly the limitation the Outcomes
-   section is about.
+   say allow or deny, which is the exact limitation the outcomes section
+   is about. A short-circuit greys the rows below instead of deleting
+   them, because the short-circuit is the lesson.
 
-   It models OUR policy shape, not a general-purpose rules engine. Do
-   not grow it into one: the moment it needs nesting or precedence
-   controls it has stopped being an illustration and become a toy
-   version of the product, which is worse than either.
+   It models OUR policy shape, not a general-purpose rules engine. The
+   moment it needs nesting or precedence controls it has stopped being
+   an illustration and become a toy version of the product.
    ============================================================ */
 
 type Device = "managed" | "byod" | "unknown";
 type Outcome = "allow" | "stepup" | "restrict" | "deny";
 
 type Ctx = {
-  /** Distance of the request pin from the policy centre, in map units. */
+  /** Pin distance from the site, in map units — the box is 100 across. */
   distance: number;
-  /** Radius of the policy boundary, same units. */
+  /** Geofence radius, same units. */
   radius: number;
   inHours: boolean;
   device: Device;
@@ -52,7 +67,7 @@ type Ctx = {
 };
 
 type Row = { label: string; detail: string; state: "pass" | "warn" | "fail" | "skip" };
-type Verdict = { outcome: Outcome; reason: string; rows: Row[] };
+type Verdict = { outcome: Outcome; reason: string; rows: Row[]; decidedBy: string | null };
 
 const OUTCOME_COPY: Record<Outcome, string> = {
   allow: "Allow",
@@ -61,28 +76,19 @@ const OUTCOME_COPY: Record<Outcome, string> = {
   deny: "Deny",
 };
 
-/* Conditions in evaluation order. A short-circuit does not delete the
-   rows below it — they render as "not evaluated", because the fact that
-   a hard refusal STOPS the evaluation is the thing this panel is trying
-   to teach. Dropping them would leave a shrinking card and hide the
-   precedence. */
 const ORDER = ["Location", "Access window", "Device class", "Device posture", "Role"] as const;
 
 function withSkipped(rows: Row[]): Row[] {
-  const seen = new Set(rows.map((r) => r.label));
   return ORDER.map(
     (label) =>
       rows.find((r) => r.label === label) ?? {
         label,
-        detail: seen.size ? "Not evaluated — the decision was already made" : "",
+        detail: "Not evaluated — the decision was already made",
         state: "skip" as const,
       }
   );
 }
 
-/* The whole decision, in one place. Reading top to bottom tells you the
-   precedence: geofence, then access window, then device identity, then
-   posture, then privilege. */
 function resolve(ctx: Ctx): Verdict {
   const rows: Row[] = [];
   const inside = ctx.distance <= ctx.radius;
@@ -91,7 +97,7 @@ function resolve(ctx: Ctx): Verdict {
     label: "Location",
     detail: inside
       ? "Inside the permitted radius"
-      : "Outside the permitted radius — request origin does not match the geofence",
+      : "Outside the permitted radius — origin does not match the geofence",
     state: inside ? "pass" : "fail",
   });
   if (!inside) {
@@ -99,6 +105,7 @@ function resolve(ctx: Ctx): Verdict {
       outcome: "deny",
       reason: "Denied — outside permitted region. The geofence is a hard condition.",
       rows: withSkipped(rows),
+      decidedBy: "Location",
     };
   }
 
@@ -121,16 +128,16 @@ function resolve(ctx: Ctx): Verdict {
   if (ctx.device === "unknown") {
     return {
       outcome: "deny",
-      reason: "Denied — the device cannot be identified, so no posture claim about it can be trusted.",
+      reason:
+        "Denied — the device cannot be identified, so no posture claim about it can be trusted.",
       rows: withSkipped(rows),
+      decidedBy: "Device class",
     };
   }
 
   rows.push({
     label: "Device posture",
-    detail: ctx.posturePass
-      ? "25 of 25 checks pass"
-      : "Failing checks — firewall off, definitions stale",
+    detail: ctx.posturePass ? "25 of 25 checks pass" : "21 of 25 — firewall off, definitions stale",
     state: ctx.posturePass ? "pass" : "fail",
   });
 
@@ -140,14 +147,13 @@ function resolve(ctx: Ctx): Verdict {
     state: ctx.admin ? "warn" : "pass",
   });
 
-  /* Ordering below matters as much as the rows above: the narrowest
-     response that still lets legitimate work happen wins. */
   if (!ctx.posturePass) {
     return {
       outcome: "restrict",
       reason:
         "Restricted — identity is trusted, the device is not. Browser-only session, no local data, finance apps withdrawn.",
       rows: withSkipped(rows),
+      decidedBy: "Device posture",
     };
   }
   if (ctx.device === "byod") {
@@ -156,6 +162,7 @@ function resolve(ctx: Ctx): Verdict {
       reason:
         "Restricted — a personal device gets the email client, not the production database. Clipboard and download controls applied.",
       rows: withSkipped(rows),
+      decidedBy: "Device class",
     };
   }
   if (!ctx.inHours || ctx.admin) {
@@ -165,57 +172,71 @@ function resolve(ctx: Ctx): Verdict {
         ? "Step up — outside the access window, but plausible. One additional factor and the session continues."
         : "Step up — administrative access is allowed here, with one additional factor and session recording on.",
       rows: withSkipped(rows),
+      decidedBy: !ctx.inHours ? "Access window" : "Role",
     };
   }
   return {
     outcome: "allow",
     reason: "Allowed — every condition met. The user sees nothing happen, which is the point.",
     rows: withSkipped(rows),
+    decidedBy: null,
   };
 }
+
+/* The site the fence is drawn around, in percent of the map box. Same
+   focal point pro.css crops the basemap to (46% / 42%), so the drawing
+   and the photograph agree about where the office is. */
+const SITE_X = 46;
+const SITE_Y = 42;
+const MAX_R = 46;
 
 const PRESETS: { id: string; label: string; ctx: Ctx }[] = [
   {
     id: "contractor",
     label: "Contractor after hours",
-    ctx: { distance: 40, radius: 90, inHours: false, device: "managed", posturePass: true, admin: false },
+    ctx: { distance: 16, radius: 32, inHours: false, device: "managed", posturePass: true, admin: false },
   },
   {
     id: "byod",
     label: "BYOD on the finance app",
-    ctx: { distance: 30, radius: 90, inHours: true, device: "byod", posturePass: true, admin: false },
+    ctx: { distance: 12, radius: 32, inHours: true, device: "byod", posturePass: true, admin: false },
   },
   {
     id: "newcountry",
     label: "Login from a new country",
-    ctx: { distance: 150, radius: 90, inHours: true, device: "managed", posturePass: true, admin: false },
+    ctx: { distance: 44, radius: 32, inHours: true, device: "managed", posturePass: true, admin: false },
   },
   {
     id: "plant",
     label: "Plant-floor radius",
-    ctx: { distance: 55, radius: 70, inHours: true, device: "managed", posturePass: true, admin: false },
+    ctx: { distance: 18, radius: 22, inHours: true, device: "managed", posturePass: true, admin: false },
   },
   {
     id: "admin",
     label: "Admin at 2 a.m.",
-    ctx: { distance: 25, radius: 90, inHours: false, device: "managed", posturePass: true, admin: true },
+    ctx: { distance: 10, radius: 32, inHours: false, device: "managed", posturePass: true, admin: true },
   },
 ];
 
-/* Map geometry. The viewBox is square and the centre is fixed, so a
-   pin's distance from the middle is the only thing the resolver needs —
-   no projection, no coordinates, nothing pretending to be cartography. */
-const MAP = 260;
-const CENTRE = MAP / 2;
+/* Where the request claims to be. Named rather than left as
+   "elsewhere" — the trace's whole job is to name the reason, and a
+   footline reading "outside" would be the vaguest thing on the page. */
+function placeName(inside: boolean, far: boolean) {
+  if (inside) return { city: "Koramangala, Bengaluru", ip: "10.24.8.101" };
+  if (far) return { city: "Unlisted country", ip: "203.0.113.54" };
+  return { city: "Outside the fence · Bengaluru", ip: "49.205.14.7" };
+}
 
 export function ContextualPolicyTrace() {
   const [ctx, setCtx] = useState<Ctx>(PRESETS[0].ctx);
   const [preset, setPreset] = useState(PRESETS[0].id);
-  const [angle, setAngle] = useState(-0.9);
-  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [angle, setAngle] = useState(-0.7);
+  const mapRef = useRef<HTMLDivElement | null>(null);
   const dragging = useRef(false);
 
   const verdict = useMemo(() => resolve(ctx), [ctx]);
+  const inside = ctx.distance <= ctx.radius;
+  const place = placeName(inside, ctx.distance > 38);
 
   function apply(next: Partial<Ctx>) {
     setPreset("");
@@ -227,24 +248,23 @@ export function ContextualPolicyTrace() {
     setCtx(p.ctx);
   }
 
-  /* Pointer position → distance from centre. Clamped so the pin cannot
-     leave the frame, and the angle is kept so dragging feels like moving
-     a point rather than a slider in disguise. */
-  function pointerTo(e: React.PointerEvent<SVGSVGElement>) {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const rect = svg.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * MAP - CENTRE;
-    const y = ((e.clientY - rect.top) / rect.height) * MAP - CENTRE;
-    const dist = Math.min(Math.round(Math.hypot(x, y)), 124);
+  /* Pointer position → distance from the site, in the same percentage
+     units the fence circle is drawn in, so the maths and the drawing
+     cannot disagree. */
+  function pointerTo(e: React.PointerEvent<HTMLDivElement>) {
+    const box = mapRef.current;
+    if (!box) return;
+    const r = box.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 100 - SITE_X;
+    const y = ((e.clientY - r.top) / r.height) * 100 - SITE_Y;
+    const dist = Math.min(Math.round(Math.hypot(x, y)), MAX_R);
     setAngle(Math.atan2(y, x));
     setPreset("");
     setCtx((c) => ({ ...c, distance: dist }));
   }
 
-  const pinX = CENTRE + Math.cos(angle) * ctx.distance;
-  const pinY = CENTRE + Math.sin(angle) * ctx.distance;
-  const inside = ctx.distance <= ctx.radius;
+  const pinX = SITE_X + Math.cos(angle) * ctx.distance;
+  const pinY = SITE_Y + Math.sin(angle) * ctx.distance;
 
   return (
     <section className="ctx-sec ctx-trace" id="trace" aria-labelledby="ctx-trace-title">
@@ -255,8 +275,9 @@ export function ContextualPolicyTrace() {
             Build a policy. <em>Watch a request meet it.</em>
           </h2>
           <p>
-            Move the boundary or the request, change the circumstances, and the trace re-resolves.
-            The outcome names the condition that produced it — which is what the log records too.
+            Drag the request across the boundary, change the circumstances, and the trace
+            re-resolves. The outcome names the condition that produced it — which is what the log
+            records too.
           </p>
         </div>
 
@@ -274,125 +295,182 @@ export function ContextualPolicyTrace() {
         </div>
 
         <div className="ctx-tracegrid">
-          {/* ---------- compose ---------- */}
-          <div className="ctx-compose">
-            <p className="ctx-panelhead">The request</p>
-
-            <div className="ctx-map">
-              <svg
-                ref={svgRef}
-                viewBox={`0 0 ${MAP} ${MAP}`}
-                className="ctx-mapsvg"
-                role="img"
-                aria-label={`Policy boundary with a request ${inside ? "inside" : "outside"} it`}
-                onPointerDown={(e) => {
-                  dragging.current = true;
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  pointerTo(e);
-                }}
-                onPointerMove={(e) => {
-                  if (dragging.current) pointerTo(e);
-                }}
-                onPointerUp={(e) => {
-                  dragging.current = false;
-                  e.currentTarget.releasePointerCapture(e.pointerId);
-                }}
-              >
-                <defs>
-                  <pattern id="ctx-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M20 0H0V20" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.25" />
-                  </pattern>
-                </defs>
-                <rect width={MAP} height={MAP} fill="url(#ctx-grid)" className="ctx-mapgrid" />
-
-                <circle
-                  cx={CENTRE}
-                  cy={CENTRE}
-                  r={ctx.radius}
-                  className="ctx-fence"
-                  strokeDasharray="4 4"
-                />
-                <circle cx={CENTRE} cy={CENTRE} r={3} className="ctx-site" />
-                <line x1={CENTRE} y1={CENTRE} x2={pinX} y2={pinY} className="ctx-leg" />
-                <circle
-                  cx={pinX}
-                  cy={pinY}
-                  r={7}
-                  className={inside ? "ctx-pin is-in" : "ctx-pin is-out"}
-                />
-              </svg>
-              <p className="ctx-maphint">Drag anywhere on the map to move the request.</p>
+          {/* ---------------- the request ---------------- */}
+          <div className="ctx-panel">
+            <div className="ctx-phead">
+              <span className="ctx-plabel">The request</span>
+              <span className="ctx-pright">Live</span>
             </div>
 
-            <label className="ctx-range">
-              <span>
-                Boundary radius <i>{ctx.radius}</i>
+            <div className="ctx-mapcard">
+              <span className={`ctx-mapcard-i is-${ctx.posturePass ? "ok" : "no"}`}>
+                {ctx.posturePass ? (
+                  <ShieldCheck weight="fill" aria-hidden="true" />
+                ) : (
+                  <ShieldWarning weight="fill" aria-hidden="true" />
+                )}
               </span>
-              <input
-                type="range"
-                min={40}
-                max={124}
-                value={ctx.radius}
-                onChange={(e) => apply({ radius: Number(e.target.value) })}
-              />
-            </label>
-
-            <div className="ctx-toggles">
-              <Toggle
-                label="Access window"
-                on={ctx.inHours}
-                onLabel="Inside hours"
-                offLabel="Outside hours"
-                onChange={(v) => apply({ inHours: v })}
-              />
-              <Toggle
-                label="Device posture"
-                on={ctx.posturePass}
-                onLabel="25 of 25 pass"
-                offLabel="Checks failing"
-                onChange={(v) => apply({ posturePass: v })}
-              />
-              <Toggle
-                label="Role"
-                on={ctx.admin}
-                onLabel="Administrative"
-                offLabel="Standard user"
-                onChange={(v) => apply({ admin: v })}
-              />
+              <span className="ctx-mapcard-host">
+                {ctx.device === "unknown" ? "UNKNOWN-HOST" : "WS-FIN-014"}
+              </span>
+              <span className={`ctx-mapcard-score is-${ctx.posturePass ? "ok" : "no"}`}>
+                {ctx.posturePass ? "25/25" : "21/25"}
+              </span>
             </div>
 
-            <fieldset className="ctx-devices">
-              <legend>Device class</legend>
-              {(["managed", "byod", "unknown"] as Device[]).map((d) => (
-                <label key={d} className={`ctx-device${ctx.device === d ? " is-on" : ""}`}>
-                  <input
-                    type="radio"
-                    name="ctx-device"
-                    checked={ctx.device === d}
-                    onChange={() => apply({ device: d })}
-                  />
-                  {d === "managed" ? "Managed" : d === "byod" ? "BYOD" : "Unknown"}
-                </label>
-              ))}
-            </fieldset>
+            <div
+              className="ctx-mapwrap"
+              ref={mapRef}
+              onPointerDown={(e) => {
+                dragging.current = true;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                pointerTo(e);
+              }}
+              onPointerMove={(e) => {
+                if (dragging.current) pointerTo(e);
+              }}
+              onPointerUp={(e) => {
+                dragging.current = false;
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }}
+              role="img"
+              aria-label={`Policy boundary around the Bengaluru office, with the request ${
+                inside ? "inside" : "outside"
+              } it`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ctx-mapimg" src="/platform/bengaluru-map.png" alt="" aria-hidden="true" />
+
+              <svg
+                className="ctx-mapfence"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <circle cx={SITE_X} cy={SITE_Y} r={ctx.radius} className="ctx-fenceline" />
+              </svg>
+
+              <span
+                className="ctx-mapsite"
+                style={{ left: `${SITE_X}%`, top: `${SITE_Y}%` }}
+                aria-hidden="true"
+              />
+
+              <span
+                className={`ctx-mappin is-${inside ? "in" : "out"}`}
+                style={{ left: `${pinX}%`, top: `${pinY}%` }}
+                aria-hidden="true"
+              >
+                <MapPin weight="fill" />
+              </span>
+
+              <span className="ctx-maphint">Drag the request</span>
+            </div>
+
+            <div className="ctx-mapfoot">
+              <span>
+                <GlobeSimple weight="regular" aria-hidden="true" />
+                {place.city} · {place.ip}
+              </span>
+              <span className={ctx.device === "managed" ? undefined : "is-out"}>
+                <DeviceMobile weight="fill" aria-hidden="true" />
+                {ctx.device === "managed"
+                  ? "Device bound · certificate valid"
+                  : ctx.device === "byod"
+                    ? "Personal device · not managed"
+                    : "No binding on record"}
+              </span>
+            </div>
+
+            <div className="ctx-controls">
+              <label className="ctx-range">
+                <span>
+                  Boundary radius <i>{ctx.radius} km</i>
+                </span>
+                <input
+                  type="range"
+                  min={14}
+                  max={MAX_R}
+                  value={ctx.radius}
+                  onChange={(e) => apply({ radius: Number(e.target.value) })}
+                />
+              </label>
+
+              <div className="ctx-toggles">
+                <Toggle
+                  label="Access window"
+                  on={ctx.inHours}
+                  onLabel="Inside hours"
+                  offLabel="Outside hours"
+                  onChange={(v) => apply({ inHours: v })}
+                />
+                <Toggle
+                  label="Device posture"
+                  on={ctx.posturePass}
+                  onLabel="25 of 25"
+                  offLabel="21 of 25"
+                  onChange={(v) => apply({ posturePass: v })}
+                />
+                <Toggle
+                  label="Role"
+                  on={ctx.admin}
+                  onLabel="Administrative"
+                  offLabel="Standard user"
+                  onChange={(v) => apply({ admin: v })}
+                />
+              </div>
+
+              <fieldset className="ctx-devices">
+                <legend>Device class</legend>
+                {(["managed", "byod", "unknown"] as Device[]).map((d) => (
+                  <label key={d} className={`ctx-device${ctx.device === d ? " is-on" : ""}`}>
+                    <input
+                      type="radio"
+                      name="ctx-device"
+                      checked={ctx.device === d}
+                      onChange={() => apply({ device: d })}
+                    />
+                    {d === "managed" ? "Managed" : d === "byod" ? "BYOD" : "Unknown"}
+                  </label>
+                ))}
+              </fieldset>
+            </div>
           </div>
 
-          {/* ---------- trace ---------- */}
-          <div className="ctx-verdict">
-            <p className="ctx-panelhead">The trace</p>
+          {/* ---------------- the trace ---------------- */}
+          <div className="ctx-panel">
+            <div className="ctx-phead">
+              <span className="ctx-plabel">The trace</span>
+              <span className="ctx-pright">5 conditions</span>
+            </div>
 
             <ol className="ctx-rows">
-              {verdict.rows.map((r) => (
-                <li key={r.label} className={`ctx-row is-${r.state}`}>
+              {verdict.rows.map((r, i) => (
+                <li
+                  key={r.label}
+                  className={`ctx-row is-${r.state}${
+                    verdict.decidedBy === r.label ? " is-decider" : ""
+                  }`}
+                >
+                  <span className="ctx-rowstep" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}/05
+                  </span>
                   <span className="ctx-rowmark" aria-hidden="true" />
                   <span className="ctx-rowlabel">{r.label}</span>
                   <span className="ctx-rowdetail">{r.detail}</span>
+                  {verdict.decidedBy === r.label && (
+                    <span className="ctx-focus" aria-hidden="true">
+                      <i className="tl" />
+                      <i className="tr" />
+                      <i className="bl" />
+                      <i className="br" />
+                      <span className="ctx-focus-tag">Decided here</span>
+                    </span>
+                  )}
                 </li>
               ))}
             </ol>
 
-            {/* aria-live so a screen reader hears the verdict change
-                rather than only seeing it. */}
             <div className={`ctx-outcome is-${verdict.outcome}`} role="status" aria-live="polite">
               <p className="ctx-outcomename">{OUTCOME_COPY[verdict.outcome]}</p>
               <p className="ctx-outcomereason">{verdict.reason}</p>
