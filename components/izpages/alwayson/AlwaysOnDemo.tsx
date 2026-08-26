@@ -94,6 +94,10 @@ const APPS: App[] = [
   { id: "chrome", name: "Google Chrome", short: "Chrome", sub: "Web browser", kind: "app", art: ART.chrome, tone: "ok" },
 ];
 
+/* shut -> lock -> signing -> desktop. The screen is dark through
+   "shut", which is the whole time the lid is moving. */
+type Phase = "shut" | "lock" | "signing" | "desktop";
+
 type LogTone = "ok" | "no" | "dim";
 type LogLine = { t: string; label: string; result: string; tone: LogTone };
 
@@ -469,22 +473,39 @@ export function AlwaysOnDemo() {
   const [touched, setTouched] = useState(false);
   const [live, setLive] = useState("");
   const [lidUp, setLidUp] = useState(false);
+  const [phase, setPhase] = useState<Phase>("shut");
   const [tabTitle, setTabTitle] = useState("New Tab");
   const zTop = useRef(20);
   const clock = useRef(CLOCK_START);
   const logRef = useRef<HTMLDivElement>(null);
   const lapRef = useRef<HTMLDivElement>(null);
 
-  /* The lid opens once, when the laptop first comes into view. No motion
-     library: one class, one CSS transition on rotateX, and reduced
-     motion is handled in the sheet by starting open. */
+  /* THE MACHINE STARTS SHUT AND DARK, AND TAKES ITS TIME.
+
+     The lid used to spring up in 950ms straight onto a live desktop,
+     which skipped the only part of this page's argument that a picture
+     can carry: the tunnel is already up BEFORE anyone signs in. So the
+     sequence is now shut -> lock -> signing -> desktop, the lid takes
+     1500ms on a hinge curve, and the screen is genuinely off until it
+     is open.
+
+     The lock screen is not a gate. It clears itself in about three and
+     a half seconds, and a click anywhere on it skips straight to the
+     desktop for a reader who wants the demo now.
+
+     Reduced motion goes straight to the desktop; the sheet starts the
+     lid open to match. */
   useEffect(() => {
     const el = lapRef.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
+
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
       setLidUp(true);
+      setPhase("desktop");
       return;
     }
+
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -497,6 +518,17 @@ export function AlwaysOnDemo() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  /* the three beats after the lid starts moving */
+  useEffect(() => {
+    if (!lidUp) return;
+    const t = [
+      window.setTimeout(() => setPhase((p) => (p === "shut" ? "lock" : p)), 1500),
+      window.setTimeout(() => setPhase((p) => (p === "lock" ? "signing" : p)), 2500),
+      window.setTimeout(() => setPhase((p) => (p === "signing" ? "desktop" : p)), 3400),
+    ];
+    return () => t.forEach(window.clearTimeout);
+  }, [lidUp]);
 
   const write = useCallback((label: string, result: string, tone: LogTone) => {
     clock.current += 6 + Math.floor(Math.random() * 15);
@@ -549,6 +581,41 @@ export function AlwaysOnDemo() {
           <div className="ao-bezel">
             <span className="ao-cam" aria-hidden="true" />
             <div className="ao-screen" onClick={(e) => e.target === e.currentTarget && setSelected(null)}>
+              {/* ---------------- the lock screen ----------------
+                  Opaque from the start, so what the lid reveals while it
+                  is still moving is a screen that is OFF. Its contents
+                  arrive when the lid is up, and the one line that matters
+                  is the middle one: the tunnel came up at boot, off the
+                  device certificate, with nobody signed in yet. */}
+              <div
+                className={`ao-lock is-${phase}`}
+                onClick={() => setPhase("desktop")}
+                aria-hidden="true"
+              >
+                <p className="ao-lock-clock">
+                  09:02
+                  <span>Monday, 27 August</span>
+                </p>
+                <div className="ao-lock-who">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/people/alen-joseph-256.webp" alt="" width={54} height={54} />
+                  <b>Alen Joseph</b>
+                  <em>alen.joseph@veno.co.in</em>
+                </div>
+                <p className="ao-lock-state">
+                  {phase === "shut" || phase === "lock" ? (
+                    <>
+                      <i className="ao-lock-dot" />
+                      Tunnel up · established at boot, before sign-in
+                    </>
+                  ) : (
+                    <>
+                      <i className="ao-lock-spin" />
+                      Signing in…
+                    </>
+                  )}
+                </p>
+              </div>
               {/* wallpaper — the same plum field with an orange bloom
                   low-left that the mini-desktop and the endpoint sim
                   use, so all three read as one machine */}

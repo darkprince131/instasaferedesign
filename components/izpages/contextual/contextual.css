@@ -2536,10 +2536,23 @@
   perspective: 1400px;
 }
 
+/* SLOW ON PURPOSE, AND DARK WHILE IT MOVES.
+
+   The lid used to snap up in 900ms on a spring curve, with the signed-in
+   screen already legible through the whole rotation. Two things went
+   wrong with that: the movement was over before a reader arriving at the
+   section had focused on it, and because the screen was lit the entire
+   time there was nothing to WAIT for — the machine was open before it
+   looked like it had opened.
+
+   So: 1500ms on a hinge curve, no overshoot, and the screen stays off
+   until the lid is up. Only then does it wake, and only then does the
+   sign-in happen. The order is the point of the section — a decision has
+   to survive a login, so the reader watches the login. */
 .ctx-lap-lid {
   transform-origin: 50% 100%;
   transform: rotateX(-88deg);
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1500ms cubic-bezier(0.33, 0.68, 0.28, 1);
   border: var(--bw) solid var(--line-strong);
   border-radius: var(--r-md) var(--r-md) 0 0;
   background: var(--surface);
@@ -2551,8 +2564,46 @@
 }
 
 .ctx-lap-screen {
+  position: relative;
   padding: var(--sp-4);
   background: var(--bg-2);
+}
+
+/* A screen that is off is off in both themes — this one near-black is
+   physical, not thematic, which is why it is not a token. */
+.ctx-lap-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #0d0b09;
+}
+
+.ctx-lap.is-open .ctx-lap-screen::after {
+  animation: ctx-lap-wake 460ms ease forwards;
+  animation-delay: 1420ms;
+}
+
+@keyframes ctx-lap-wake {
+  to {
+    opacity: 0;
+  }
+}
+
+/* the lock screen arrives with the wake, the credential after it */
+.ctx-lap-bar,
+.ctx-lap-face {
+  opacity: 0;
+}
+
+.ctx-lap.is-open .ctx-lap-bar {
+  animation: ctx-lap-in 420ms ease forwards;
+  animation-delay: 1700ms;
+}
+
+.ctx-lap.is-open .ctx-lap-face {
+  animation: ctx-lap-in 420ms ease forwards;
+  animation-delay: 1840ms;
 }
 
 .ctx-lap-bar {
@@ -2613,7 +2664,7 @@
    order is the login happening, not decoration. */
 .ctx-lap.is-open .ctx-lap-rows > div {
   animation: ctx-lap-in 420ms ease forwards;
-  animation-delay: calc(700ms + var(--i) * 180ms);
+  animation-delay: calc(2040ms + var(--i) * 180ms);
 }
 
 @keyframes ctx-lap-in {
@@ -2654,7 +2705,7 @@
 
 .ctx-lap.is-open .ctx-lap-granted {
   animation: ctx-lap-in 420ms ease forwards;
-  animation-delay: 1300ms;
+  animation-delay: 2700ms;
 }
 
 .ctx-lap-base {
@@ -2686,6 +2737,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ctx-lap-lid { transition: none; }
+  .ctx-lap-screen::after { display: none; }
+  .ctx-lap-bar,
+  .ctx-lap-face,
   .ctx-lap-rows > div,
   .ctx-lap-granted { opacity: 1; transform: none; animation: none; }
 }
