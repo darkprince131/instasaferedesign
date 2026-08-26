@@ -1415,10 +1415,12 @@
 
    Fourteen distributors, carried over from the previous site. Most
    have no mark on disk yet, so most tiles render a monogram plate —
-   the same `logo: null` contract IzIntegrationGrid uses, chosen over
-   an <img> with an onError handler because a null never requests a
-   file that is not there and never flashes a broken box before the
-   handler runs.
+   the same `logo: null` contract IzIntegrationGrid uses.
+
+   That contract was chosen over an image element with an onError
+   fallback: a null never requests a file that is not there, so it
+   cannot flash a broken box before a handler runs. The markup renders
+   no image at all until a real filename exists.
 
    The wall must therefore look deliberate while it is entirely
    monograms, which is why the plate is a real object with a border
