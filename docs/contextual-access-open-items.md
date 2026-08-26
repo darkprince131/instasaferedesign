@@ -24,10 +24,11 @@ to the page top drops someone who searched "geofencing access control" into a he
 else, which is how merges lose the traffic they were meant to consolidate. Verified: one hop, and
 the heading lands clear of the sticky table of contents.
 
-The section carries a sub-answer written as a featured-snippet target, three granularity tiers, the
-composition argument, an honesty passage about geo-IP, the travel-exception pattern, and the
-residency wording. Four of the twelve FAQ entries are the geofencing ones. The meta description and
-the SEO title both name geofencing.
+The section separates the two location controls — geo-binding (a jurisdiction, as a list) from
+geofencing (an area, as a shape) — and carries the composition argument, an honesty passage about
+geo-IP, the travel-exception pattern and the residency wording. Five of the thirteen FAQ entries are
+the location ones, including a direct "how is geofencing different from geo-binding". The meta
+description and the SEO title name both.
 
 **The risk, stated plainly:** a standalone geofencing page would have been easy to rank — narrow
 query, thin competition. This trades that easy small win for one stronger asset. Revisit in two
@@ -41,7 +42,7 @@ Platform drops from 18 pages to 17. The review-build index may need updating.
 | # | Brief asked to confirm | Page says now | To close |
 |---|---|---|---|
 | 1 ⚑ | **Mid-session re-evaluation** — cadence, which of the 25 checks re-run, whether location is among them, enforcement actions | Claims **device** conditions are re-evaluated during the session, with narrow / re-verify / terminate as the response. Says nothing about cadence. Says nothing about location. The 16:20 timeline row is a **network** change, not a country change, precisely so it cannot be read as mid-session geolocation. | Product + Engineering. Note this is **not a new claim** — `/platform/device-posture` already publishes it in detail, which is why it shipped. What is genuinely open is location: if mid-session geo IS detected, the timeline earns another row and the page gets stronger. Do not add that row before the answer. |
-| 2 ⚑ | **Geofencing granularity** — are country / region / radius all supported, and what is the geo-IP data source and refresh cadence? | All three tiers ship, and radius also drives the map mode of the interactive and one FAQ answer. No data source or refresh cadence is named anywhere. | Product. This is the load-bearing one for the merge: three FAQ entries, a tier card and the interactive's premise all rest on radius. If radius is not supported, the brief's instruction was to remove the tier rather than soften it — and the interactive needs reworking at the same time, so raise it before the copy edit. |
+| 2 ⚑ | **Location granularity** — are country / region / radius all supported, and what is the geo-IP data source and refresh cadence? | All three ship. **Corrected 26 Aug:** they are no longer presented as three "geofencing tiers". Country and region are **geo-binding** — access tied to a jurisdiction, as a list. A radius around a site is **geofencing** — access restricted to an area drawn on a map. Filing them together was the confusion the whole category makes. No data source or refresh cadence is named anywhere. | Product. Radius is still the load-bearing claim: it carries a control card, an FAQ answer and the interactive's premise. If it is not supported, remove the card rather than soften it — and the interactive needs reworking at the same time, so raise it before anyone edits copy. |
 | 3 ⚑ | **Data-residency wording** — must not claim a regulation is satisfied | Says geofencing "adds the enforcement layer underneath" contractual and architectural controls, and carries an explicit line: it **supports demonstrating a control, and does not by itself discharge an obligation**. The FAQ answer says the same. | Legal + Trust Center. The phrasing was written to be defensible as-is; it still needs the review the brief asked for, and must match what Trust Center claims. |
 | 4 | **Combination logic** — AND/OR grouping, nesting depth, and the "21 policy combinations" figure | The figure is **dropped**, per the brief's own recommendation. The page says signals combine, and gives three worked examples in prose. No nesting or grouping depth is claimed. | Product, if we want to say more. Nothing on the page is wrong today; it is simply quieter than it could be. |
 | 5 | **Time-window expiry dates** | The contractor recipe says the window expires "on the engagement end date". | Product: confirm end-dated windows exist. If not, that clause comes out of the recipe — it is one sentence. |
@@ -61,8 +62,17 @@ types, 7 SIEM formats — all of which the console can demonstrate.
 ## A note on the interactive
 
 The brief specified a Policy Trace plus a separate Drag-the-Pin widget from the retired page. They
-are one component: the map is a mode of the trace, and dragging the pin re-resolves the policy
-rather than showing a green tick. One interactive at ~45% scroll, per the archetype contract.
+are one component. It went through four arrangements before it worked, and the notes at the top of
+`ContextualPolicyTrace.tsx` record why each was wrong — worth reading before rearranging it again.
+
+As shipped: four colleagues from the site's own cast sit on the map, each blocked by one condition.
+Their ring is their verdict, so the map answers "who is stuck" before anything is clicked. Selecting
+one shows its trace; fixing it — travel exception, device enrolment, firewall, out-of-hours window —
+resolves the request to allow and swaps the verdict banner for the payoff and the demo CTA.
+
+**Nothing inside the widget scrolls, in any state.** The stage takes a viewport-shaped minimum and
+grows when the payoff appears. If a future addition does not fit, cut something rather than letting
+a panel scroll — the arrangement exists so that clicking and reading happen in one eyeful.
 
 The resolver is deterministic and ordered, and **the order is the argument** — hard conditions
 first, then the ones that degrade rather than refuse. That ordering is why `restrict` can exist as
@@ -78,9 +88,10 @@ controls it has stopped being an illustration and become a toy version of the pr
 npm run dev
 ```
 
-- `/platform/contextual-access` — all 14 sections, sticky TOC with nine entries.
-- The trace: five presets, a draggable map pin, a radius slider, three toggles and a device class.
-  All four outcomes are reachable; "Login from a new country" short-circuits at the geofence.
+- `/platform/contextual-access` — all 14 sections, with IzSideNav carrying the anchors.
+- The trace: four faces on the map, a radius slider, and one remedy per person. All four outcomes
+  are reachable; Arjun short-circuits at location, Alen and Neha restrict, Sophia steps up.
+- Check nothing inside the widget scrolls, before and after a fix, and that no avatar or name tag is
+  clipped by the map frame.
 - `/platform/geofencing` — one hop to `#geofencing`, landing on the heading.
-- Mobile: the TOC and the comparison table scroll inside their own containers; the body does not
-  scroll sideways.
+- Mobile: the comparison table scrolls inside its own container; the body does not scroll sideways.

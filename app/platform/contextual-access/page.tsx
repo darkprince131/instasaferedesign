@@ -29,10 +29,10 @@ import "@/components/izpages/contextual/contextual.css";
    would have kept generating a page the redirect is meant to replace. */
 export const metadata: Metadata = {
   title: {
-    absolute: "Contextual Access Control | Geofencing, IP, Time & Device Policy | InstaSafe",
+    absolute: "Contextual Access Control | Geofencing, Geo-Binding, Time & Device Policy | InstaSafe",
   },
   description:
-    "Access decisions built from IP, geolocation, time, device and role — including country, region and radius geofencing. Evaluated on every request and re-checked during the session, not just at login.",
+    "Access decisions built from IP, geolocation, time, device and role — including geo-binding to a country and geofencing a radius around a site. Evaluated on every request and re-checked during the session, not just at login.",
   alternates: { canonical: "/platform/contextual-access" },
 };
 
@@ -55,11 +55,15 @@ const FAQ_LD = [
   ],
   [
     "What is geofencing in access control?",
-    "A policy condition that permits access only from defined geographies — a country, a region, or a radius around a site — and denies or challenges requests originating outside them, regardless of credential validity.",
+    "An area restriction: you draw a boundary — typically a radius around a site — and access is permitted inside it and denied or challenged outside it, regardless of credential validity. It is about premises, not jurisdictions.",
   ],
   [
-    "How accurate is geofencing?",
-    "Geo-IP is strong signal, not proof. A commercial VPN or a residential proxy can present an address in a permitted country. That is why location never stands alone: a request that clears the geofence still has to satisfy device binding, posture and role conditions.",
+    "How is geofencing different from geo-binding?",
+    "Geofencing restricts access to an area you draw on a map. Geo-binding ties access to a jurisdiction — a country or a state — as a list rather than a shape. A country list will not keep a contractor off the plant floor, and a radius around the plant says nothing about which countries your data may be reached from. Most policies use both.",
+  ],
+  [
+    "How accurate is geofencing and geo-binding?",
+    "Both resolve location from the IP address, which is strong signal and not proof. A commercial VPN or a residential proxy can present an address inside a permitted country or near a site. That is why location never stands alone: a request that clears it still has to satisfy device binding, posture and role conditions.",
   ],
   [
     "What happens if someone travels?",
@@ -83,7 +87,7 @@ const FAQ_LD = [
   ],
   [
     "Can I geofence down to a specific office or plant?",
-    "Radius conditions target a physical site rather than a whole country — used for plant floors, branch networks and campus deployments.",
+    "Yes — that is what geofencing is for. A radius around the site restricts access to the area itself, which is a different control from binding access to the country the site sits in.",
   ],
   [
     "How does this help with DPDP or RBI expectations?",

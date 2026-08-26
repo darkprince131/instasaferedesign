@@ -69,8 +69,8 @@ export const SIGNALS: Signal[] = [
     id: "geo",
     Icon: GlobeHemisphereEast,
     name: "Geolocation",
-    body: "Country, region and radius conditions — the geofencing layer. Used two ways: as a positive list, where a team operates only from named countries, and as a sequence check, where a login is inconsistent with where the last one came from.",
-    links: [{ label: "Geofencing, in full", href: "#geofencing" }],
+    body: "Two different controls, often confused. Geo-binding ties access to a jurisdiction — this team works from these countries, and nowhere else. Geofencing draws an area on a map and restricts access to inside it. A country list is not a fence; a fence is not a jurisdiction.",
+    links: [{ label: "Both, in full", href: "#geofencing" }],
   },
   {
     id: "time",
@@ -157,24 +157,43 @@ export const OUTCOMES: {
   },
 ];
 
-/* S5 — geofencing granularity. All three tiers come from the brief.
-   Radius is the one a buyer will test first and the one Product has not
-   confirmed; see the open-items doc before this page carries a campaign. */
-export const GEOFENCE_TIERS = [
+/* S5 — THE TWO LOCATION CONTROLS, and they are not the same thing.
+
+   Corrected 26 Aug 2026 after the distinction was pointed out: an
+   earlier version of this page filed country, region and radius
+   together as three "geofencing tiers", which is wrong and is the
+   confusion the whole category makes.
+
+   GEO-BINDING binds access to a jurisdiction — a country or a state.
+   It is a list, it is about law and operations, and it is what a
+   regulator asks about.
+
+   GEOFENCING restricts access to an AREA — a radius drawn around a
+   physical site. It is a shape on a map, it is about premises, and it
+   is what a plant manager asks about.
+
+   Keep them separate everywhere on this page. A country list is not a
+   fence, and a fence is not a jurisdiction; treating them as one
+   control is how a buyer ends up believing a country rule will keep
+   contractors off the plant floor. */
+export const GEO_CONTROLS = [
   {
     Icon: GlobeHemisphereEast,
+    kind: "Geo-binding",
     name: "Country",
-    body: "The broadest and most common. Access permitted from your operating countries, everything else denied. One rule, an immediate reduction in attack surface, and it survives contact with an auditor.",
+    body: "Access bound to your operating countries; every other origin denied. One rule, an immediate reduction in attack surface, and the one a regulator recognises.",
   },
   {
     Icon: Buildings,
+    kind: "Geo-binding",
     name: "Region or state",
-    body: "For organisations whose operations or data-handling obligations differ by state — useful where a state-level entity or a regional processing rule applies.",
+    body: "The same binding at state granularity, for organisations whose operations or data-handling obligations differ by state.",
   },
   {
     Icon: MapPin,
-    name: "Radius",
-    body: "A circle around a physical site. Plant floors, branch networks, secure rooms, campus deployments. Access to the operational systems happens on site, or it does not happen.",
+    kind: "Geofencing",
+    name: "Radius around a site",
+    body: "An area drawn on a map — plant floors, branch networks, secure rooms, campus deployments. Access to the operational systems happens on site, or it does not happen.",
   },
 ];
 
@@ -210,9 +229,9 @@ export const POLICIES = [
   },
   {
     Icon: ShieldWarning,
-    title: "Country lock, with an exception path",
-    body: "Access permitted from operating countries only. Travel handled by a time-limited exception on the user's group rather than by disabling the policy — so the exception expires by itself and appears in the audit record.",
-    links: [{ label: "Geofencing", href: "#geofencing" }],
+    title: "Country binding, with an exception path",
+    body: "Access bound to your operating countries. Travel handled by a time-limited exception on the user's group rather than by disabling the policy — so the exception expires by itself and appears in the audit record.",
+    links: [{ label: "Geo-binding and geofencing", href: "#geofencing" }],
   },
 ];
 
@@ -308,11 +327,15 @@ export const FAQ = [
   },
   {
     q: "What is geofencing in access control?",
-    a: "A policy condition that permits access only from defined geographies — a country, a region, or a radius around a site — and denies or challenges requests originating outside them, regardless of credential validity.",
+    a: "An area restriction: you draw a boundary — typically a radius around a site — and access is permitted inside it and denied or challenged outside it, regardless of credential validity. It is about premises, not jurisdictions.",
   },
   {
-    q: "How accurate is geofencing?",
-    a: "Geo-IP is strong signal, not proof. A commercial VPN or a residential proxy can present an address in a permitted country. That is exactly why location never stands alone here: a request that clears the geofence still has to satisfy device binding, posture and role conditions.",
+    q: "How is geofencing different from geo-binding?",
+    a: "Geofencing restricts access to an area you draw on a map. Geo-binding ties access to a jurisdiction — a country or a state — as a list rather than a shape. A country list will not keep a contractor off the plant floor, and a radius around the plant says nothing about which countries your data may be reached from. Most policies use both.",
+  },
+  {
+    q: "How accurate is geofencing and geo-binding?",
+    a: "Both resolve location from the IP address, which is strong signal and not proof. A commercial VPN or a residential proxy can present an address inside a permitted country or near a site. That is exactly why location never stands alone here: a request that clears it still has to satisfy device binding, posture and role conditions.",
   },
   {
     q: "What happens if someone travels?",
@@ -336,7 +359,7 @@ export const FAQ = [
   },
   {
     q: "Can I geofence down to a specific office or plant?",
-    a: "Radius conditions target a physical site rather than a whole country — used for plant floors, branch networks and campus deployments.",
+    a: "Yes — that is what geofencing is for. A radius around the site restricts access to the area itself, which is a different control from binding access to the country the site sits in.",
   },
   {
     q: "How does this help with DPDP or RBI expectations?",

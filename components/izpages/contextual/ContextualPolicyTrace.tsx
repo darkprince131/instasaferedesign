@@ -104,8 +104,8 @@ const PEOPLE: Person[] = [
     role: "Finance Systems Lead",
     photo: "/people/sophia-s-256.webp",
     host: "WS-FIN-014",
-    x: 37,
-    y: 53,
+    x: 30,
+    y: 47,
     city: "Koramangala, Bengaluru",
     ip: "10.24.8.101",
     issue: "hours",
@@ -121,8 +121,8 @@ const PEOPLE: Person[] = [
     role: "Regional Sales",
     photo: "/people/arjun-m-256.webp",
     host: "WS-SAL-221",
-    x: 88,
-    y: 20,
+    x: 84,
+    y: 24,
     city: "Unlisted country",
     ip: "203.0.113.54",
     issue: "geo",
@@ -138,8 +138,8 @@ const PEOPLE: Person[] = [
     role: "Contract Designer",
     photo: "/people/neha-v-256.webp",
     host: "personal-macbook",
-    x: 57,
-    y: 33,
+    x: 58,
+    y: 28,
     city: "Indiranagar, Bengaluru",
     ip: "10.24.9.66",
     issue: "device",
@@ -155,8 +155,8 @@ const PEOPLE: Person[] = [
     role: "Infrastructure Engineer",
     photo: "/people/alen-joseph-256.webp",
     host: "DESKTOP-16MTL6M",
-    x: 51,
-    y: 57,
+    x: 46,
+    y: 66,
     city: "HSR Layout, Bengaluru",
     ip: "10.24.8.140",
     issue: "posture",
@@ -202,16 +202,17 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
   rows.push({
     label: "Location",
     detail: travelException
-      ? "Outside the fence — travel exception active, expires in 7 days"
+      ? "Outside both — travel exception active, expires in 7 days"
       : inside
-        ? "Inside the permitted radius"
-        : "Outside the permitted radius — origin does not match the geofence",
+        ? "Inside the geofence, and in a bound country"
+        : "Outside the geofenced area, and in a country the policy does not bind to",
     state: inside ? "pass" : "fail",
   });
   if (!inside) {
     return {
       outcome: "deny",
-      reason: "Denied — outside permitted region. The geofence is a hard condition, not a negotiation.",
+      reason:
+        "Denied — outside the geofenced area and outside the bound countries. Location is a hard condition, not a negotiation.",
       rows: withSkipped(rows),
       decidedBy: "Location",
     };

@@ -32,7 +32,7 @@ import { ContextualHeroScene, OutcomeFan, SessionTimeline } from "./ContextualSc
 import {
   COMPARISON,
   FAQ,
-  GEOFENCE_TIERS,
+  GEO_CONTROLS,
   MISSES,
   OUTCOMES,
   POLICIES,
@@ -64,10 +64,16 @@ import {
 
    ------------------------------------------------------------
    THIS PAGE ABSORBED /platform/geofencing, which 301s into the
-   #geofencing anchor below. That merge is why geofencing is a full
-   section with three granularity tiers, an honesty passage and a
-   travel pattern rather than a paragraph — a redirect has to land on
+   #geofencing anchor below. That merge is why the location section is a
+   full section rather than a paragraph — a redirect has to land on
    something that answers the query it came from.
+
+   That section separates GEO-BINDING (access tied to a jurisdiction —
+   a country or a state, as a list) from GEOFENCING (access restricted
+   to an AREA drawn on a map, usually a radius around a site). They were
+   filed together as three "geofencing tiers" until 26 Aug 2026, which
+   is the confusion the whole category makes and is worth not repeating:
+   a country list is not a fence, and a fence is not a jurisdiction.
 
    Copy provenance and the nine unconfirmed claims: contextual-data.ts
    and docs/contextual-access-open-items.md.
@@ -77,7 +83,7 @@ const ANCHORS = [
   { id: "what", label: "What it is", icon: Question },
   { id: "misses", label: "What identity misses", icon: ShieldCheck },
   { id: "signals", label: "Five signals", icon: SlidersHorizontal },
-  { id: "geofencing", label: "Geofencing", icon: GlobeHemisphereEast },
+  { id: "geofencing", label: "Location controls", icon: GlobeHemisphereEast },
   { id: "trace", label: "Policy trace", icon: Path },
   { id: "session", label: "Mid-session", icon: ArrowsClockwise },
   { id: "compare", label: "Comparison", icon: Table },
@@ -292,21 +298,23 @@ export function ContextualPage() {
       <section className="ctx-sec ctx-sec--alt" id="geofencing">
         <div className="iz-wrap">
           <div className="ctx-head">
-            <span className="iz-ey">Geofencing</span>
+            <span className="iz-ey">Geo-binding and geofencing</span>
             <h2 className="iz-h2">
-              Draw the map your access <em>respects</em>.
+              Two location controls, and they are <em>not the same thing</em>.
             </h2>
             <p>
-              Geofencing puts geography into access policy. You define where legitimate access
-              happens — a country, a region, or a radius around a site — and requests originating
-              outside that boundary are denied or challenged, however good the credentials are.
+              <b>Geo-binding</b> ties access to a jurisdiction — this team works from these
+              countries, and nowhere else. <b>Geofencing</b> restricts access to an area you draw on
+              a map, usually a radius around a site. A country list is not a fence, and a fence is
+              not a jurisdiction. Most real policies use both, for different reasons.
             </p>
           </div>
 
           <div className="ctx-tiergrid">
-            {GEOFENCE_TIERS.map((t) => (
+            {GEO_CONTROLS.map((t) => (
               <article className="ctx-tier" key={t.name}>
                 <t.Icon className="ctx-tiericon" weight="light" aria-hidden="true" />
+                <p className="ctx-tierkind">{t.kind}</p>
                 <h3>{t.name}</h3>
                 <p>{t.body}</p>
               </article>
@@ -315,33 +323,34 @@ export function ContextualPage() {
 
           <div className="ctx-geosplit">
             <div>
-              <h3 className="ctx-subh">How it composes</h3>
-              <p>Geofencing is one dimension, not a product. Its value is in the stack:</p>
+              <h3 className="ctx-subh">How they compose</h3>
+              <p>Neither is a product on its own. The value is in the stack:</p>
               <ul className="ctx-combos">
                 <li>
-                  Inside India <b>and</b> inside business hours
+                  Bound to India <b>and</b> inside business hours
                 </li>
                 <li>
                   Inside the plant radius <b>and</b> on a domain-joined device
                 </li>
                 <li>
-                  Outside the country list <b>but</b> a travel exception is active <b>and</b>{" "}
+                  Outside the bound countries <b>but</b> a travel exception is active <b>and</b>{" "}
                   step-up is cleared
                 </li>
               </ul>
               <p>
-                Written on its own, a geofence is a blunt instrument. Written alongside time, device
-                class and role, it is what lets you say yes to travel without saying yes to
-                everything.
+                Written on its own, either control is a blunt instrument. Written alongside time,
+                device class and role, they are what let you say yes to travel and to a plant floor
+                without saying yes to everything.
               </p>
             </div>
 
             <div>
               <h3 className="ctx-subh">What geo-IP can and cannot do</h3>
               <p>
-                Geolocation from an IP address is strong signal, not proof. A commercial VPN or a
-                residential proxy can present an address in a permitted country. Anyone selling you
-                geofencing as an absolute control is overselling it.
+                Both controls resolve location from the IP address, which is strong signal and not
+                proof. A commercial VPN or a residential proxy can present an address inside a
+                permitted country or near a site. Anyone selling either as an absolute control is
+                overselling it.
               </p>
               <p>
                 Which is why it never stands alone. A request that clears the geofence still has to
