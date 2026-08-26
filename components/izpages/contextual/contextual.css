@@ -828,26 +828,72 @@
    about where the office is, and inverted on dark for the same reason
    .izpro-mapimg is: a light basemap on a near-black panel is a bright
    rectangle punched into the page. */
-/* FULL WIDTH, and wide. It sat in a narrow column beside the trace and
-   spent the one dimension a map actually needs; the controls moved
-   below it instead. The ratio is deliberately cinematic — a tall map
-   would push the outcome off a laptop screen, which is the thing the
-   reader came to see. */
-.ctx-mappanel {
+/* ============================================================
+   THE STAGE — the whole widget in one eyeful.
+
+   Third arrangement, and the reason for it: a full-width map ABOVE the
+   controls put the thing you click and the thing that answers a scroll
+   apart, so every interaction cost a scroll down to read the verdict
+   and a scroll back up to pick the next face.
+
+   Map on the left at the height of the widget, change panel and trace
+   stacked on the right. Nothing here should need scrolling to operate.
+   If something new does not fit, cut something instead of stacking it
+   below — the whole point of this arrangement is that there is no
+   below.
+   ============================================================ */
+.ctx-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--sp-5);
   margin-block-start: var(--sp-8);
+  align-items: stretch;
+  /* BOUNDED BY THE VIEWPORT, not by its contents. The widget has to be
+     operable without scrolling, so it takes what is left after the
+     sticky nav and this section's heading and gives the remainder to
+     the trace, which scrolls inside itself. The floor stops it
+     collapsing on a short laptop; the ceiling stops the map becoming a
+     wall on a tall monitor. */
+  height: clamp(30rem, calc(100vh - 15rem), 41rem);
 }
 
+.ctx-mappanel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The map takes whatever height the right-hand column needs, so the two
+   sides finish together instead of one trailing a ragged gap. */
 .ctx-mapwrap {
   position: relative;
-  aspect-ratio: 21 / 8;
+  flex: 1;
+  min-height: 300px;
   overflow: hidden;
   background: var(--bg-2);
 }
 
-@media (max-width: 860px) {
-  .ctx-mapwrap {
-    aspect-ratio: 4 / 3;
-  }
+/* Left column: the map takes the slack, the change panel takes what it
+   needs. Both the thing you click and the thing you press are on this
+   side; the answer is on the other. */
+.ctx-left {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--sp-5);
+  min-height: 0;
+}
+
+.ctx-left > .ctx-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The trace can outgrow its column once the payoff panel appears. It
+   scrolls inside itself rather than pushing the map taller — the map
+   getting shorter every time someone fixes a colleague would be a
+   strange thing for a map to do. */
+.ctx-tracepanel {
+  overflow-y: auto;
 }
 
 .ctx-mapimg {
@@ -983,8 +1029,9 @@
 .ctx-mapfoot {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-8);
-  padding: var(--sp-4) var(--sp-5);
+  gap: var(--sp-2) var(--sp-6);
+  padding: var(--sp-3) var(--sp-5);
+  border-block-start: var(--bw) solid var(--line);
 }
 
 .ctx-mapfoot span {
@@ -1039,13 +1086,13 @@
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  padding: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
   border-block-end: var(--bw) solid var(--line);
 }
 
 .ctx-whopic {
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   object-fit: cover;
   border: var(--bw) solid var(--line-strong);
@@ -1068,12 +1115,11 @@
 }
 
 .ctx-fixbox {
-  padding: var(--sp-5);
-  border-block-end: var(--bw) solid var(--line);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
 }
 
 .ctx-fixlabel {
-  margin: 0 0 var(--sp-3);
+  margin: 0 0 var(--sp-2);
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
   letter-spacing: var(--ls-mono);
@@ -1082,9 +1128,9 @@
 }
 
 .ctx-fixnote {
-  margin: 0 0 var(--sp-5);
-  font-size: var(--fs-body-sm);
-  line-height: 1.6;
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
   color: var(--tx-dim);
 }
 
@@ -1112,18 +1158,12 @@
   outline-offset: 2px;
 }
 
-.ctx-range em {
-  display: block;
-  margin-block-start: var(--sp-3);
-  font-style: normal;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--tx-dim);
-}
+
 
 .ctx-range {
   display: block;
-  padding: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  border-block-start: var(--bw) solid var(--line);
 }
 
 .ctx-range > span {
@@ -1250,12 +1290,12 @@
 .ctx-row {
   position: relative;
   display: grid;
-  grid-template-columns: 3.4rem 14px 7.5rem minmax(0, 1fr);
-  gap: var(--sp-3) var(--sp-4);
+  grid-template-columns: 3.4rem 14px 7.2rem minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-4);
   align-items: start;
-  padding: var(--sp-4) var(--sp-5);
+  padding: var(--sp-3) var(--sp-5);
   border-block-end: var(--bw) solid var(--line);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-sm);
 }
 
 /* NN/NN, the platform walkthrough's step numbering. This is a real
@@ -1367,8 +1407,8 @@
    instead, so the panel reads as one object rather than an object with
    a tab stuck to it. */
 .ctx-outcome {
-  margin: var(--sp-5);
-  padding: var(--sp-5);
+  margin: var(--sp-4) var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
   border: var(--bw) solid var(--line-strong);
   border-radius: var(--r-sm);
   background: var(--bg-2);
@@ -1564,11 +1604,26 @@
 @media (max-width: 1060px) {
   .ctx-hero-in,
   .ctx-strip-in,
-  .ctx-tracegrid,
   .ctx-geosplit,
   .ctx-recsplit {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-8);
+  }
+  .ctx-stage {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .ctx-left {
+    grid-template-rows: auto auto;
+  }
+  /* Stacked, the map has no neighbour to match heights with, so it
+     takes an explicit ratio instead of stretching to fill one. */
+  .ctx-mapwrap {
+    aspect-ratio: 4 / 3;
+    flex: none;
+  }
+  .ctx-tracepanel {
+    overflow-y: visible;
   }
   .ctx-hero-in > div:first-child {
     max-width: none;
@@ -1626,9 +1681,19 @@
    the page that asks for the demo in the middle rather than at the end,
    because it asks at the moment the argument has just landed.
    ============================================================ */
+.ctx-winchip {
+  display: inline-block;
+  margin: 0 0 var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--allow);
+}
+
 .ctx-win {
-  margin: 0 var(--sp-5) var(--sp-5);
-  padding: var(--sp-6);
+  margin: var(--sp-4) var(--sp-5) var(--sp-5);
+  padding: var(--sp-5);
   border: var(--bw) solid var(--allow);
   border-radius: var(--r-sm);
   background: var(--allow-bg);
@@ -1643,9 +1708,9 @@
 }
 
 .ctx-winp {
-  margin: 0 0 var(--sp-4);
-  font-size: var(--fs-body-sm);
-  line-height: 1.6;
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
   color: var(--tx-dim);
 }
 

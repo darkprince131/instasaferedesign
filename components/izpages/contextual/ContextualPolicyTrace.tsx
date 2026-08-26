@@ -34,10 +34,20 @@ import {
    are the same people on every other page that shows a person.
 
    ------------------------------------------------------------
-   LAYOUT. The map spans the full width and the controls sit under it in
-   two columns — changes on the left, the trace on the right. It was
-   previously a narrow column beside the trace, which wasted the width
-   the map most needed and pushed the outcome off a laptop screen.
+   LAYOUT: EVERYTHING IN ONE VIEWPORT.
+
+   This has now been through three arrangements, and the third is the
+   one that works. A narrow map beside the trace wasted the dimension a
+   map needs. A full-width map ABOVE the controls fixed that and broke
+   something worse: the thing you click and the thing that answers were
+   a scroll apart, so using it meant scrolling down to read the verdict
+   and back up to pick the next face — on every single interaction.
+
+   So the map takes the left column at the height of the whole widget,
+   and the change panel and the trace stack on the right. Click a face
+   and the answer moves in the same eyeful. Nothing here should ever
+   need scrolling to operate; if a future addition does not fit, cut
+   something rather than stacking it below.
 
    ------------------------------------------------------------
    VOCABULARY borrowed from step 02/04 of the platform walkthrough
@@ -101,7 +111,7 @@ const PEOPLE: Person[] = [
     issue: "hours",
     remedy: "Approve an out-of-hours window",
     remedyNote:
-      "Finance closes the books on the last night of the quarter. The group gets a window that covers it, with step-up on every request inside that window.",
+      "Finance closes the books overnight at quarter end. Give the group a window that covers it, with step-up inside it.",
     fixedNote: "Out-of-hours window approved for the finance group, with step-up attached.",
   },
   {
@@ -118,7 +128,7 @@ const PEOPLE: Person[] = [
     issue: "geo",
     remedy: "Grant a 7-day travel exception",
     remedyNote:
-      "He is at a customer site abroad. The exception goes on him with an end date — the policy itself is never edited, because policies edited for travel do not get edited back.",
+      "He is at a customer site abroad. The exception goes on him with an end date — the policy is never edited.",
     fixedNote: "Travel exception active on the user, expiring in 7 days and logged as a decision.",
   },
   {
@@ -135,7 +145,7 @@ const PEOPLE: Person[] = [
     issue: "device",
     remedy: "Enrol the device",
     remedyNote:
-      "A contractor on a personal laptop gets the browser-only session until the device is enrolled and bound. Same credentials, two different sessions.",
+      "A contractor on a personal laptop gets the browser-only session until the device is enrolled and bound.",
     fixedNote: "Device enrolled, bound to the user, and reporting posture.",
   },
   {
@@ -152,7 +162,7 @@ const PEOPLE: Person[] = [
     issue: "posture",
     remedy: "Re-enable the firewall",
     remedyNote:
-      "Four checks are failing on a managed laptop. Posture is re-evaluated during the session, so the access comes back the moment the device does — no new login.",
+      "Four checks failing on a managed laptop. Posture is re-checked mid-session, so access returns without a new login.",
     fixedNote: "Firewall on, definitions current. 25 of 25 checks pass.",
   },
 ];
@@ -304,7 +314,9 @@ export function ContextualPolicyTrace() {
           </p>
         </div>
 
-        {/* ---------------- the map, full width ---------------- */}
+        <div className="ctx-stage">
+        {/* ---------------- the map ---------------- */}
+        <div className="ctx-left">
         <div className="ctx-panel ctx-mappanel">
           <div className="ctx-phead">
             <span className="ctx-plabel">Requests, right now</span>
@@ -356,8 +368,20 @@ export function ContextualPolicyTrace() {
               );
             })}
 
-            <span className="ctx-maphint">Permitted radius · {radius} km</span>
           </div>
+
+          <label className="ctx-range">
+            <span>
+              Permitted radius <i>{radius} km</i>
+            </span>
+            <input
+              type="range"
+              min={12}
+              max={46}
+              value={radius}
+              onChange={(e) => setRadius(Number(e.target.value))}
+            />
+          </label>
 
           <div className="ctx-mapfoot">
             <span>
@@ -379,9 +403,9 @@ export function ContextualPolicyTrace() {
           </div>
         </div>
 
-        {/* ---------------- changes left, trace right ---------------- */}
-        <div className="ctx-tracegrid">
-          <div className="ctx-panel">
+        {/* ---------------- the change, under the map ---------------- */}
+
+          <div className="ctx-panel ctx-changepanel">
             <div className="ctx-phead">
               <span className="ctx-plabel">Make a change</span>
               <button
@@ -418,25 +442,11 @@ export function ContextualPolicyTrace() {
               </button>
             </div>
 
-            <label className="ctx-range">
-              <span>
-                Permitted radius <i>{radius} km</i>
-              </span>
-              <input
-                type="range"
-                min={12}
-                max={46}
-                value={radius}
-                onChange={(e) => setRadius(Number(e.target.value))}
-              />
-              <em>
-                Shrink it and colleagues inside the fence fall outside it. The geofence is checked
-                first, so it decides before anything else gets a say.
-              </em>
-            </label>
           </div>
 
-          <div className="ctx-panel">
+        {/* ---------------- the trace, its own column ---------------- */}
+        </div>
+          <div className="ctx-panel ctx-tracepanel">
             <div className="ctx-phead">
               <span className="ctx-plabel">The trace</span>
               <span className="ctx-pright">5 conditions</span>
@@ -469,28 +479,28 @@ export function ContextualPolicyTrace() {
               ))}
             </ol>
 
-            <div className={`ctx-outcome is-${verdict.outcome}`} role="status" aria-live="polite">
-              <p className="ctx-outcomename">{OUTCOME_COPY[verdict.outcome]}</p>
-              <p className="ctx-outcomereason">{verdict.reason}</p>
-            </div>
-
-            {/* The payoff. It only appears for a fix the visitor applied,
-                and it asks for the thing this whole page is for. */}
-            {justFixed && (
-              <div className="ctx-win" role="status">
+            {/* THE PAYOFF REPLACES THE VERDICT rather than stacking under
+                it. Both together overflowed the column, and a reader who
+                has just fixed something does not need the plain banner
+                telling them it is allowed and then a second panel saying
+                the same thing warmly. The verdict survives as the chip. */}
+            {justFixed ? (
+              <div className="ctx-win" role="status" aria-live="polite">
+                <p className="ctx-winchip">Allow</p>
                 <p className="ctx-winh">{person.name.split(" ")[0]} is working again.</p>
                 <p className="ctx-winp">
-                  No policy was edited, no exception was left open, and the decision is in the log
-                  with the condition that produced it. That is the whole difference between a rule
-                  you can tighten and a rule you end up loosening.
-                </p>
-                <p className="ctx-winp">
-                  This one runs on made-up colleagues. The next one can run on your applications,
-                  your directory and your device estate.
+                  No policy was edited and no exception was left open — and the decision is in the
+                  log with the condition that produced it. That is the difference between a rule you
+                  can tighten and a rule you end up loosening.
                 </p>
                 <a className="iz-btn iz-btn-pri" href="/book-a-demo">
                   See it against your own environment
                 </a>
+              </div>
+            ) : (
+              <div className={`ctx-outcome is-${verdict.outcome}`} role="status" aria-live="polite">
+                <p className="ctx-outcomename">{OUTCOME_COPY[verdict.outcome]}</p>
+                <p className="ctx-outcomereason">{verdict.reason}</p>
               </div>
             )}
           </div>
