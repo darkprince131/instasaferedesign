@@ -1,25 +1,32 @@
 /* ============================================================
    contextual.css — /platform/contextual-access
 
+   REBUILT to the house shell. The page's furniture — hero, stat strip,
+   section rhythm, headings, buttons — now matches /platform/iam and the
+   device-posture page instead of inventing a parallel set. What stays
+   bespoke is only what the page's argument needs: the signal list, the
+   geofencing block, the policy trace, the session timeline and the
+   comparison table.
+
    Rules this sheet keeps:
 
-   1. TOKENS ONLY. No literal colours, no invented spacing steps. The
+   1. SHARED CLASSES FIRST. `iz-ey`, `iz-h1`, `iz-h2`, `iz-lead`,
+      `iz-btn`/`iz-btn-pri`/`iz-btn-ghost` and `iz-wrap` come from
+      home2.css and are used as-is. A `ctx-` class exists only where the
+      shared kit has nothing.
+
+   2. TOKENS ONLY. No literal colours, no invented spacing steps. The
       scale stops at --sp-12; anything larger is --sp-section.
 
-   2. `.iz a { color: inherit }` in home2.css is (0,1,1) and beats a
-      bare class, so every anchor carrying its own colour is written as
-      `.iz a.ctx-…` or `.iz .ctx-… a` (0,2,1). This is the specificity
-      trap that has caught this codebase repeatedly.
+   3. `.iz a { color: inherit }` is (0,1,1) and beats a bare class, so
+      any anchor carrying its own colour is written as `.iz .ctx-… a`
+      (0,2,1). This is the trap that has caught this codebase before.
 
-   3. NO SEMANTIC COLOUR PALETTE EXISTS in the design system — there is
-      one accent and a neutral ramp, and no green or red. The policy
-      trace therefore distinguishes pass / warn / fail by MARK SHAPE and
-      weight rather than by hue: a hollow dot passes, a ringed dot is a
-      caution, a filled accent dot is the condition that decided the
-      outcome. That also means the trace does not rely on colour alone
-      to convey state, which is WCAG 1.4.1 rather than a nicety.
+   4. NO SEMANTIC COLOUR PALETTE EXISTS — one accent, a neutral ramp, no
+      green or red. The policy trace distinguishes pass / warn / fail by
+      MARK SHAPE, which also keeps it off colour-alone (WCAG 1.4.1).
 
-   4. NO INDEX NUMBERS except on .ctx-steps, which is a real sequence
+   5. NO INDEX NUMBERS except .ctx-steps, a real sequence
       (docs/no-index-numbers-rule.md).
    ============================================================ */
 
@@ -35,148 +42,71 @@
 }
 
 /* ============================================================
-   SHARED TYPE
+   SECTION RHYTHM — the same shape PosturePage uses
    ============================================================ */
-.ctx-eyebrow {
-  margin: 0 0 var(--sp-4);
-  font-family: var(--mono);
-  font-size: var(--fs-mono);
-  letter-spacing: var(--ls-mono);
-  text-transform: uppercase;
-  color: var(--tx-dim);
+.ctx-sec {
+  padding: var(--sp-section) 0;
 }
 
-.ctx-h1 {
-  margin: 0;
-  max-width: 20ch;
-  font-size: var(--fs-hero);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: var(--ls-hero);
-  color: var(--tx);
-  text-wrap: balance;
+.ctx-sec--alt {
+  background: var(--bg-2);
 }
 
-.ctx-h1 em {
-  font-style: normal;
-  font-weight: inherit;
-  color: var(--accent-text);
+.ctx-head {
+  max-width: 56rem;
+  margin-block-end: var(--sp-10);
 }
 
-.ctx-h2 {
-  margin: 0;
-  max-width: 26ch;
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: var(--ls-h2);
-  color: var(--tx);
-  text-wrap: balance;
+.ctx-head h2 {
+  margin: var(--sp-4) 0 0;
 }
 
-.ctx-h3 {
-  margin: var(--sp-10) 0 var(--sp-4);
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  letter-spacing: var(--ls-h3);
-  color: var(--tx);
-}
-
-.ctx-lede,
-.ctx-lead {
+.ctx-head p {
   margin: var(--sp-5) 0 0;
   max-width: 62ch;
-  font-size: var(--fs-lead);
-  line-height: 1.55;
-  color: var(--tx-dim);
-}
-
-.ctx-narrow {
-  max-width: 44rem;
-}
-
-.ctx-narrow p {
-  margin: var(--sp-5) 0 0;
   font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--tx-dim);
 }
 
-.ctx-narrow p em {
-  font-style: italic;
-  color: var(--tx);
-}
-
-/* A sentence the page wants read on its own. */
-.ctx-pull {
-  margin: var(--sp-8) 0 0;
-  padding-inline-start: var(--sp-6);
-  border-inline-start: 2px solid var(--accent);
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--tx);
-}
-
-.ctx-note {
-  margin: var(--sp-5) 0 0;
-  font-size: var(--fs-sm);
-  line-height: 1.55;
-  color: var(--tx-dim);
-}
-
 .ctx-closer {
   margin: var(--sp-10) 0 0;
-  max-width: 62ch;
+  max-width: 64ch;
   font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--tx);
 }
 
-.ctx-closer em {
+.ctx-closer em,
+.ctx-head em {
   font-style: italic;
 }
 
-.ctx-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
-  margin-block-start: var(--sp-8);
-}
-
-.iz a.ctx-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--sp-6);
-  border: var(--bw) solid var(--line-strong);
-  border-radius: var(--r-pill);
-  font-size: var(--fs-body-sm);
-  font-weight: 500;
+.ctx-subh {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-body);
+  font-weight: 600;
   color: var(--tx);
-  text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.iz a.ctx-btn:hover {
-  border-color: var(--accent-text);
-  color: var(--accent-text);
+.ctx-note {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
 }
 
-.iz a.ctx-btn.is-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg);
+.ctx-pull {
+  margin: var(--sp-6) 0 0;
+  padding-inline-start: var(--sp-5);
+  border-inline-start: 2px solid var(--accent);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--tx);
 }
 
-.iz a.ctx-btn.is-primary:hover {
-  filter: brightness(1.06);
-  color: var(--bg);
-}
-
-.iz .ctx-signallinks a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
+.iz .ctx-links a {
+  display: inline-block;
   margin-inline-end: var(--sp-5);
   font-family: var(--mono);
   font-size: var(--fs-mono);
@@ -186,137 +116,227 @@
   text-decoration: none;
 }
 
-.iz .ctx-signallinks a:hover {
+.iz .ctx-links a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.ctx-signallinks {
+.ctx-links {
   margin: var(--sp-5) 0 0;
 }
 
-.ctx-signallinks svg {
-  width: 11px;
-  height: 11px;
-}
-
 /* ============================================================
-   S1 · HERO
+   HERO — copy left, artifact right, same as every platform page
    ============================================================ */
 .ctx-hero {
-  padding: var(--sp-12) 0 var(--sp-section);
+  padding: var(--sp-12) 0 var(--sp-12);
 }
 
-.ctx-herowrap {
-  max-width: 52rem;
+.ctx-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: var(--sp-12);
+  align-items: center;
 }
 
-.ctx-herosub {
-  margin: var(--sp-6) 0 0;
-  max-width: 58ch;
-  font-size: var(--fs-lead);
-  line-height: 1.55;
+.ctx-hero-in > div:first-child {
+  max-width: 40rem;
+}
+
+.ctx-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-block-start: var(--sp-8);
+}
+
+/* ---------- the hero artifact ---------- */
+.ctx-hs-cred {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.ctx-hs-credk {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
   color: var(--tx-dim);
 }
 
-.ctx-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3) var(--sp-6);
-  margin: var(--sp-10) 0 0;
-  padding: var(--sp-5) 0 0;
+.ctx-hs-credv {
+  font-size: var(--fs-body-sm);
+  color: var(--tx);
+}
+
+.ctx-hs-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin-block-start: var(--sp-3);
+}
+
+.ctx-hs-card {
+  padding: var(--sp-5);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+/* The refused request is the composition's single accent. */
+.ctx-hs-card.is-no {
+  border-color: var(--accent);
+}
+
+.ctx-hs-when {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-hs-rows {
+  margin: 0;
+}
+
+.ctx-hs-rows > div {
+  padding-block: var(--sp-3);
   border-block-start: var(--bw) solid var(--line);
+}
+
+.ctx-hs-rows dt {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-hs-rows dd {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--tx);
+}
+
+.ctx-hs-verdict {
+  margin: var(--sp-4) 0 0;
+  padding-block-start: var(--sp-4);
+  border-block-start: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-hs-card.is-no .ctx-hs-verdict {
+  color: var(--accent-text);
+}
+
+/* ============================================================
+   STAT STRIP — numerals plus the signal chips
+   ============================================================ */
+.ctx-strip {
+  padding: var(--sp-8) 0;
+  border-block: var(--bw) solid var(--line);
+}
+
+.ctx-strip-in {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: var(--sp-10);
+  align-items: center;
+}
+
+.ctx-strip-nums {
+  display: flex;
+  gap: var(--sp-8);
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.ctx-stats li {
-  font-family: var(--mono);
-  font-size: var(--fs-mono);
-  letter-spacing: var(--ls-mono);
-  text-transform: uppercase;
-  color: var(--tx-dim);
-}
-
-/* ============================================================
-   THE STICKY TABLE OF CONTENTS
-
-   Fourteen sections needs a map. It sticks to the top on desktop and
-   scrolls horizontally on a phone rather than stacking into a wall of
-   links — a nine-item vertical list would push the page's first real
-   section below the fold on a 375px screen.
-   ============================================================ */
-.ctx-toc {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  border-block: var(--bw) solid var(--line);
-  background: var(--bg-2);
-}
-
-.ctx-tocwrap {
-  display: flex;
-  gap: var(--sp-5);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.ctx-tocwrap::-webkit-scrollbar {
-  display: none;
-}
-
-.iz .ctx-tocwrap a {
-  flex: none;
-  padding: var(--sp-4) 0;
-  font-family: var(--mono);
-  font-size: var(--fs-mono);
-  letter-spacing: var(--ls-mono);
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--tx-dim);
-  text-decoration: none;
-  border-block-end: 2px solid transparent;
-}
-
-.iz .ctx-tocwrap a:hover {
+.ctx-strip-nums b {
+  display: block;
+  font-size: var(--fs-stat);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--ls-h2);
   color: var(--accent-text);
-  border-block-end-color: var(--accent);
 }
 
-/* Anchored sections must clear the sticky bar when jumped to — this is
-   what makes the /platform/geofencing 301 land on the heading rather
-   than behind it. */
-.ctx-answer,
-.ctx-signals,
-.ctx-geo,
-.ctx-trace,
-.ctx-outcomes,
-.ctx-session,
-.ctx-compare,
-.ctx-policies,
-.ctx-faq {
-  scroll-margin-top: 4rem;
+.ctx-strip-nums span {
+  display: block;
+  margin-block-start: var(--sp-2);
+  max-width: 7ch;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--tx-dim);
+}
+
+.ctx-strip-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctx-strip-chips li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+.ctx-strip-chips svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--accent-text);
+}
+
+.ctx-strip-chips .is-more {
+  color: var(--tx);
+}
+
+.ctx-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-6);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-kicker svg {
+  color: var(--accent-text);
 }
 
 /* ============================================================
-   S2 · PLAIN ANSWER
+   WHAT IDENTITY MISSES
    ============================================================ */
-.ctx-answer {
-  padding: var(--sp-section) 0;
-}
-
-/* ============================================================
-   S3 · WHAT IDENTITY MISSES
-   ============================================================ */
-.ctx-misses {
-  padding: var(--sp-section) 0;
-  background: var(--bg-2);
-}
-
 .ctx-missgrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp-6);
-  margin-block-start: var(--sp-10);
 }
 
 .ctx-miss {
@@ -333,7 +353,7 @@
   color: var(--accent-text);
 }
 
-.ctx-missh {
+.ctx-miss h3 {
   margin: 0 0 var(--sp-3);
   font-size: var(--fs-body);
   font-weight: 600;
@@ -348,14 +368,10 @@
 }
 
 /* ============================================================
-   S4 · THE FIVE SIGNALS
+   THE FIVE SIGNALS
    ============================================================ */
-.ctx-signals {
-  padding: var(--sp-section) 0;
-}
-
 .ctx-signallist {
-  margin: var(--sp-10) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   border-block-start: var(--bw) solid var(--line);
@@ -373,6 +389,7 @@
   display: flex;
   align-items: center;
   gap: var(--sp-3);
+  height: fit-content;
 }
 
 .ctx-signalhead svg {
@@ -390,26 +407,16 @@
   color: var(--tx);
 }
 
-.ctx-signal > p {
+.ctx-signal p {
   margin: 0;
   font-size: var(--fs-body-sm);
   line-height: 1.65;
   color: var(--tx-dim);
 }
 
-.ctx-signal .ctx-signallinks {
-  grid-column: 2;
-  margin-block-start: calc(var(--sp-4) * -1);
-}
-
 /* ============================================================
-   S5 · GEOFENCING — the absorbed page
+   GEOFENCING
    ============================================================ */
-.ctx-geo {
-  padding: var(--sp-section) 0;
-  background: var(--bg-2);
-}
-
 .ctx-tiergrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -430,7 +437,7 @@
   color: var(--accent-text);
 }
 
-.ctx-tier h4 {
+.ctx-tier h3 {
   margin: 0 0 var(--sp-3);
   font-size: var(--fs-body);
   font-weight: 600;
@@ -448,6 +455,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp-12);
+  margin-block-start: var(--sp-12);
 }
 
 .ctx-geosplit p {
@@ -457,12 +465,8 @@
   color: var(--tx-dim);
 }
 
-.ctx-geosplit .ctx-pull {
-  font-size: var(--fs-body);
-}
-
 .ctx-combos {
-  margin: var(--sp-5) 0 0;
+  margin: var(--sp-4) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -495,17 +499,198 @@
 }
 
 /* ============================================================
-   S6 · POLICY TRACE — the signature interactive
+   OUTCOMES GRID · POLICY RECIPES · SETUP
    ============================================================ */
-.ctx-trace {
-  padding: var(--sp-section) 0;
+.ctx-outgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-6);
 }
 
+.ctx-out {
+  padding: var(--sp-6);
+  border: var(--bw) solid var(--line);
+  border-block-start: 2px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ctx-out h3 {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+.ctx-out p,
+.ctx-pol p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+.ctx-polgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+
+.ctx-pol {
+  padding: var(--sp-6);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ctx-policon {
+  width: 24px;
+  height: 24px;
+  margin-block-end: var(--sp-4);
+  color: var(--accent-text);
+}
+
+.ctx-pol h3 {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.ctx-recsplit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-12);
+  align-items: start;
+}
+
+.ctx-recsplit h2 {
+  margin: var(--sp-4) 0 0;
+}
+
+.ctx-recsplit p {
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.65;
+  color: var(--tx-dim);
+}
+
+.ctx-steps {
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctx-steps li {
+  padding-block: var(--sp-5);
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.ctx-stepn {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--accent-text);
+}
+
+.ctx-steps h3 {
+  margin: var(--sp-2) 0 var(--sp-2);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.ctx-steps p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   THE THREE-OUTCOMES ARTIFACT
+
+   docs/three-outcomes-rule.md: one artifact per section, depicting the
+   NOUN the outcomes share — here the request — and NOT a flowchart,
+   because twenty-one flowcharts read as one diagram with different
+   captions. A fan: one thing arriving, four ways out.
+   ============================================================ */
+.ctx-fan {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: center;
+  padding: var(--sp-8);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ctx-fan-req {
+  display: block;
+  padding: var(--sp-4);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--tx);
+}
+
+.ctx-fan-out {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctx-fan-out li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-3);
+  align-items: center;
+  padding-block: var(--sp-3);
+}
+
+.ctx-fan-out li + li {
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.ctx-fan-line {
+  height: var(--bw);
+  background: var(--line-strong);
+}
+
+.ctx-fan-out li.is-first .ctx-fan-line {
+  background: var(--accent);
+}
+
+.ctx-fan-label {
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.ctx-fan-note {
+  grid-column: 2;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   S6 · POLICY TRACE — the signature interactive
+   ============================================================ */
 .ctx-presets {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2);
-  margin-block-start: var(--sp-8);
+  margin-block-start: calc(var(--sp-6) * -1);
 }
 
 .ctx-preset {
@@ -826,44 +1011,6 @@
 }
 
 /* ============================================================
-   S7 · OUTCOMES
-   ============================================================ */
-.ctx-outcomes {
-  padding: var(--sp-section) 0;
-  background: var(--bg-2);
-}
-
-.ctx-outgrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-6);
-  margin-block-start: var(--sp-10);
-}
-
-.ctx-out {
-  padding: var(--sp-6);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  border-block-start: 2px solid var(--accent);
-}
-
-.ctx-outh {
-  margin: 0 0 var(--sp-3);
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  letter-spacing: var(--ls-h3);
-  color: var(--tx);
-}
-
-.ctx-out p {
-  margin: 0;
-  font-size: var(--fs-body-sm);
-  line-height: 1.6;
-  color: var(--tx-dim);
-}
-
-/* ============================================================
    S8 · MID-SESSION
    ============================================================ */
 .ctx-session {
@@ -1002,204 +1149,57 @@
   border-block-end: 0;
 }
 
-/* ============================================================
-   S10 · POLICY RECIPES
-   ============================================================ */
-.ctx-policies {
-  padding: var(--sp-section) 0;
-}
-
-.ctx-polgrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-6);
-  margin-block-start: var(--sp-10);
-}
-
-.ctx-pol {
-  padding: var(--sp-6);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-}
-
-.ctx-policon {
-  width: 24px;
-  height: 24px;
-  margin-block-end: var(--sp-4);
-  color: var(--accent-text);
-}
-
-.ctx-polh {
-  margin: 0 0 var(--sp-3);
-  font-size: var(--fs-body);
-  font-weight: 600;
-  color: var(--tx);
-}
-
-.ctx-pol p {
-  margin: 0;
-  font-size: var(--fs-body-sm);
-  line-height: 1.6;
-  color: var(--tx-dim);
-}
-
-/* ============================================================
-   S11 · THE RECORD
-   ============================================================ */
-.ctx-audit {
-  padding: var(--sp-section) 0;
-  background: var(--bg-2);
-}
-
-/* ============================================================
-   S12 · SETUP — the one numbered sequence
-   ============================================================ */
-.ctx-setup {
-  padding: var(--sp-section) 0;
-}
-
-.ctx-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-6);
-  margin: var(--sp-10) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ctx-steps li {
-  padding-block-start: var(--sp-5);
-  border-block-start: 2px solid var(--accent);
-}
-
-.ctx-stepn {
-  display: block;
-  margin-block-end: var(--sp-3);
-  font-family: var(--mono);
-  font-size: var(--fs-mono);
-  letter-spacing: var(--ls-mono);
-  color: var(--accent-text);
-}
-
-.ctx-steps h3 {
-  margin: 0 0 var(--sp-3);
-  font-size: var(--fs-body);
-  font-weight: 600;
-  color: var(--tx);
-}
-
-.ctx-steps p {
-  margin: 0;
-  font-size: var(--fs-body-sm);
-  line-height: 1.6;
-  color: var(--tx-dim);
-}
-
-/* ============================================================
-   S13 · FAQ
-   ============================================================ */
-.ctx-faq {
-  padding: var(--sp-section) 0;
-  background: var(--bg-2);
-}
-
-.ctx-faqgrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-8);
-  margin-block-start: var(--sp-10);
-}
-
-.ctx-faqq {
-  margin: 0 0 var(--sp-3);
-  font-size: var(--fs-body);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--tx);
-}
-
-.ctx-faqa {
-  margin: 0;
-  font-size: var(--fs-body-sm);
-  line-height: 1.6;
-  color: var(--tx-dim);
-}
-
-/* ============================================================
-   S14 · RELATED + CLOSE
-   ============================================================ */
-.ctx-close {
-  padding: var(--sp-section) 0;
-}
-
-.ctx-related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-3);
-  margin: 0 0 var(--sp-12);
-  padding: 0 0 var(--sp-10);
-  border-block-end: var(--bw) solid var(--line);
-  list-style: none;
-}
-
-.iz .ctx-related a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 0 var(--sp-4);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  font-size: var(--fs-sm);
-  color: var(--tx-dim);
-  text-decoration: none;
-}
-
-.iz .ctx-related a:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
-
-.ctx-closewrap {
-  max-width: 46rem;
-}
 
 /* ============================================================
    RESPONSIVE
+
+   Column counts only. The one behavioural change is the policy trace,
+   which stacks its compose and verdict panels rather than shrinking
+   them — a 22rem control column beside a trace panel is unreadable
+   below about a laptop.
    ============================================================ */
 @media (max-width: 1060px) {
+  .ctx-hero-in,
+  .ctx-strip-in,
+  .ctx-tracegrid,
+  .ctx-geosplit,
+  .ctx-recsplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+  .ctx-hero-in > div:first-child {
+    max-width: none;
+  }
   .ctx-outgrid,
-  .ctx-steps,
   .ctx-polgrid,
-  .ctx-faqgrid,
   .ctx-tiergrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .ctx-tracegrid,
-  .ctx-sessionsplit,
-  .ctx-geosplit {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-8);
+  .ctx-strip-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 720px) {
   .ctx-missgrid,
   .ctx-outgrid,
-  .ctx-steps,
   .ctx-polgrid,
-  .ctx-faqgrid,
-  .ctx-tiergrid {
+  .ctx-tiergrid,
+  .ctx-hs-pair {
     grid-template-columns: minmax(0, 1fr);
   }
   .ctx-signal {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-4);
   }
-  .ctx-signal .ctx-signallinks {
-    grid-column: 1;
-    margin-block-start: 0;
+  .ctx-strip-nums {
+    gap: var(--sp-6);
+  }
+  .ctx-strip-chips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ctx-fan {
+    grid-template-columns: minmax(0, 1fr);
   }
   .ctx-row {
     grid-template-columns: 18px minmax(0, 1fr);

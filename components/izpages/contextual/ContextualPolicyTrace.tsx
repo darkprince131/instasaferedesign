@@ -247,16 +247,18 @@ export function ContextualPolicyTrace() {
   const inside = ctx.distance <= ctx.radius;
 
   return (
-    <section className="ctx-trace iz-railed" id="trace" aria-labelledby="ctx-trace-title">
+    <section className="ctx-sec ctx-trace" id="trace" aria-labelledby="ctx-trace-title">
       <div className="iz-wrap">
-        <p className="ctx-eyebrow">Policy trace</p>
-        <h2 id="ctx-trace-title" className="ctx-h2">
-          Build a policy. Watch a request meet it.
-        </h2>
-        <p className="ctx-lede">
-          Move the boundary or the request, change the circumstances, and the trace re-resolves. The
-          outcome names the condition that produced it — which is what the log records too.
-        </p>
+        <div className="ctx-head">
+          <span className="iz-ey">Policy trace</span>
+          <h2 id="ctx-trace-title" className="iz-h2">
+            Build a policy. <em>Watch a request meet it.</em>
+          </h2>
+          <p>
+            Move the boundary or the request, change the circumstances, and the trace re-resolves.
+            The outcome names the condition that produced it — which is what the log records too.
+          </p>
+        </div>
 
         <div className="ctx-presets" role="group" aria-label="Preset scenarios">
           {PRESETS.map((p) => (

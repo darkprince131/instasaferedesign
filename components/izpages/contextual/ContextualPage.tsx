@@ -1,14 +1,34 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "@phosphor-icons/react";
+import {
+  ArrowsClockwise,
+  Clock,
+  GlobeHemisphereEast,
+  ListChecks,
+  MapPin,
+  Path,
+  Question,
+  ShieldCheck,
+  SlidersHorizontal,
+  Table,
+  UsersThree,
+} from "@phosphor-icons/react";
 
+import { ChatFaq } from "@/components/home2/ChatFaq";
+import { IzAnswerStrip } from "@/components/home2/IzAnswerStrip";
+import { IzFinalCta } from "@/components/home2/IzFinalCta";
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
+import { IzLogoMarquee } from "@/components/home2/IzLogoMarquee";
 import { IzNav } from "@/components/home2/IzNav";
+import { IzRelatedRail } from "@/components/home2/IzRelatedRail";
+import { IzSideNav } from "@/components/home2/IzSideNav";
+import { IzOutcomes } from "@/components/izpages/pro/IzOutcomes";
+import { Magnetic } from "@/components/v2/Magnetic";
 import { izFontVars } from "@/lib/iz-fonts";
 
 import { ContextualPolicyTrace } from "./ContextualPolicyTrace";
-import { SessionTimeline } from "./ContextualScenes";
+import { ContextualHeroScene, OutcomeFan, SessionTimeline } from "./ContextualScenes";
 import {
   COMPARISON,
   FAQ,
@@ -19,36 +39,53 @@ import {
   RELATED,
   SETUP_STEPS,
   SIGNALS,
-  TOC,
 } from "./contextual-data";
 
 /* ============================================================
-   /platform/contextual-access
+   /platform/contextual-access — A1 PLATFORM DEEP.
 
-   This page absorbed /platform/geofencing, which is now a 301 into the
-   #geofencing anchor below. That merge is the reason the geofencing
-   section is a full section with its own heading, three granularity
-   tiers, an honesty passage about geo-IP and a travel-exception
-   pattern — a redirect has to land on something that answers the query
-   it came from, or it is just a tidy way of deleting a page.
+   REBUILT 26 Aug 2026 to the house shell. The first version invented
+   its own hero, its own stat strip, its own FAQ grid, its own closing
+   CTA and a sticky horizontal table of contents — every one of which
+   already exists as a shared component that every other platform page
+   uses. It read as a different site. The section furniture here is now
+   the same furniture as /platform/iam and the device-posture page:
+   IzNav, a hero with an artifact, the stat strip, IzLogoMarquee,
+   IzSideNav, IzAnswerStrip, IzOutcomes, ChatFaq, IzRelatedRail,
+   IzFinalCta, IzFooterGrid — with only the page's own argument
+   (the signals, geofencing, the policy trace, the session timeline,
+   the comparison table) written bespoke.
 
-   The argument order: what identity alone misses → what the signals are
-   → geofencing in full → the trace, where you watch a policy resolve →
-   why there are four outcomes rather than two → what happens after
-   login, which is the differentiator → how it compares → policies worth
-   copying → the audit record → setup → FAQs.
+   IzSideNav replaces the sticky TOC bar. It is the site's in-page
+   navigation pattern and it costs no vertical band, which is what the
+   old bar was spending — and on a fourteen-section page that band was
+   sitting under the site nav as a second opaque bar, reading as two
+   systems stacked.
 
-   Its registry record was removed from lib/site-ia.ts when this route
-   landed; leaving it would have put the path in generateStaticParams as
-   well as in this static route and collided.
+   ------------------------------------------------------------
+   THIS PAGE ABSORBED /platform/geofencing, which 301s into the
+   #geofencing anchor below. That merge is why geofencing is a full
+   section with three granularity tiers, an honesty passage and a
+   travel pattern rather than a paragraph — a redirect has to land on
+   something that answers the query it came from.
 
    Copy provenance and the nine unconfirmed claims: contextual-data.ts
    and docs/contextual-access-open-items.md.
    ============================================================ */
 
-type Theme = "dark" | "paper";
+const ANCHORS = [
+  { id: "what", label: "What it is", icon: Question },
+  { id: "misses", label: "What identity misses", icon: ShieldCheck },
+  { id: "signals", label: "Five signals", icon: SlidersHorizontal },
+  { id: "geofencing", label: "Geofencing", icon: GlobeHemisphereEast },
+  { id: "trace", label: "Policy trace", icon: Path },
+  { id: "session", label: "Mid-session", icon: ArrowsClockwise },
+  { id: "compare", label: "Comparison", icon: Table },
+  { id: "policies", label: "Policy recipes", icon: ListChecks },
+  { id: "faq", label: "FAQ", icon: Question },
+];
 
-const HERO_STATS = ["5 context signals", "25 device checks", "4 decision outcomes", "Re-checked mid-session"];
+type Theme = "dark" | "paper";
 
 export function ContextualPage() {
   const [theme, setTheme] = useState<Theme>("paper");
@@ -69,90 +106,136 @@ export function ContextualPage() {
     <div className={`iz ${izFontVars}`} data-theme={theme} data-system="orange">
       <IzNav theme={theme} onThemeChange={onThemeChange} />
 
-      {/* ---------- S1 · hero ---------- */}
-      <section className="ctx-hero iz-railed">
-        <div className="iz-wrap ctx-herowrap">
-          <p className="ctx-eyebrow">Platform · Contextual access</p>
-          <h1 className="ctx-h1">
-            The same credentials should not mean the same thing at <em>3 a.m.</em>
-          </h1>
-          <p className="ctx-herosub">
-            Identity says who is asking. Context says whether this request, right now, from here, on
-            this device, makes sense. Every request is evaluated against both — and re-evaluated
-            while the session is still open.
-          </p>
-          <div className="ctx-cta">
-            <a className="ctx-btn is-primary" href="/book-a-demo">
-              Book a demo
-            </a>
-            <a className="ctx-btn" href="/platform/trust-engine">
-              See the policy engine
-            </a>
+      {/* ---------------- HERO ---------------- */}
+      <header className="ctx-hero">
+        <div className="iz-wrap ctx-hero-in">
+          <div>
+            <span className="iz-ey">Contextual access</span>
+            <h1 className="iz-h1">
+              The same credentials should not mean the same thing at <em>3 a.m.</em>
+            </h1>
+            <p className="iz-lead">
+              Identity says who is asking. Context says whether this request — now, from here, on
+              this device — makes sense. Both are checked on every request, and re-checked while the
+              session is still open.
+            </p>
+            <div className="ctx-hero-cta">
+              <Magnetic>
+                <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+                  Book a demo
+                </a>
+              </Magnetic>
+              <a href="#trace" className="iz-btn iz-btn-ghost">
+                Build a policy ↓
+              </a>
+            </div>
           </div>
-          <ul className="ctx-stats">
-            {HERO_STATS.map((s) => (
-              <li key={s}>{s}</li>
+          <div className="ctx-hero-visual">
+            <ContextualHeroScene />
+          </div>
+        </div>
+      </header>
+
+      {/* ---------------- STAT STRIP ---------------- */}
+      <section className="ctx-strip" aria-label="Key numbers">
+        <div className="iz-wrap ctx-strip-in">
+          <ul className="ctx-strip-nums">
+            <li>
+              <b>5</b>
+              <span>context signals</span>
+            </li>
+            <li>
+              <b>25</b>
+              <span>device checks</span>
+            </li>
+            <li>
+              <b>4</b>
+              <span>decision outcomes</span>
+            </li>
+          </ul>
+          <ul className="ctx-strip-chips">
+            {SIGNALS.map((s) => (
+              <li key={s.id}>
+                <s.Icon weight="regular" aria-hidden="true" />
+                {s.name}
+              </li>
             ))}
+            <li className="is-more">
+              <ArrowsClockwise weight="regular" aria-hidden="true" />
+              Re-checked mid-session
+            </li>
           </ul>
         </div>
       </section>
 
-      {/* ---------- sticky table of contents ----------
-          Fourteen sections is long for a platform page. This also gives
-          the geofencing anchor a visible entry point, which matters
-          because the retired route's 301 lands on it. */}
-      <nav className="ctx-toc" aria-label="On this page">
-        <div className="iz-wrap ctx-tocwrap">
-          {TOC.map((t) => (
-            <a key={t.id} href={`#${t.id}`}>
-              {t.label}
-            </a>
-          ))}
-        </div>
-      </nav>
+      <p className="ctx-kicker iz-wrap">
+        <ShieldCheck size={17} weight="regular" />
+        Authentication proves who. Context decides whether.
+      </p>
 
-      {/* ---------- S2 · plain answer ---------- */}
-      <section className="ctx-answer iz-railed" id="what" aria-labelledby="ctx-what-title">
-        <div className="iz-wrap ctx-narrow">
-          <h2 id="ctx-what-title" className="ctx-h2">
-            What is contextual access?
-          </h2>
-          <p>
-            Contextual access control evaluates the circumstances of a request alongside the
-            identity making it. A valid username, a valid password and a valid second factor
-            establish <em>who</em>. They say nothing about whether a 3 a.m. login from an
-            unrecognised device in a country the user has never worked from should be treated the
-            same as an 11 a.m. login from the office laptop.
-          </p>
-          <p>
-            Contextual access closes that gap. Each request is checked against where it came from,
-            when it arrived, what device it is running on, and which role is asking. Policy then
-            decides what to do about it: allow, demand stronger proof, narrow what is reachable, or
-            refuse.
-          </p>
-          <p className="ctx-pull">
-            Role-based access control decides what a role is permitted to reach. Contextual access
-            decides whether this particular request should be honoured at all.
-          </p>
-          <p>
-            They are not alternatives. Contextual conditions sit on top of role assignments — which
-            is why policies stay manageable as the organisation grows.
-          </p>
+      <IzLogoMarquee />
+      <IzSideNav items={ANCHORS} />
+
+      {/* ---------------- PLAIN ANSWER ---------------- */}
+      <section className="ctx-sec" id="what">
+        <div className="iz-wrap">
+          <IzAnswerStrip
+            variant="proof"
+            eyebrow="Contextual access"
+            heading="What is contextual access?"
+            question="A credential says who."
+            emphasis="Context"
+            questionTail="says whether."
+            answer="Contextual access control evaluates the circumstances of a request — where it came from, when it arrived, what device it runs on, which role is asking — alongside the identity making it, and decides what to do about the combination."
+            points={[
+              {
+                title: "Identity establishes who, and nothing else",
+                body: "A valid username, a valid password and a valid second factor say a secret was known. They say nothing about whether a 3 a.m. login from an unrecognised device in a country the user has never worked from deserves the same answer as an 11 a.m. login from the office laptop.",
+              },
+              {
+                title: "Five signals, combined into one decision",
+                body: "IP and network, geolocation, time, device class and posture, and role. Conditions combine — an office IP and a managed device, or a home IP provided posture passes and step-up is cleared.",
+              },
+              {
+                title: "It sits on top of roles, not instead of them",
+                body: "Role-based access decides what a role may reach. Contextual access decides whether this particular request should be honoured at all. Conditions attach to the groups you already run, which is why policies stay manageable as headcount grows.",
+              },
+              {
+                title: "And the decision can be re-made",
+                body: "Device conditions are re-evaluated during the session. A condition that was true at login and stops being true narrows, re-verifies or ends the session, with the reason written to the log.",
+              },
+            ]}
+            ctas={[
+              { label: "Book a demo", href: "/book-a-demo", primary: true },
+              { label: "The Trust Engine", href: "/platform/trust-engine" },
+            ]}
+            long={[
+              "The distinction that matters is between permission and circumstance. RBAC answers a question about the org chart: this role may reach that application. It has no opinion about the request in front of it — the hour, the country, the machine, the network.",
+              "That gap is where the four failures in the next section live. Every one of them authenticates correctly, and every one of them should have been answered differently.",
+            ]}
+            stats={[
+              { n: "5", label: "context signals" },
+              { n: "25", label: "device checks" },
+              { n: "4", label: "decision outcomes" },
+            ]}
+          />
         </div>
       </section>
 
-      {/* ---------- S3 · what identity alone misses ---------- */}
-      <section className="ctx-misses iz-railed" aria-labelledby="ctx-misses-title">
+      {/* ---------------- WHAT IDENTITY MISSES ---------------- */}
+      <section className="ctx-sec ctx-sec--alt" id="misses">
         <div className="iz-wrap">
-          <p className="ctx-eyebrow">What identity alone misses</p>
-          <h2 id="ctx-misses-title" className="ctx-h2">
-            Four requests that pass authentication and should not pass access.
-          </h2>
+          <div className="ctx-head">
+            <span className="iz-ey">What identity alone misses</span>
+            <h2 className="iz-h2">
+              Four requests that pass authentication and <em>should not pass access</em>.
+            </h2>
+          </div>
           <div className="ctx-missgrid">
             {MISSES.map((m) => (
               <article className="ctx-miss" key={m.title}>
                 <m.Icon className="ctx-missicon" weight="light" aria-hidden="true" />
-                <h3 className="ctx-missh">{m.title}</h3>
+                <h3>{m.title}</h3>
                 <p>{m.body}</p>
               </article>
             ))}
@@ -164,13 +247,15 @@ export function ContextualPage() {
         </div>
       </section>
 
-      {/* ---------- S4 · the five signals ---------- */}
-      <section className="ctx-signals iz-railed" id="signals" aria-labelledby="ctx-signals-title">
+      {/* ---------------- THE FIVE SIGNALS ---------------- */}
+      <section className="ctx-sec" id="signals">
         <div className="iz-wrap">
-          <p className="ctx-eyebrow">The signals</p>
-          <h2 id="ctx-signals-title" className="ctx-h2">
-            Five signals, combined into one decision.
-          </h2>
+          <div className="ctx-head">
+            <span className="iz-ey">The signals</span>
+            <h2 className="iz-h2">
+              Five signals, combined into <em>one decision</em>.
+            </h2>
+          </div>
           <ol className="ctx-signallist">
             {SIGNALS.map((s) => (
               <li className="ctx-signal" key={s.id}>
@@ -178,17 +263,18 @@ export function ContextualPage() {
                   <s.Icon weight="light" aria-hidden="true" />
                   <h3>{s.name}</h3>
                 </div>
-                <p>{s.body}</p>
-                {s.links ? (
-                  <p className="ctx-signallinks">
-                    {s.links.map((l) => (
-                      <a key={l.href} href={l.href}>
-                        {l.label}
-                        <ArrowUpRight weight="bold" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </p>
-                ) : null}
+                <div>
+                  <p>{s.body}</p>
+                  {s.links ? (
+                    <p className="ctx-links">
+                      {s.links.map((l) => (
+                        <a key={l.href} href={l.href}>
+                          {l.label} →
+                        </a>
+                      ))}
+                    </p>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ol>
@@ -200,35 +286,28 @@ export function ContextualPage() {
         </div>
       </section>
 
-      {/* ---------- S5 · geofencing ----------
-          The absorbed page. Anchor id is load-bearing: the 301 from
+      {/* ---------------- GEOFENCING ----------------
+          The absorbed page. The anchor is load-bearing: the 301 from
           /platform/geofencing points at it. */}
-      <section className="ctx-geo iz-railed" id="geofencing" aria-labelledby="ctx-geo-title">
+      <section className="ctx-sec ctx-sec--alt" id="geofencing">
         <div className="iz-wrap">
-          <p className="ctx-eyebrow">Geofencing</p>
-          <h2 id="ctx-geo-title" className="ctx-h2">
-            Draw the map your access respects.
-          </h2>
-          <div className="ctx-narrow">
-            <p className="ctx-lead">
+          <div className="ctx-head">
+            <span className="iz-ey">Geofencing</span>
+            <h2 className="iz-h2">
+              Draw the map your access <em>respects</em>.
+            </h2>
+            <p>
               Geofencing puts geography into access policy. You define where legitimate access
               happens — a country, a region, or a radius around a site — and requests originating
               outside that boundary are denied or challenged, however good the credentials are.
             </p>
-            <p>
-              It is the cleanest enforcement of facts you already know. Your payroll team works from
-              India. Your OT vendors work from two named cities. Your administrative consoles have
-              no business being opened from anywhere else. Most organisations can write their first
-              geofence in a sentence, which is unusual for a security control.
-            </p>
           </div>
 
-          <h3 className="ctx-h3">Three levels of granularity</h3>
           <div className="ctx-tiergrid">
             {GEOFENCE_TIERS.map((t) => (
               <article className="ctx-tier" key={t.name}>
                 <t.Icon className="ctx-tiericon" weight="light" aria-hidden="true" />
-                <h4>{t.name}</h4>
+                <h3>{t.name}</h3>
                 <p>{t.body}</p>
               </article>
             ))}
@@ -236,118 +315,102 @@ export function ContextualPage() {
 
           <div className="ctx-geosplit">
             <div>
-              <h3 className="ctx-h3">How it composes with the other signals</h3>
+              <h3 className="ctx-subh">How it composes</h3>
               <p>Geofencing is one dimension, not a product. Its value is in the stack:</p>
               <ul className="ctx-combos">
-                <li>Inside India <b>and</b> inside business hours</li>
-                <li>Inside the plant radius <b>and</b> on a domain-joined device</li>
                 <li>
-                  Outside the country list <b>but</b> an approved travel exception is active{" "}
-                  <b>and</b> step-up is cleared
+                  Inside India <b>and</b> inside business hours
+                </li>
+                <li>
+                  Inside the plant radius <b>and</b> on a domain-joined device
+                </li>
+                <li>
+                  Outside the country list <b>but</b> a travel exception is active <b>and</b>{" "}
+                  step-up is cleared
                 </li>
               </ul>
               <p>
                 Written on its own, a geofence is a blunt instrument. Written alongside time, device
-                class and role, it becomes the thing that lets you say yes to travel and remote work
-                without saying yes to everything.
+                class and role, it is what lets you say yes to travel without saying yes to
+                everything.
               </p>
             </div>
 
-            <div className="ctx-honest">
-              <h3 className="ctx-h3">What geo-IP can and cannot do</h3>
+            <div>
+              <h3 className="ctx-subh">What geo-IP can and cannot do</h3>
               <p>
                 Geolocation from an IP address is strong signal, not proof. A commercial VPN or a
                 residential proxy can present an address in a permitted country. Anyone selling you
                 geofencing as an absolute control is overselling it.
               </p>
               <p>
-                This is exactly why it never stands alone here. A request that clears the geofence
-                still has to satisfy device binding, device posture and role conditions before it
-                gets anywhere — so a spoofed location buys an attacker one condition out of five, on
-                a device we do not recognise, which fails on the next check. Geofencing is a cheap,
-                high-yield filter that removes most opportunistic traffic. It is not the last line
-                and should not be sold as one.
+                Which is why it never stands alone. A request that clears the geofence still has to
+                satisfy device binding, posture and role conditions — so a spoofed location buys an
+                attacker one condition out of five, on a device we do not recognise, which fails on
+                the next check.
               </p>
-              <p className="ctx-signallinks">
-                <a href="/platform/device-binding">
-                  Device binding
-                  <ArrowUpRight weight="bold" aria-hidden="true" />
-                </a>
+              <p className="ctx-links">
+                <a href="/platform/device-binding">Device binding →</a>
               </p>
             </div>
-          </div>
 
-          <div className="ctx-geosplit">
             <div>
-              <h3 className="ctx-h3">Legitimate travel</h3>
+              <h3 className="ctx-subh">Legitimate travel</h3>
               <p>
-                The failure mode of every geofence is the employee who lands in a country the policy
-                has never seen and cannot work. Handled properly, that is not a support ticket:
+                The failure mode of every geofence is the employee who lands somewhere the policy
+                has never seen and cannot work. Handled properly that is not a support ticket: a
+                time-limited exception on their group with an end date, step-up on the first request
+                from the new location, and an exception that expires by itself and appears in the
+                audit record.
               </p>
-              <ul className="ctx-combos">
-                <li>
-                  A time-limited exception on the user or their group, with an end date, rather than
-                  an edit to the policy
-                </li>
-                <li>Step-up on the first request from the new location rather than a hard refusal</li>
-                <li>
-                  The exception expiring by itself, and appearing in the audit record as a decision
-                  that was made, by whom, for how long
-                </li>
-              </ul>
               <p className="ctx-pull">Relax the person, never the policy.</p>
               <p>Policies that get edited for travel do not get edited back.</p>
             </div>
 
             <div>
-              <h3 className="ctx-h3">Data residency and sector rules</h3>
+              <h3 className="ctx-subh">Data residency</h3>
               <p>
                 RBI, IRDAI and SEBI expectations about where regulated data is handled are usually
                 met with contractual and architectural controls. Geofencing adds the enforcement
-                layer underneath them — a technical demonstration that access to a regulated system
-                happens from the geography you told the regulator it happens from, with a log entry
-                per decision.
+                layer underneath them — a demonstration that access to a regulated system happens
+                from the geography you told the regulator it happens from, with a log entry per
+                decision.
               </p>
               <p className="ctx-note">
-                Geofencing supports demonstrating a control. It does not by itself discharge a
-                regulatory obligation, and nothing here should be read as saying it does.
+                It supports demonstrating a control. It does not by itself discharge a regulatory
+                obligation, and nothing here should be read as saying it does.
               </p>
-              <p className="ctx-signallinks">
-                <a href="/solutions/compliance">
-                  Compliance and regulatory
-                  <ArrowUpRight weight="bold" aria-hidden="true" />
-                </a>
-                <a href="/trust-center">
-                  Trust Center
-                  <ArrowUpRight weight="bold" aria-hidden="true" />
-                </a>
+              <p className="ctx-links">
+                <a href="/solutions/compliance">Compliance →</a>
+                <a href="/trust-center">Trust Center →</a>
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ---------- S6 · signature interactive ---------- */}
+      {/* ---------------- SIGNATURE ---------------- */}
       <ContextualPolicyTrace />
 
-      {/* ---------- S7 · four outcomes ---------- */}
-      <section className="ctx-outcomes iz-railed" id="outcomes" aria-labelledby="ctx-out-title">
+      {/* ---------------- FOUR OUTCOMES ---------------- */}
+      <section className="ctx-sec ctx-sec--alt">
         <div className="iz-wrap">
-          <p className="ctx-eyebrow">Outcomes</p>
-          <h2 id="ctx-out-title" className="ctx-h2">
-            Access is not a switch.
-          </h2>
+          <div className="ctx-head">
+            <span className="iz-ey">Outcomes</span>
+            <h2 className="iz-h2">
+              Access is <em>not a switch</em>.
+            </h2>
+          </div>
           <div className="ctx-outgrid">
             {OUTCOMES.map((o) => (
-              <article className={`ctx-out is-${o.id}`} key={o.id}>
-                <h3 className="ctx-outh">{o.name}</h3>
+              <article className="ctx-out" key={o.id}>
+                <h3>{o.name}</h3>
                 <p>{o.body}</p>
                 {o.links ? (
-                  <p className="ctx-signallinks">
+                  <p className="ctx-links">
                     {o.links.map((l) => (
                       <a key={l.href} href={l.href}>
-                        {l.label}
-                        <ArrowUpRight weight="bold" aria-hidden="true" />
+                        {l.label} →
                       </a>
                     ))}
                   </p>
@@ -357,22 +420,42 @@ export function ContextualPage() {
           </div>
           <p className="ctx-closer">
             Most access products offer the first and the last. The middle two are where the real
-            work happens, because they are what let you tighten policy without generating a queue of
+            work happens — they are what let you tighten policy without generating a queue of
             exception requests.
           </p>
         </div>
       </section>
 
-      {/* ---------- S8 · mid-session ---------- */}
-      <SessionTimeline />
-
-      {/* ---------- S9 · comparison ---------- */}
-      <section className="ctx-compare iz-railed" id="compare" aria-labelledby="ctx-compare-title">
+      {/* ---------------- MID-SESSION ---------------- */}
+      <section className="ctx-sec" id="session">
         <div className="iz-wrap">
-          <p className="ctx-eyebrow">Where it sits</p>
-          <h2 id="ctx-compare-title" className="ctx-h2">
-            Contextual access among the access models.
-          </h2>
+          <div className="ctx-head">
+            <span className="iz-ey">After login</span>
+            <h2 className="iz-h2">
+              Context changes <em>after you let someone in</em>.
+            </h2>
+            <p>
+              Most access control is a gate: it checks once, opens, and stops paying attention. A
+              session lasts hours, and the circumstances that justified it do not hold still. Device
+              checks are re-evaluated during the session — when a condition that was true at login
+              stops being true, the session is narrowed, re-verified or ended, and the change is
+              written to the log with the condition that triggered it.
+            </p>
+          </div>
+          <SessionTimeline />
+          <p className="ctx-closer">One session, four decisions. The credentials never changed.</p>
+        </div>
+      </section>
+
+      {/* ---------------- COMPARISON ---------------- */}
+      <section className="ctx-sec ctx-sec--alt" id="compare">
+        <div className="iz-wrap">
+          <div className="ctx-head">
+            <span className="iz-ey">Where it sits</span>
+            <h2 className="iz-h2">
+              Contextual access among <em>the access models</em>.
+            </h2>
+          </div>
           <div className="ctx-tablewrap">
             <table className="ctx-table">
               <thead>
@@ -381,7 +464,11 @@ export function ContextualPage() {
                     <span className="ctx-sr">Property</span>
                   </th>
                   {COMPARISON.columns.map((c, i) => (
-                    <th scope="col" key={c} className={i === COMPARISON.columns.length - 1 ? "is-ours" : undefined}>
+                    <th
+                      scope="col"
+                      key={c}
+                      className={i === COMPARISON.columns.length - 1 ? "is-ours" : undefined}
+                    >
                       {c}
                     </th>
                   ))}
@@ -409,25 +496,26 @@ export function ContextualPage() {
         </div>
       </section>
 
-      {/* ---------- S10 · policies worth copying ---------- */}
-      <section className="ctx-policies iz-railed" id="policies" aria-labelledby="ctx-pol-title">
+      {/* ---------------- POLICY RECIPES ---------------- */}
+      <section className="ctx-sec" id="policies">
         <div className="iz-wrap">
-          <p className="ctx-eyebrow">Recipes</p>
-          <h2 id="ctx-pol-title" className="ctx-h2">
-            Six policies most organisations write in the first month.
-          </h2>
+          <div className="ctx-head">
+            <span className="iz-ey">Recipes</span>
+            <h2 className="iz-h2">
+              Six policies most organisations write <em>in the first month</em>.
+            </h2>
+          </div>
           <div className="ctx-polgrid">
             {POLICIES.map((p) => (
               <article className="ctx-pol" key={p.title}>
                 <p.Icon className="ctx-policon" weight="light" aria-hidden="true" />
-                <h3 className="ctx-polh">{p.title}</h3>
+                <h3>{p.title}</h3>
                 <p>{p.body}</p>
                 {p.links ? (
-                  <p className="ctx-signallinks">
+                  <p className="ctx-links">
                     {p.links.map((l) => (
                       <a key={l.href} href={l.href}>
-                        {l.label}
-                        <ArrowUpRight weight="bold" aria-hidden="true" />
+                        {l.label} →
                       </a>
                     ))}
                   </p>
@@ -438,112 +526,110 @@ export function ContextualPage() {
         </div>
       </section>
 
-      {/* ---------- S11 · the audit record ---------- */}
-      <section className="ctx-audit iz-railed" aria-labelledby="ctx-audit-title">
-        <div className="iz-wrap ctx-narrow">
-          <p className="ctx-eyebrow">The record</p>
-          <h2 id="ctx-audit-title" className="ctx-h2">
-            Every decision, with the condition that caused it.
-          </h2>
-          <p>
-            A contextual decision is only worth as much as the record it leaves. Each evaluation is
-            logged with the identity, the request context, the policy that applied, the outcome, and
-            the specific condition that produced it — not just &ldquo;access denied&rdquo; but
-            &ldquo;denied: request originated outside permitted region&rdquo;.
-          </p>
-          <p>
-            202 event log types export in 7 SIEM formats, so the record lands in the tooling your
-            SOC already runs rather than in a console someone has to remember to open.
-          </p>
-          <p>
-            DPDP full compliance lands 13 May 2027, and RBI, SEBI and IRDAI frameworks already
-            expect demonstrable access control with an evidence trail. &ldquo;We have
-            policies&rdquo; is not an answer to an auditor. &ldquo;Here is every access decision for
-            this quarter, with the reason for each&rdquo; is.
-          </p>
-          <p className="ctx-signallinks">
-            <a href="/solutions/compliance">
-              Compliance and regulatory
-              <ArrowUpRight weight="bold" aria-hidden="true" />
-            </a>
-            <a href="/trust-center">
-              Trust Center
-              <ArrowUpRight weight="bold" aria-hidden="true" />
-            </a>
-          </p>
-        </div>
-      </section>
-
-      {/* ---------- S12 · setup ---------- */}
-      <section className="ctx-setup iz-railed" aria-labelledby="ctx-setup-title">
-        <div className="iz-wrap">
-          <p className="ctx-eyebrow">Setting it up</p>
-          <h2 id="ctx-setup-title" className="ctx-h2">
-            Four steps to a working policy.
-          </h2>
-          {/* A real sequence, so it is numbered — unlike every set on
-              this page (docs/no-index-numbers-rule.md). */}
-          <ol className="ctx-steps">
-            {SETUP_STEPS.map((s, i) => (
-              <li key={s.title}>
-                <span className="ctx-stepn" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ---------- S13 · FAQs ---------- */}
-      <section className="ctx-faq iz-railed" id="faq" aria-labelledby="ctx-faq-title">
-        <div className="iz-wrap">
-          <p className="ctx-eyebrow">FAQs</p>
-          <h2 id="ctx-faq-title" className="ctx-h2">
-            Questions this page gets asked.
-          </h2>
-          <div className="ctx-faqgrid">
-            {FAQ.map((f) => (
-              <article className="ctx-faqcell" key={f.q}>
-                <h3 className="ctx-faqq">{f.q}</h3>
-                <p className="ctx-faqa">{f.a}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- S14 · related + CTA ---------- */}
-      <section className="ctx-close iz-railed">
-        <div className="iz-wrap">
-          <ul className="ctx-related">
-            {RELATED.map((r) => (
-              <li key={r.href}>
-                <a href={r.href}>{r.label}</a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="ctx-closewrap">
-            <h2 className="ctx-h2">Bring the policy you cannot currently enforce.</h2>
-            <p className="ctx-lede">
-              Thirty minutes, against your own applications. Describe the rule you have been unable
-              to write and we will build it in the console while you watch.
+      {/* ---------------- THE RECORD + SETUP ---------------- */}
+      <section className="ctx-sec ctx-sec--alt">
+        <div className="iz-wrap ctx-recsplit">
+          <div>
+            <span className="iz-ey">The record</span>
+            <h2 className="iz-h2">
+              Every decision, with <em>the condition that caused it</em>.
+            </h2>
+            <p>
+              Each evaluation is logged with the identity, the request context, the policy that
+              applied, the outcome, and the specific condition that produced it — not
+              &ldquo;access denied&rdquo; but &ldquo;denied: request originated outside permitted
+              region&rdquo;. 202 event log types export in 7 SIEM formats, so the record lands in
+              the tooling your SOC already runs.
             </p>
-            <div className="ctx-cta">
-              <a className="ctx-btn is-primary" href="/book-a-demo">
-                Book a demo
-              </a>
-              <a className="ctx-btn" href="/platform">
-                Explore the platform
-              </a>
-            </div>
+            <p>
+              DPDP full compliance lands 13 May 2027, and RBI, SEBI and IRDAI frameworks already
+              expect demonstrable access control with an evidence trail. &ldquo;We have
+              policies&rdquo; is not an answer to an auditor.
+            </p>
+            <p className="ctx-links">
+              <a href="/solutions/compliance">Compliance →</a>
+              <a href="/trust-center">Trust Center →</a>
+            </p>
+          </div>
+
+          <div>
+            <span className="iz-ey">Setting it up</span>
+            <ol className="ctx-steps">
+              {SETUP_STEPS.map((s, i) => (
+                <li key={s.title}>
+                  <span className="ctx-stepn" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
+      {/* ---------------- THREE OUTCOMES ---------------- */}
+      <div id="outcomes">
+        <IzOutcomes
+          side="right"
+          tag="What it buys you"
+          title={["One request.", "Four answers", "instead of two."]}
+          accentFrom={1}
+          sub="The same five signals resolve every request, and the middle answers are the ones that let you tighten policy without filling a queue with exceptions."
+          visual={<OutcomeFan />}
+          outcomes={[
+            {
+              Icon: ShieldCheck,
+              title: "A valid credential stops being enough",
+              body: "The four failures that pass authentication — the outlived contractor account, the impossible travel, the shared login, the personal laptop — each fail a condition instead.",
+            },
+            {
+              Icon: UsersThree,
+              title: "Legitimate work stops being blocked",
+              body: "Step-up and restrict mean unusual-but-plausible requests get verified or narrowed rather than refused, so tightening policy does not generate exception tickets.",
+            },
+            {
+              Icon: Clock,
+              title: "The decision survives the login",
+              body: "Device conditions are re-checked while the session is open, so revocation is the next request getting a different answer rather than an event someone has to remember to trigger.",
+            },
+          ]}
+        />
+      </div>
+
+      {/* ---------------- FAQ ---------------- */}
+      <section className="ctx-sec" id="faq">
+        <div className="iz-wrap">
+          <ChatFaq
+            items={FAQ}
+            eyebrow="Contextual access FAQ"
+            heading={
+              <>
+                Conditions, <em>answered</em>.
+              </>
+            }
+            sub="Tap a question — or open them all and read straight through."
+          />
+        </div>
+      </section>
+
+      <IzRelatedRail
+        variant="cards"
+        label="Related"
+        links={RELATED.map((r) => ({ kind: "platform", title: r.label, href: r.href }))}
+      />
+
+      <IzFinalCta
+        reveal={false}
+        eyebrow="Bring us the rule"
+        title={
+          <>
+            Bring the policy you <em>cannot currently enforce</em>.
+          </>
+        }
+        sub="Thirty minutes, against your own applications. Describe the rule you have been unable to write and we will build it in the console while you watch."
+      />
       <IzFooterGrid />
     </div>
   );

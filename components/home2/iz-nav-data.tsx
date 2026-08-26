@@ -1,4 +1,6 @@
 import {
+  IdentificationCard,
+  SlidersHorizontal,
   AppWindow,
   Article,
   Briefcase,
@@ -153,6 +155,7 @@ export const PANES: Pane[] = [
           { t: "Single Sign-On", d: "One login across every app you run", href: "/zero-trust-features/single-sign-on", Icon: SignIn },
           { t: "Device Binding", d: "Every account tied to hardware you have approved", href: "/zero-trust-features/device-binding", Icon: DeviceMobile },
           { t: "Device Posture Check", d: "25 posture checks across 1,500+ OS and device combinations", href: "/zero-trust-features/device-posture-check", Icon: Devices },
+          { t: "Identity & Access Management", d: "Directories, protocols and lifecycle in one console", href: "/platform/iam", Icon: IdentificationCard },
         ],
       },
       {
@@ -162,6 +165,7 @@ export const PANES: Pane[] = [
           { t: "Zero Trust Network Access", d: "Users reach the app, never the network behind it", href: "/zero-trust-network-access", Icon: Lock },
           { t: "Zero Trust Application Access", d: "Web, SSH, RDP and thick clients under one policy", href: "/zero-trust-application-access", Icon: AppWindow },
           { t: "Endpoint Controls", d: "What the session allows after access is granted", href: "/platform/endpoint-controls", Icon: ClipboardText },
+          { t: "Contextual Access", d: "IP, location, time, device and role on every request", href: "/platform/contextual-access", Icon: SlidersHorizontal },
           { t: "Platform Overview", d: "How the whole console fits together", href: "/platform", Icon: Compass },
         ],
       },
@@ -180,7 +184,10 @@ export const PANES: Pane[] = [
     ],
     strip: {
       note: "InstaSafe ZTNA · one platform",
-      links: [{ label: "Integrations →", href: "/integrations" }],
+      links: [
+        { label: "Integrations →", href: "/integrations" },
+        { label: "Partner program →", href: "/partners" },
+      ],
     },
   },
 

@@ -353,18 +353,3 @@ export const RELATED = [
   { label: "Endpoint controls", href: "/platform/endpoint-controls" },
   { label: "Compliance and regulatory", href: "/solutions/compliance" },
 ];
-
-/* The sticky table of contents. Fourteen sections is long for a platform
-   page, and the geofencing anchor needs a visible entry point — the 301
-   from the retired route lands on it. */
-export const TOC = [
-  { id: "what", label: "What is it" },
-  { id: "signals", label: "Five signals" },
-  { id: "geofencing", label: "Geofencing" },
-  { id: "trace", label: "Policy trace" },
-  { id: "outcomes", label: "Outcomes" },
-  { id: "session", label: "Mid-session" },
-  { id: "compare", label: "Comparison" },
-  { id: "policies", label: "Policies" },
-  { id: "faq", label: "FAQs" },
-];

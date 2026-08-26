@@ -39,6 +39,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Single Sign-On", href: "/zero-trust-features/single-sign-on" },
       { label: "Device Binding", href: "/zero-trust-features/device-binding" },
       { label: "Device Posture Check", href: "/zero-trust-features/device-posture-check" },
+      { label: "Identity & Access Management", href: "/platform/iam" },
+      { label: "Contextual Access", href: "/platform/contextual-access" },
       { label: "Zero Trust Network Access", href: "/zero-trust-network-access" },
       { label: "Zero Trust Application Access", href: "/zero-trust-application-access" },
       { label: "Endpoint Controls", href: "/platform/endpoint-controls" },
@@ -63,6 +65,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "Solutions", href: "/solutions" },
       { label: "Why InstaSafe", href: "/why-instasafe-zero-trust" },
+      { label: "Partner Program", href: "/partners" },
       { label: "Careers", href: "/careers", badge: "We're hiring" },
     ],
   },
