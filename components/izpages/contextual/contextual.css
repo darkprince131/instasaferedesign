@@ -137,8 +137,8 @@
 
 .ctx-hero-in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-  gap: var(--sp-12);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+  gap: var(--sp-10);
   align-items: center;
 }
 
@@ -153,96 +153,528 @@
   margin-block-start: var(--sp-8);
 }
 
-/* ---------- the hero artifact ---------- */
-.ctx-hs-cred {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+/* ---------- the hero artifact ----------
+
+   A policy evaluation, rendered rather than described: the person
+   asking, the application they want, the five signals read off the
+   request, the decision — and beside it the same credential answered
+   twice, which is the headline's claim as a picture.
+
+   Real face, real product mark. The cast is the site's own and SAP is
+   one of the applications Sophia's group actually carries in
+   izUsers.tsx, so a reader scanning for "does this work with SAP"
+   finds the mark instead of the word.
+   ---------------------------------------------------------------- */
+.ctx-hs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: var(--sp-4);
-  padding: var(--sp-3) var(--sp-5);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--surface-2);
+  align-items: start;
 }
 
-.ctx-hs-credk {
+.ctx-hs-panel {
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ctx-hs-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-block-end: var(--bw) solid var(--line);
+  background: var(--surface-2);
   font-family: var(--mono);
-  font-size: var(--fs-mono);
+  font-size: var(--fs-mono-xs);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
   color: var(--tx-dim);
 }
 
-.ctx-hs-credv {
-  font-size: var(--fs-body-sm);
+.ctx-hs-head svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-text);
+}
+
+.ctx-hs-live {
+  margin-inline-start: auto;
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-xs);
+  background: var(--allow-bg);
+  font-style: normal;
+  color: var(--allow);
+}
+
+.ctx-hs-subject {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-block-end: var(--bw) solid var(--line);
+}
+
+.ctx-hs-face {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: var(--bw) solid var(--line-strong);
+}
+
+.ctx-hs-mail {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
   color: var(--tx);
 }
 
-.ctx-hs-pair {
+.ctx-hs-asking {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+.ctx-hs-applogo {
+  height: 13px;
+  width: auto;
+  max-width: 44px;
+  object-fit: contain;
+}
+
+.ctx-hs-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctx-hs-rows li {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 15px minmax(0, 4.6rem) minmax(0, 1fr) auto;
   gap: var(--sp-3);
-  margin-block-start: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.ctx-hs-rows li + li {
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.ctx-hs-rows svg {
+  width: 15px;
+  height: 15px;
+  color: var(--tx-dim);
+}
+
+.ctx-hs-rk {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-hs-rv {
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  color: var(--tx);
+}
+
+.ctx-hs-rv i {
+  display: block;
+  font-style: normal;
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-dim);
+}
+
+/* Green, because five of these in a column is the composition's rhythm
+   and the one thing the hero wants to say is that they all passed. */
+.ctx-hs-match {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--allow);
+}
+
+.ctx-hs-decision {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-block-start: var(--bw) solid var(--line);
+  background: var(--allow-bg);
+}
+
+.ctx-hs-decision svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--allow);
+}
+
+.ctx-hs-decision span {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-hs-decision i {
+  display: block;
+  margin-block-start: 2px;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-sm);
+  color: var(--tx);
+}
+
+.ctx-hs-decision b {
+  margin-inline-start: auto;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--allow);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--surface);
+}
+
+/* ---------- the same credential, twice ---------- */
+.ctx-hs-cards {
+  display: grid;
+  gap: var(--sp-4);
 }
 
 .ctx-hs-card {
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ctx-hs-card.is-no {
+  border-color: var(--accent);
+}
+
+.ctx-hs-cardhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  border-block-end: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-hs-cardhead i {
+  font-style: normal;
+  color: var(--tx);
+}
+
+.ctx-hs-card ul {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  list-style: none;
+}
+
+.ctx-hs-card li {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--tx-dim);
+}
+
+.ctx-hs-verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-block-start: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+
+.ctx-hs-verdict svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.ctx-hs-verdict i {
+  margin-inline-start: auto;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+.ctx-hs-card.is-ok .ctx-hs-verdict {
+  background: var(--allow-bg);
+  color: var(--allow);
+}
+
+.ctx-hs-card.is-no .ctx-hs-verdict {
+  background: var(--deny-bg);
+  color: var(--accent-text);
+}
+
+@media (max-width: 1060px) {
+  .ctx-hs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ctx-hs-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .ctx-hs-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ctx-hs-rows li {
+    grid-template-columns: 15px minmax(0, 1fr) auto;
+  }
+  .ctx-hs-rk {
+    display: none;
+  }
+}
+
+/* ============================================================
+   THE DECISION FLOW — the three-outcomes artifact
+
+   One face in, five signals read, four doors out, and the applications
+   sitting behind them wearing their own marks. It follows the request
+   rather than diagramming the process, which is what
+   docs/three-outcomes-rule.md asks for: the artifact depicts the noun
+   the outcomes share, and it is not another flowchart of boxes and
+   arrows.
+   ============================================================ */
+.ctx-flow {
   padding: var(--sp-5);
   border: var(--bw) solid var(--line);
   border-radius: var(--r-md);
   background: var(--surface);
 }
 
-/* The refused request is the composition's single accent. */
-.ctx-hs-card.is-no {
-  border-color: var(--accent);
+.ctx-flow-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--sp-4);
+  align-items: center;
 }
 
-.ctx-hs-when {
-  margin: 0 0 var(--sp-4);
+.ctx-flow-who {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+}
+
+.ctx-flow-who img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.ctx-flow-who span,
+.ctx-flow-engine span {
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
+  text-align: center;
   color: var(--tx-dim);
 }
 
-.ctx-hs-rows {
+.ctx-flow-signals {
+  display: grid;
+  gap: var(--sp-1);
   margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-block: var(--bw) dashed var(--line-strong);
+  list-style: none;
 }
 
-.ctx-hs-rows > div {
-  padding-block: var(--sp-3);
-  border-block-start: var(--bw) solid var(--line);
-}
-
-.ctx-hs-rows dt {
+.ctx-flow-signals li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
-  color: var(--tx-dim);
-}
-
-.ctx-hs-rows dd {
-  margin: var(--sp-1) 0 0;
-  font-size: var(--fs-sm);
-  line-height: 1.35;
   color: var(--tx);
 }
 
-.ctx-hs-verdict {
-  margin: var(--sp-4) 0 0;
-  padding-block-start: var(--sp-4);
-  border-block-start: var(--bw) solid var(--line);
+.ctx-flow-signals svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent-text);
+}
+
+.ctx-flow-engine {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+}
+
+/* Concentric rings, not a cog. The engine is a thing that resolves a
+   request onto one of several answers, and rings read as aim rather
+   than as machinery. */
+.ctx-flow-target {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 52px;
+}
+
+.ctx-flow-target i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+}
+
+.ctx-flow-target i:nth-child(2) {
+  inset: 9px;
+  border-color: var(--accent);
+}
+
+.ctx-flow-target i:nth-child(3) {
+  inset: 19px;
+  border: 0;
+  background: var(--tx);
+}
+
+.ctx-flow-outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctx-flow-outcomes li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-3);
+  align-items: center;
+  padding: var(--sp-3);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+}
+
+.ctx-flow-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+}
+
+.ctx-flow-outcomes .is-allow .ctx-flow-dot {
+  border-color: var(--allow);
+  background: var(--allow);
+}
+
+.ctx-flow-outcomes .is-deny .ctx-flow-dot {
+  border-color: var(--deny);
+  background: var(--deny);
+}
+
+.ctx-flow-outcomes .is-stepup .ctx-flow-dot,
+.ctx-flow-outcomes .is-restrict .ctx-flow-dot {
+  border-color: var(--accent);
+}
+
+.ctx-flow-outcomes b {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.ctx-flow-outcomes i {
+  grid-column: 2;
+  font-style: normal;
   font-family: var(--mono);
-  font-size: var(--fs-mono);
+  font-size: var(--fs-mono-xs);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
   color: var(--tx-dim);
 }
 
-.ctx-hs-card.is-no .ctx-hs-verdict {
-  color: var(--accent-text);
+.ctx-flow-res {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-block-start: var(--sp-5);
+  padding-block-start: var(--sp-4);
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.ctx-flow-reslabel {
+  flex: none;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-flow-res ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctx-flow-res li {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--bg-2);
+}
+
+.ctx-flow-res img {
+  max-width: 24px;
+  max-height: 18px;
+  object-fit: contain;
+}
+
+@media (max-width: 560px) {
+  .ctx-flow-top {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .ctx-flow-outcomes {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ============================================================
@@ -608,81 +1040,6 @@
   margin: 0;
   font-size: var(--fs-body-sm);
   line-height: 1.6;
-  color: var(--tx-dim);
-}
-
-/* ============================================================
-   THE THREE-OUTCOMES ARTIFACT
-
-   docs/three-outcomes-rule.md: one artifact per section, depicting the
-   NOUN the outcomes share — here the request — and NOT a flowchart,
-   because twenty-one flowcharts read as one diagram with different
-   captions. A fan: one thing arriving, four ways out.
-   ============================================================ */
-.ctx-fan {
-  display: grid;
-  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
-  gap: var(--sp-6);
-  align-items: center;
-  padding: var(--sp-8);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-}
-
-.ctx-fan-req {
-  display: block;
-  padding: var(--sp-4);
-  border: var(--bw) solid var(--line-strong);
-  border-radius: var(--r-sm);
-  background: var(--bg-2);
-  font-family: var(--mono);
-  font-size: var(--fs-mono);
-  letter-spacing: var(--ls-mono);
-  text-transform: uppercase;
-  text-align: center;
-  color: var(--tx);
-}
-
-.ctx-fan-out {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ctx-fan-out li {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: var(--sp-1) var(--sp-3);
-  align-items: center;
-  padding-block: var(--sp-3);
-}
-
-.ctx-fan-out li + li {
-  border-block-start: var(--bw) solid var(--line);
-}
-
-.ctx-fan-line {
-  height: var(--bw);
-  background: var(--line-strong);
-}
-
-.ctx-fan-out li.is-first .ctx-fan-line {
-  background: var(--accent);
-}
-
-.ctx-fan-label {
-  font-size: var(--fs-body-sm);
-  font-weight: 600;
-  color: var(--tx);
-}
-
-.ctx-fan-note {
-  grid-column: 2;
-  font-family: var(--mono);
-  font-size: var(--fs-mono-xs);
-  letter-spacing: var(--ls-mono);
-  text-transform: uppercase;
   color: var(--tx-dim);
 }
 
@@ -1671,9 +2028,6 @@
     gap: var(--sp-6);
   }
   .ctx-strip-chips {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ctx-fan {
     grid-template-columns: minmax(0, 1fr);
   }
   .ctx-row {

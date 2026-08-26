@@ -1,5 +1,16 @@
 "use client";
 
+import {
+  Clock,
+  DeviceMobile,
+  GlobeHemisphereEast,
+  Laptop,
+  ShieldCheck,
+  UsersThree,
+  WifiHigh,
+  type Icon,
+} from "@phosphor-icons/react";
+
 /* ============================================================
    ContextualScenes — the static furniture for the page.
 
@@ -7,62 +18,146 @@
    policy trace at fold two, per the interaction-placement rule, and a
    second moving thing anywhere on the page would compete with it.
 
-   ContextualHeroScene   the hero artifact — one credential, two
-                         requests, two answers
-   OutcomeFan            the three-outcomes artifact (see below)
-   SessionTimeline       S8, the differentiator
+     ContextualHeroScene   the hero artifact — one policy evaluation,
+                           and the same person answered twice
+     DecisionFlow          the three-outcomes artifact
+     SessionTimeline       S8, the differentiator
+
+   ------------------------------------------------------------
+   REAL FACES, REAL MARKS. Both compositions use the site's own cast
+   (components/home2/izUsers.tsx) and real product logos from
+   /public/logos/integrations. A reader scanning for "does this work
+   with SAP" finds the SAP mark rather than the word inside a sentence,
+   and Sophia is the same Finance Systems Lead here that she is on every
+   other page that shows a person. Drawn placeholders would have been
+   faster and would have made this the only page where the company's
+   staff and software are generic.
 
    ------------------------------------------------------------
    WHAT THE TIMELINE IS CAREFUL NOT TO SAY.
 
    Mid-session re-evaluation of DEVICE conditions is already published
-   on /platform/device-posture in detail — 25 checks, evaluated before
-   the connection and re-evaluated during it, with step-up, restrict or
-   terminate as the response. So these rows are not a new claim.
-
-   Whether LOCATION is re-evaluated mid-session is NOT established, and
-   the brief flagged it directly. So the 16:20 row is a NETWORK change —
-   a device-side fact — and not "the user is now in another country".
-   The distinction looks pedantic on a marketing page and is exactly
-   what a security architect tests in the first call. If Product
-   confirms mid-session geolocation, add a row; do not soften this one
-   into implying it.
+   on /platform/device-posture in detail. Whether LOCATION is
+   re-evaluated mid-session is NOT established, so the 16:20 row is a
+   NETWORK change — a device-side fact — and not "the user is now in
+   another country". If Product confirms mid-session geolocation, add a
+   row; do not soften this one into implying it.
    ============================================================ */
 
-/* ---------- the hero: same credential, two answers ---------- */
+/* Sophia is Finance, and SAP is one of the applications her group
+   actually carries in izUsers.tsx — the pairing is not decorative. */
+const SUBJECT = {
+  name: "Sophia S",
+  email: "sophia.s@veno.co.in",
+  photo: "/people/sophia-s-256.webp",
+  app: { logo: "sap", name: "Finance Portal" },
+};
 
-const HERO_ROWS: { k: string; ok: string; no: string }[] = [
-  { k: "Identity", ok: "sophia@acme.co", no: "sophia@acme.co" },
-  { k: "Time", ok: "11:04 · weekday", no: "03:12 · weekend" },
-  { k: "Location", ok: "Pune office", no: "Unlisted country" },
-  { k: "Device", ok: "Managed · bound", no: "Unrecognised" },
+type EvalRow = { Icon: Icon; label: string; value: string; note: string };
+
+const EVAL_ROWS: EvalRow[] = [
+  { Icon: WifiHigh, label: "IP address", value: "103.21.45.67", note: "Office egress" },
+  { Icon: GlobeHemisphereEast, label: "Location", value: "Bengaluru, India", note: "Bound region" },
+  { Icon: Clock, label: "Time", value: "11:02 IST", note: "Inside the window" },
+  { Icon: Laptop, label: "Device", value: "WS-FIN-014", note: "Managed · 25/25" },
+  { Icon: UsersThree, label: "Role", value: "Finance", note: "Policy applied" },
+];
+
+/* The same credential, twice, with one thing different — which is the
+   headline's claim rendered rather than restated. */
+const REQUESTS = [
+  {
+    id: "01",
+    time: "11:02 IST",
+    verdict: "Access allowed",
+    detail: "Session started",
+    state: "ok" as const,
+    facts: ["Bengaluru, India", "Managed device", "Finance team"],
+  },
+  {
+    id: "02",
+    time: "03:17 IST",
+    verdict: "Step-up required",
+    detail: "One more factor",
+    state: "no" as const,
+    facts: ["Unlisted country", "Unknown device", "Finance team"],
+  },
 ];
 
 export function ContextualHeroScene() {
   return (
-    <div
-      className="ctx-hs"
-      role="img"
-      aria-label="The same credential producing two different access decisions — allowed from the office on a managed device, denied from an unlisted country on an unrecognised one"
-    >
-      <div className="ctx-hs-cred">
-        <span className="ctx-hs-credk">One credential</span>
-        <span className="ctx-hs-credv">sophia@acme.co</span>
+    <div className="ctx-hs">
+      <div className="ctx-hs-panel">
+        <div className="ctx-hs-head">
+          <ShieldCheck weight="fill" aria-hidden="true" />
+          <span>Policy evaluation</span>
+          <i className="ctx-hs-live">Live</i>
+        </div>
+
+        <div className="ctx-hs-subject">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="ctx-hs-face" src={SUBJECT.photo} alt="" aria-hidden="true" />
+          <div>
+            <p className="ctx-hs-mail">{SUBJECT.email}</p>
+            <p className="ctx-hs-asking">
+              Requesting
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="ctx-hs-applogo"
+                src={`/logos/integrations/${SUBJECT.app.logo}.svg`}
+                alt=""
+                aria-hidden="true"
+              />
+              {SUBJECT.app.name}
+            </p>
+          </div>
+        </div>
+
+        <ul className="ctx-hs-rows">
+          {EVAL_ROWS.map((r) => (
+            <li key={r.label}>
+              <r.Icon weight="regular" aria-hidden="true" />
+              <span className="ctx-hs-rk">{r.label}</span>
+              <span className="ctx-hs-rv">
+                {r.value}
+                <i>{r.note}</i>
+              </span>
+              <span className="ctx-hs-match">Matched</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="ctx-hs-decision">
+          <ShieldCheck weight="fill" aria-hidden="true" />
+          <span>
+            Policy decision
+            <i>All five signals passed</i>
+          </span>
+          <b>Allow</b>
+        </div>
       </div>
 
-      <div className="ctx-hs-pair">
-        {(["ok", "no"] as const).map((side) => (
-          <div className={`ctx-hs-card is-${side}`} key={side}>
-            <p className="ctx-hs-when">{side === "ok" ? "Request A" : "Request B"}</p>
-            <dl className="ctx-hs-rows">
-              {HERO_ROWS.map((r) => (
-                <div key={r.k}>
-                  <dt>{r.k}</dt>
-                  <dd>{side === "ok" ? r.ok : r.no}</dd>
-                </div>
+      <div className="ctx-hs-cards">
+        {REQUESTS.map((q) => (
+          <div className={`ctx-hs-card is-${q.state}`} key={q.id}>
+            <div className="ctx-hs-cardhead">
+              <span>Request {q.id}</span>
+              <i>{q.time}</i>
+            </div>
+            <ul>
+              {q.facts.map((f) => (
+                <li key={f}>{f}</li>
               ))}
-            </dl>
-            <p className="ctx-hs-verdict">{side === "ok" ? "Allow" : "Deny"}</p>
+            </ul>
+            <p className="ctx-hs-verdict">
+              {q.state === "ok" ? (
+                <ShieldCheck weight="fill" aria-hidden="true" />
+              ) : (
+                <DeviceMobile weight="fill" aria-hidden="true" />
+              )}
+              {q.verdict}
+              <i>{q.detail}</i>
+            </p>
           </div>
         ))}
       </div>
@@ -70,46 +165,99 @@ export function ContextualHeroScene() {
   );
 }
 
-/* ---------- the three-outcomes artifact ----------
+/* ============================================================
+   DecisionFlow — the three-outcomes artifact.
 
-   docs/three-outcomes-rule.md: one artifact per section, and it depicts
-   the NOUN the three outcomes share rather than the process. Here the
-   shared noun is the request — one arriving thing that leaves as one of
-   several answers. Drawn as a fan rather than a flowchart, deliberately:
-   the rule's whole point is that twenty-one flowcharts read as one
-   diagram with different captions.
+   docs/three-outcomes-rule.md: one artifact per section, depicting the
+   NOUN the outcomes share rather than the process, and NOT a flowchart
+   — twenty-one flowcharts read as one diagram with different captions.
 
-   Four spokes, not three, because the page's own argument is that
-   access has four outcomes and the middle two are where the work
-   happens. The three OUTCOME COLUMNS beside it stay three, per the
-   rule — the artifact is allowed to carry detail the columns fold in. */
+   The shared noun here is the request, so the request is what it
+   follows: a person, the five signals read off them, the engine, the
+   four answers, and the things on the other side. It earns its
+   left-to-right shape by being an actual path rather than boxes joined
+   by arrows: one face goes in, five marks read, four doors out, and the
+   applications sit behind them wearing their own logos.
+   ============================================================ */
 
-const FAN = [
-  { label: "Allow", note: "conditions met" },
-  { label: "Step up", note: "one more factor" },
-  { label: "Restrict", note: "reduced depth" },
-  { label: "Deny", note: "hard condition failed" },
+const FLOW_SIGNALS: { Icon: Icon; label: string }[] = [
+  { Icon: WifiHigh, label: "IP" },
+  { Icon: GlobeHemisphereEast, label: "Location" },
+  { Icon: Clock, label: "Time" },
+  { Icon: Laptop, label: "Device" },
+  { Icon: UsersThree, label: "Role" },
 ];
 
-export function OutcomeFan() {
+const FLOW_OUTCOMES = [
+  { id: "allow", name: "Allow", note: "Access granted" },
+  { id: "stepup", name: "Step up", note: "One more factor" },
+  { id: "restrict", name: "Restrict", note: "Reduced depth" },
+  { id: "deny", name: "Deny", note: "Refused, with a reason" },
+];
+
+const FLOW_RESOURCES = [
+  { logo: "sap", name: "SAP" },
+  { logo: "salesforce", name: "Salesforce" },
+  { logo: "workday", name: "Workday" },
+  { logo: "github", name: "GitHub" },
+  { logo: "microsoft-365", name: "Microsoft 365" },
+  { logo: "oracle", name: "Oracle" },
+];
+
+export function DecisionFlow() {
   return (
     <div
-      className="ctx-fan"
+      className="ctx-flow"
       role="img"
-      aria-label="One request resolving into one of four outcomes: allow, step up, restrict or deny"
+      aria-label="One request read against five signals, resolving into one of four outcomes before it reaches the applications behind them"
     >
-      <div className="ctx-fan-in">
-        <span className="ctx-fan-req">One request</span>
+      <div className="ctx-flow-top">
+        <div className="ctx-flow-who">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={SUBJECT.photo} alt="" aria-hidden="true" />
+          <span>One request</span>
+        </div>
+
+        <ul className="ctx-flow-signals">
+          {FLOW_SIGNALS.map((s) => (
+            <li key={s.label}>
+              <s.Icon weight="regular" aria-hidden="true" />
+              {s.label}
+            </li>
+          ))}
+        </ul>
+
+        <div className="ctx-flow-engine">
+          <span className="ctx-flow-target" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span>Policy engine</span>
+        </div>
       </div>
-      <ul className="ctx-fan-out">
-        {FAN.map((f, i) => (
-          <li key={f.label} className={i === 0 ? "is-first" : undefined}>
-            <span className="ctx-fan-line" aria-hidden="true" />
-            <span className="ctx-fan-label">{f.label}</span>
-            <span className="ctx-fan-note">{f.note}</span>
+
+      <ul className="ctx-flow-outcomes">
+        {FLOW_OUTCOMES.map((o) => (
+          <li className={`is-${o.id}`} key={o.id}>
+            <span className="ctx-flow-dot" aria-hidden="true" />
+            <b>{o.name}</b>
+            <i>{o.note}</i>
           </li>
         ))}
       </ul>
+
+      <div className="ctx-flow-res">
+        <span className="ctx-flow-reslabel">Behind them</span>
+        <ul>
+          {FLOW_RESOURCES.map((r) => (
+            <li key={r.logo} title={r.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/logos/integrations/${r.logo}.svg`} alt="" aria-hidden="true" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

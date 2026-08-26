@@ -28,7 +28,7 @@ import { Magnetic } from "@/components/v2/Magnetic";
 import { izFontVars } from "@/lib/iz-fonts";
 
 import { ContextualPolicyTrace } from "./ContextualPolicyTrace";
-import { ContextualHeroScene, OutcomeFan, SessionTimeline } from "./ContextualScenes";
+import { ContextualHeroScene, DecisionFlow, SessionTimeline } from "./ContextualScenes";
 import {
   COMPARISON,
   FAQ,
@@ -586,7 +586,7 @@ export function ContextualPage() {
           title={["One request.", "Four answers", "instead of two."]}
           accentFrom={1}
           sub="The same five signals resolve every request, and the middle answers are the ones that let you tighten policy without filling a queue with exceptions."
-          visual={<OutcomeFan />}
+          visual={<DecisionFlow />}
           outcomes={[
             {
               Icon: ShieldCheck,
