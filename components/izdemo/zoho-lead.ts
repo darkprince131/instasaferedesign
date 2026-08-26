@@ -109,6 +109,15 @@ export function appendAttribution(body: FormData) {
    passengers, the no-cors constraint, the dev-build skip — is identical
    across forms, and was copied once already before this config existed.
 
+   TOKENS SURVIVE FORM EDITS. Saving a form in Zoho makes the SERVED
+   embed code carry freshly generated tokens, which looks alarming next
+   to a pair hardcoded here — but previously issued tokens stay valid.
+   Verified 26 Aug 2026 by editing the partner form and then posting
+   with the original pair: the lead and its downstream records were
+   still created. So a routine form edit does not require a code change.
+   If a POST ever starts failing silently, re-read the current pair from
+   the served form before assuming anything else.
+
    HIDDEN DEFAULTS ARE NOT AUTOMATIC. A form's hidden inputs live in the
    HTML Zoho serves; this code never fetches that HTML, so they are not
    applied server-side. Anything the form declares as a hidden default

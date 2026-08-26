@@ -15,7 +15,8 @@ in a campaign — they are marked ⚑.
 | Every list on the page | [components/izpages/partners/partners-data.ts](../components/izpages/partners/partners-data.ts) |
 | Page structure | [components/izpages/partners/PartnersPage.tsx](../components/izpages/partners/PartnersPage.tsx) |
 | Objection Handler (signature interactive) | [components/izpages/partners/PartnerObjections.tsx](../components/izpages/partners/PartnerObjections.tsx) |
-| Application form | [components/izpages/partners/PartnersApply.tsx](../components/izpages/partners/PartnersApply.tsx) |
+| Application form | [components/izpages/partners/PartnerForm.tsx](../components/izpages/partners/PartnerForm.tsx) |
+| Hero artifact and gazette rail | [components/izpages/partners/PartnerScenes.tsx](../components/izpages/partners/PartnerScenes.tsx) |
 | CRM submit | [components/izpages/partners/partner-lead.ts](../components/izpages/partners/partner-lead.ts) |
 
 ## Two site rules overrode the brief
@@ -62,10 +63,12 @@ objection points at `/instasafe-zero-trust-vs-zscaler-private-access`, and the V
 3. **Partner testimonials** — none shipped, because we have none. The brief recommends two before
    launch. There is no section for them yet; when the quotes exist they slot under S5, and the
    layout has room.
-4. **Separate `/partners/apply` route** — **done.** The main page carries no form fold; the CTA
-   goes to its own page. Free-mail addresses are rejected there on the same grounds as the demo
-   form. Zoho registered the form's location as `/partner/` (singular); that path 301s here rather
-   than existing as a duplicate of the indexed `/partners/` — see the spec for why.
+4. **Separate `/partners/apply` route** — **reversed 26 Aug.** It shipped as its own route and is
+   now a section of `/partners`, anchored at `#apply`: a partner convinced by the objection
+   handler is convinced at that moment, and spending it on a page load was the wrong trade. The
+   argument still does not carry a form fold — the form is the last thing on the page rather than
+   an interruption in the middle of it. `/partner` and `/partners/apply` both 301 to `/partners/`.
+   Free-mail addresses are rejected on the same grounds as the demo form.
 5. **Partner portal URL** — no URL exists, so the "Partner portal login" secondary CTA in the hero
    **was not built**. The brief said the button comes off without a real destination; it is off.
    The hero's second action is "See the demo you would run" instead. Add the portal button back
@@ -91,5 +94,6 @@ npm run dev
 
 `/partners` — the Objection Handler is the page's one signature interaction: click a chip, or use
 arrow keys / Home / End with the tablist focused. Below 720px the chips disappear and all five
-answers show at once, which is the mobile design rather than a fallback. `/partners/apply` — submit
-in a dev build and the console prints the full Zoho payload instead of sending it.
+answers show at once, which is the mobile design rather than a fallback. The form is the `#apply`
+section near the foot of the same page; submit it in a dev build and the console prints the full
+Zoho payload instead of sending it.
