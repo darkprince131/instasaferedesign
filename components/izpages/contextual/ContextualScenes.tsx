@@ -1,11 +1,16 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import {
+  CloudSun,
   Clock,
   DeviceMobile,
   GlobeHemisphereEast,
   Laptop,
+  MoonStars,
   ShieldCheck,
+  Sun,
+  SunHorizon,
   UsersThree,
   WifiHigh,
   type Icon,
@@ -410,6 +415,17 @@ const VERDICT_LABEL: Record<string, string> = {
   deny: "DENY",
 };
 
+/* Time of day as a sky, the way a weather app shows it. A column of
+   timestamps is a column of numbers nobody reads; a low sun beside
+   09:02 and a moon beside 23:41 makes the out-of-hours request obvious
+   before the row is read — which is the point of the row. */
+const SKY: Record<string, { Icon: Icon; label: string }> = {
+  dawn: { Icon: SunHorizon, label: "early morning" },
+  day: { Icon: Sun, label: "business hours" },
+  dusk: { Icon: CloudSun, label: "late afternoon" },
+  night: { Icon: MoonStars, label: "night" },
+};
+
 export function AuditLog() {
   return (
     <div className="ctx-log">
@@ -418,15 +434,37 @@ export function AuditLog() {
         <i>streaming to your SIEM</i>
       </div>
       <ol className="ctx-log-lines">
-        {LOG_LINES.map((l) => (
-          <li key={l.t} className={`is-${l.verdict}`}>
-            <span className="ctx-log-t">{l.t}</span>
-            <span className="ctx-log-v">{VERDICT_LABEL[l.verdict]}</span>
-            <span className="ctx-log-who">{l.who}</span>
-            <span className="ctx-log-app">{l.app}</span>
-            <span className="ctx-log-why">{l.reason}</span>
-          </li>
-        ))}
+        {LOG_LINES.map((l) => {
+          const sky = SKY[l.sky];
+          return (
+            <li key={l.t} className={`is-${l.verdict}`}>
+              <span className="ctx-log-when">
+                <sky.Icon weight="fill" aria-hidden="true" />
+                <b>{l.t}</b>
+                <i>{sky.label}</i>
+              </span>
+
+              <span className="ctx-log-person">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={l.photo} alt="" aria-hidden="true" />
+                <span>{l.who}</span>
+              </span>
+
+              <span className="ctx-log-target">
+                {l.appLogo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={`/logos/integrations/${l.appLogo}.svg`} alt="" aria-hidden="true" />
+                ) : (
+                  <i className="ctx-log-nologo" aria-hidden="true" />
+                )}
+                {l.app}
+              </span>
+
+              <span className="ctx-log-v">{VERDICT_LABEL[l.verdict]}</span>
+              <span className="ctx-log-why">{l.reason}</span>
+            </li>
+          );
+        })}
       </ol>
       <ul className="ctx-log-facts">
         {LOG_FACTS.map((f) => (
@@ -436,6 +474,95 @@ export function AuditLog() {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/* ============================================================
+   SessionLaptop — the machine that opens when you reach it.
+
+   S8's right-hand column. The section argues that a decision survives
+   the login, so the picture is the login: the lid comes up as the
+   section enters the viewport, the credential goes in, and the session
+   starts — and then the three re-checks in the timeline beside it
+   happen to a machine the reader has just watched open.
+
+   It borrows the lid / screen / hinge vocabulary from IzConsoleLaptop
+   rather than importing it: that component is a three-column
+   composition of users, machine and applications, and only the machine
+   belongs here.
+
+   The animation is CSS driven off one class, so a reader with
+   prefers-reduced-motion gets the open laptop immediately and loses
+   nothing but the movement.
+   ============================================================ */
+
+const LOGIN_ROWS = [
+  { k: "Identity", v: "sophia.s@veno.co.in" },
+  { k: "Second factor", v: "Push · approved" },
+  { k: "Device", v: "WS-FIN-014 · bound" },
+];
+
+export function SessionLaptop() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setOpen(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setOpen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div
+      className={`ctx-lap${open ? " is-open" : ""}`}
+      ref={ref}
+      role="img"
+      aria-label="A managed laptop opening on a signed-in session: identity verified, second factor approved, device bound"
+    >
+      <div className="ctx-lap-lid">
+        <div className="ctx-lap-screen">
+          <div className="ctx-lap-bar">
+            <span className="ctx-lap-dot" aria-hidden="true" />
+            <b>Sign in</b>
+            <i>09:02</i>
+          </div>
+
+          <div className="ctx-lap-face">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/people/sophia-s-256.webp" alt="" aria-hidden="true" />
+          </div>
+
+          <dl className="ctx-lap-rows">
+            {LOGIN_ROWS.map((r, i) => (
+              <div key={r.k} style={{ ["--i" as string]: i }}>
+                <dt>{r.k}</dt>
+                <dd>{r.v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p className="ctx-lap-granted">Session started · full access</p>
+        </div>
+      </div>
+      <div className="ctx-lap-base" aria-hidden="true">
+        <span className="ctx-lap-hinge" />
+      </div>
+      <p className="ctx-lap-cap">And then the circumstances start moving.</p>
     </div>
   );
 }

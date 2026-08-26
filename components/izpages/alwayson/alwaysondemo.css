@@ -1214,6 +1214,54 @@
 }
 
 /* ============================================================
+   THE MIDDLE BAND — 460px to 760px of container
+
+   The desktop sizes above are tuned against a ~930px screen. Below
+   about 760px of container (roughly a 520–820px viewport, where the
+   demo has already gone single-column) those same cqw values fall
+   under 8px and the depicted OS stops being readable, while the
+   phone block below is tuned for 320px and would be twice too big
+   here. This band is TYPE ONLY: the boxes keep shrinking with the
+   screen, the labels inside them do not.
+   ============================================================ */
+
+@container (min-width: 460.01px) and (max-width: 760px) {
+  .ao-notif-tx b { font-size: 1.82cqw; }
+  .ao-notif-tx em { font-size: 1.6cqw; }
+  .ao-icon-n { font-size: 1.7cqw; }
+  .ao-widget { font-size: 1.65cqw; }
+  .ao-task-clock b { font-size: 1.54cqw; }
+  .ao-task-clock span { font-size: 1.35cqw; }
+  /* the date grows with the clock, so the tray has to step aside or the
+     speaker glyph ends up underneath it */
+  .ao-task-tray { right: 11.5cqw; }
+  .ao-callout { font-size: 1.78cqw; }
+  .ao-hint { font-size: 1.67cqw; }
+  .ao-win-t { font-size: 1.7cqw; }
+  .ao-win--chrome .ao-win-t { font-size: 1.62cqw; }
+  .ao-body { font-size: 1.82cqw; }
+  .ao-fine { font-size: 1.67cqw; }
+  .ao-deny-h { font-size: 2.6cqw; }
+  .ao-deny-p { font-size: 1.71cqw; }
+  .ao-ask,
+  .ao-sent { font-size: 1.71cqw; }
+  .ao-ask.sm,
+  .ao-sent.sm { font-size: 1.65cqw; }
+  .ao-addr input { font-size: 1.7cqw; }
+  .ao-strip { font-size: 1.67cqw; }
+  .ao-view-empty p { font-size: 1.78cqw; }
+  .ao-sugs button { font-size: 1.67cqw; }
+  .ao-view-deny b { font-size: 2.4cqw; }
+  .ao-view-deny p { font-size: 1.7cqw; }
+  .ao-view-deny code { font-size: 1.65cqw; }
+  .ao-site { font-size: 1.78cqw; }
+  .ao-site-cta { font-size: 1.62cqw; }
+  .ao-site-hero b { font-size: 2.86cqw; }
+  .ao-site-hero p { font-size: 1.7cqw; }
+  .ao-site-tiles span { font-size: 1.65cqw; }
+}
+
+/* ============================================================
    THE SMALL SCREEN
 
    Two moves, and they answer two different questions.

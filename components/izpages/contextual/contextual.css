@@ -2158,12 +2158,15 @@
 
 /* Each outcome's media shows what it does to a session. Same four
    marks the trace uses, so the two sections agree with each other. */
+/* PADDING, not a flush edge. The media sits inside a card that already
+   has its own inset, and a panel that runs to the card wall reads as a
+   screenshot someone forgot to crop. */
 .ctx-om {
   display: grid;
   align-content: center;
-  gap: var(--sp-3);
-  min-height: 132px;
-  padding: var(--sp-5);
+  gap: var(--sp-4);
+  min-height: 150px;
+  padding: var(--sp-6);
   background: var(--bg-2);
 }
 
@@ -2402,5 +2405,311 @@
   .ctx-log-app,
   .ctx-log-why {
     grid-column: 2;
+  }
+}
+
+/* ============================================================
+   THE LOG, WITH FACES AND A SKY
+   ============================================================ */
+.ctx-log-lines li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1.1fr) minmax(0, 1fr) 5.4rem;
+  gap: var(--sp-2) var(--sp-4);
+  align-items: center;
+  padding: var(--sp-3) var(--sp-5);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  line-height: 1.5;
+}
+
+/* Time of day as a sky. A column of timestamps is a column of numbers
+   nobody reads; a moon beside 23:41 makes the out-of-hours request
+   obvious before the row is read. */
+.ctx-log-when {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 1px var(--sp-2);
+  align-items: center;
+}
+
+.ctx-log-when svg {
+  grid-row: span 2;
+  width: 16px;
+  height: 16px;
+  color: var(--accent-text);
+}
+
+.ctx-log-when b {
+  font-weight: 500;
+  color: var(--tx);
+}
+
+.ctx-log-when i {
+  font-style: normal;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-log-person {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.ctx-log-person img {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: var(--bw) solid var(--line-strong);
+}
+
+.ctx-log-person span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tx);
+}
+
+.ctx-log-target {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  color: var(--tx-dim);
+}
+
+.ctx-log-target img {
+  width: 16px;
+  height: 14px;
+  flex: none;
+  object-fit: contain;
+}
+
+.ctx-log-nologo {
+  width: 16px;
+  height: 14px;
+  flex: none;
+  border: var(--bw) dashed var(--line-strong);
+  border-radius: 2px;
+}
+
+.ctx-log-v {
+  justify-self: end;
+  font-weight: 600;
+}
+
+.ctx-log-why {
+  grid-column: 2 / -1;
+  color: var(--accent-text);
+}
+
+/* ============================================================
+   THE ACRONYMS, SPELT OUT
+   ============================================================ */
+.ctx-table thead th i {
+  display: block;
+  margin-block-start: 2px;
+  font-style: normal;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  color: var(--tx-dim);
+  white-space: normal;
+  max-width: 13rem;
+}
+
+/* ============================================================
+   MID-SESSION · TIMELINE LEFT, MACHINE RIGHT
+   ============================================================ */
+.ctx-sessplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--sp-10);
+  align-items: center;
+}
+
+/* ---------- the laptop that opens on arrival ---------- */
+.ctx-lap {
+  perspective: 1400px;
+}
+
+.ctx-lap-lid {
+  transform-origin: 50% 100%;
+  transform: rotateX(-88deg);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ctx-lap.is-open .ctx-lap-lid {
+  transform: rotateX(0deg);
+}
+
+.ctx-lap-screen {
+  padding: var(--sp-4);
+  background: var(--bg-2);
+}
+
+.ctx-lap-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-block-end: var(--sp-3);
+  border-block-end: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-lap-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--allow);
+}
+
+.ctx-lap-bar i {
+  margin-inline-start: auto;
+  font-style: normal;
+}
+
+.ctx-lap-face {
+  display: grid;
+  place-items: center;
+  padding-block: var(--sp-4);
+}
+
+.ctx-lap-face img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.ctx-lap-rows {
+  margin: 0;
+}
+
+.ctx-lap-rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  border-block-start: var(--bw) solid var(--line);
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+/* The credentials land one after another once the lid is up — the
+   order is the login happening, not decoration. */
+.ctx-lap.is-open .ctx-lap-rows > div {
+  animation: ctx-lap-in 420ms ease forwards;
+  animation-delay: calc(700ms + var(--i) * 180ms);
+}
+
+@keyframes ctx-lap-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ctx-lap-rows dt {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ctx-lap-rows dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--tx);
+  text-align: end;
+}
+
+.ctx-lap-granted {
+  margin: var(--sp-4) 0 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-xs);
+  background: var(--allow-bg);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--allow);
+  opacity: 0;
+}
+
+.ctx-lap.is-open .ctx-lap-granted {
+  animation: ctx-lap-in 420ms ease forwards;
+  animation-delay: 1300ms;
+}
+
+.ctx-lap-base {
+  height: 12px;
+  border: var(--bw) solid var(--line-strong);
+  border-block-start: 0;
+  border-radius: 0 0 var(--r-sm) var(--r-sm);
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+}
+
+.ctx-lap-hinge {
+  width: 22%;
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: var(--line-strong);
+}
+
+.ctx-lap-cap {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--tx-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctx-lap-lid { transition: none; }
+  .ctx-lap-rows > div,
+  .ctx-lap-granted { opacity: 1; transform: none; animation: none; }
+}
+
+@media (max-width: 1060px) {
+  .ctx-sessplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+}
+
+@media (max-width: 720px) {
+  .ctx-log-lines li {
+    grid-template-columns: minmax(0, 1fr) 5.4rem;
+  }
+  .ctx-log-when,
+  .ctx-log-person,
+  .ctx-log-target {
+    grid-column: 1;
+  }
+  .ctx-log-why {
+    grid-column: 1 / -1;
   }
 }

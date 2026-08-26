@@ -35,6 +35,7 @@ import {
   AuditLog,
   ContextualHeroScene,
   DecisionFlow,
+  SessionLaptop,
   OutcomeMediaAllow,
   OutcomeMediaDeny,
   OutcomeMediaRestrict,
@@ -455,7 +456,11 @@ export function ContextualPage() {
         </div>
       </section>
 
-      {/* ---------------- MID-SESSION ---------------- */}
+      {/* ---------------- MID-SESSION ----------------
+          Timeline left, the machine right. The right half was empty
+          prose before, and the section's claim is about a session that
+          is already open — so the picture is the login that opened it,
+          arriving as the reader reaches the section. */}
       <section className="ctx-sec" id="session">
         <div className="iz-wrap">
           <div className="ctx-head">
@@ -471,8 +476,16 @@ export function ContextualPage() {
               written to the log with the condition that triggered it.
             </p>
           </div>
-          <SessionTimeline />
-          <p className="ctx-closer">One session, four decisions. The credentials never changed.</p>
+
+          <div className="ctx-sessplit">
+            <div>
+              <SessionTimeline />
+              <p className="ctx-closer">
+                One session, four decisions. The credentials never changed.
+              </p>
+            </div>
+            <SessionLaptop />
+          </div>
         </div>
       </section>
 
@@ -495,10 +508,11 @@ export function ContextualPage() {
                   {COMPARISON.columns.map((c, i) => (
                     <th
                       scope="col"
-                      key={c}
+                      key={c.short}
                       className={i === COMPARISON.columns.length - 1 ? "is-ours" : undefined}
                     >
-                      {c}
+                      {c.short}
+                      <i>{c.long}</i>
                     </th>
                   ))}
                 </tr>

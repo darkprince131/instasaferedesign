@@ -336,7 +336,16 @@ export const POLICIES = [
    and made honest: we do not claim full ABAC, and the "fails when" row
    names our own failure mode rather than only theirs. */
 export const COMPARISON = {
-  columns: ["RBAC", "ABAC", "PBAC", "Contextual access"],
+  /* SPELT OUT, because a page that has spent ten sections explaining
+     itself in plain language should not suddenly assume four acronyms.
+     The short form stays first — it is what someone searching for a
+     comparison typed — and the expansion sits under it. */
+  columns: [
+    { short: "RBAC", long: "Role-based access control" },
+    { short: "ABAC", long: "Attribute-based access control" },
+    { short: "PBAC", long: "Policy-based access control" },
+    { short: "Contextual", long: "Role plus circumstance — this page" },
+  ],
   rows: [
     {
       label: "Decides on",
@@ -519,37 +528,52 @@ export const RELATED = [
 export const LOG_LINES = [
   {
     t: "09:02:14",
+    sky: "dawn" as const,
     verdict: "allow" as const,
     who: "sophia.s@veno.co.in",
+    photo: "/people/sophia-s-256.webp",
     app: "Finance Portal",
+    appLogo: "sap",
     reason: "all five conditions matched",
   },
   {
     t: "11:40:07",
+    sky: "day" as const,
     verdict: "restrict" as const,
     who: "alen.joseph@veno.co.in",
+    photo: "/people/alen-joseph-256.webp",
     app: "prod-bastion",
+    appLogo: null,
     reason: "posture: firewall disabled mid-session",
   },
   {
     t: "14:18:55",
+    sky: "day" as const,
     verdict: "deny" as const,
     who: "arjun.m@veno.co.in",
+    photo: "/people/arjun-m-256.webp",
     app: "Finance Portal",
+    appLogo: "sap",
     reason: "location: origin outside bound countries",
   },
   {
     t: "16:20:31",
+    sky: "dusk" as const,
     verdict: "stepup" as const,
     who: "sophia.s@veno.co.in",
-    app: "Finance Portal",
+    photo: "/people/sophia-s-256.webp",
+    app: "Salesforce",
+    appLogo: "salesforce",
     reason: "network: device moved to an unrecognised network",
   },
   {
     t: "23:41:02",
+    sky: "night" as const,
     verdict: "stepup" as const,
     who: "neha.v@veno.co.in",
+    photo: "/people/neha-v-256.webp",
     app: "Design Library",
+    appLogo: "figma",
     reason: "access window: request outside the group's hours",
   },
 ];
