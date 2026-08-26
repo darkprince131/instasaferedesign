@@ -1409,3 +1409,146 @@
     gap: var(--sp-1);
   }
 }
+
+/* ============================================================
+   S8 · THE LOGO WALL
+
+   Fourteen distributors, carried over from the previous site. Most
+   have no mark on disk yet, so most tiles render a monogram plate —
+   the same `logo: null` contract IzIntegrationGrid uses, chosen over
+   an <img> with an onError handler because a null never requests a
+   file that is not there and never flashes a broken box before the
+   handler runs.
+
+   The wall must therefore look deliberate while it is entirely
+   monograms, which is why the plate is a real object with a border
+   rather than a gap waiting to be filled.
+   ============================================================ */
+/* SEPARATORS ARE BORDERS ON THE TILES, not a coloured grid gap.
+
+   The gap trick — colour the container, let 1px gaps show through — is
+   used elsewhere in this sheet and is wrong here: fourteen tiles never
+   fill a five-column row, and the leftover cell showed the container
+   colour as a grey plate that read as a broken logo. Borders on the
+   tiles themselves leave an empty cell invisible, whatever the count
+   and whatever the breakpoint. */
+.ptr-logowall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  margin: var(--sp-8) 0 0;
+  padding: 0;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  list-style: none;
+  overflow: hidden;
+}
+
+.ptr-logowall > li {
+  border-inline-end: var(--bw) solid var(--line);
+  border-block-end: var(--bw) solid var(--line);
+}
+
+.iz a.ptr-logotile {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  height: 100%;
+  padding: var(--sp-5);
+  background: var(--surface);
+  color: var(--tx);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.iz a.ptr-logotile:hover {
+  background: var(--surface-2);
+  color: var(--accent-text);
+}
+
+.iz a.ptr-logotile:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+
+.ptr-logomark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.ptr-logomark img {
+  max-width: 132px;
+  max-height: 28px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* The placeholder state. Initials, set in mono so it reads as a
+   stand-in rather than as a badly-set wordmark. */
+.ptr-logomark.is-mono {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-dim);
+}
+
+.ptr-logoname {
+  font-size: var(--fs-body-sm);
+  line-height: 1.35;
+}
+
+.ptr-ecocloud {
+  margin-block-start: var(--sp-12);
+  padding-block-start: var(--sp-8);
+  border-block-start: var(--bw) solid var(--line);
+}
+
+.ptr-eco .ptr-ecoh {
+  margin-block-start: var(--sp-10);
+}
+
+@media (max-width: 620px) {
+  .ptr-logowall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The apply section's left column is short against a tall form. These
+   four lines are what someone with a cursor in the first field is
+   weighing — not the join steps, which are two sections above and would
+   read as a repeat. */
+.ptr-applyfacts {
+  margin: var(--sp-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ptr-applyfacts li {
+  position: relative;
+  padding-inline-start: var(--sp-6);
+  font-size: var(--fs-body-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+.ptr-applyfacts li + li {
+  margin-block-start: var(--sp-4);
+}
+
+.ptr-applyfacts li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.6em;
+  width: 10px;
+  height: var(--bw);
+  background: var(--accent);
+}

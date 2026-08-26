@@ -14,6 +14,7 @@ import {
   ARGUMENTS,
   CLOCKS,
   ECOSYSTEM,
+  PARTNER_LOGOS,
   ENABLEMENT,
   FAQ,
   JOIN_STEPS,
@@ -47,6 +48,14 @@ import {
    Copy provenance and the twelve unconfirmed claims that were softened
    or dropped: see partners-data.ts and docs/partners-open-items.md.
    ============================================================ */
+
+/* Initials for a partner whose mark has not landed yet — the same
+   fallback IzIntegrationGrid uses, so a missing file reads as a plate
+   rather than a broken image. */
+function monogram(name: string) {
+  const words = name.split(/\s+/).filter(Boolean);
+  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
+}
 
 type Theme = "dark" | "paper";
 
@@ -292,32 +301,46 @@ export function PartnersPage() {
           <h2 id="ptr-eco-title" className="ptr-h2">
             Already distributing this.
           </h2>
-          <div className="ptr-ecogrid">
-            <div className="ptr-ecoblock">
-              <h3 className="ptr-ecoh">Distribution and channel</h3>
-              <ul className="ptr-ecolist">
-                {ECOSYSTEM.distribution.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-              <p className="ptr-econote">
-                Each announced in our own newsroom, with the release behind it.
-                {" "}
-                <a href="/instasafe-newsroom">Read the announcements</a>
-              </p>
-            </div>
-            <div className="ptr-ecoblock">
-              <h3 className="ptr-ecoh">Cloud platforms</h3>
-              <ul className="ptr-ecolist">
-                {ECOSYSTEM.cloud.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-              <p className="ptr-econote">
-                One policy across on-premise and cloud.{" "}
-                <a href="/integrations">See the integrations</a>
-              </p>
-            </div>
+          <h3 className="ptr-ecoh">Distribution and channel</h3>
+          <ul className="ptr-logowall">
+            {PARTNER_LOGOS.map((partner) => (
+              <li key={partner.name}>
+                <a
+                  className="ptr-logotile"
+                  href={partner.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <span className={partner.logo ? "ptr-logomark" : "ptr-logomark is-mono"}>
+                    {partner.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={`/logos/partners/${partner.logo}.png`}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <span aria-hidden="true">{monogram(partner.name)}</span>
+                    )}
+                  </span>
+                  <span className="ptr-logoname">{partner.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="ptr-ecocloud">
+            <h3 className="ptr-ecoh">Cloud platforms</h3>
+            <ul className="ptr-ecolist">
+              {ECOSYSTEM.cloud.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+            <p className="ptr-econote">
+              One policy across on-premise and cloud.{" "}
+              <a href="/integrations">See the integrations</a>
+            </p>
           </div>
         </div>
       </section>
@@ -380,6 +403,16 @@ export function PartnersPage() {
               book thirty minutes to say so honestly — and if it does not, we say that instead
               of enrolling you into a portal you will never open.
             </p>
+
+            {/* NOT the join steps — those are two sections up. These are
+                the mechanics of the next hour, which is what someone
+                with a cursor in the first field is actually weighing. */}
+            <ul className="ptr-applyfacts">
+              <li>A person reads this, not a scoring rule.</li>
+              <li>You hear back either way, including a no.</li>
+              <li>Nothing is auto-enrolled. No portal login until we have spoken.</li>
+              <li>Applying costs you a form. It does not cost you a pipeline review.</li>
+            </ul>
           </div>
 
           <PartnerForm />

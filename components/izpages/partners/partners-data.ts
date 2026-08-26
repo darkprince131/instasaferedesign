@@ -305,12 +305,56 @@ export const TRIGGERS = [
   { Icon: ArrowsMerge, text: "M&A, where two access estates merge without merging the networks" },
 ];
 
-/* Only relationships this site has already announced itself, each with a
-   newsroom item behind it. The brief listed nine distributors; the six
-   with no announcement on record are held back rather than shipped as a
-   stale wall — see docs/partners-open-items.md. */
+export type PartnerLogo = {
+  name: string;
+  /** The partner's own site. Opens in a new tab — it is someone else's. */
+  href: string;
+  /**
+   * File in /public/logos/partners, WITHOUT the extension, or null.
+   *
+   * null renders a monogram plate rather than a broken-image box, which
+   * is the same contract IzIntegrationGrid uses for a brand whose art
+   * has not landed yet. Every entry starts null: the marks were carried
+   * over as a list from the old site, not as files.
+   *
+   * TO ADD A LOGO: drop `<slug>.png` into public/logos/partners/ and
+   * change the null here to "<slug>". Nothing else. See the README in
+   * that folder for sizing.
+   */
+  logo: string | null;
+};
+
+/* THE DISTRIBUTION AND CHANNEL WALL.
+
+   Carried over from the partner page on the previous site, where all
+   fourteen were published with their marks — so the relationships are
+   the company's own prior claim rather than something asserted fresh
+   here. An earlier version of this page shipped only the three with a
+   newsroom release behind them, because that was the only confirmation
+   available at the time.
+
+   Still worth a marketing pass before a campaign: a list is current
+   until it is not, and a logo published without written permission is a
+   different risk from a name in a sentence. Drop an entry rather than
+   carry a stale one. */
+export const PARTNER_LOGOS: PartnerLogo[] = [
+  { name: "Ingram Micro", href: "https://corp.ingrammicro.com/", logo: null },
+  { name: "iValue Infosolutions", href: "https://ivaluegroup.com/", logo: null },
+  { name: "ZNet Technologies", href: "https://www.znetcorp.com/", logo: null },
+  { name: "Syscom Distributions", href: "http://www.sysllc.com/", logo: null },
+  { name: "Intelidata", href: "https://intelidata.co.in/", logo: null },
+  { name: "Celestix", href: "https://celestix.com/", logo: null },
+  { name: "Frux Technologies", href: "https://fruxtech.com/", logo: null },
+  { name: "CodeGreen Systems", href: "https://www.codegreen.ae/", logo: null },
+  { name: "Hitachi Systems", href: "https://www.hitachi.co.in/", logo: null },
+  { name: "Tech9labs", href: "https://tech9labs.com/", logo: null },
+  { name: "Texonic Instruments", href: "https://www.texonicinstruments.com/", logo: null },
+  { name: "Logix InfoSecurity", href: "https://logix.in/", logo: null },
+  { name: "Dixit Infotech", href: "https://dixitindia.com/", logo: null },
+  { name: "Arrow PC Network", href: "https://arrowpcnetwork.com/", logo: null },
+];
+
 export const ECOSYSTEM = {
-  distribution: ["ZNet Technologies", "Syscom Distributions", "iValue Infosolutions"],
   cloud: ["Amazon Web Services", "Microsoft Azure", "Oracle Cloud"],
 };
 
