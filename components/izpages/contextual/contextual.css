@@ -2713,3 +2713,574 @@
     grid-column: 1 / -1;
   }
 }
+
+/* ============================================================
+   WHAT IDENTITY ALONE MISSES — four panels, four DIFFERENT pictures.
+   A timeline, a map arc, a fan into a ledger, and a checklist meeting
+   a posture table. Four flowcharts with different captions would read
+   as one diagram, which is the trap docs/three-outcomes-rule.md names.
+   ============================================================ */
+.ctxm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+.ctxm-panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-6);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.ctxm-n {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--accent-text);
+}
+.ctxm-panel h3 {
+  margin: 0 0 var(--sp-3);
+  max-width: 24ch;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+.ctxm-body {
+  margin: 0 0 var(--sp-6);
+  max-width: 48ch;
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+.ctxm-dia {
+  margin-block-start: auto;
+  padding: var(--sp-5);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+}
+
+/* ---------- 01 - the window that closed ---------- */
+.ctxm-tl-rail {
+  position: relative;
+  height: 2px;
+  margin-block-end: var(--sp-4);
+}
+.ctxm-tl-line {
+  position: absolute;
+  inset-block-start: 0;
+  height: 2px;
+}
+/* Live until the window ends, dashed after it: Monday's request is
+   travelling down a line that should no longer exist. */
+.ctxm-tl-line.is-live {
+  inset-inline-start: 0;
+  width: 50%;
+  background: var(--accent);
+}
+.ctxm-tl-line.is-dead {
+  inset-inline-start: 50%;
+  width: 50%;
+  background: repeating-linear-gradient(
+    to right,
+    var(--line-strong) 0 4px,
+    transparent 4px 8px
+  );
+}
+.ctxm-tl-marks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ctxm-tl-marks li {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+}
+.ctxm-tl-marks li.is-end {
+  justify-items: center;
+  text-align: center;
+}
+.ctxm-tl-marks li:last-child {
+  justify-items: end;
+  text-align: end;
+}
+.ctxm-tl-dot,
+.ctxm-tl-x {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  margin-block-start: -12px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--bg-2);
+  font-size: 8px;
+  line-height: 1;
+}
+.ctxm-tl-x {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.ctxm-tl-marks b {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx);
+}
+.ctxm-tl-marks i {
+  font-style: normal;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--tx-dim);
+}
+.ctxm-tl-accounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin-block-start: var(--sp-5);
+  padding-block-start: var(--sp-4);
+  border-block-start: var(--bw) solid var(--line);
+}
+.ctxm-tl-accounts p {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+}
+.ctxm-tl-accounts span {
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+.ctxm-tl-accounts b {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+.ctxm-tl-accounts .is-off b {
+  color: var(--tx-dim);
+}
+/* "Still live" is the damning one, so it is the row that reads as ON. */
+.ctxm-tl-accounts .is-on b {
+  color: var(--deny);
+}
+
+/* ---------- 02 - the journey nobody made ---------- */
+.ctxm-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ctxm-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.ctxm-pin { fill: var(--accent); }
+.ctxm-pin.is-b { fill: var(--deny); }
+.ctxm-halo { fill: var(--accent); opacity: 0.16; }
+.ctxm-halo.is-b { fill: var(--deny); }
+.ctxm-plane { fill: var(--accent); }
+.ctxm-map-labels {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-block-start: var(--sp-3);
+}
+.ctxm-map-labels p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+.ctxm-map-labels p.is-end {
+  justify-items: end;
+  text-align: end;
+}
+.ctxm-map-labels b {
+  font-size: var(--fs-sm);
+  color: var(--tx);
+}
+.ctxm-map-labels i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-dim);
+}
+.ctxm-map-gap {
+  justify-self: center;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* The verdict strip shared by panels 02 and 04. */
+.ctxm-flag,
+.ctxm-denied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin: var(--sp-5) 0 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--bw) solid var(--deny);
+  border-radius: var(--r-xs);
+  background: var(--deny-bg);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--deny);
+}
+.ctxm-flag i,
+.ctxm-denied i {
+  font-style: normal;
+  color: var(--tx-dim);
+}
+
+/* ---------- 03 - one credential, four humans ---------- */
+.ctxm-shared-in {
+  display: grid;
+  grid-template-columns: auto 48px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-2);
+}
+.ctxm-cred {
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+}
+.ctxm-fan {
+  display: block;
+  width: 48px;
+  height: 108px;
+}
+.ctxm-fanline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+.ctxm-sessions {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ctxm-sessions li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: 4px var(--sp-3);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx);
+}
+.ctxm-sessions i {
+  font-style: normal;
+  text-transform: uppercase;
+  color: var(--allow);
+}
+.ctxm-trail {
+  margin-block-start: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+}
+.ctxm-trail-h {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.ctxm-trail-r {
+  display: flex;
+  gap: var(--sp-3);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  line-height: 1.8;
+  color: var(--tx);
+}
+.ctxm-trail-r span { color: var(--tx-dim); }
+.ctxm-trail-v {
+  margin: var(--sp-2) 0 0;
+  padding-block-start: var(--sp-2);
+  border-block-start: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--deny);
+}
+
+/* ---------- 04 - three ticks, one unmanaged device ---------- */
+.ctxm-byod {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: center;
+}
+.ctxm-authed {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ctxm-authed li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+}
+.ctxm-authed span {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--allow-bg);
+  font-size: 9px;
+  color: var(--allow);
+}
+.ctxm-byod-lap { justify-self: center; }
+.ctxm-byod-screen {
+  display: grid;
+  place-items: center;
+  gap: var(--sp-1);
+  width: 100px;
+  height: 66px;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-xs) var(--r-xs) 0 0;
+  background: var(--surface);
+}
+.ctxm-byod-screen img {
+  width: 28px;
+  height: 15px;
+  object-fit: contain;
+}
+.ctxm-byod-screen span {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-dim);
+}
+.ctxm-byod-base {
+  display: block;
+  width: 120px;
+  height: 5px;
+  margin-inline-start: -10px;
+  border-radius: 0 0 var(--r-xs) var(--r-xs);
+  background: var(--line-strong);
+}
+.ctxm-posture {
+  padding: var(--sp-3);
+  border: var(--bw) solid var(--deny);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+}
+.ctxm-posture-h {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.ctxm-posture p:not(.ctxm-posture-h) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--tx-dim);
+}
+.ctxm-posture b {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--deny);
+}
+.ctxm-denied {
+  grid-column: 1 / -1;
+  margin-block-start: 0;
+}
+
+@media (max-width: 1060px) {
+  .ctxm-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .ctxm-byod { grid-template-columns: minmax(0, 1fr); }
+  .ctxm-shared-in { grid-template-columns: minmax(0, 1fr); }
+  .ctxm-fan { display: none; }
+  .ctxm-tl-marks { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .ctxm-tl-marks li,
+  .ctxm-tl-marks li.is-end,
+  .ctxm-tl-marks li:last-child { justify-items: start; text-align: start; }
+  .ctxm-tl-dot,
+  .ctxm-tl-x { margin-block-start: 0; }
+  .ctxm-tl-rail { display: none; }
+}
+
+/* ---------- the cast, one treatment across all four panels ---------- */
+.ctxm-who {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-block-end: var(--sp-5);
+  padding-block-end: var(--sp-4);
+  border-block-end: var(--bw) solid var(--line);
+}
+.ctxm-who img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: var(--bw) solid var(--line);
+  object-fit: cover;
+}
+.ctxm-who p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+}
+.ctxm-who b {
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tx);
+}
+.ctxm-who i {
+  font-style: normal;
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+
+/* Same face at both ends of the arc: the pair of places is the fault,
+   not the identity, so the identity must visibly be the same one. */
+.ctxm-map {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.ctxm-map-face {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+}
+.ctxm-map-face.is-b {
+  border-color: var(--deny);
+}
+
+/* Four faces on four sessions behind one credential. */
+.ctxm-sessions li img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: var(--bw) solid var(--line);
+  object-fit: cover;
+}
+.ctxm-sessions li {
+  align-items: center;
+}
+.ctxm-sessions li span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The verdict strip sits under the whole byod grid, not inside it. */
+.ctxm-denied {
+  margin-block-start: var(--sp-4);
+}
+
+/* Panel 04 at real panel width: three columns squeezed the laptop to a
+   stamp and broke "Finance Portal" over two lines. The ticks read fine
+   as a row, which frees the whole width for the device and the table. */
+.ctxm-byod {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: center;
+}
+.ctxm-authed {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  padding-block-end: var(--sp-4);
+  border-block-end: var(--bw) solid var(--line);
+}
+.ctxm-byod-screen {
+  width: 132px;
+  height: 84px;
+}
+.ctxm-byod-screen img {
+  width: 40px;
+  height: 20px;
+}
+.ctxm-byod-base {
+  width: 156px;
+  height: 6px;
+  margin-inline-start: -12px;
+}
+
+/* Must sit after the panel-04 restack above: same specificity, so
+   source order decides, and the earlier narrow-screen block was being
+   overridden by it. */
+@media (max-width: 620px) {
+  .ctxm-byod {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .ctxm-posture {
+    width: 100%;
+  }
+  .ctxm-byod-lap {
+    justify-self: start;
+  }
+  .ctxm-byod-base {
+    width: 100%;
+    max-width: 156px;
+    margin-inline-start: 0;
+  }
+}

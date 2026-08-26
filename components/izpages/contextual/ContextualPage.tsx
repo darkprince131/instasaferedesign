@@ -23,8 +23,8 @@ import { IzLogoMarquee } from "@/components/home2/IzLogoMarquee";
 import { IzNav } from "@/components/home2/IzNav";
 import { IzRelatedRail } from "@/components/home2/IzRelatedRail";
 import { IzSideNav } from "@/components/home2/IzSideNav";
+import { ContextualMisses } from "./ContextualMisses";
 import { ScrollSteps } from "@/components/home2/ScrollSteps";
-import { IzUseCaseSwitch } from "@/components/home2/IzUseCaseSwitch";
 import { FeatureCard } from "@/components/home2/GridCards";
 import { IzOutcomes } from "@/components/izpages/pro/IzOutcomes";
 import { Magnetic } from "@/components/v2/Magnetic";
@@ -46,7 +46,6 @@ import {
   COMPARISON,
   FAQ,
   GEO_CONTROLS,
-  MISS_CASES,
   OUTCOMES,
   POLICIES,
   RELATED,
@@ -242,25 +241,35 @@ export function ContextualPage() {
       </section>
 
       {/* ---------------- WHAT IDENTITY MISSES ----------------
-          Four scenes, not four paragraphs. Each failure is a device, a
-          moment and a set of readings, and IzUseCaseSwitch already
-          carries exactly that furniture — an outline of the machine, a
-          headline fact, a score, and rows that can be toned. The
-          damning row in each case is the only one coloured. */}
-      <div id="misses">
-        <IzUseCaseSwitch
-          cases={MISS_CASES}
-          kicker="What identity alone misses"
-          title={
-            <>
+          Four panels, each drawing its own failure. The switch that
+          used to live here made the reader click three times to see
+          four things that belong side by side, and every panel came
+          out of the same template — so the four failures looked like
+          one failure with four captions. They are not: one is a
+          window that closed, one is a journey nobody made, one is a
+          credential becoming four sessions, one is three green ticks
+          in front of an unmanaged device. Four pictures. */}
+      <section className="ctx-sec" id="misses">
+        <div className="iz-wrap">
+          <div className="ctx-head">
+            <span className="iz-ey">What identity alone misses</span>
+            <h2 className="iz-h2">
               Four requests that pass authentication and{" "}
-              <mark>should not pass access</mark>.
-            </>
-          }
-          sub="Every one of these authenticates correctly. In every one, access should not be granted on the same terms — which is the entire job of contextual access."
-          cta={{ label: "Build a policy that catches them", href: "#trace" }}
-        />
-      </div>
+              <em>should not pass access</em>.
+            </h2>
+            <p className="iz-lead">
+              Every one of these authenticates correctly. In every one, access should not be
+              granted on the same terms — which is the entire job of contextual access.
+            </p>
+          </div>
+          <ContextualMisses />
+          <p className="ctx-closer">
+            <a className="iz-btn iz-btn-ghost" href="#trace">
+              Build a policy that catches them
+            </a>
+          </p>
+        </div>
+      </section>
 
       {/* ---------------- THE FIVE SIGNALS ---------------- */}
       <section className="ctx-sec" id="signals">
