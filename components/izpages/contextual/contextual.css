@@ -1395,16 +1395,23 @@
 .ctx-focus i.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
 .ctx-focus i.br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
 
+/* IN THE GRID, NOT OVER IT. This was absolutely positioned at the row's
+   top-right and landed on the detail text — the one thing in the row
+   that has to stay readable. It now takes its own line in the detail
+   column, so it can never collide with anything however the text
+   wraps. */
 .ctx-focus-tag {
-  position: absolute;
-  inset-block-start: -8px;
-  inset-inline-end: 12px;
+  grid-column: 4;
+  justify-self: start;
+  margin-block-start: var(--sp-1);
   padding: 1px var(--sp-2);
+  border-radius: var(--r-xs);
   background: var(--accent);
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
+  line-height: 1.7;
   color: var(--bg);
 }
 
@@ -1672,7 +1679,8 @@
   .ctx-row {
     grid-template-columns: 3.4rem 14px minmax(0, 1fr);
   }
-  .ctx-rowdetail {
+  .ctx-rowdetail,
+  .ctx-focus-tag {
     grid-column: 3;
   }
   .ctx-tstep {

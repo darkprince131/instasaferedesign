@@ -468,13 +468,22 @@ export function ContextualPolicyTrace() {
                   <span className="ctx-rowlabel">{r.label}</span>
                   <span className="ctx-rowdetail">{r.detail}</span>
                   {verdict.decidedBy === r.label && (
-                    <span className="ctx-focus" aria-hidden="true">
-                      <i className="tl" />
-                      <i className="tr" />
-                      <i className="bl" />
-                      <i className="br" />
+                    <>
+                      {/* The tag is a grid child on its own line, not an
+                          overlay. Floated at the row's top-right it sat
+                          on top of the detail text, which is the one
+                          thing in the row a reader has to be able to
+                          read. The brackets stay an overlay — they are
+                          hairlines on the row's corners and touch
+                          nothing. */}
+                      <span className="ctx-focus" aria-hidden="true">
+                        <i className="tl" />
+                        <i className="tr" />
+                        <i className="bl" />
+                        <i className="br" />
+                      </span>
                       <span className="ctx-focus-tag">Decided here</span>
-                    </span>
+                    </>
                   )}
                 </li>
               ))}
