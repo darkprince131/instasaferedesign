@@ -1,0 +1,870 @@
+/* ============================================================
+   about.css — /about-us only. Tokens from iz-system.css; no new
+   hex, duration or easing literals except the five flat globe
+   colours, which exist because a <canvas> cannot read a CSS custom
+   property that resolves to rgba() (see AboutGlobe.tsx).
+
+   Section rhythm: every band is `.ab-sec` on `.iz-railed`, and
+   alternate bands carry `--tint` so the page reads as strata rather
+   than one long scroll. One orange focal per composition — the
+   headline `em`, the HQ dot, the accent card's keyline.
+   ============================================================ */
+
+/* ---------- globe palette, per theme ----------
+   Flat hex on purpose: these are handed to THREE.Color. Values are
+   the theme's own bg-2 / ghost / line-strong / tx-mute steps,
+   flattened against the page background. */
+.iz[data-theme="paper"] {
+  --ab-globe-fill: #f2f1ec;
+  /* The dots are the MAP now, not texture. At the old #99958a the
+     continents were a smudge on paper; this is the ink step, so
+     Africa and the Americas read at a glance on a light screen. */
+  --ab-globe-dot: #4d4a3c;
+  --ab-globe-grat: #d3cfc3;
+  --ab-globe-mark: #2f2c26;
+}
+.iz[data-theme="dark"] {
+  --ab-globe-fill: #0e0f12;
+  --ab-globe-dot: #979db0;
+  --ab-globe-grat: #2e323a;
+  --ab-globe-mark: #d3d6de;
+}
+
+/* ============================================================
+   SECTION CHASSIS
+   ============================================================ */
+.ab-sec {
+  padding: var(--sp-section) 0;
+  position: relative;
+}
+.ab-sec--tint { background: var(--bg-2); }
+.ab-sec--slim { padding: var(--sp-12) 0 var(--sp-8); }
+
+/* A hairline between a tinted band and the plain one above it, so
+   the strata read as edges rather than as a colour that drifted. */
+.ab-sec--tint { border-block: 1px solid var(--line); }
+
+.ab-head { max-width: 62ch; margin-bottom: var(--sp-head); }
+.ab-head .iz-h2 { margin-top: var(--sp-3); }
+.ab-head .iz-lead { margin-top: var(--sp-5); color: var(--tx-dim); }
+
+.ab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--orange-text);
+  transition: gap var(--dur) var(--ease);
+}
+.ab-link svg { width: 13px; height: 13px; }
+.ab-link:hover { gap: var(--sp-3); }
+
+/* ============================================================
+   ABOUT IMAGE SLOT
+   ============================================================ */
+.ab-slot {
+  position: relative;
+  display: block;
+  margin: 0;
+  aspect-ratio: var(--ab-ratio, 4 / 3);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.ab-slot-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+  background-color: var(--surface-2);
+}
+.ab-slot-art.is-portrait {
+  background-color: var(--surface);
+  gap: var(--sp-3);
+  align-content: center;
+}
+.ab-slot-initials {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-stat);
+  letter-spacing: var(--ls-h2);
+  /* --ghost is nearly the surface colour on dark; a monogram that
+     cannot be seen is not a placeholder, it is an empty box */
+  color: color-mix(in srgb, var(--tx) 26%, transparent);
+  line-height: 1;
+}
+.ab-slot-tag {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  text-align: center;
+  padding: 0 var(--sp-4);
+}
+.ab-slot-art.is-portrait .ab-slot-tag { align-self: start; }
+
+.ab-slot-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+.ab-slot[data-state="ok"] .ab-slot-img { opacity: 1; }
+/* A file that is not there yet must not draw a broken-image glyph
+   over the drawing — take it out of the flow entirely. */
+.ab-slot[data-state="missing"] .ab-slot-img { display: none; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.ab-hero { padding: clamp(80px, 10vh, 120px) 0 0; position: relative; }
+
+/* The H1 carries two sentences, so it is set at section-head scale
+   rather than hero scale: --fs-hero (68px at 1440) wrapped it to six
+   lines and pushed everything else off the fold. */
+.ab-hero-h {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: clamp(32px, 3.9vw, 54px);
+  letter-spacing: var(--ls-hero);
+  line-height: 1.08;
+  /* no max-width: across the full column the two sentences set as two
+     lines, which is the whole point of dropping to this scale */
+  margin: var(--sp-4) 0 0;
+}
+/* nowrap so the accent phrase cannot be split across the line break —
+   with it whole, the headline breaks exactly between its two
+   sentences, which is the only break that reads */
+.ab-hero-h em { font-style: normal; font-weight: inherit; color: var(--orange); white-space: nowrap; }
+
+.ab-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.ab-hero-copy .iz-lead { margin: 0; max-width: 48ch; color: var(--tx-dim); }
+.ab-hero-cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-8); }
+
+.ab-facts {
+  list-style: none;
+  margin: clamp(56px, 7vw, 88px) 0 0;
+  padding: var(--sp-8) 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-6);
+  border-top: 1px solid var(--line);
+}
+.ab-facts li { display: grid; gap: 6px; }
+.ab-facts b {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-stat);
+  letter-spacing: var(--ls-h2);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ab-facts li:first-child b { color: var(--orange-text); }
+.ab-facts span {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   FOUR CONTEXTS
+   ============================================================ */
+.ab-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+.ab-person {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--inset), var(--panel-sh);
+}
+.ab-person-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: var(--sp-3);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.ab-person-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.02);
+  transition: filter var(--dur-slow) var(--ease);
+}
+.ab-person:hover .ab-person-frame img { filter: grayscale(0.15) contrast(1); }
+.ab-person-name { font-family: var(--disp); font-weight: 500; font-size: var(--fs-lead); letter-spacing: var(--ls-h3); }
+.ab-person-role {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+.ab-person p { margin: var(--sp-2) 0 0; font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--tx-dim); }
+
+/* ============================================================
+   STORY
+   ============================================================ */
+.ab-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.ab-story-copy .iz-h2 { margin: var(--sp-3) 0 var(--sp-6); }
+.ab-story-copy p { margin: 0 0 var(--sp-5); max-width: 60ch; color: var(--tx-dim); line-height: var(--lh-body); }
+.ab-story-copy p:last-child { margin-bottom: 0; }
+
+.ab-timewrap {
+  padding: clamp(20px, 2.4vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--inset), var(--panel-sh);
+}
+.ab-timewrap-k {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--sp-6);
+}
+.ab-time { list-style: none; margin: 0; padding: 0; }
+.ab-time li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 0 0 var(--sp-6) var(--sp-6);
+}
+.ab-time li.is-last { padding-bottom: 0; }
+.ab-time-mark {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  width: 11px;
+  height: 11px;
+}
+.ab-time-mark i {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--ghost);
+  display: block;
+}
+.ab-time li:first-child .ab-time-mark i { background: var(--orange); }
+/* the spine — drawn on the marker, not on the row, so it stops at
+   the last dot instead of running past it */
+.ab-time li:not(.is-last)::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 19px;
+  bottom: 0;
+  border-left: 1px dashed var(--line-strong);
+}
+.ab-time-y {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  line-height: 1.1;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+}
+.ab-time li:first-child .ab-time-y { color: var(--orange-text); }
+.ab-time-t { font-size: var(--fs-body-sm); color: var(--tx-dim); line-height: var(--lh-body); }
+
+/* ============================================================
+   EIGHT WAYS IN
+   ============================================================ */
+.ab-mods {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.ab-mods a {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  height: 100%;
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--tx);
+  position: relative;
+  transition: background var(--dur) var(--ease);
+}
+.ab-mods a:hover { background: var(--surface); }
+/* Eight orange labels at once is not one focal, it is a wall — the
+   keys are ink, and only the hovered one takes the accent. */
+.ab-mods b {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+  transition: color var(--dur) var(--ease);
+}
+.ab-mods a:hover b { color: var(--orange-text); }
+.ab-mods span { font-size: var(--fs-body-sm); color: var(--tx-dim); line-height: var(--lh-body); }
+.ab-mods svg {
+  position: absolute;
+  top: var(--sp-5);
+  right: var(--sp-5);
+  width: 13px;
+  height: 13px;
+  color: var(--tx-mute);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.ab-mods a:hover svg { opacity: 1; }
+
+/* ============================================================
+   MISSION / VISION
+   ============================================================ */
+.ab-mv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-grid); }
+.ab-mv-card {
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--inset), var(--panel-sh);
+}
+.ab-mv-card.is-accent { border-color: color-mix(in srgb, var(--accent) 34%, var(--line)); }
+.ab-mv-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.ab-mv-card.is-accent .ab-mv-k { color: var(--orange-text); }
+.ab-mv-card h3 {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  line-height: var(--lh-tight);
+  margin: var(--sp-3) 0 var(--sp-4);
+}
+.ab-mv-card p { margin: 0; color: var(--tx-dim); line-height: var(--lh-body); }
+
+/* ============================================================
+   VALUES
+   ============================================================ */
+.ab-values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+.ab-values li {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line-strong);
+}
+.ab-values h3 {
+  font-family: var(--disp);
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  margin: 0;
+}
+.ab-values p { margin: 0; font-size: var(--fs-body-sm); color: var(--tx-dim); line-height: var(--lh-body); }
+.ab-proof {
+  justify-self: start;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--orange-text);
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: var(--r-pill);
+}
+
+/* ============================================================
+   WHERE WE ARE + GLOBE
+   ============================================================ */
+.ab-where {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.ab-where-copy .iz-h2 { margin: var(--sp-3) 0 var(--sp-8); }
+
+/* Four picture cards on a 2x2 — the tiles are 3:2, the files are 3:2,
+   so `cover` crops nothing and each photograph's orange anchor stays
+   in frame. HQ is the only pill that takes the accent; "second office"
+   is a fact, not a focal. */
+.ab-cities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6) var(--sp-5);
+}
+.ab-cities li { display: grid; align-content: start; gap: var(--sp-3); min-width: 0; }
+.ab-city-img { border-radius: var(--r-md); }
+.ab-city-img .ab-slot-art,
+.ab-city-img .ab-slot-img { border-radius: var(--r-md); }
+.ab-city-img .ab-slot-tag { font-size: var(--fs-3xs); letter-spacing: 0.06em; padding: 0 var(--sp-2); }
+.ab-city-body { display: grid; gap: 4px; min-width: 0; }
+.ab-city-body b {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  font-family: var(--disp);
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  letter-spacing: var(--ls-h3);
+}
+.ab-city-body b i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--orange-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: var(--r-pill);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+/* "Second office" is a label, not the focal — ink, not accent, so the
+   HQ pill stays the only one the eye picks out. */
+.ab-cities li:not(:first-child) .ab-city-body b i {
+  color: var(--tx-dim);
+  border-color: var(--line-strong);
+}
+.ab-city-body span { font-size: var(--fs-body-sm); color: var(--tx-dim); }
+
+.ab-partner { margin-top: var(--sp-8); }
+.ab-partner-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.ab-partner p { margin: var(--sp-3) 0 var(--sp-4); color: var(--tx-dim); font-size: var(--fs-body-sm); line-height: var(--lh-body); max-width: 58ch; }
+
+/* ---------- the globe ---------- */
+.ab-globe { display: grid; gap: var(--sp-4); justify-items: center; }
+.ab-globe-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+}
+.ab-globe-under {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+/* Once WebGL is up the two globes are not the same globe — the canvas
+   one is lit, rotating and framed differently — so the drawing has to
+   get out of the way rather than sit behind it as a ghost. It stays in
+   the DOM: it is the accessible name, and it comes back if the context
+   is ever lost. */
+.ab-globe-canvas[data-live="1"] .ab-globe-under { opacity: 0; }
+.ab-globe-still { width: 100%; height: 100%; display: block; }
+.ab-globe-still-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: var(--ls-mono);
+  fill: var(--tx-dim);
+}
+/* The canvas paints over the drawing; both are the same globe, so a
+   frame where WebGL has not started yet is not a hole in the page. */
+.ab-globe-canvas canvas {
+  position: relative;
+  z-index: 1;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.ab-globe-canvas canvas:active { cursor: grabbing; }
+
+/* ---------- the legend ----------
+   Three rows, one per marker tier, in the same order and the same
+   sizes as the dots on the globe: a lit point on a dark ball means
+   nothing until something on the page names it. */
+.ab-globe-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+  justify-self: center;
+  max-width: 480px;
+  width: 100%;
+}
+/* One cell for the whole line, so the names and the tier label wrap
+   together as a sentence instead of the tier dropping under the dot. */
+.ab-globe-key li {
+  display: grid;
+  grid-template-columns: var(--sp-3) minmax(0, 1fr);
+  gap: var(--sp-3);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+}
+.ab-globe-key b {
+  font-weight: 500;
+  color: var(--tx);
+}
+.ab-globe-key i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  white-space: nowrap;
+}
+.ab-dotkey {
+  border-radius: var(--r-pill);
+  display: block;
+  flex: none;
+  justify-self: center;
+  /* sits on the first line's baseline, not in the middle of a
+     three-line wrapped row */
+  margin-top: 0.45em;
+}
+/* The three sizes are the three marker radii, scaled to the page. */
+.ab-dotkey--hq {
+  width: 11px;
+  height: 11px;
+  background: var(--orange);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.ab-dotkey--office { width: 8px; height: 8px; background: var(--orange); }
+.ab-dotkey--partner { width: 6px; height: 6px; background: var(--ab-globe-mark); }
+
+/* ---------- the hover label ----------
+   A DOM plate rather than a drei <Html>: the anchor flips near the
+   edges of the square, so the tooltip can never spill out of the
+   canvas box. Pointer-transparent, or it would steal its own hover. */
+.ab-globe-tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  box-shadow: var(--panel-sh);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - var(--sp-3)));
+}
+.ab-globe-tip i {
+  font-style: normal;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.ab-globe-tip[data-anchor="start"] { transform: translate(calc(var(--sp-3) * -1), calc(-100% - var(--sp-3))); }
+.ab-globe-tip[data-anchor="end"] { transform: translate(calc(-100% + var(--sp-3)), calc(-100% - var(--sp-3))); }
+.ab-globe-tip[data-below] { transform: translate(-50%, var(--sp-3)); }
+.ab-globe-tip[data-below][data-anchor="start"] { transform: translate(calc(var(--sp-3) * -1), var(--sp-3)); }
+.ab-globe-tip[data-below][data-anchor="end"] { transform: translate(calc(-100% + var(--sp-3)), var(--sp-3)); }
+.ab-globe-canvas[data-hover="1"] canvas { cursor: pointer; }
+
+/* ============================================================
+   FOUNDERS
+   ============================================================ */
+.ab-founders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+.ab-founders li { display: grid; align-content: start; gap: var(--sp-2); }
+/* 4:5 across a third of the wrap is a 340x425 frame — mostly empty
+   while the portraits are still drawings, and too tall next to the
+   two lines of text under it even once they land. Capped. */
+.ab-founders .ab-slot { margin-bottom: var(--sp-5); max-width: 248px; }
+.ab-founders .ab-slot-art { border-color: color-mix(in srgb, var(--accent) 22%, var(--line-strong)); }
+.ab-pending-chip {
+  justify-self: start;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+  margin: var(--sp-1) 0;
+}
+.ab-founders b { font-family: var(--disp); font-weight: 500; font-size: var(--fs-h3); letter-spacing: var(--ls-h3); }
+.ab-founders li.is-pending b { color: var(--tx-dim); }
+.ab-founder-role {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+.ab-founders p { margin: var(--sp-2) 0 0; font-size: var(--fs-body-sm); color: var(--tx-dim); line-height: var(--lh-body); }
+
+/* ============================================================
+   RECOGNITION
+   ============================================================ */
+.ab-ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ab-ledger li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 120px;
+  gap: var(--sp-6);
+  align-items: center;
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+.ab-ledger-w {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--orange-text);
+  font-variant-numeric: tabular-nums;
+}
+.ab-ledger-b { font-size: var(--fs-body); color: var(--tx); line-height: var(--lh-tight); }
+.ab-ledger-m { display: grid; justify-items: end; }
+/* same reason as .ab-marks li — third-party artwork brings its own
+   white, so it gets a plate that owns the white on both themes */
+.ab-mark-plate {
+  display: grid;
+  place-items: center;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.ab-ledger-m img { width: auto; max-width: 104px; object-fit: contain; display: block; }
+
+/* On dark, a --surface plate is still near-black and the Gartner
+   wordmark (dark navy ink) vanishes into it. Same fix IzLogoGrid uses:
+   on dark only, the plate becomes a light one. Brand colour stays
+   correct and contrast stops depending on the artwork. It also swallows
+   the white backgrounds the G2 rasters carry. */
+.iz[data-theme="dark"] .ab-mark-plate,
+.iz[data-theme="dark"] .ab-marks li {
+  background: color-mix(in srgb, #fff 92%, transparent);
+  border-color: transparent;
+}
+
+.ab-marks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
+}
+.ab-marks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+/* The award rasters carry their own white backgrounds. Left bare they
+   read as four white cards on paper and four white HOLES on dark, so
+   each sits in a --surface cell that owns the white on both themes. */
+.ab-marks li {
+  display: grid;
+  place-items: center;
+  min-width: 118px;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.ab-marks img { max-width: 92px; height: auto; object-fit: contain; display: block; }
+
+/* ============================================================
+   TRUSTED BY
+   ============================================================ */
+.ab-trusted {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+.ab-trusted-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+/* ============================================================
+   NEWSROOM
+   ============================================================ */
+.ab-news {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+.ab-news a {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  height: 100%;
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--inset), var(--panel-sh);
+  color: var(--tx);
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.ab-news a:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.ab-news-k {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.ab-news b { font-family: var(--disp); font-weight: 500; font-size: var(--fs-lead); letter-spacing: var(--ls-h3); line-height: var(--lh-tight); }
+.ab-news-p {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--orange-text);
+}
+.ab-news-p svg { width: 12px; height: 12px; }
+.ab-news-foot { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-top: var(--sp-8); }
+
+/* ============================================================
+   CAREERS
+   ============================================================ */
+.ab-careers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.ab-careers .iz-h2 { margin: var(--sp-3) 0 var(--sp-5); }
+.ab-careers .iz-lead { color: var(--tx-dim); max-width: 52ch; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1080px) {
+  .ab-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-where { grid-template-columns: minmax(0, 1fr); }
+  .ab-globe { justify-items: center; }
+}
+
+@media (max-width: 900px) {
+  /* the ROW is the grid, not the hero wrap — the wrap is a stack that
+     carries the eyebrow, the headline and then the row */
+  .ab-hero-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .ab-hero-visual { order: -1; }
+  .ab-story { grid-template-columns: minmax(0, 1fr); }
+  .ab-mv { grid-template-columns: minmax(0, 1fr); }
+  .ab-values { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .ab-founders { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+  .ab-news { grid-template-columns: minmax(0, 1fr); }
+  .ab-careers { grid-template-columns: minmax(0, 1fr); }
+  .ab-ledger li { grid-template-columns: 72px minmax(0, 1fr); }
+  .ab-ledger-m { grid-column: 1 / -1; justify-items: start; }
+  .ab-ledger-m:empty { display: none; }
+}
+
+@media (max-width: 640px) {
+  .ab-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-5); }
+  .ab-people { grid-template-columns: minmax(0, 1fr); }
+  .ab-person-frame { aspect-ratio: 16 / 10; }
+  .ab-mods { grid-template-columns: minmax(0, 1fr); }
+  .ab-cities { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .ab-marks { gap: var(--sp-5); }
+  .ab-marks ul { gap: var(--sp-6); }
+  .ab-marks img { max-width: 76px; }
+  .ab-news-foot { gap: var(--sp-5); }
+  .ab-globe-key li { gap: var(--sp-2); font-size: var(--fs-3xs); }
+  .ab-globe-key i { white-space: normal; }
+}
+
+/* Nothing on this page animates on scroll, so the only motion to
+   answer for is the globe's — handled inside AboutGlobe. These two
+   are hover niceties and are cheap to switch off. */
+@media (prefers-reduced-motion: reduce) {
+  .ab-person .ab-person-frame img,
+  .ab-news a,
+  .ab-link,
+  .ab-slot-img { transition: none; }
+}

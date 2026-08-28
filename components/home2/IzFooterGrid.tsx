@@ -52,7 +52,11 @@ const RECOGNITION: Badge[] = [
   { file: "aicpa-soc.webp", alt: "AICPA SOC — Service Organizations", h: 54 },
   { file: "iso-27001.webp", alt: "ISO 27001:2013 certified company", h: 54 },
   { file: "gartner.svg", alt: "Gartner", h: 20 },
-  { file: "dsci.png", alt: "DSCI Excellence Awards", h: 56 },
+  /* NOTE: this strip loads from /logos/compliance, which carried its OWN
+     copy of the badge — both copies were 192x223 with only 101x178 of
+     ink, so a height cap was sizing white margin. Both are cropped now;
+     47 reproduces the 45px of ink that h56 used to put on screen. */
+  { file: "dsci.png", alt: "DSCI Excellence Awards", h: 47 },
   { file: "deloitte-fast50.png", alt: "Deloitte Technology Fast 50", h: 46 },
   { file: "nist.svg", alt: "NIST", h: 17 },
   { file: "hipaa.webp", alt: "HIPAA", h: 30 },

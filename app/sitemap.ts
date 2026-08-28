@@ -36,6 +36,10 @@ const loc = (path: string) => `${SITE_URL}${path}${path.endsWith("/") ? "" : "/"
    /flow-preview, /hero-calibrate) are deliberately absent — archives are
    noindexed and the lab is internal tooling. */
 const BESPOKE = [
+  /* /about-us moved out of the registry when app/about-us landed. It
+     is a live indexed URL, so without this line the promotion would
+     have quietly WITHDRAWN it from the sitemap. */
+  "/about-us",
   "/multifactor-authentication",
   "/multifactor-authentication/windows-login",
   "/zero-trust-network-access",

@@ -499,21 +499,13 @@ const resource: PageDef[] = [
 
 /* ───────────────────────── COMPANY / CONVERSION ───────────────────────── */
 const company: PageDef[] = [
-  P({
-    path: "/about-us",
-    kind: "company",
-    eyebrow: "Company",
-    title: "About InstaSafe — Simplifying Cybersecurity Since 2012",
-    h1: "Simplifying cybersecurity since 2012.",
-    highlight: ["Since", "2012."],
-    sub: "InstaSafe has built zero trust access since 2012, from Bengaluru, California and Germany, for banks, PSUs and other regulated industries.",
-    points: [
-      { h: "Founded 2012", p: "Headquartered in Bengaluru, led by CEO Sandip Panda." },
-      { h: "Backed early", p: "Microsoft Ventures (2014) and Indian Angel Network (2017)." },
-      { h: "Recognised", p: "Gartner Representative Vendor, DSCI Product of the Year, G2 High Performer." },
-      { h: "Global", p: "Offices in Bengaluru (HQ), California and Germany." },
-    ],
-  }),
+  /* /about-us is BESPOKE — app/about-us, built from
+     docs/content/about-preview.html. Its placeholder registry entry was
+     removed when that route landed: leaving it here would put the same
+     path in the catch-all's generateStaticParams and collide on export.
+     Same arrangement as /blog, /awards, /resource-center and
+     /instasafe-newsroom. /about-us is the LIVE, INDEXED URL and it
+     stays — the real page moved onto it. */
   P({
     path: "/instasafe-zero-trust-pricing",
     kind: "company",
