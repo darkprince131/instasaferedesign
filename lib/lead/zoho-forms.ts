@@ -1,5 +1,7 @@
 import "server-only";
 
+import { createHash } from "node:crypto";
+
 /* ============================================================
    zoho-forms.ts — the CRM tokens, on the server side of the wall.
 
@@ -26,6 +28,19 @@ import "server-only";
    AFTER TOKEN ROTATION the literals become wrong and dangerous — delete
    them in the same commit that sets the env vars, so there is no stale
    pair for a mistake to fall back to.
+
+   AND THIS IS NOT A STYLE POINT. Zoho answers 302 to the returnURL
+   whether the token is valid or complete nonsense — measured 31 Aug
+   2026 by POSTing sixty-four zeroes as both tokens and getting exactly
+   the response a real lead gets. So NOTHING downstream can tell a dead
+   token from a live one. If one of the four env vars is missing or
+   misspelt, that form silently falls back to the old pair, keeps
+   "working" right up until the old forms are deactivated, and then
+   loses every lead while still telling the visitor it worked.
+
+   `tokenReport()` below exists for exactly that: it says which SOURCE
+   each token came from, and a hash prefix to check it is the pair you
+   meant, without printing a token anywhere.
 
    TOKENS SURVIVE FORM EDITS. Saving a form in Zoho makes the SERVED
    embed code carry freshly generated tokens, but previously issued ones
@@ -90,6 +105,59 @@ export const FORMS: Record<string, ZohoFormConfig> = {
     label: "partners/apply",
   },
 };
+
+/* Whether each token came from the environment or from the literal
+   fallback above. Computed once, at module load, from the same
+   expressions FORMS uses. */
+const SOURCES: Record<string, { xnQsjsdp: string; xmIwtLD: string }> = {
+  demo: {
+    xnQsjsdp: process.env.ZOHO_DEMO_XNQSJSDP ? "env" : "fallback",
+    xmIwtLD: process.env.ZOHO_DEMO_XMIWTLD ? "env" : "fallback",
+  },
+  partner: {
+    xnQsjsdp: process.env.ZOHO_PARTNER_XNQSJSDP ? "env" : "fallback",
+    xmIwtLD: process.env.ZOHO_PARTNER_XMIWTLD ? "env" : "fallback",
+  },
+};
+
+/** Eight hex characters of SHA-256. Enough to confirm which pair is in
+    use by comparing against the same hash of the token you expect;
+    useless to anyone who does not already have the token. */
+function fingerprint(v: string): string {
+  return createHash("sha256").update(v).digest("hex").slice(0, 8);
+}
+
+export type TokenReport = {
+  form: string;
+  /** "env" when both halves came from the environment. */
+  source: "env" | "fallback" | "mixed";
+  xnQsjsdp: string;
+  xmIwtLD: string;
+};
+
+/**
+ * What is actually in use, safe to expose. No token values, only their
+ * source and a one-way fingerprint — see the rotation note above for
+ * why this is worth having at all.
+ */
+export function tokenReport(): TokenReport[] {
+  return Object.entries(FORMS).map(([id, cfg]) => {
+    const src = SOURCES[id]!;
+    const source =
+      src.xnQsjsdp === src.xmIwtLD ? (src.xnQsjsdp as "env" | "fallback") : "mixed";
+    return {
+      form: id,
+      source,
+      xnQsjsdp: fingerprint(cfg.xnQsjsdp),
+      xmIwtLD: fingerprint(cfg.xmIwtLD),
+    };
+  });
+}
+
+/** True when any form is still on a hardcoded token. */
+export function usingFallbackTokens(): boolean {
+  return tokenReport().some((r) => r.source !== "env");
+}
 
 export type FormId = keyof typeof FORMS;
 

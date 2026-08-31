@@ -184,9 +184,19 @@ the current wave's fingerprint. The durable fix is to stop naked POSTs reaching 
    which is the first thing a good bot skips) and a 4s floor / 2h ceiling on fill time, both in
    [components/izdemo/HumanCheck.tsx](../../components/izdemo/HumanCheck.tsx) and re-checked
    server-side. Plus a per-IP rate limit of 5 per 10 minutes.
-4. **Rotate the Zoho forms — STILL OPEN, and still yours.** Only after the proxy ships *and the
-   old site is replaced*: create new forms, deactivate the old, so the harvested tokens die.
-   Rotating earlier breaks the live old site's forms.
+4. **Rotate the Zoho forms — HALF DONE (31 Aug 2026).** The non-breaking half is complete: two
+   replacement forms were cloned in Zoho — **Website Partner Form v2** and **Website Demo Form v2**,
+   field-for-field copies (same hidden defaults, redirects, owners, duplicate handling) with fresh
+   tokens, both active and verified end-to-end with test POSTs (partner v2 ran the whole
+   org+contact pipeline; all test records deleted). The v2 token values are deliberately NOT in
+   this repo — DJ has them for the `ZOHO_*` env vars below.
+   The breaking half — **deactivating the old forms** — waits until the proxy build is actually
+   serving production: as of 31 Aug, `instasafe.com/api/lead/` returns **404**, so the live site
+   still posts client-side with the old tokens, and killing them today would kill real leads.
+   Deactivation order: deploy the proxy with the four `ZOHO_*` env vars set to the **v2** tokens →
+   confirm a real submission lands in Zoho via a v2 form → deactivate "Website Partner Form" and
+   "Website Demo Form" (id `1379240000131983001` / `1379240000080652085`) in Setup → Webforms.
+   That last click is what finally kills the harvested tokens, git history included.
 
 > **Read this before assuming the spam has stopped.** Items 1-3 do not end the current wave. The
 > harvested tokens still work, so a bot that already has them keeps POSTing to Zoho directly and
@@ -194,9 +204,83 @@ the current wave's fingerprint. The durable fix is to stop naked POSTs reaching 
 > unusable as an attack path. **Step 4 is what kills the current one**, and the Zoho-side Junk Lead
 > Firewall is what holds the line until then.
 
-When you rotate: set the four `ZOHO_*` env vars on the app box, and delete the fallback literals in
-`lib/lead/zoho-forms.ts` in the same commit — otherwise a missing env var silently falls back to a
-dead token and every lead fails quietly.
+When you rotate: set the four `ZOHO_*` env vars on the app box (`ZOHO_DEMO_XNQSJSDP`,
+`ZOHO_DEMO_XMIWTLD`, `ZOHO_PARTNER_XNQSJSDP`, `ZOHO_PARTNER_XMIWTLD` — values are the **v2** form
+tokens, from DJ), and delete the fallback literals in `lib/lead/zoho-forms.ts` in the same commit —
+otherwise a missing env var silently falls back to a dead token and every lead fails quietly.
+
+### Why "fails quietly" is literal, and what to do about it
+
+**Zoho's response cannot tell you whether the lead was created.** Measured 31 Aug 2026: POSTing
+sixty-four zeroes as both tokens returns
+
+```
+HTTP/1.1 302
+Location: https://instasafe.com/thank-you-demo/
+```
+
+— byte-for-byte what a valid submission returns. No body, no error code, no distinguishing header.
+So the proxy can catch a transport failure (4xx/5xx, timeout, DNS) and can **never** catch a dead or
+wrong token. Nothing downstream can. There is no cleverer success test to write.
+
+That makes a typo in one of the four variable names a time bomb: the form falls back to the old
+pair, works perfectly, and starts losing every lead in silence at the exact moment the old forms are
+deactivated — while still showing the visitor a success panel.
+
+**So `GET /api/lead/` now reports the live configuration** instead of answering 405. Run it
+immediately after the rotation deploy:
+
+```bash
+curl https://instasafe.com/api/lead/
+```
+
+```json
+{
+  "ok": true,
+  "forms": [
+    { "form": "demo",    "source": "env", "xnQsjsdp": "9834876d", "xmIwtLD": "3e744b9d" },
+    { "form": "partner", "source": "env", "xnQsjsdp": "64daa44a", "xmIwtLD": "730f75da" }
+  ],
+  "turnstile": "verifying"
+}
+```
+
+Every form must read `"source": "env"`. A `"fallback"` or `"mixed"` means a variable did not arrive,
+and **do not deactivate the old forms until it does**. The eight hex characters are the first eight
+of the SHA-256 of each token — hash the v2 token you expect and compare, to prove it is the right
+pair and not merely *a* pair. No token value is disclosed and the hash is not reversible.
+
+`"turnstile": "verifying"` means the secret is set and challenges are actually being checked;
+`"off"` means they are not, however convincing the widget looks on the page.
+
+For reference, the fingerprints of the **old** tokens — if you see either of these after rotation,
+the env var did not take:
+
+| Form | `xnQsjsdp` (old) |
+|---|---|
+| demo | `8127e39a` |
+| partner | `437b14be` |
+
+**Cloudflare Turnstile — widget created 31 Aug 2026.** Account debajyoti@instasafe.com, widget
+"InstaSafe lead forms", hostname `instasafe.com` (subdomains included), mode **Managed**,
+pre-clearance off. Site key (public by design, goes in `NEXT_PUBLIC_TURNSTILE_SITE_KEY`):
+`0x4AAAAAAEitoSYFSadw6qXB`. The **secret key** is intentionally not written here — copy it from
+dash.cloudflare.com → Turnstile → "InstaSafe lead forms" into `TURNSTILE_SECRET_KEY` on the app
+box. Set both keys together and rebuild (the site key is baked in at build time), then run the
+empty-token curl from [turnstile-setup.md](turnstile-setup.md) and expect `challenge_failed`.
+
+The site key is also recorded in `.env.example`, since it is public by design and having it in one
+place beats retyping it from a dashboard. `GET /api/lead/` reporting `"turnstile": "verifying"` is
+the proof the *secret* arrived — the widget rendering proves only that the site key did.
+
+**The CSP had to change for any of this to work.** `challenges.cloudflare.com` is now in both
+`script-src` and `frame-src` in [deploy/Caddyfile](../../deploy/Caddyfile). It was in neither, and a
+CSP-blocked widget never renders and logs nothing helpful — indistinguishable from a wrong site key.
+If the box is running an older Caddyfile, that change has to go up with the deploy.
+
+**The GitHub repo went private on 31 Aug 2026** — verified: anonymous API and
+raw.githubusercontent both 404. That closes the harvest route, but the old tokens already taken
+from public history stay valid until the old forms are deactivated (step 4 above).
 
 **One structural consequence.** `/api/lead` is a POST route handler, so it cannot exist in a static
 export — `npm run build:static` / `build:preview` fail outright on it. `lib/scripts/build-static.mjs`
@@ -229,7 +313,7 @@ To exercise the screening directly, POST to `/api/lead/` — note the trailing s
 | free-mail address | `400 {"error":"free_mail"}` |
 | a real-looking lead | `200 {"ok":true,"dev":true}` |
 | the 6th POST in 10 minutes | `429 {"error":"rate_limited"}` |
-| `GET` | `405` |
+| `GET` | `200` with the token-source report — see above |
 
 A bot is told the same thing a person is, deliberately — a precise rejection is a free oracle for
 tuning the next attempt. The exceptions are the two a human can actually hit: a free-mail address

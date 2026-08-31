@@ -60,9 +60,13 @@ Both, together. They are a pair:
 On the app box, in the repo's `.env.local`:
 
 ```bash
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAA_your_site_key
-TURNSTILE_SECRET_KEY=0x4AAAAAAA_your_secret_key
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAEitoSYFSadw6qXB
+TURNSTILE_SECRET_KEY=<from dash.cloudflare.com - never written down in the repo>
 ```
+
+The widget already exists: **"InstaSafe lead forms"**, created 31 Aug 2026 on the
+debajyoti@instasafe.com account, hostname `instasafe.com` with subdomains, mode Managed. Step 1
+above is done; the site key is the real one.
 
 `NEXT_PUBLIC_` values are **baked in at build time**, not read at boot. Editing `.env.local` and
 restarting pm2 is not enough — it has to be a rebuild. `~/deploy.sh` does a full build, so a normal
@@ -96,6 +100,16 @@ curl -s -X POST https://instasafe.com/api/lead/ -H 'content-type: application/js
 
 - `{"ok":false,"error":"challenge_failed"}` → **verification is on.** This is what you want.
 - `{"ok":true}` → the secret is not set. The site key alone did nothing.
+
+Quicker, and it answers the Zoho-token question at the same time:
+
+```bash
+curl https://instasafe.com/api/lead/
+```
+
+`"turnstile": "verifying"` means the secret arrived. `"off"` means it did not, however convincing
+the widget looks on the page. The same response reports whether each Zoho form is on its env-var
+tokens or the hardcoded fallback — see the spec for why that matters.
 
 **c. A real submission still goes through.** Fill the demo form as a person and confirm the lead
 lands in Zoho. Delete the test record.

@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { FORMS, ZOHO_ENDPOINT, isFormId } from "@/lib/lead/zoho-forms";
+import {
+  FORMS,
+  ZOHO_ENDPOINT,
+  isFormId,
+  tokenReport,
+  usingFallbackTokens,
+} from "@/lib/lead/zoho-forms";
 import { rateLimited, screen } from "@/lib/lead/spam";
 
 /* ============================================================
@@ -221,10 +227,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, dev: true });
   }
 
+  /* ZOHO'S ANSWER DOES NOT TELL YOU IF THE LEAD WAS CREATED.
+
+     Measured 31 Aug 2026: POSTing sixty-four zeroes as both tokens gets
+     `302 Location: <returnURL>`, byte-for-byte the response a valid
+     submission gets. There is no body, no code, no header that differs.
+     So the check below can only catch transport failures — a 4xx/5xx, a
+     timeout, DNS — and can NEVER catch a dead or wrong token.
+
+     That is why `GET /api/lead/` reports which token SOURCE each form is
+     using: it is the only way to find out before the leads stop
+     arriving. Do not add a cleverer success test here; there is nothing
+     in the response to test. */
   try {
-    /* Server to server, so unlike the old browser POST this is a real
-       response we can read. Zoho answers 200 with an HTML page; a
-       non-2xx is a genuine failure worth surfacing. */
     const res = await fetch(ZOHO_ENDPOINT, {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -247,7 +262,43 @@ export async function POST(req: NextRequest) {
   }
 }
 
-/** Anything that is not a POST has no business here. */
+/* ============================================================
+   GET /api/lead/ — which configuration is actually live.
+
+   It used to answer 405, which was tidy and useless. Zoho cannot tell
+   us whether a token works (see the note above the forward), so the
+   only defence against a mistyped env var is being able to ask the
+   running server what it picked up. Without this, a wrong
+   ZOHO_PARTNER_XMIWTLD is invisible until the day the old forms are
+   deactivated, and then every partner application vanishes while the
+   visitor is told it worked.
+
+   WHAT IT DISCLOSES: for each form, whether its tokens came from the
+   environment or the hardcoded fallback, and eight characters of the
+   SHA-256 of each. No token, and nothing reversible into one — to
+   compare, hash the token you expect and look at the first eight
+   characters. It also says whether the Turnstile secret is set, which
+   is the check people skip because a rendered widget looks like proof.
+
+   AFTER A ROTATION DEPLOY, this is the one call to make:
+
+     curl https://instasafe.com/api/lead/
+
+   Every form should read "env". Any "fallback" or "mixed" means a
+   variable did not arrive, and that form is one deactivation away from
+   losing leads in silence.
+   ============================================================ */
 export function GET() {
-  return NextResponse.json({ ok: false, error: "method_not_allowed" }, { status: 405 });
+  const forms = tokenReport();
+  return NextResponse.json(
+    {
+      ok: true,
+      forms,
+      turnstile: process.env.TURNSTILE_SECRET_KEY ? "verifying" : "off",
+      warning: usingFallbackTokens()
+        ? "one or more forms are on hardcoded fallback tokens - set the ZOHO_* env vars"
+        : undefined,
+    },
+    { status: 200 }
+  );
 }
