@@ -5,6 +5,8 @@ import { useState } from "react";
 import { getAttributionData } from "@/components/consent/attribution";
 
 import { TRACKS } from "./partners-data";
+import { useHumanCheck } from "@/components/izdemo/HumanCheck";
+
 import { submitPartnerApplication } from "./partner-lead";
 
 /* ============================================================
@@ -91,6 +93,9 @@ export function PartnerForm() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
+  /* The honeypot, the render clock and the Turnstile token. `checkNode`
+     goes in the form; `check.proof()` travels with the submit. */
+  const [check, checkNode] = useHumanCheck();
 
   const set =
     (name: FieldName) =>
@@ -118,12 +123,20 @@ export function PartnerForm() {
     }
 
     setSending(true);
-    const ok = await submitPartnerApplication({ ...values, track });
+    const res = await submitPartnerApplication({ ...values, track }, check.proof());
     setSending(false);
-    if (ok) {
+    if (res.ok) {
       setSent(true);
       announcePartnerSignup();
-    } else setFailed(true);
+    } else {
+      check.reset();
+      if (res.error === "free_mail" || res.error === "bad_email") {
+        setInvalid({ email: true });
+        document.getElementById("ptra-email")?.focus();
+      } else {
+        setFailed(true);
+      }
+    }
   }
 
   if (sent) {
@@ -256,6 +269,8 @@ export function PartnerForm() {
             This is the part we actually read — a line or two is enough.
           </span>
         </div>
+
+        {checkNode}
 
         <button className="ptra-submit" type="submit" disabled={sending}>
           {sending ? "Sending…" : "Apply to partner"}

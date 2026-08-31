@@ -41,3 +41,6 @@ Thumbs.db
 # raw asset drop folder — sources are copied into public/thumbs/ by lib/thumbs.ts
 # conventions; committing both doubles ~4.4MB of identical binaries
 /Thumbnails/
+
+# a static export parks app/api here (lib/scripts/build-static.mjs)
+.api-parked/

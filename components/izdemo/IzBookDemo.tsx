@@ -5,6 +5,7 @@ import { IzNav } from "@/components/home2/IzNav";
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { izFontVars } from "@/lib/iz-fonts";
 import { IzDemoScene } from "./IzDemoScene";
+import { useHumanCheck } from "./HumanCheck";
 import { submitDemoLead } from "./zoho-lead";
 import { getAttributionData } from "@/components/consent/attribution";
 
@@ -148,6 +149,9 @@ export function IzBookDemo() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
+  /* The honeypot, the render clock and the Turnstile token. `check.node`
+     goes in the form; `check.proof()` travels with the submit. */
+  const [check, checkNode] = useHumanCheck();
 
   const set = (name: FieldName) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues((v) => ({ ...v, [name]: e.target.value }));
@@ -173,12 +177,23 @@ export function IzBookDemo() {
     }
 
     setSending(true);
-    const ok = await submitDemoLead(values);
+    const res = await submitDemoLead(values, check.proof());
     setSending(false);
-    if (ok) {
+    if (res.ok) {
       setSent(true);
       announceLead();
-    } else setFailed(true);
+    } else {
+      /* A rejected challenge or a stale form is worth a retry with a
+         fresh token; anything else is the generic failure with the
+         sales@ fallback the form already shows. */
+      check.reset();
+      if (res.error === "free_mail" || res.error === "bad_email") {
+        setInvalid({ email: true });
+        document.getElementById("izdm-email")?.focus();
+      } else {
+        setFailed(true);
+      }
+    }
   }
 
   return (
@@ -347,6 +362,8 @@ export function IzBookDemo() {
                     </a>
                     .
                   </p>
+
+                  {checkNode}
 
                   <button type="submit" className="izdm-submit" disabled={sending}>
                     {sending ? "Booking…" : "Book your demo"}

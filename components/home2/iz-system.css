@@ -376,3 +376,36 @@
 :where(.iz) :is(a, button, summary, input, select, textarea, [tabindex]) {
   scroll-margin-top: calc(var(--nav-h, 68px) + var(--sp-4));
 }
+
+/* ============================================================
+   THE HONEYPOT AND THE CHALLENGE — both lead forms
+
+   .iz-trap is a field a person must never see, never tab into and
+   never hear, that a form-filling bot will fill in anyway. It is
+   NOT display:none: skipping display:none fields is the first thing
+   a well-built bot does, precisely because that is the classic
+   tell. Off-canvas keeps it in the layout as far as a script can
+   see, while aria-hidden and tabIndex -1 keep it away from anyone
+   real. See components/izdemo/HumanCheck.tsx.
+
+   Never give this a visible style for debugging and forget to take
+   it off — a visitor who fills it in is refused.
+   ============================================================ */
+:where(.iz) .iz-trap {
+  position: absolute;
+  inset-inline-start: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Cloudflare renders the widget in its own iframe at a fixed size, so
+   this only has to give it room and keep it from touching the submit
+   button. Absent NEXT_PUBLIC_TURNSTILE_SITE_KEY the element is never
+   rendered and this rule matches nothing. */
+:where(.iz) .iz-turnstile {
+  margin-block: var(--sp-4) var(--sp-2);
+  min-height: 65px;
+}

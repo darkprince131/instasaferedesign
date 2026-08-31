@@ -1,4 +1,4 @@
-import { PARTNER_FORM, submitLead } from "@/components/izdemo/zoho-lead";
+import { submitLead, type HumanProof, type LeadResult } from "@/components/izdemo/zoho-lead";
 
 /* ============================================================
    partner-lead — the partner application submission.
@@ -22,7 +22,7 @@ import { PARTNER_FORM, submitLead } from "@/components/izdemo/zoho-lead";
    immediately; a Zoho filter can match on them if it ever needs to.
 
    They are NOT what routes the record. `Form Type = Partner` does that,
-   and it is sent as a hidden field by PARTNER_FORM — the workflow keys
+   and it is sent as a hidden field by the server's form config — the workflow keys
    on it to set the lead's stage to Try Again (0%) and to create the
    Channel Partners record. The prose below is for people, not for
    automation, which is why losing a line of it costs nothing.
@@ -62,13 +62,16 @@ function composeNote(app: PartnerApplication) {
   ].join("\n");
 }
 
-export function submitPartnerApplication(app: PartnerApplication): Promise<boolean> {
-  return submitLead(PARTNER_FORM, {
+export function submitPartnerApplication(
+  app: PartnerApplication,
+  proof: HumanProof
+): Promise<LeadResult> {
+  return submitLead("partner", {
     firstname: app.firstname,
     lastname: app.lastname,
     company: app.company,
     email: app.email,
     phone: app.phone,
     notes: composeNote(app),
-  });
+  }, proof);
 }

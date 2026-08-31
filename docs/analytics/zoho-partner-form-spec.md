@@ -134,16 +134,107 @@ The form-location field in Zoho was updated to the plural path on 26 Aug, and Zo
 confirms the field is metadata tracked for analytics rather than anything that gates a
 submission — so neither redirect affects how a POST is handled.
 
+## Spam: the bot wave, the Zoho firewall, and the permanent fix
+
+**What happened.** From ~24 Aug (peaking at 33/day on 28 Aug) a bot network began POSTing junk
+straight to Zoho's `WebToLeadForm` endpoint with the forms' public tokens — both the demo and
+partner forms were hit. Submitter IPs were Tor exit nodes, names gibberish, companies following one
+fingerprint: a single random word + " LLC". The email domains were **real corporate domains**
+(harvested), which is why "verify the email domain" alone cannot stop this — and Tor means the
+sender is anonymous and not traceable or block-listable by IP. Junk partner signups also spawned
+junk Channel Partners orgs and Contacts, and 51 junk leads piled up invisibly in the lead Approval
+Process queue.
+
+**Cleanup (done 30 Aug).** All 65 junk leads removed — the 51 stuck in the approval queue were
+batch-rejected first — plus the 13 junk Channel Partners orgs and 13 junk Contacts they had
+created. Zero legitimate records touched (every deletion was individually verified first).
+
+**Zoho-side firewall (live 30 Aug).** Workflow **"Junk Lead Firewall"** — on every Lead create,
+Deluge function `junk_lead_firewall` checks (a) Company against the bot fingerprint
+`^[A-Za-z]{3,15} LLC$` and (b) the email domain against a 30-entry disposable/temp-mail blocklist
+(mailinator, yopmail, temp-mail.org, …). Matches are **quarantined, not deleted**: Lead Status →
+`Junk Lead`, stage → Try Again (0%) — so a false positive costs nothing and junk can be reviewed
+in a filtered view before bulk-deleting. `partnersignup_create_org_contact` got the same guard at
+the top, so a junk partner signup can never create an org or Contact. Verified 30 Aug with one
+junk-pattern POST (quarantined; no org, no contact) and one normal POST (untouched; org + linked
+contact created); all test records deleted.
+
+**The site side — items 1-3 shipped 31 Aug 2026; item 4 is still yours.** The firewall catches
+the current wave's fingerprint. The durable fix is to stop naked POSTs reaching Zoho at all:
+
+1. **Server proxy for BOTH forms — DONE.** The browser posts JSON to `/api/lead/`
+   ([app/api/lead/route.ts](../../app/api/lead/route.ts)), which screens the submission and only
+   then forwards to `WebToLeadForm`. The four tokens moved to
+   [lib/lead/zoho-forms.ts](../../lib/lead/zoho-forms.ts), which is `server-only` — importing it
+   from a client component is now a *build* error, not a leak nobody notices. **Verified: the two
+   token strings appear nowhere in the built client bundle.**
+   Turnstile is wired but **inert until keys are set** — with no
+   `NEXT_PUBLIC_TURNSTILE_SITE_KEY` no widget renders, and with no `TURNSTILE_SECRET_KEY` the
+   server skips verification. That is deliberate: the rest of the screening works today and no
+   deploy waits on a Cloudflare account. Create the widget, set both keys together, redeploy.
+2. **Domain blocklist at the proxy — DONE.** ~120 disposable/temp-mail families in
+   [lib/lead/spam.ts](../../lib/lead/spam.ts), matched on the registrable domain so
+   `foo.mailinator.com` is caught too. *Deviation from this spec:* it is a static list, not a
+   live-fetched maintained one — a maintained list means a third-party network call in the path of
+   every lead, which is the one request on this site that must not fail for an outside reason. The
+   file names the upstream to diff against. Free-mail rejection is on for **both** forms, not just
+   partner: both already refused free-mail in their client-side validation, and this only moves
+   that somewhere a bot cannot skip.
+3. **Honeypot + minimum-fill-time — DONE.** An off-canvas `website` field (not `display:none`,
+   which is the first thing a good bot skips) and a 4s floor / 2h ceiling on fill time, both in
+   [components/izdemo/HumanCheck.tsx](../../components/izdemo/HumanCheck.tsx) and re-checked
+   server-side. Plus a per-IP rate limit of 5 per 10 minutes.
+4. **Rotate the Zoho forms — STILL OPEN, and still yours.** Only after the proxy ships *and the
+   old site is replaced*: create new forms, deactivate the old, so the harvested tokens die.
+   Rotating earlier breaks the live old site's forms.
+
+> **Read this before assuming the spam has stopped.** Items 1-3 do not end the current wave. The
+> harvested tokens still work, so a bot that already has them keeps POSTing to Zoho directly and
+> never sees the proxy. What shipped stops the *next* harvest and makes the site's own forms
+> unusable as an attack path. **Step 4 is what kills the current one**, and the Zoho-side Junk Lead
+> Firewall is what holds the line until then.
+
+When you rotate: set the four `ZOHO_*` env vars on the app box, and delete the fallback literals in
+`lib/lead/zoho-forms.ts` in the same commit — otherwise a missing env var silently falls back to a
+dead token and every lead fails quietly.
+
+**One structural consequence.** `/api/lead` is a POST route handler, so it cannot exist in a static
+export — `npm run build:static` / `build:preview` fail outright on it. `lib/scripts/build-static.mjs`
+parks `app/api` outside the tree for the duration of an export and restores it in a `finally`.
+Production is unaffected: instasafe.com is a **server** build under pm2, which is the only reason
+the proxy can exist at all. If a static host ever becomes the production target, the proxy has to
+move to a platform function.
+
 ## Verifying
 
 ```bash
 npm run dev
 ```
 
-Submit at `/partners/#apply` in a dev build: the POST is skipped and the console prints the full
-payload. Check for `Lead Source: Channel Partner`, `LEADCF169: Partner`, the partner form's tokens,
-`returnURL` ending `/thank-you-partner/`, the composed LEADCF21, and all 15 attribution fields. Then
-check `window.dataLayer` for one `partner_signup`.
+Submit at `/partners/#apply` in a dev build. The browser posts to `/api/lead/`; the **server**
+console (not the browser one) prints the full payload it would have forwarded, and nothing is sent.
+Check for `Lead Source: Channel Partner`, `LEADCF169: Partner`, `returnURL` ending
+`/thank-you-partner/`, the composed LEADCF21, and all 15 attribution fields. Then check
+`window.dataLayer` for one `partner_signup`.
+
+To exercise the screening directly, POST to `/api/lead/` — note the trailing slash, the app sets
+`trailingSlash: true` and the unslashed path answers 308:
+
+| Case | Expected |
+|---|---|
+| `website` non-empty (honeypot) | `200 {"ok":true}` — accepted-looking, silently dropped |
+| `renderedAt` = now (too fast) | `200 {"ok":true}` |
+| email at a disposable domain | `200 {"ok":true}` |
+| company matching `^[A-Za-z]{3,15} LLC$` | `200 {"ok":true}` |
+| free-mail address | `400 {"error":"free_mail"}` |
+| a real-looking lead | `200 {"ok":true,"dev":true}` |
+| the 6th POST in 10 minutes | `429 {"error":"rate_limited"}` |
+| `GET` | `405` |
+
+A bot is told the same thing a person is, deliberately — a precise rejection is a free oracle for
+tuning the next attempt. The exceptions are the two a human can actually hit: a free-mail address
+and a form left open for hours, which get a real message. Every rejection is logged server-side
+with its code, so the next wave can be read off the log rather than reconstructed from the CRM.
 
 For the production round-trip: deploy, submit a real application, then confirm in Zoho that
 
