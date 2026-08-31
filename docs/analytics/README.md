@@ -143,3 +143,8 @@ For the real Zoho round-trip, the plan's own step 3 applies — a production bui
   forms. It ships switched off; this is the ten-minute procedure, the two variables that must be
   set together, and the check that proves the server is actually verifying rather than just
   rendering a box.
+
+- [go-live-runbook.md](go-live-runbook.md) — the whole path from here to the proxy running on
+  instasafe.com with the old Zoho forms dead. Five different keys are involved and two of them are
+  both SSH keys; the table at the top says which is which, where each comes from and where each
+  goes. Read step 5 before doing step 6.
