@@ -138,3 +138,8 @@ Then, in the browser:
 
 For the real Zoho round-trip, the plan's own step 3 applies — a production build, a test lead named
 "Attribution Test", then check the Leads record.
+
+- [turnstile-setup.md](turnstile-setup.md) — turning Cloudflare Turnstile on for the two lead
+  forms. It ships switched off; this is the ten-minute procedure, the two variables that must be
+  set together, and the check that proves the server is actually verifying rather than just
+  rendering a box.
