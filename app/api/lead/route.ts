@@ -188,6 +188,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "challenge_failed" }, { status: 403 });
   }
 
+  /* A token that is somehow blank must never reach Zoho: it would be
+     answered with the same 302 a real lead gets and the lead would
+     simply not exist. envToken() in zoho-forms.ts should make this
+     impossible; this is here because the cost of being wrong about that
+     is invisible. */
+  if (!cfg.xnQsjsdp || !cfg.xmIwtLD) {
+    console.error(`[${cfg.label}] BLANK ZOHO TOKEN - refusing to post. Check the ZOHO_* env vars.`);
+    return NextResponse.json({ ok: false, error: "crm_misconfigured" }, { status: 500 });
+  }
+
   /* ---- forward to Zoho ------------------------------------------- */
   const body = new URLSearchParams();
   body.append("First Name", lead.firstname);

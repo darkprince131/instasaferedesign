@@ -50,6 +50,31 @@ import { createHash } from "node:crypto";
 
 export const ZOHO_ENDPOINT = "https://crm.zoho.com/crm/WebToLeadForm";
 
+/* ------------------------------------------------------------
+   AN EMPTY ENV VAR IS NOT A SET ENV VAR.
+
+   This used to read `process.env.X ?? "literal"`. `??` falls back only
+   on null and undefined, so a line like
+
+     ZOHO_DEMO_XNQSJSDP=
+
+   in .env.local — exactly what you get from pasting a four-line
+   template and filling in three of them — produced an EMPTY token,
+   posted it to Zoho, and got the usual 302 back. Silent lead loss, and
+   `tokenReport()` compounded it by using a truthiness test and cheerily
+   reporting "fallback" for a form that was in fact sending "".
+
+   Both now go through here, so what is reported and what is sent can
+   never disagree. Whitespace is trimmed for the same reason: a trailing
+   space on a pasted token is invisible and fatal.
+   ------------------------------------------------------------ */
+function envToken(name: string): string | undefined {
+  const v = process.env[name];
+  if (typeof v !== "string") return undefined;
+  const trimmed = v.trim();
+  return trimmed === "" ? undefined : trimmed;
+}
+
 export type ZohoFormConfig = {
   xnQsjsdp: string;
   xmIwtLD: string;
@@ -66,10 +91,10 @@ export type ZohoFormConfig = {
 export const FORMS: Record<string, ZohoFormConfig> = {
   demo: {
     xnQsjsdp:
-      process.env.ZOHO_DEMO_XNQSJSDP ??
+      envToken("ZOHO_DEMO_XNQSJSDP") ??
       "3fa7b0dc086e3ff23622b0a2272e55d83b2e8787ffa8c69c437001e8ba8bd648",
     xmIwtLD:
-      process.env.ZOHO_DEMO_XMIWTLD ??
+      envToken("ZOHO_DEMO_XMIWTLD") ??
       "93c53bf2d6b9e06f0350ec667672f4a08c35e20848edd36b602377da378f5ee1",
     returnURL: "https://instasafe.com/thank-you-demo/",
     /* NO Form_Type (LEADCF169) HERE, deliberately. The field is on the
@@ -89,10 +114,10 @@ export const FORMS: Record<string, ZohoFormConfig> = {
      happen. */
   partner: {
     xnQsjsdp:
-      process.env.ZOHO_PARTNER_XNQSJSDP ??
+      envToken("ZOHO_PARTNER_XNQSJSDP") ??
       "d6edd282ccc1169512df59281ccb3b329cf1f58ab0b926241325061b05764edc",
     xmIwtLD:
-      process.env.ZOHO_PARTNER_XMIWTLD ??
+      envToken("ZOHO_PARTNER_XMIWTLD") ??
       "34c942bcb946a7f7b5a333a70f3c3ed2e6db1c3f50331d3f6c0584de9d6ddbfe7ef49dd9e5934d42f85154c8cb14b256",
     returnURL: "https://instasafe.com/thank-you-partner/",
     hidden: {
@@ -111,12 +136,12 @@ export const FORMS: Record<string, ZohoFormConfig> = {
    expressions FORMS uses. */
 const SOURCES: Record<string, { xnQsjsdp: string; xmIwtLD: string }> = {
   demo: {
-    xnQsjsdp: process.env.ZOHO_DEMO_XNQSJSDP ? "env" : "fallback",
-    xmIwtLD: process.env.ZOHO_DEMO_XMIWTLD ? "env" : "fallback",
+    xnQsjsdp: envToken("ZOHO_DEMO_XNQSJSDP") ? "env" : "fallback",
+    xmIwtLD: envToken("ZOHO_DEMO_XMIWTLD") ? "env" : "fallback",
   },
   partner: {
-    xnQsjsdp: process.env.ZOHO_PARTNER_XNQSJSDP ? "env" : "fallback",
-    xmIwtLD: process.env.ZOHO_PARTNER_XMIWTLD ? "env" : "fallback",
+    xnQsjsdp: envToken("ZOHO_PARTNER_XNQSJSDP") ? "env" : "fallback",
+    xmIwtLD: envToken("ZOHO_PARTNER_XMIWTLD") ? "env" : "fallback",
   },
 };
 
