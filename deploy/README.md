@@ -63,3 +63,59 @@ Two traps, both hit for real:
   it masks the failure and `set -e` walks straight past into installing a
   broken config. A failed reload does keep the running config, so the site
   stays up, but a later restart would not.
+
+## Deploying while the repo is private
+
+The repo went private on 31 Aug 2026, which closed the token-harvest route and **broke the deploy
+path in the same move**. Verified on the box that day:
+
+```
+$ git ls-remote origin
+fatal: could not read Username for 'https://github.com': No such device or address
+```
+
+`origin` is an HTTPS URL, there is no credential helper and no `~/.git-credentials`, and `~/.ssh`
+holds only `authorized_keys`. `deploy.sh` runs `set -euo pipefail`, so `git fetch origin` failing
+aborts the whole script on its first command — nothing builds, nothing restarts, and the running
+app stays on whatever it was.
+
+**The fix is a read-only deploy key**, not a personal access token: it is scoped to this one repo,
+grants read only, never expires, and is revocable from the repo's own settings without touching
+the account.
+
+On the box:
+
+```bash
+ssh-keygen -t ed25519 -C "instasafe-app-box deploy" -f ~/.ssh/id_ed25519 -N ""
+cat ~/.ssh/id_ed25519.pub
+```
+
+Paste that public key at **GitHub → the repo → Settings → Deploy keys → Add deploy key**. Leave
+"Allow write access" **unchecked** — the box only ever pulls. Then point the remote at SSH and
+prove it works before trusting a deploy to it:
+
+```bash
+cd ~/instasaferedesign
+git remote set-url origin git@github.com:darkprince131/instasaferedesign.git
+ssh-keyscan github.com >> ~/.ssh/known_hosts
+git ls-remote origin -h refs/heads/main   # must print a sha, not a prompt
+```
+
+A PAT in the remote URL or in `~/.git-credentials` also works and is faster to set up. It is worse:
+it grants whatever the account grants, it expires silently, and it sits in plaintext in a file that
+`git remote -v` will happily print into a terminal someone is screen-sharing.
+
+## The Caddyfile in this folder is not automatically the live one
+
+`/etc/caddy/Caddyfile` is edited in place on the box; nothing syncs it from here. On 31 Aug 2026
+the copy in this repo had drifted — it was missing the access-log block that
+`~/traffic-report.sh` parses for the consent-free visitor count, and carried a UTF-8 BOM the live
+file does not have. Installing the repo copy over the live one would have silently ended traffic
+logging.
+
+It has been resynced from the live file, plus the `challenges.cloudflare.com` CSP entries Turnstile
+needs. **Diff before you install it, every time:**
+
+```bash
+ssh -i <pem> ubuntu@3.108.204.3 'sudo cat /etc/caddy/Caddyfile' | diff deploy/Caddyfile -
+```

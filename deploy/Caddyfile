@@ -1,5 +1,16 @@
-﻿instasafe.com, www.instasafe.com {
+instasafe.com, www.instasafe.com {
 	encode gzip zstd
+
+	# Access log — the consent-free visitor count. JSON, rotated, 10 files
+	# of 50MB ≈ well under two weeks of retention. Parsed by
+	# ~/traffic-report.sh; raw IPs never leave this box.
+	log {
+		output file /var/log/caddy/instasafe-access.log {
+			roll_size 50mb
+			roll_keep 10
+		}
+		format json
+	}
 
 	# ---- security headers, every response ----
 	# HSTS deliberately WITHOUT includeSubDomains/preload: *.instasafe.com
@@ -48,12 +59,12 @@
 	# challenges.cloudflare.com is Cloudflare Turnstile on the two lead
 	# forms. It needs BOTH script-src (the api.js loader) and frame-src
 	# (the widget renders in an iframe). Without both the widget is
-	# blocked by this header and silently never appears — which looks
+	# blocked by this header and silently never appears - which looks
 	# exactly like "the keys are wrong". It is listed here even while
 	# Turnstile is switched off, so that setting the two env vars is the
 	# only step needed to turn it on.
 	#
-	# crm.zoho.com: the browser no longer posts there — /api/lead does,
+	# crm.zoho.com: the browser no longer posts there - /api/lead does,
 	# server side, where CSP does not apply. Both entries are kept for
 	# now because the OLD site is still live on the same policy and its
 	# forms do post from the browser. Once it is gone, crm.zoho.com can
