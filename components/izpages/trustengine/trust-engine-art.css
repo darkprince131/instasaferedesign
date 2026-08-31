@@ -1,0 +1,438 @@
+/* ============================================================
+   trust-engine-art.css — the hero machine on /platform/trust-engine.
+
+   TWO THINGS LIVE HERE.
+
+   1 · THE PALETTE.  The source drawing (prototypes/trust-engine-art/
+       trust-engine.svg) was authored against a te-* token scheme with
+       dark values inline as fallbacks and light values listed in its
+       header. Those are wired here as real custom properties scoped to
+       .te-art, dark under .iz[data-theme="dark"], paper under
+       .iz[data-theme="paper"]. Where the SITE has an opinion the token
+       defers to it: --te-accent is --orange, --te-ink is --tx,
+       --te-bg is the page ground so the label plates knock out
+       correctly. The metal ramp (--te-m0/1/2) is the only place the
+       drawing carries colour of its own, and it is the whole point of
+       the chamber — gunmetal on dark, pale alloy on paper.
+
+   2 · THE MOTION SCORE. One master loop, 32s = four ~8s sub-cycles.
+       Pure CSS, no JavaScript anywhere; the 4th-cycle variation is
+       baked into keyframe percentages, not scripted.
+
+         INTAKE      0.0-1.5s  a pulse leaves each hopper 150ms apart
+                               and runs the wire into the case; the
+                               releasing hopper dips 1.5px.
+         EVALUATION  continuous  every wheel turns about its own centre,
+                               period proportional to its radius, mesh-
+                               ing neighbours opposed; needles wobble
+                               with a kick as the pulses land; the
+                               chamber's brushed rings turn once / 60s
+                               and the specular sweep once / sub-cycle.
+         VERDICT     5.5-8.0s  the output shaft's centre line marches
+                               hard, the pulley spins up, the ram drops
+                               and holds, the impression appears, the
+                               ticket slides down the tray and fades.
+
+       FOURTH SUB-CYCLE (24-32s): the RISK pulse renders amber, the
+       needles swing about twice as far, and the press prints STEP-UP
+       in amber instead of ALLOW in orange. Both tickets and both dies
+       are pre-built; a 32s opacity gate picks one. Amber is the house
+       warn/step-up tone already used across the site (#d98a1f, with
+       #8f5d0e as its AA-safe form on paper) — not a new hue.
+
+   RULES OBSERVED. Transform, opacity and stroke-dashoffset only: no
+   animated filters, nothing that touches layout. Every rotating part
+   is a wrapper group with NO transform attribute of its own (a CSS
+   transform replaces a transform attribute outright, which is how the
+   IAM stage lost its baked matrices), and its geometry is authored
+   around local 0,0 — so transform-origin: 0 0 is a plain length
+   offset and each wheel spins about ITS OWN centre. Spacing scale
+   1-6, 8, 10, 12 only.
+   ============================================================ */
+
+/* ---------- 1 · frame ---------- */
+
+.te-art {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+.te-art-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.te-art-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 2 · palette ---------- */
+
+/* dark is the drawing's native state, so it restates the inline
+   fallbacks rather than inventing values */
+.iz .te-art {
+  --te-line: #b9ae9c;
+  --te-dim: rgba(185, 174, 156, 0.38);
+  --te-faint: rgba(185, 174, 156, 0.16);
+  --te-grid: rgba(185, 174, 156, 0.04);
+  --te-face: #15161a;
+  --te-deep: #101114;
+  --te-glass: rgba(185, 174, 156, 0.05);
+  --te-ghost: rgba(14, 15, 17, 0.72);
+  --te-engrave: #9a9284;
+  --te-hi: rgba(235, 227, 210, 0.85);
+  --te-shadow: rgba(0, 0, 0, 0.55);
+  --te-sweep: rgba(255, 255, 255, 0.1);
+  /* gunmetal */
+  --te-m0: #191b1f;
+  --te-m1: #262930;
+  --te-m2: #3c4049;
+  /* site has an opinion about these three */
+  --te-accent: var(--orange);
+  --te-ink: var(--tx);
+  --te-paper: #e7dcc6;
+  --te-bg: var(--bg);
+  /* the house warn / step-up tone, transient and sanctioned */
+  --te-amber: #d98a1f;
+}
+
+.iz[data-theme="paper"] .te-art {
+  --te-line: #4a4640;
+  --te-dim: rgba(74, 70, 64, 0.4);
+  --te-faint: rgba(74, 70, 64, 0.16);
+  --te-grid: rgba(74, 70, 64, 0.06);
+  --te-face: #ede7da;
+  --te-deep: #e2dbcb;
+  --te-glass: rgba(74, 70, 64, 0.05);
+  --te-ghost: rgba(244, 239, 228, 0.72);
+  --te-engrave: #7f8288;
+  --te-hi: #ffffff;
+  --te-shadow: rgba(0, 0, 0, 0.22);
+  --te-sweep: rgba(0, 0, 0, 0.055);
+  /* pale alloy */
+  --te-m0: #c7cacf;
+  --te-m1: #d8dadd;
+  --te-m2: #edeff1;
+  --te-paper: #fbf6e9;
+  /* #d98a1f measures 2.48:1 on this ground; the site's AA form of the
+     same tone is #8f5d0e */
+  --te-amber: #8f5d0e;
+}
+
+/* ---------- 3 · the moving parts ---------- */
+
+/* Every wrapper the converter injects is authored around local 0,0,
+   inside a group that already carries the drawing's baked matrix. A
+   plain length origin is reference-box independent, so this is the one
+   declaration that guarantees a wheel turns on its own axle. */
+.te-art .te-gear,
+.te-art .te-nd,
+.te-art .te-nd-boost,
+.te-art .te-sweep,
+.te-art .te-chamber-brush,
+.te-art .te-pulley {
+  transform-origin: 0 0;
+}
+
+/* --- 3a · gears: period proportional to radius, neighbours opposed ---
+   The drawing's eleven wheels, by pitch radius:
+     h 51  a 41  c 37  j 37  b 35  i 33  d 27  e 15  k 13  f 9  g 8
+   Angular speed goes as 1/r, so period goes as r: k = 0.47 s/unit puts
+   the big idler at 24s and the smallest pinion under 4s. Each shadow
+   copy carries the same class as its top copy, so the two never drift.
+   Directions alternate along the train — a and its two pinions f, g;
+   a→b→c→d→e down the left; h→i, h→j, h→k on the right. */
+.te-art .te-gear {
+  animation: te-spin var(--te-p, 12s) linear infinite;
+}
+.te-art .te-gear-h { --te-p: 24s; }
+.te-art .te-gear-a { --te-p: 19.3s; animation-name: te-spin-r; }
+.te-art .te-gear-c { --te-p: 17.4s; animation-name: te-spin-r; }
+.te-art .te-gear-j { --te-p: 17.4s; }
+.te-art .te-gear-b { --te-p: 16.5s; }
+.te-art .te-gear-i { --te-p: 15.5s; }
+.te-art .te-gear-d { --te-p: 12.7s; }
+.te-art .te-gear-e { --te-p: 7s; animation-name: te-spin-r; }
+.te-art .te-gear-k { --te-p: 6.1s; }
+.te-art .te-gear-f { --te-p: 4.2s; }
+.te-art .te-gear-g { --te-p: 3.8s; }
+
+@keyframes te-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes te-spin-r {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* --- 3b · intake: a pulse per family, 150ms apart ---
+   Each wire is one path and the pulse is a single 12-unit dash marched
+   along it. The gap (2000) is longer than any wire, so exactly one
+   dash exists and none ever wraps in at the far end; --te-off is that
+   wire's own length plus clearance, so every family takes the same
+   0.9s from spout to wheel whatever the run.
+
+   NOT pathLength: Chrome scales stroke-dasharray by pathLength but not
+   stroke-dashoffset, which parks a visible sliver of the dash on the
+   path start instead of clearing it — it showed up as five stray dots
+   on the static paint. Real user units are unambiguous.
+
+   Both the rest value and the parked value sit off the path, so
+   nothing here shows at rest, on a static paint, or under reduced
+   motion. */
+.te-art .te-pulse {
+  stroke-dashoffset: 24;
+  animation: te-pulse 8s linear infinite;
+  animation-delay: var(--te-d, 0s);
+}
+.te-art .te-pulse-1 { --te-off: -398px; }
+.te-art .te-pulse-2 { --te-off: -433px; --te-d: 0.15s; }
+.te-art .te-pulse-3 { --te-off: -345px; --te-d: 0.3s; }
+.te-art .te-pulse-4 { --te-off: -288px; --te-d: 0.45s; }
+.te-art .te-pulse-5 { --te-off: -251px; --te-d: 0.6s; }
+
+@keyframes te-pulse {
+  0% { stroke-dashoffset: 24px; }
+  11.25% { stroke-dashoffset: var(--te-off); }
+  100% { stroke-dashoffset: var(--te-off); }
+}
+
+/* RISK carries two pulses stacked — orange for three sub-cycles, amber
+   for the fourth. Both animations are declared in one shorthand so the
+   gate cannot replace the march (animation is a shorthand; a second
+   rule setting it would reset the first). */
+.te-art .te-pulse-gate-allow {
+  animation:
+    te-pulse 8s linear 0.6s infinite,
+    te-gate-allow 32s step-end infinite;
+}
+.te-art .te-pulse-gate-step {
+  opacity: 0;
+  animation:
+    te-pulse 8s linear 0.6s infinite,
+    te-gate-step 32s step-end infinite;
+}
+
+/* the hopper dips as its pulse leaves */
+.te-art .te-hop {
+  animation: te-dip 8s ease-in-out infinite;
+  animation-delay: var(--te-d, 0s);
+}
+.te-art .te-hop-2 { --te-d: 0.15s; }
+.te-art .te-hop-3 { --te-d: 0.3s; }
+.te-art .te-hop-4 { --te-d: 0.45s; }
+.te-art .te-hop-5 { --te-d: 0.6s; }
+
+@keyframes te-dip {
+  0% { transform: translateY(0); }
+  3% { transform: translateY(1.5px); }
+  9% { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+/* --- 3c · dials: idle wobble with a kick as the pulses land ---
+   Two nested wrappers per needle. The inner one is the 8s idle; the
+   outer one is flat for three sub-cycles and then adds a second, wider
+   swing on top for the fourth — nested transforms compose, which is
+   the only way to get "swing harder" out of two animations that both
+   want the transform property. */
+.te-art .te-nd {
+  animation: te-needle-a 8s linear infinite;
+}
+.te-art .te-nd-2 { animation-name: te-needle-b; }
+.te-art .te-nd-3 { animation-name: te-needle-c; }
+
+.te-art .te-nd-boost {
+  animation: te-needle-boost 32s linear infinite;
+}
+.te-art .te-nd-boost-2 { animation-delay: -0.7s; }
+.te-art .te-nd-boost-3 { animation-delay: -1.4s; }
+
+@keyframes te-needle-a {
+  0% { transform: rotate(0deg); }
+  7% { transform: rotate(-3deg); }
+  12% { transform: rotate(9deg); }
+  18% { transform: rotate(-7deg); }
+  24% { transform: rotate(4deg); }
+  34% { transform: rotate(-2deg); }
+  48% { transform: rotate(3deg); }
+  62% { transform: rotate(-3deg); }
+  72% { transform: rotate(2deg); }
+  80% { transform: rotate(-6deg); }
+  90% { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes te-needle-b {
+  0% { transform: rotate(0deg); }
+  9% { transform: rotate(4deg); }
+  14% { transform: rotate(-8deg); }
+  21% { transform: rotate(6deg); }
+  30% { transform: rotate(-3deg); }
+  44% { transform: rotate(2deg); }
+  56% { transform: rotate(-4deg); }
+  68% { transform: rotate(3deg); }
+  78% { transform: rotate(7deg); }
+  88% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes te-needle-c {
+  0% { transform: rotate(0deg); }
+  8% { transform: rotate(-2deg); }
+  16% { transform: rotate(10deg); }
+  23% { transform: rotate(-5deg); }
+  32% { transform: rotate(3deg); }
+  46% { transform: rotate(-4deg); }
+  58% { transform: rotate(4deg); }
+  70% { transform: rotate(-3deg); }
+  82% { transform: rotate(-8deg); }
+  92% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+/* flat for 0-24s, then the fourth sub-cycle's harder reading */
+@keyframes te-needle-boost {
+  0%, 75% { transform: rotate(0deg); }
+  78% { transform: rotate(-9deg); }
+  82% { transform: rotate(8deg); }
+  86% { transform: rotate(-7deg); }
+  90% { transform: rotate(9deg); }
+  95% { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* --- 3d · the chamber turns ---
+   The disc is concentric, so only the brushed hairlines can show a
+   rotation: one turn per minute, the slowest thing on the drawing. */
+.te-art .te-chamber-brush {
+  animation: te-spin 60s linear infinite;
+}
+/* the specular highlight travels the disc once per sub-cycle */
+.te-art .te-sweep {
+  animation: te-spin 8s linear infinite;
+}
+
+/* --- 3e · the verdict ---
+   The shaft's dashed centre line marches gently, then hard through the
+   verdict beat; the pattern is "3 6", so every keyframe value is a
+   multiple of 9 and the march never jumps. */
+.te-art .te-outshaft {
+  animation: te-shaft 8s linear infinite;
+}
+@keyframes te-shaft {
+  0% { stroke-dashoffset: 0; }
+  68% { stroke-dashoffset: -18; }
+  100% { stroke-dashoffset: -72; }
+}
+/* the pulley spins up with it */
+.te-art .te-pulley {
+  animation: te-pulley 8s linear infinite;
+}
+@keyframes te-pulley {
+  0% { transform: rotate(0deg); }
+  68% { transform: rotate(90deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* the ram: down on an approved ease, a brief hold at the bottom, up */
+.te-art .te-ram {
+  animation: te-press 8s infinite;
+}
+@keyframes te-press {
+  0%, 68% { transform: translateY(0); animation-timing-function: cubic-bezier(0.34, 1.32, 0.5, 1); }
+  76% { transform: translateY(14px); }
+  81% { transform: translateY(14px); animation-timing-function: cubic-bezier(0.34, 1.24, 0.5, 1); }
+  90% { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+/* the impression appears under the die, holds, then rides the tray out
+   and fades. Reset invisible — the tray is empty until the next press,
+   which is why the reduced-motion still below re-shows the ticket. */
+.te-art .te-tk {
+  animation: te-ticket 8s infinite;
+}
+@keyframes te-ticket {
+  0%, 74% { opacity: 0; transform: translate(0, 0); }
+  76% { opacity: 1; transform: translate(0, 0); }
+  84% { opacity: 1; transform: translate(0, 0); animation-timing-function: cubic-bezier(0.34, 1.24, 0.5, 1); }
+  95% { opacity: 1; transform: translate(88px, 42.7px); }
+  100% { opacity: 0; transform: translate(104px, 50.5px); }
+}
+
+/* --- 3f · the fourth sub-cycle ---
+   One gate, two subjects: ALLOW for 0-24s, STEP-UP for 24-32s. The
+   swap lands while both tickets are invisible and the RISK pulse is
+   parked off-path, so nothing is ever caught mid-cross-fade. */
+.te-art .te-tk-gate-allow {
+  animation: te-gate-allow 32s step-end infinite;
+}
+.te-art .te-tk-gate-step {
+  opacity: 0;
+  animation: te-gate-step 32s step-end infinite;
+}
+@keyframes te-gate-allow {
+  0% { opacity: 1; }
+  75% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes te-gate-step {
+  0% { opacity: 0; }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- 4 · mobile ----------
+   Below 720 the art sits full-width under the copy. Everything that
+   only reads at size is switched off and the wheels are left turning:
+   the machine still says "it is running" without eleven wrappers, six
+   dashes and two gates repainting on a phone. */
+@media (max-width: 720px) {
+  .te-art .te-pulse,
+  .te-art .te-hop,
+  .te-art .te-nd,
+  .te-art .te-nd-boost,
+  .te-art .te-outshaft,
+  .te-art .te-pulley,
+  .te-art .te-ram,
+  .te-art .te-tk,
+  .te-art .te-chamber-brush {
+    animation: none;
+  }
+  /* the finished verdict is the resting state on a phone */
+  .te-art .te-tk-gate-step {
+    animation: none;
+  }
+  .te-art .te-tk-gate-allow {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- 5 · reduced motion ----------
+   Every animation off and the composition resolved to its finished
+   state: the ALLOW ticket printed and sitting on the tray, the ram up,
+   the sweep parked. Nothing needs re-posing because the drawing's own
+   rest pose IS the finished evaluation. */
+@media (prefers-reduced-motion: reduce) {
+  .te-art *,
+  .te-art *::before,
+  .te-art *::after {
+    animation: none !important;
+  }
+  .te-art .te-tk-gate-allow {
+    opacity: 1;
+  }
+  .te-art .te-tk-gate-step {
+    opacity: 0;
+  }
+}

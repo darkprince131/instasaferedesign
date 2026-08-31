@@ -18,14 +18,21 @@ import type { PageDef } from "./site";
 const P = (p: PageDef): PageDef => ({ ...p, desc: p.desc ?? p.sub });
 
 export const NEW_IA: PageDef[] = [
-  P({
-    path: "/platform/always-on",
-    kind: "platform",
-    eyebrow: "Platform",
-    title: "Always-On Secure Access",
-    h1: "Always-On Connectivity",
-    sub: "Tunnel established at boot via device certificate. No user action, no forgotten connections, no unprotected gap.",
-  }),
+  /* /platform/always-on is RETIRED, not merely unbuilt. It is a 301 into
+     /zero-trust-features/always-on (lib/redirects.ts).
+
+     THE TWO URLS DESCRIBED THE SAME FEATURE. Always-On is tunnel-at-boot
+     — the agent brings the tunnel up the moment the device boots and
+     authenticates silently with the device certificate
+     (docs/content/InstaSafe_Content_Master_Vol1_Platform.md §11, and
+     Vol2/Vol3 agree). This scaffold said that; the surviving page is
+     named for it. One feature does not get two indexed URLs, and the
+     survivor is the SEO-locked one with the bespoke build.
+
+     Do not re-add this entry. A registry record here would generate a
+     page at a path the redirect already claims, and the two would
+     disagree about which one Google should hold. Same reasoning as
+     /platform/geofencing below. */
   P({
     path: "/platform/behavioural-authentication",
     kind: "platform",
@@ -63,14 +70,22 @@ export const NEW_IA: PageDef[] = [
     h1: "Device Posture Check",
     sub: "25 posture check types, 144 named rules, 1,500+ OS/device combinations. Only compliant devices connect, and the check repeats during the session.",
   }),
-  P({
-    path: "/platform/domain-joining",
-    kind: "platform",
-    eyebrow: "Platform",
-    title: "Remote Domain Joining",
-    h1: "Domain Joining",
-    sub: "Join remote devices to your corporate AD domain over ZTNA. Push GPO and enforce compliance, with no VPN and no office visit.",
-  }),
+  /* /platform/domain-joining is RETIRED, not merely unbuilt. It is a 301
+     into /domain-joining (lib/redirects.ts).
+
+     THE TWO URLS DESCRIBED THE SAME FEATURE, and both answered 200 in
+     production, each declaring itself canonical — a live duplicate. Remote
+     domain join is one thing: the controller brokers the device-to-AD path
+     so a machine joins and stays governed from anywhere while the domain
+     controller keeps no public listener (Content Master Vol1 s.12). This
+     scaffold said that; the surviving page is the SEO-locked path in
+     lib/indexable.ts, and it is the one that now carries the bespoke build
+     at app/domain-joining.
+
+     Do not re-add this entry. A registry record here would generate a page
+     at a path the redirect already claims, and the two would disagree about
+     which one Google should hold. Same reasoning as /platform/always-on
+     above and /platform/geofencing below. */
   /* /platform/endpoint-controls is BESPOKE — app/platform/endpoint-controls. */
   /* /platform/geofencing is RETIRED, not merely unbuilt. It is now a 301
      into /platform/contextual-access#geofencing (lib/redirects.ts), where

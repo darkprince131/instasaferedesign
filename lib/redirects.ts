@@ -75,6 +75,26 @@ export const REDIRECTS: Redirect[] = [
   { source: "/partner", destination: "/partners/", permanent: true },
   { source: "/partners/apply", destination: "/partners/", permanent: true },
 
+  /* THE ALWAYS-ON DE-DUPLICATION. /platform/always-on was a NEW_IA
+     scaffold ("Always-On Secure Access") answering 200 alongside
+     /zero-trust-features/always-on. Not two features — one. Always-On
+     is tunnel-at-boot on the device certificate, and both URLs were
+     named for it. The survivor is the indexed, SEO-locked path with the
+     bespoke build; the scaffold was the one Google could reasonably
+     have picked as canonical instead. Its lib/site-ia.ts entry is
+     removed in the same change. */
+  { source: "/platform/always-on", destination: "/zero-trust-features/always-on/", permanent: true },
+
+  /* THE DOMAIN-JOINING DE-DUPLICATION. /platform/domain-joining was a
+     NEW_IA scaffold ("Remote Domain Joining") answering 200 alongside
+     /domain-joining, each self-canonical — a duplicate that was live, not
+     hypothetical. One feature, one URL: the survivor is the indexed,
+     SEO-locked path in lib/indexable.ts, which now carries the bespoke
+     build at app/domain-joining. Its lib/site-ia.ts entry is removed in
+     the same change, and /domain-joining is listed in app/sitemap.ts's
+     BESPOKE array because it left the page registry at the same time. */
+  { source: "/platform/domain-joining", destination: "/domain-joining/", permanent: true },
+
   /* THE GEOFENCING MERGE. /platform/geofencing was a planned standalone
      page; it is now a section of /platform/contextual-access with its own
      anchor, and this is how the query keeps a landing target.

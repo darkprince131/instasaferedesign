@@ -245,20 +245,17 @@ const solutions: PageDef[] = [
       { h: "SSO + MFA for SaaS", p: "Layer single sign-on and MFA onto every cloud app." },
     ],
   }),
-  P({
-    path: "/domain-joining",
-    kind: "solution",
-    eyebrow: "Domain Joining",
-    title: "Remote Domain Joining — Keep Your DC Private",
-    h1: "Domain-join remote devices. Keep your DC private.",
-    highlight: ["Keep", "Your", "DC", "Private."],
-    sub: "Join remote machines to Active Directory and push group policies, without exposing domain-controller ports to the internet.",
-    points: [
-      { h: "Secure remote join", p: "Devices join AD over the tunnel, never over open ports." },
-      { h: "Push group policy", p: "Apply GPOs to remote devices as if they were on the LAN." },
-      { h: "DC stays dark", p: "The domain controller remains in a private, unscannable network." },
-    ],
-  }),
+  /* /domain-joining is BESPOKE — app/domain-joining. Its PageDef was
+     removed when that static segment landed: leaving it here would put
+     the path into the catch-all's generateStaticParams as well and the
+     two routes would collide on export. Same arrangement as /about-us.
+
+     IT IS ALSO A LIVE, INDEXED URL, so it is listed in app/sitemap.ts's
+     BESPOKE array — without that line this promotion would have quietly
+     WITHDRAWN it from the sitemap, which is the trap /about-us hit.
+
+     The duplicate /platform/domain-joining scaffold is retired into this
+     path by lib/redirects.ts. */
   // VDI alternative cluster
   P({
     path: "/solutions/vdi-secure-digital-workspace",

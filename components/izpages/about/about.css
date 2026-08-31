@@ -182,46 +182,97 @@
 }
 
 /* ============================================================
-   FOUR CONTEXTS
+   WHO WE BUILD FOR — personas, not staff
+
+   THE FRAME HAS TWO SHAPES. `data-shot` is set by PersonaFrame from
+   whichever picture actually loaded: "portrait" is the square headshot
+   that ships today, "scene" is the 4:3 illustrated frame that replaces
+   it the moment /public/about/persona-*.webp exists. Both states are
+   written here, so landing the files is a copy and nothing else.
    ============================================================ */
-.ab-people {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* ============================================================
+   PERSONAS — one stage, four people, one at a time.
+
+   Deliberately NOT four cards. The figures are cut-outs shot against
+   a single backdrop, so four cards would have printed the same office
+   four times, which reads as a mistake rather than a motif. One
+   stage, and the person changes.
+   ============================================================ */
+.ab-personas {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--gap-grid);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--sp-10);
+  align-items: center;
 }
-.ab-person {
-  display: grid;
+
+.ab-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.ab-stage-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* The figures are stacked and cross-faded rather than swapped by src:
+   swapping blanks the stage for a frame and re-decodes an image the
+   visitor already has. `bottom: 0` stands them on the floor of the
+   photograph; the height is what puts their eyeline on the room's. */
+.ab-stage-fig {
+  position: absolute;
+  left: 7%;
+  bottom: 0;
+  height: 93%;
+  width: auto;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 420ms cubic-bezier(0.34, 1.24, 0.5, 1),
+    transform 520ms cubic-bezier(0.34, 1.24, 0.5, 1);
+  pointer-events: none;
+}
+.ab-stage-fig[data-on] { opacity: 1; transform: none; }
+
+/* DARK: one filter on the STAGE, never on the layers. A cream office
+   untouched on a near-black page is a lit rectangle; darkening the
+   backdrop and the figure separately lets the two drift apart. Their
+   shared parent moves both by the same amount, so the person stays
+   lit by the same window as the room. Measured against a generated
+   dusk backdrop and against a scrim — this read best, and it costs
+   one asset instead of two. */
+.iz[data-theme="dark"] .ab-stage { filter: brightness(0.52) saturate(0.82) contrast(1.06); }
+
+.ab-persona-side { display: grid; gap: var(--sp-6); min-width: 0; }
+
+.ab-persona-pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ab-persona-chip {
+  display: inline-flex;
+  align-items: center;
   gap: var(--sp-2);
-  align-content: start;
-  padding: var(--sp-5);
+  padding: 5px 12px 5px 5px;
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  color: var(--tx-dim);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--inset), var(--panel-sh);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
-.ab-person-frame {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  margin-bottom: var(--sp-3);
-  border-radius: var(--r-md);
-  overflow: hidden;
-  background: var(--surface-2);
-}
-.ab-person-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: grayscale(1) contrast(1.02);
-  transition: filter var(--dur-slow) var(--ease);
-}
-.ab-person:hover .ab-person-frame img { filter: grayscale(0.15) contrast(1); }
-.ab-person-name { font-family: var(--disp); font-weight: 500; font-size: var(--fs-lead); letter-spacing: var(--ls-h3); }
+.ab-persona-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; filter: grayscale(1); }
+.ab-persona-chip:hover { color: var(--tx); border-color: var(--line-strong); }
+.ab-persona-chip.is-on { color: var(--tx); border-color: var(--orange); }
+.ab-persona-chip.is-on img { filter: none; }
+.ab-persona-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* the detail holds its own height so switching a longer body for a
+   shorter one does not shunt the picker up the page */
+.ab-persona-detail { display: grid; gap: var(--sp-2); min-height: 11rem; align-content: start; }
+.ab-person-name { font-family: var(--disp); font-weight: 500; font-size: var(--fs-h3); letter-spacing: var(--ls-h3); color: var(--tx); }
 .ab-person-role {
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
@@ -229,7 +280,15 @@
   text-transform: uppercase;
   color: var(--orange-text);
 }
-.ab-person p { margin: var(--sp-2) 0 0; font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--tx-dim); }
+.ab-persona-detail p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--tx-dim); max-width: 46ch; }
+
+@media (max-width: 900px) {
+  .ab-personas { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .ab-persona-detail { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-stage-fig { transition: opacity 1ms linear; transform: none; }
+}
 
 /* ============================================================
    STORY
@@ -690,8 +749,9 @@
 }
 .ab-ledger-b { font-size: var(--fs-body); color: var(--tx); line-height: var(--lh-tight); }
 .ab-ledger-m { display: grid; justify-items: end; }
-/* same reason as .ab-marks li — third-party artwork brings its own
-   white, so it gets a plate that owns the white on both themes */
+/* Third-party artwork brings its own white, so it gets a plate that
+   owns the white on both themes — the same job .ab-badge-plate does in
+   the wall below. */
 .ab-mark-plate {
   display: grid;
   place-items: center;
@@ -707,42 +767,140 @@
    on dark only, the plate becomes a light one. Brand colour stays
    correct and contrast stops depending on the artwork. It also swallows
    the white backgrounds the G2 rasters carry. */
-.iz[data-theme="dark"] .ab-mark-plate,
-.iz[data-theme="dark"] .ab-marks li {
+.iz[data-theme="dark"] .ab-mark-plate {
   background: color-mix(in srgb, #fff 92%, transparent);
   border-color: transparent;
 }
 
-.ab-marks {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--sp-6);
-  margin-top: var(--sp-8);
+/* ============================================================
+   THE BADGE WALL
+
+   Deliberately the ledger's grid, one column narrower: a date rail,
+   then the thing dated. The rail is what keeps this from collapsing
+   into the shapeless badge grid — a year, a hairline, a row of plates
+   that all start on the same left edge and are all the same size.
+
+   --ab-badge is the single width the whole wall is tuned to. Every G2
+   badge is 92x106, so one variable sets both dimensions and the rows
+   can never disagree about their height.
+   ============================================================ */
+.ab-wall {
+  --ab-badge: 164px;
+  margin-top: var(--sp-12);
 }
-.ab-marks ul {
+.ab-wall-head { max-width: 60ch; margin-bottom: var(--sp-8); }
+.ab-wall-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+.ab-wall-note {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.ab-wall-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ab-wall-rows > li {
+  display: grid;
+  /* the ledger's 88px date column, to the pixel — the two blocks share
+     a left edge all the way down the section */
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+  padding: var(--sp-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+.ab-wall-y { display: grid; gap: var(--sp-2); align-content: start; padding-top: var(--sp-1); }
+.ab-wall-yn {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--orange-text);
+  font-variant-numeric: tabular-nums;
+}
+/* the season list is the reason the heading says "season after season"
+   — it is the evidence, so it is legible rather than decorative */
+.ab-wall-ys {
+  display: grid;
+  gap: 2px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-dim);
+  line-height: 1.5;
+}
+.ab-wall-ys i { font-style: normal; }
+
+/* A GRID OF FIVE, not a flex wrap. Every year row carries exactly five
+   badges, so five real columns make the plates line up vertically down
+   the whole wall as well as horizontally across a row — which is the
+   difference between a wall and a pile. minmax caps the plate so it
+   never grows into a poster; space-between spends the leftover on the
+   gaps, so the row reaches the same right edge as the rule above it
+   instead of stopping two thirds of the way across. */
+.ab-wall-b {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  align-items: stretch;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, var(--ab-badge)));
+  justify-content: space-between;
   gap: var(--sp-4);
 }
-/* The award rasters carry their own white backgrounds. Left bare they
-   read as four white cards on paper and four white HOLES on dark, so
-   each sits in a --surface cell that owns the white on both themes. */
-.ab-marks li {
+.ab-wall-b > li { display: grid; }
+
+/* Same reasoning as .ab-mark-plate: G2 artwork is full-colour ink on
+   its own white. The plate owns that white so the badge reads as a
+   printed badge on paper and does not punch a hole in the dark theme.
+   The artwork is never recoloured or inverted — it is third-party. */
+.ab-badge-plate {
   display: grid;
   place-items: center;
-  min-width: 118px;
-  padding: var(--sp-4) var(--sp-5);
+  padding: var(--sp-2);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
 }
-.ab-marks img { max-width: 92px; height: auto; object-fit: contain; display: block; }
+/* The grid row stretches every plate to the tallest in it, which is
+   always a 92x106 G2 shield. `contain` then letterboxes the one square
+   badge in the wall (SoftwareSuggest) inside a plate the same height as
+   its neighbours, rather than letting it set a shorter plate and break
+   the row's baseline. */
+.ab-badge-plate img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.iz[data-theme="dark"] .ab-badge-plate {
+  background: color-mix(in srgb, #fff 92%, transparent);
+  border-color: transparent;
+}
+
+/* The perpetual row runs one badge wide, so the outbound link fills the
+   space the other four plates would have taken instead of leaving the
+   row looking truncated. */
+/* `.ab-wall-rows > li` is (0,2,1) and a bare `.ab-wall-row--ongoing` is
+   (0,1,0), so the base rule wins and the tail paragraph drops to a
+   second grid ROW one word wide. The selector has to out-specify the
+   base, not merely come after it. */
+.ab-wall-rows > li.ab-wall-row--ongoing { grid-template-columns: 88px auto minmax(0, 1fr); }
+.ab-wall-row--ongoing .ab-wall-b { grid-template-columns: minmax(0, var(--ab-badge)); }
+.ab-wall-tail {
+  margin: 0;
+  align-self: center;
+  max-width: 46ch;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.ab-wall-tail .ab-link { display: flex; margin-top: var(--sp-3); }
 
 /* ============================================================
    TRUSTED BY
@@ -843,17 +1001,30 @@
   .ab-ledger li { grid-template-columns: 72px minmax(0, 1fr); }
   .ab-ledger-m { grid-column: 1 / -1; justify-items: start; }
   .ab-ledger-m:empty { display: none; }
+  /* the rail becomes a caption ABOVE the badges rather than a 88px
+     column beside them — at this width the column costs a quarter of
+     the plates' room and the seasons line wraps to three lines */
+  .ab-wall-rows > li,
+  .ab-wall-rows > li.ab-wall-row--ongoing { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .ab-wall-y { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: var(--sp-4); padding-top: 0; }
+  .ab-wall-ys { grid-auto-flow: column; gap: var(--sp-3); }
+  .ab-wall-tail { max-width: none; }
+  /* the rail no longer takes a column, so the five plates get the whole
+     width and are sized by it rather than by the 164px cap */
+  .ab-wall-b { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); }
+  .ab-wall-row--ongoing .ab-wall-b { grid-template-columns: minmax(0, 148px); }
 }
 
 @media (max-width: 640px) {
   .ab-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-5); }
-  .ab-people { grid-template-columns: minmax(0, 1fr); }
-  .ab-person-frame { aspect-ratio: 16 / 10; }
   .ab-mods { grid-template-columns: minmax(0, 1fr); }
   .ab-cities { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
-  .ab-marks { gap: var(--sp-5); }
-  .ab-marks ul { gap: var(--sp-6); }
-  .ab-marks img { max-width: 76px; }
+  /* Five across a 350px wrap puts the badge type at 6px. Three columns
+     is the last count where the artwork is still readable, so the row
+     runs 3 + 2 and the second line stays left-aligned under the first. */
+  .ab-wall-b { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+  .ab-wall-row--ongoing .ab-wall-b { grid-template-columns: minmax(0, 116px); }
+  .ab-wall-head { margin-bottom: var(--sp-6); }
   .ab-news-foot { gap: var(--sp-5); }
   .ab-globe-key li { gap: var(--sp-2); font-size: var(--fs-3xs); }
   .ab-globe-key i { white-space: normal; }
@@ -863,8 +1034,558 @@
    answer for is the globe's — handled inside AboutGlobe. These two
    are hover niceties and are cheap to switch off. */
 @media (prefers-reduced-motion: reduce) {
-  .ab-person .ab-person-frame img,
   .ab-news a,
   .ab-link,
   .ab-slot-img { transition: none; }
+}
+
+/* ============================================================
+   STORY TIMELINE — components/izpages/about/StoryTimeline.tsx
+   ------------------------------------------------------------
+   Two renderings of one story. `.tl-wrap` is the pinned
+   horizontal track (desktop, full motion); `.tl-list` is the
+   vertical telling used on phones, under reduced motion, and for
+   the server render. They share the era grouping and the
+   changing spine, so the two are the same argument on two axes.
+
+   Motion budget: two composited translateX layers (rail + cards
+   at 1.0, dot field + ghost era word at 0.34) and one masked <g>
+   whose scaleX draws the lit rail. Nothing else moves per frame.
+
+   SPACING: tokens 1-6, 8, 10, 12 only. --sp-7 and --sp-9 do not
+   exist and an invalid var() silently voids the declaration.
+   ============================================================ */
+.tl-wrap,
+.tl-list {
+  /* the two approved easings, named once */
+  --tl-e: cubic-bezier(0.34, 1.24, 0.5, 1);
+  --tl-e2: cubic-bezier(0.34, 1.32, 0.5, 1);
+  /* The stage is full-bleed, but its FURNITURE must line up with the
+     page's content column or the eyebrow above the track and the era
+     rail below it start at two different left edges. This is the same
+     sum `.iz-railed .iz-wrap` resolves to: the centred 1200px wrap,
+     plus its gutter, plus the rail inset. */
+  --tl-gut: max(calc(var(--wrap-gutter) + var(--rail-inset)), calc((100% - var(--wrap-max)) / 2 + var(--wrap-gutter) + var(--rail-inset)));
+}
+
+/* ---------- the intro that hands off to the track ---------- */
+.ab-storyhead { max-width: 68ch; }
+.ab-storyhead .iz-h2 { margin: var(--sp-3) 0 var(--sp-6); }
+.ab-storyhead p { margin: 0 0 var(--sp-5); max-width: 62ch; color: var(--tx-dim); line-height: var(--lh-body); }
+.ab-storyhead p:last-child { margin-bottom: 0; }
+.ab-sec--story { padding-bottom: var(--sp-12); }
+
+/* ============================================================
+   1 · THE PINNED TRACK
+   ============================================================ */
+.tl-wrap { position: relative; margin-top: var(--sp-12); }
+.tl-pin { position: sticky; top: 0; height: 100vh; }
+
+.tl-stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* the site nav is sticky at top:0 and paints over the first
+     66px of any pinned stage; this is that 66px given back */
+  padding-top: var(--nav-h, 66px);
+}
+.tl-stage:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; }
+
+/* ---------- far layer, 0.34 ---------- */
+.tl-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--tx) 10%, transparent) 1.1px, transparent 1.2px);
+  background-size: 46px 46px;
+  will-change: transform;
+}
+.tl-ghost {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: clamp(110px, 15vw, 220px);
+  letter-spacing: var(--ls-hero);
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--tx) 7%, transparent);
+  /* ONE era word at a time. Painting all four put "The premise",
+     "The backing" and "The recognition" on top of each other in a
+     single illegible smear — it was the worst thing on the screen. */
+  opacity: 0;
+  transition: opacity 0.55s var(--tl-e);
+}
+.tl-ghost.is-on { opacity: 1; }
+
+/* ---------- header row ---------- */
+.tl-top {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--tl-gut) var(--sp-4);
+}
+.tl-top-k,
+.tl-top-era i {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.tl-top-sep { flex: none; width: 26px; height: 0; border-top: 1px dashed var(--line-strong); align-self: center; }
+.tl-top-era {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+  animation: tl-erain 0.5s var(--tl-e);
+}
+.tl-top-era i { font-style: normal; }
+@keyframes tl-erain { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+.tl-skip {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 6px 4px;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.04em;
+  color: var(--tx-mute);
+  transition: color var(--dur-fast) var(--tl-e);
+}
+.tl-skip:hover { color: var(--tx-dim); }
+.tl-skip:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: var(--r-2xs); }
+
+/* ---------- the band ---------- */
+.tl-band { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; }
+/* content fades out at the clip edge instead of being guillotined */
+.tl-band::before,
+.tl-band::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 92px;
+  z-index: 3;
+  pointer-events: none;
+}
+.tl-band::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.tl-band::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+
+.tl-move { position: absolute; inset: 0; will-change: transform; }
+.tl-scale { position: absolute; left: 0; transform-origin: 0 0; }
+
+/* ---------- the rail ---------- */
+.tl-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.tl-seg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tl-base .tl-seg { stroke: var(--line-strong); }
+/* the traversed line, revealed by the mask. Kept at 0.62 so the
+   ACTIVE NODE stays the one full-strength orange on screen. */
+.tl-lit .tl-seg { stroke: var(--orange); }
+.tl-seg.is-hair { stroke-width: 1.25; stroke-dasharray: 4 7; }
+.tl-seg.is-strand { stroke-width: 2; }
+.tl-seg.is-trunk { stroke-width: 3; }
+.tl-seg.is-conduit { stroke-width: 5; }
+.tl-litrect { transform-box: view-box; transform-origin: 0 0; transform: scaleX(var(--head, 0)); }
+/* the hot window rides the read head — 5190 is TRACK_W, and --head is
+   the head expressed as a fraction of it */
+.tl-lithot { transform-box: view-box; transform: translateX(calc(var(--head, 0) * 5190px)); }
+.tl-div { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 7; }
+.tl-fork { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.5; }
+.tl-base .tl-flare { fill: var(--line-strong); }
+.tl-lit .tl-flare { fill: var(--orange); }
+
+/* ---------- strand captions ---------- */
+/* placed ON the strand it names, with a solid ground so it reads as a
+   cable tag rather than as a caption for whichever card is nearest */
+.tl-lanelab {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px var(--sp-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-2xs);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+/* ---------- nodes ---------- */
+.tl-node {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  margin: -7px 0 0 -7px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  border: 1.5px solid var(--line-strong);
+  transition: width 0.4s var(--tl-e), height 0.4s var(--tl-e), margin 0.4s var(--tl-e),
+    background-color 0.35s var(--tl-e), border-color 0.35s var(--tl-e), box-shadow 0.4s var(--tl-e);
+}
+.tl-node.is-hero { width: 17px; height: 17px; margin: -9px 0 0 -9px; border-width: 2px; }
+.tl-node.is-past { background: var(--ghost); border-color: var(--ghost); }
+.tl-node.is-on {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  background: var(--orange);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--orange) 13%, transparent),
+    0 12px 30px -10px color-mix(in srgb, var(--orange) 60%, transparent);
+}
+
+/* ---------- cards ---------- */
+.tl-card {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--inset), var(--panel-sh);
+  /* neighbours recede rather than disappear, so the reader can
+     always see what is coming and what has just passed */
+  opacity: calc(1 - var(--d, 0) * 0.28);
+  transition: opacity 0.45s var(--tl-e), border-color 0.35s var(--tl-e), box-shadow 0.45s var(--tl-e);
+}
+.tl-card.is-on {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--orange) 40%, var(--line));
+  box-shadow: var(--inset), 0 20px 46px -24px color-mix(in srgb, var(--orange) 58%, transparent);
+}
+/* the stem is the card's own connection to its node */
+.tl-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 42px;
+  border-left: 1px dashed var(--line-strong);
+}
+.tl-card.is-up::after { top: 100%; }
+.tl-card.is-down::after { bottom: 100%; }
+.tl-card.is-on::after { border-left-style: solid; border-left-color: color-mix(in srgb, var(--orange) 70%, transparent); }
+
+/* ---------- the beat mark ----------
+   Every beat carries one small artefact: a real badge where one
+   exists, a drawn icon where none does. It rides the card's meta
+   row opposite the year — small, quiet, and in the SAME PLACE on
+   every card, so it reads as a system rather than as decoration
+   sprinkled on. Sizes come from the component (each mark is sized
+   to a constant optical AREA, not a shared height cap); this file
+   only owns the plate, the placement and the ink colour. */
+.tl-card-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+/* Reuses .ab-mark-plate wholesale — including its dark-theme rule,
+   which turns the plate light so third-party white-backed artwork
+   does not vanish. Only the padding and the multi-mark flow are
+   local: the ledger's sp-2/sp-4 plate is too generous around a
+   15px-tall wordmark. */
+.tl-mark {
+  padding: var(--sp-2) var(--sp-3);
+  grid-auto-flow: column;
+  gap: var(--sp-3);
+  flex: none;
+}
+.tl-mark img { display: block; object-fit: contain; }
+/* deloitte-fast50.png is 300x300 with only the middle 100px inked.
+   The tag runs it at 3x so the LOGO lands in the optical band; the
+   negative block margin takes the dead bands out of layout and this
+   clip keeps the overpaint inside the plate. The asset is shared
+   with other pages, so it is not re-cropped on disk. */
+.tl-mark.is-clip { overflow: hidden; }
+.tl-mark.is-clip img { margin-block: -20px; }
+/* Icons are ink, not artwork: no plate, no accent — the lit node is
+   already the one orange focal in this composition. */
+.tl-mark--icon {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--tx-dim);
+}
+
+.tl-card-y {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.tl-card.is-on .tl-card-y { color: var(--orange-text); }
+.tl-card-t {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-lead);
+  letter-spacing: var(--ls-h3);
+  line-height: 1.25;
+  color: var(--tx);
+}
+.tl-card.is-hero .tl-card-t { font-size: var(--fs-h3); }
+.tl-card-b { margin: var(--sp-2) 0 0; font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--tx-dim); }
+.tl-card-n {
+  display: block;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+/* ---------- the scroll hint ---------- */
+.tl-hint {
+  position: absolute;
+  left: var(--tl-gut);
+  bottom: 0;
+  z-index: 4;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  transition: opacity 0.5s var(--tl-e);
+}
+.tl-hint i { display: block; width: 46px; height: 1px; background: currentColor; transform-origin: left; animation: tl-sweep 2.1s var(--ease-linear) infinite; }
+@keyframes tl-sweep { 0% { transform: scaleX(0.15); opacity: 0.4; } 55% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(0.15); opacity: 0.4; } }
+.tl-hint.is-gone { opacity: 0; }
+
+/* ---------- the closing plate ---------- */
+.tl-end {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  padding: var(--sp-6);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--inset), var(--panel-sh);
+  transition: border-color 0.35s var(--tl-e), box-shadow 0.45s var(--tl-e);
+}
+.tl-end.is-on {
+  border-color: color-mix(in srgb, var(--orange) 45%, var(--line));
+  box-shadow: var(--inset), 0 24px 60px -26px color-mix(in srgb, var(--orange) 58%, transparent);
+}
+.tl-end-k,
+.tl-end-then,
+.tl-end-now,
+.tl-end-f {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.tl-end-k { display: block; }
+.tl-end-q {
+  margin: var(--sp-4) 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  line-height: 1.28;
+  color: var(--tx);
+}
+.tl-end-sig { display: grid; gap: var(--sp-2); }
+.tl-end-rule { height: 0; border-top: 1px dashed var(--line-strong); }
+.tl-end-now { color: var(--orange-text); }
+.tl-end-b { margin: var(--sp-5) 0; font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--tx-dim); }
+.tl-end-f { display: block; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+
+/* ---------- era bar: progress, grouping and jump control ---------- */
+.tl-bar {
+  position: relative;
+  z-index: 4;
+  flex: none;
+  display: flex;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--tl-gut) var(--sp-8);
+}
+.tl-bar-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3) 0 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.tl-bar-seg:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: var(--r-2xs); }
+.tl-bar-track { display: block; height: 2px; border-radius: var(--r-pill); background: var(--line-strong); overflow: hidden; }
+.tl-bar-fill { display: block; height: 100%; background: var(--orange); transform-origin: left; transform: scaleX(var(--f, 0)); }
+.tl-bar-t { font-size: var(--fs-sm); color: var(--tx-mute); transition: color 0.3s var(--tl-e); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-bar-seg.is-on .tl-bar-t { color: var(--tx); }
+.tl-bar-y { font-family: var(--mono); font-size: var(--fs-mono-xs); letter-spacing: var(--ls-mono); color: var(--tx-mute); }
+
+.tl-live { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ============================================================
+   2 · THE VERTICAL TELLING
+   phones, prefers-reduced-motion, and the server render
+   ============================================================ */
+.tl-list { margin-top: var(--sp-12); }
+/* the spine changes character era by era exactly as the
+   horizontal rail does — dashed hairline, strand, trunk, conduit */
+.tl-lera {
+  position: relative;
+  padding: 0 0 var(--sp-10) var(--sp-8);
+  border-left: 1px dashed var(--line-strong);
+}
+.tl-lera[data-era="1"] { border-left: 2px solid var(--line-strong); padding-left: 30px; }
+.tl-lera[data-era="2"] { border-left: 3px solid var(--line-strong); padding-left: 29px; }
+.tl-lera[data-era="3"] { border-left: 5px solid color-mix(in srgb, var(--orange) 45%, var(--line-strong)); padding-left: 27px; }
+.tl-lera:last-of-type { padding-bottom: var(--sp-8); }
+
+.tl-lera-h { position: relative; margin-bottom: var(--sp-6); }
+.tl-lera-h::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  border: 2px solid var(--line-strong);
+}
+.tl-lera[data-era="3"] .tl-lera-h::before { background: var(--orange); border-color: var(--orange); }
+.tl-lera-y { font-family: var(--mono); font-size: var(--fs-mono-xs); letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--tx-mute); }
+.tl-lera-t {
+  margin: 6px 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+.tl-lera-d { margin: var(--sp-2) 0 0; font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--tx-dim); max-width: 54ch; }
+
+.tl-lbeats { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.tl-lbeat {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--inset);
+}
+.tl-lbeat.is-hero { border-color: color-mix(in srgb, var(--orange) 38%, var(--line)); }
+/* The list's left rail: date over mark. Same artefact as the track,
+   same order of importance — the date reads first. */
+.tl-lbeat-m { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+.tl-lbeat-y { font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--tx-mute); padding-top: 3px; }
+.tl-lbeat.is-hero .tl-lbeat-y { color: var(--orange-text); }
+.tl-lbeat-t { margin: 0; font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-lead); letter-spacing: var(--ls-h3); line-height: 1.3; color: var(--tx); }
+.tl-lbeat-b { margin: var(--sp-2) 0 0; font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--tx-dim); }
+.tl-lbeat-n {
+  display: block;
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+/* the branch survives the change of axis: two named lanes */
+.tl-lanes { display: grid; gap: var(--sp-6); }
+.tl-lane { position: relative; padding-left: var(--sp-6); border-left: 1px solid var(--line); }
+.tl-lane-k {
+  display: block;
+  margin-bottom: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+.tl-end--list {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: 640px;
+  margin-left: var(--sp-8);
+  padding: var(--sp-6);
+}
+
+/* On a wide screen the list is not a phone layout stretched — the
+   era parks itself in a left column and stays there while its beats
+   pass, which is the vertical equivalent of the ghost era word
+   holding station behind the track. Without this the fallback was a
+   stack of 1000px-wide one-line rows: readable, but a stub. */
+@media (min-width: 901px) {
+  .tl-list { max-width: 1000px; }
+  .tl-lera { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .tl-lera-h { position: sticky; top: calc(var(--nav-h, 66px) + var(--sp-6)); margin-bottom: 0; }
+  .tl-lbeat { grid-template-columns: 84px minmax(0, 1fr); }
+  .tl-lbeat-b { max-width: 62ch; }
+  .tl-lera-d { max-width: none; }
+  .tl-end--list { max-width: 720px; }
+}
+
+/* ============================================================
+   3 · RESPONSIVE
+   ============================================================ */
+/* the closing plate is the last node — the conduit runs into its left
+   edge and the keystone straddles the join, so it must not be clipped */
+.tl-end { overflow: visible; }
+@media (max-width: 900px) {
+  .tl-bar { gap: var(--sp-3); }
+  .tl-bar-y { display: none; }
+}
+@media (max-width: 640px) {
+  .tl-lbeat { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-4); }
+  .tl-lbeat-y { padding-top: 0; }
+  /* one column: the rail unstacks into a meta row, date left and
+     mark right, which is the track's arrangement on a phone */
+  .tl-lbeat-m { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+  .tl-lera { padding-left: var(--sp-6); }
+  .tl-lera[data-era="1"] { padding-left: 22px; }
+  .tl-lera[data-era="2"] { padding-left: 21px; }
+  .tl-lera[data-era="3"] { padding-left: 19px; }
+  .tl-lera-h::before { left: -30px; width: 11px; height: 11px; }
+  .tl-lane { padding-left: var(--sp-4); }
+  .tl-end--list { margin-left: 0; padding: var(--sp-5); }
+}
+
+/* Under reduced motion the component never mounts the track, so
+   the only thing left to answer for is the list's own hovers. */
+@media (prefers-reduced-motion: reduce) {
+  .tl-lbeat, .tl-end { transition: none; }
 }

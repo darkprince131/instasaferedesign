@@ -23,6 +23,7 @@ import { VoipSession } from "./VoipSession";
 import { HybridStack } from "./HybridStack";
 import { BoundDevices } from "./BoundDevices";
 import { SessionStream } from "./SessionStream";
+import { DomainRegister } from "./DomainRegister";
 
 /* The artifact registry.
 
@@ -59,6 +60,7 @@ export const ARTIFACTS = {
   "endpoint-controls": EndpointControls, // per-page · refused inside the session
   "bound-devices": BoundDevices, // per-page · the approved-hardware roster
   "session-stream": SessionStream, // T11 per-page · one session, re-decided per request
+  "domain-register": DomainRegister, // per-page · the directory seen from inside
 } satisfies Record<string, ComponentType<ArtifactProps>>;
 
 export type ArtifactSlug = keyof typeof ARTIFACTS;

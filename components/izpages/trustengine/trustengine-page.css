@@ -1,0 +1,1198 @@
+/* ============================================================
+   trustengine-page.css — /platform/trust-engine only.
+
+   Named `te-*` so it cannot collide with `izte-*`, which belongs to
+   the platform hub's IzTrustEngine row (pro/trustengine.css) and is
+   loaded on a different route.
+
+   HOUSE RULES OBSERVED THROUGHOUT: tokens only; the spacing scale is
+   1-6, 8, 10, 12 and nothing else (there is no --sp-7 or --sp-9, and
+   one invalid var kills the whole declaration); Geist Mono uppercase
+   for callouts in --tx-mute; semantic colour lives on rules, icons
+   and fills rather than on small text, because accent-on-its-own-tint
+   measures 2.80:1 and the allow green 3.86:1, both under AA.
+   ============================================================ */
+
+.iz {
+  --te-nav: 66px;
+}
+
+/* ---------- shared type helpers ---------- */
+.te-mono {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+.te-dim {
+  color: var(--tx-mute);
+}
+.te-mono i {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+/* ============================================================
+   1 · HERO
+   ============================================================ */
+
+.te-hero {
+  padding: var(--sp-12) 0 var(--sp-10);
+  position: relative;
+}
+/* the plate holds five labelled rails beside a verdict block; at the
+   1200 wrap the readings start truncating, so the hero column gets
+   the same widened wrap the other platform-deep heroes use.
+
+   WIDEN THE VARIABLE, NOT `.iz-wrap`'s max-width. `.iz-wrap` is
+   `max-width: var(--wrap-max)` and `.iz-railed` puts its dashed
+   verticals at `calc(50% - var(--wrap-max)/2)` — the two are wired to
+   the same number on purpose. Overriding the max-width alone moved
+   the content out to 1340 and left the rails at 1200, which planted
+   the left rail 70px INSIDE the column, straight through the eyebrow
+   and the "Book a demo" button. The other widened heroes get away
+   with the same override only because none of them carries
+   `iz-railed`; this one does. */
+.te-hero {
+  --wrap-max: 1340px;
+}
+.te-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  gap: var(--sp-12);
+  align-items: center;
+}
+.te-hero h1 {
+  max-width: 16ch;
+}
+.te-hero .iz-lead {
+  max-width: 42ch;
+}
+.te-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+/* the A2 block's closing line, kept as furniture rather than as a
+   third paragraph — it is a specification, not a sentence */
+.te-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+  /* The dashed rule reads as part of this line, so it needs air on BOTH
+     sides of itself — 20px under a hairline is close enough to touching
+     that the two look joined at a glance. */
+  margin: var(--sp-10) 0 0;
+  padding-top: var(--sp-6);
+  border-top: var(--bw) dashed var(--line);
+  font-size: var(--fs-body-sm);
+  color: var(--tx-dim);
+}
+
+@media (max-width: 1200px) {
+  .te-hero-in {
+    grid-template-columns: minmax(0, 1fr);
+    /* Stacked, the drawing sits directly beneath the note — and the
+       drawing carries its own graph-paper grid, so at sp-10 the dashed
+       rule, the mono line and the artwork's first gridline read as
+       three horizontal rules in a row. */
+    gap: var(--sp-12);
+  }
+  .te-hero h1 {
+    max-width: 18ch;
+  }
+}
+
+/* ---------- the hero plate ---------- */
+.te-plate {
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: hidden;
+  min-width: 0;
+}
+.te-plate-h,
+.te-plate-f {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--surface-2);
+  color: var(--tx-dim);
+}
+.te-plate-h {
+  border-bottom: var(--bw) solid var(--line);
+}
+.te-plate-f {
+  border-top: var(--bw) solid var(--line);
+}
+
+/* sideways on purpose: five rails running into a gate, the verdict
+   coming out the far side. The tracer further down is a vertical
+   console, so the page never draws the same picture twice. */
+.te-plate-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 200px);
+  align-items: center;
+  gap: var(--sp-5);
+  padding: var(--sp-6) var(--sp-5);
+}
+
+.te-rails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.te-rail {
+  display: grid;
+  /* the rail hairline is a FIXED 44px tail, not a 1fr sibling. Given
+     1fr it took half the row and every reading truncated. */
+  grid-template-columns: 22px 78px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.te-rail-ic {
+  display: grid;
+  place-items: center;
+  color: var(--tx-mute);
+}
+.te-rail-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.te-rail-v {
+  font-size: var(--fs-sm);
+  color: var(--tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* the rail itself: a hairline that runs into the gate bar */
+.te-rail s {
+  display: block;
+  height: 0;
+  border-top: var(--bw) dashed var(--line-strong);
+  text-decoration: none;
+}
+
+.te-gate {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: var(--sp-3);
+  align-self: stretch;
+  min-height: 120px;
+}
+.te-gate-bar {
+  width: 3px;
+  align-self: stretch;
+  border-radius: var(--r-hair);
+  background: var(--tx);
+  opacity: 0.85;
+}
+.te-gate-lab {
+  writing-mode: vertical-rl;
+  color: var(--tx-mute);
+  letter-spacing: var(--ls-mono);
+}
+
+.te-plate-out {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--allow);
+  background: var(--allow-bg);
+  min-width: 0;
+}
+.te-plate-out b {
+  font-family: var(--mono);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--tx);
+}
+.te-plate-parts {
+  color: var(--tx-dim);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.te-plate-score {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: var(--bw) dashed var(--line-strong);
+}
+.te-plate-track {
+  position: relative;
+  display: block;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--tx) 12%, transparent);
+  overflow: hidden;
+}
+.te-plate-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4%;
+  min-width: 6px;
+  border-radius: var(--r-pill);
+  background: var(--allow);
+}
+
+@media (max-width: 900px) {
+  .te-plate-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+  .te-gate {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .te-rail {
+    grid-template-columns: 20px 68px minmax(0, 1fr);
+  }
+  .te-rail s {
+    display: none;
+  }
+}
+
+/* ============================================================
+   2 · SECTION RHYTHM
+   ============================================================ */
+
+.te-sec {
+  padding: var(--sp-section) 0;
+}
+.te-sec--alt {
+  background: var(--bg-2);
+  border-block: var(--bw) solid var(--line);
+}
+.te-sec--tight {
+  padding: var(--sp-12) 0;
+}
+
+.te-head {
+  margin-bottom: var(--sp-10);
+  max-width: 62ch;
+}
+.te-head h2 {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.te-head h2 em {
+  font-style: normal;
+  color: var(--orange);
+}
+.te-head p {
+  max-width: 62ch;
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   3 · THE TRACER  (signature interactive)
+   ============================================================ */
+
+.te-trace {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: var(--sp-10);
+  align-items: start;
+}
+
+.te-trace-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+.te-trace-kick {
+  margin: 0;
+}
+
+.te-fam {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-top: var(--sp-5);
+  border-top: var(--bw) solid var(--line);
+}
+.te-fam-h {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: baseline;
+  row-gap: var(--sp-1);
+  column-gap: var(--sp-2);
+  min-width: 0;
+}
+.te-fam-ic {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  color: var(--tx-mute);
+}
+.te-fam-h b {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--tx);
+}
+.te-fam-h i {
+  font-style: normal;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--tx-mute);
+}
+
+.te-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding-left: 30px;
+}
+.te-opt {
+  appearance: none;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  color: var(--tx-dim);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+.te-opt:hover {
+  border-color: var(--tx-mute);
+  color: var(--tx);
+}
+/* the picked option: accent ring plus a light accent ground, with the
+   label itself at full --tx so the state is never carried by an
+   under-contrast colour alone */
+.te-opt.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--tx);
+  font-weight: 500;
+}
+
+.te-reset {
+  align-self: flex-start;
+  margin-top: var(--sp-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+  cursor: pointer;
+}
+.te-reset:hover {
+  color: var(--tx);
+}
+
+/* ---------- the panel side ---------- */
+.te-trace-out {
+  min-width: 0;
+}
+.te-out {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  padding: var(--sp-5);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  line-height: 1.5;
+}
+
+.te-reads {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.te-read {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: var(--sp-2);
+  padding: 3px var(--sp-2) 3px calc(var(--sp-2) + 3px);
+  border-left: 3px solid transparent;
+  border-radius: var(--r-hair);
+}
+.te-read dt {
+  color: var(--tx-mute);
+}
+.te-read dd {
+  margin: 0;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.te-read.is-warn {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.te-read.is-no {
+  border-left-color: var(--deny);
+  background: var(--deny-bg);
+}
+
+/* ---------- signals ---------- */
+.te-sig {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: var(--bw) dashed var(--line);
+}
+.te-sig p {
+  margin: 0;
+}
+.te-sig-none {
+  color: var(--tx-dim);
+  font-family: var(--body);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.te-sig-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.te-sig-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: 3px 0;
+}
+.te-sig-n {
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.te-sig-k {
+  color: var(--tx-mute);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.te-sig-w {
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+}
+/* the trigger rows carry a dot in accent; the policy rows carry an
+   outline dot. Shape, not just colour, does the distinguishing. */
+.te-sig-list li::marker {
+  content: none;
+}
+.te-sig-list li.is-trigger .te-sig-n::before,
+.te-sig-list li.is-policy .te-sig-n::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--sp-2);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.te-sig-list li.is-trigger .te-sig-n::before {
+  background: var(--accent);
+}
+.te-sig-list li.is-policy .te-sig-n::before {
+  border: var(--bw-thick) solid var(--tx-mute);
+}
+
+/* ---------- the meter ---------- */
+.te-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: var(--bw) dashed var(--line);
+}
+.te-meter-h,
+.te-meter-f {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.te-meter-h b {
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+}
+.te-meter-h b i {
+  font-style: normal;
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-mute);
+}
+.te-bar {
+  position: relative;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--tx) 12%, transparent);
+  /* NOT overflow:hidden. The threshold tick has to stay visible once
+     the fill runs past it, and an accent tick inside an accent fill is
+     invisible — so it breaks the bar's top and bottom edges instead. */
+  overflow: visible;
+}
+.te-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--te-score) * 1%);
+  min-width: 4px;
+  border-radius: var(--r-pill);
+  background: var(--allow);
+  transition: width var(--dur) cubic-bezier(0.34, 1.24, 0.5, 1), background-color var(--dur) var(--ease);
+}
+.te-meter.is-over .te-bar-fill {
+  background: var(--accent);
+}
+/* deny red is reserved for the band that actually ends the session;
+   an orange fill at 42 was reading as a failure when the response is
+   a challenge */
+.te-meter.is-high .te-bar-fill {
+  background: var(--deny);
+}
+/* the threshold: the one orange mark in this composition */
+.te-bar-thr {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: calc(var(--te-thr) * 1%);
+  width: 2px;
+  background: var(--accent);
+  /* a surface-coloured halo, so the mark stays legible once the fill
+     runs past it and orange sits on orange */
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+
+/* ---------- the verdict ---------- */
+.te-verdict {
+  padding: var(--sp-4);
+  padding-left: calc(var(--sp-4) + 3px);
+  border-left: 3px solid var(--line-strong);
+  border-radius: var(--r-hair);
+  background: color-mix(in srgb, var(--tx) 4%, transparent);
+}
+.te-verdict-h {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+}
+.te-verdict-h b {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--tx);
+}
+.te-verdict p {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--body);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tx-dim);
+}
+.te-verdict-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3) !important;
+  padding-top: var(--sp-3);
+  border-top: var(--bw) dashed var(--line);
+}
+.te-verdict-alert svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+.te-verdict.is-allow {
+  border-left-color: var(--allow);
+  background: var(--allow-bg);
+}
+.te-verdict.is-stepup {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.te-verdict.is-restrict {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.te-verdict.is-terminate {
+  border-left-color: var(--deny);
+  background: var(--deny-bg);
+}
+
+.te-logline {
+  margin: 0;
+  padding-top: var(--sp-3);
+  border-top: var(--bw) dashed var(--line);
+  color: var(--tx-dim);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---------- tracer, narrow ---------- */
+@media (max-width: 1080px) {
+  .te-trace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+}
+/* SIMPLIFIED BELOW 720. The control column keeps working — that is the
+   point of the section — but everything that was a second reading edge
+   collapses: the family description drops, the reads become two lines
+   rather than a key column, and the signal kind label goes. */
+@media (max-width: 720px) {
+  .te-fam-h i {
+    display: none;
+  }
+  .te-opts {
+    padding-left: 0;
+  }
+  .te-out {
+    padding: var(--sp-4);
+  }
+  .te-read {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .te-sig-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .te-sig-k {
+    display: none;
+  }
+}
+
+/* ============================================================
+   4 · POLICY GRAMMAR
+   ============================================================ */
+
+.te-gram-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--bw) solid var(--line);
+}
+.te-gram-rule {
+  padding: var(--sp-6) 0;
+  border-bottom: var(--bw) solid var(--line);
+}
+.te-gram-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+.te-gram-conds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.te-gram-chip {
+  padding: var(--sp-1) var(--sp-3);
+  border: var(--bw) dashed var(--line-strong);
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  white-space: nowrap;
+}
+.te-gram-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--accent-text);
+}
+.te-gram-res {
+  font-size: var(--fs-h3);
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  letter-spacing: var(--ls-h3);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+.te-gram-note {
+  max-width: 68ch;
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+}
+.te-gram-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-4);
+  max-width: 72ch;
+  margin: var(--sp-6) 0 0;
+  font-size: var(--fs-body-sm);
+  color: var(--tx-dim);
+}
+
+@media (max-width: 640px) {
+  .te-gram-arrow {
+    transform: rotate(90deg);
+  }
+  .te-gram-line {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ============================================================
+   5 · THE TRIGGERS — izug, three columns instead of two
+
+   The chassis is components/izpages/pro/sections.css. Only the column
+   count and the cell's own type are overridden here; the grid, the
+   hairlines, the hover field and the corner handles are the built
+   component's and are deliberately untouched.
+   ============================================================ */
+
+.te-trig .izug-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* head takes two of the three, copy takes the third, so row one is
+   full and the six cells below land as two clean rows */
+.te-trig .izug-head {
+  grid-column: span 2;
+  /* izug-head centres both axes; the heading here belongs on the same
+     left edge as the cells below it, so only the block centring stays */
+  place-items: center start;
+  padding: var(--sp-12) var(--sp-6);
+}
+.te-trig .izug-head h2 {
+  text-align: left;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.te-trig-cell {
+  gap: var(--sp-4);
+  min-height: 268px;
+  padding: var(--sp-6);
+}
+.te-trig-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.te-trig-ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  border: var(--bw) solid var(--line);
+  color: var(--tx-dim);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.izug-cell.is-live .te-trig-ic {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.te-trig-tag {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.te-trig-name {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+.te-trig-body {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+}
+/* the cell that stands in for the unnamed remainder reads as a note
+   rather than as a sixth trigger: dashed inner rule, no display name
+   weight competing with the five real ones */
+.te-trig-cell.is-rest {
+  background: color-mix(in srgb, var(--tx) 3%, transparent);
+}
+.te-trig-cell.is-rest .te-trig-name {
+  font-size: var(--fs-lead);
+  color: var(--tx-dim);
+}
+
+@media (max-width: 1080px) {
+  .te-trig .izug-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .te-trig .izug-head {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 720px) {
+  .te-trig .izug-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .te-trig .izug-head {
+    grid-column: span 1;
+    padding: var(--sp-8) var(--sp-5);
+  }
+  .te-trig-cell {
+    min-height: 0;
+    padding: var(--sp-5);
+  }
+}
+
+/* ============================================================
+   6 · THE RESPONSES — the risk axis, and the four in order
+   ============================================================ */
+
+.te-resp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+.te-axis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.te-axis-bar {
+  position: relative;
+  height: 54px;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+.te-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  border-right: var(--bw) solid var(--line);
+  min-width: 0;
+}
+.te-zone i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  padding-inline: var(--sp-2);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+/* escalating ink, not escalating hue: three reds beside an orange
+   threshold would put four colours in one composition */
+.te-zone--allow {
+  background: color-mix(in srgb, var(--tx) 2%, transparent);
+}
+.te-zone--stepup {
+  background: color-mix(in srgb, var(--tx) 6%, transparent);
+}
+.te-zone--restrict {
+  background: color-mix(in srgb, var(--tx) 11%, transparent);
+}
+.te-zone--terminate {
+  background: color-mix(in srgb, var(--tx) 17%, transparent);
+  border-right: 0;
+}
+.te-zone--terminate i,
+.te-zone--restrict i {
+  color: var(--tx-dim);
+}
+
+.te-axis-thr {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  z-index: 1;
+}
+.te-axis-thr b {
+  /* visually hidden: the threshold reads on the tick row below, where
+     it cannot land on top of the step-up zone's own label */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.te-axis-alert {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 26px;
+  padding-inline: var(--sp-3);
+  border: var(--bw) dashed var(--line-strong);
+  border-top: 0;
+  border-radius: 0 0 var(--r-sm) var(--r-sm);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.te-axis-alert svg {
+  flex: none;
+}
+.te-axis-alert em {
+  font-style: normal;
+}
+.te-axis-ticks {
+  /* absolutely placed, NOT space-between: an evenly distributed row
+     puts "40" at a quarter of the width while the bar puts the
+     threshold at two fifths, and the two stop agreeing */
+  position: relative;
+  height: 26px;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-mute);
+  font-variant-numeric: tabular-nums;
+}
+.te-axis-ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.te-axis-ticks span:first-child {
+  transform: none;
+}
+.te-axis-ticks span:last-child {
+  transform: translateX(-100%);
+}
+.te-axis-ticks .is-thr {
+  color: var(--accent-text);
+}
+
+.te-resp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: var(--bw) solid var(--line);
+}
+.te-resp-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-5);
+  border-right: var(--bw) solid var(--line);
+  border-bottom: var(--bw) solid var(--line);
+  min-width: 0;
+}
+.te-resp-cell:first-child {
+  border-left: var(--bw) solid var(--line);
+}
+.te-resp-ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  border: var(--bw) solid var(--line);
+  color: var(--tx-dim);
+}
+.te-resp-band {
+  color: var(--tx-mute);
+  font-variant-numeric: tabular-nums;
+}
+.te-resp-name {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+.te-resp-does {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+}
+.te-resp-felt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: auto 0 0;
+  padding-top: var(--sp-4);
+  border-top: var(--bw) dashed var(--line);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--tx-dim);
+}
+/* alerting is the one that is not a band, so its cell says so with an
+   accent left rule rather than by shouting in the type */
+.te-resp-cell.is-alert {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.te-resp-cell.is-alert .te-resp-ic {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+@media (max-width: 1080px) {
+  .te-resp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .te-resp-cell:nth-child(odd) {
+    border-left: var(--bw) solid var(--line);
+  }
+}
+@media (max-width: 720px) {
+  .te-resp {
+    gap: var(--sp-8);
+  }
+  .te-resp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .te-resp-cell {
+    border-left: var(--bw) solid var(--line);
+  }
+  /* the zone labels stop fitting long before the bands stop being
+     legible, so the bar keeps its proportions and drops its words */
+  .te-zone i {
+    display: none;
+  }
+  /* the rail is only 60% of a 330px column here; the qualifier is
+     what has to go, not the word that names the response */
+  .te-axis-alert em {
+    display: none;
+  }
+}
+
+/* ============================================================
+   7 · THE RECORD
+   ============================================================ */
+
+.te-rec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.te-rec-kick {
+  color: var(--tx-mute);
+}
+.te-rec-body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  line-height: 1.5;
+}
+.te-rec-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--sp-2);
+  padding: 3px var(--sp-2) 3px calc(var(--sp-2) + 3px);
+  border-left: 3px solid transparent;
+  border-radius: var(--r-hair);
+}
+.te-rec-row dt {
+  color: var(--tx-mute);
+}
+.te-rec-row dd {
+  margin: 0;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+/* the five readings are the point of the entry, so they carry the
+   rule; the verdict carries the deny colour it actually was */
+.te-rec-row.is-reading {
+  border-left-color: var(--line-strong);
+  background: color-mix(in srgb, var(--tx) 3%, transparent);
+}
+.te-rec-row.is-verdict {
+  border-left-color: var(--deny);
+  background: var(--deny-bg);
+}
+
+@media (max-width: 560px) {
+  .te-rec-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* ============================================================
+   8 · QUICK SCAN
+   ============================================================ */
+
+.te-spec2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-12);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .te-spec2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+}
+
+/* ============================================================
+   9 · REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .te-bar-fill,
+  .te-opt,
+  .te-trig-ic {
+    transition: none;
+  }
+}

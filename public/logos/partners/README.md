@@ -1,37 +1,40 @@
 # Partner logos
 
-Drop-in folder for the distribution and channel wall on `/partners`.
+Assets for the distribution-and-channel wall on `/partners`
+(`.ptr-eco` in `components/izpages/partners/PartnersPage.tsx`).
 
-## Adding a logo
+## Format
 
-1. Save the file here as `<slug>.png` — lowercase, hyphenated, no spaces.
-   e.g. `ingram-micro.png`, `ivalue-infosolutions.png`.
-2. Open `components/izpages/partners/partners-data.ts`, find the partner in
-   `PARTNER_LOGOS`, and change `logo: null` to `logo: "<slug>"`.
+Each partner ships TWO files, WebP, alpha preserved, trimmed to the
+mark's ink: `<slug>.webp` at 160px tall and `<slug>-80.webp` at 80px
+for small viewports. Slugs are lowercase-hyphenated
+(`ingram-micro`, `arrow-pc`, …).
 
-That is the whole change. Until step 2 happens the tile renders a monogram
-plate — initials on a bordered square — which is deliberate: a `null` never
-produces a broken-image box, so a half-finished wall still looks finished.
+## Adding a partner
 
-## Sizing
+1. Trim the artwork to its ink and export the two WebP sizes here.
+   Check the file's INK box, not its canvas — several supplied files
+   carry 70-80% empty canvas, and a canvas-sized crop renders the
+   mark at a fraction of its intended size.
+2. In `components/izpages/partners/partners-data.ts`, set the
+   partner's `logo` to the slug and record the mark's measured INK
+   aspect ratio and density — the wall sizes marks by optical area
+   (`h ≈ 41·aspect^-0.32·(0.33/density)^0.25`), not by a shared
+   height cap, because the set spans a 6:1 aspect spread.
+3. A partner without artwork keeps `logo: null` and renders as type —
+   deliberate, never a broken-image box.
 
-The tile caps the mark at **28px tall** and 132px wide, and the file is
-displayed with `object-fit: contain`, so any aspect ratio fits without
-distortion — but a very wide wordmark ends up a hairline at 28px. Prefer:
+## Rendering contract
 
-- **Wordmarks**: roughly 4:1 or squarer. Anything past 6:1 will read as a line.
-- **Square marks**: fine as-is.
-- **Export at 2x** (so ~56px tall) for retina. PNG with transparency.
+The wall shows marks MONOCHROME (multiply on paper / screen on dark,
+which also erases baked white backgrounds) with brand colour restored
+on hover and focus. Do not pre-flatten a logo onto a white plate if a
+transparent original exists.
 
-Do not bake a background colour into the file. The wall renders on both the
-paper and dark themes, and a white plate behind a mark will glow on dark.
-A mark that is unreadable on dark needs a second file and a code change —
-raise it rather than shipping a light-only asset.
+## Known derived assets
 
-## Before publishing a mark
-
-A name in a sentence and a logo on a wall are different risks. These fourteen
-were published with their marks on the previous site, but confirm currency and
-written permission before a campaign points at this page — and drop an entry
-rather than carry a stale one. Tracked as item 4 in
-`docs/partners-open-items.md`.
+`ivalue` and `codegreen` were reconstructed from pure-white-on-
+transparent originals by filling the alpha with ink. Exact for solid-
+colour artwork, but replace them if the partners supply light-ground
+versions. `ingram-micro` and `intelidata` ship with mostly-empty
+canvases — ask for trimmed transparent files.

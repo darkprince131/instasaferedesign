@@ -21,14 +21,21 @@ import "@/components/home2/izfootergrid.css";
 import "@/components/izpages/alwayson/alwayson.css";
 import "@/components/izpages/alwayson/alwaysondemo.css";
 
-/* SEO-locked: this URL is on the live sitemap and in lib/indexable.ts.
-   Title and description are carried over unchanged from the v3 route
-   this replaces — the rebuild is a rendering change, and the URL keeps
-   its equity only if the metadata does not move with it. */
+/* SEO-locked: this URL is on the live sitemap and in lib/indexable.ts,
+   so the canonical does not move. The title and description DO: the old
+   pair sold "continuous Zero Trust on every request", which is the Trust
+   Engine's job, not Always-On's. The retired /platform/always-on is being
+   301'd into this URL, so this page inherits that page's approved meta
+   (Content Master Vol1 s.11) and its tunnel-at-boot keyword territory. */
 export const metadata: Metadata = {
-  title: "Always-On Verification: Zero Trust Features",
+  /* NO "| InstaSafe" HERE. app/layout.tsx sets title.template to
+     "%s | InstaSafe", so the brand is appended for us — writing it in
+     the page title too renders "... | InstaSafe | InstaSafe", which is
+     exactly the bug the content audit flagged on this page and on
+     login-race. 38 chars, so the composed title lands at 51. */
+  title: "Always-On Secure Access: Tunnel at Boot",
   description:
-    "Even a stolen, unlocked laptop stays locked down. Try the interactive desktop: InstaSafe runs, the codebase and database are denied, and only InstaSafe URLs resolve in the browser — continuous Zero Trust on every request.",
+    "Tunnel established at boot via device certificate. No user action, no forgotten connections, no unprotected gap between boot and login. Windows, Linux, macOS.",
   alternates: { canonical: "/zero-trust-features/always-on" },
 };
 

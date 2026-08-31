@@ -307,51 +307,136 @@ export const TRIGGERS = [
 
 export type PartnerLogo = {
   name: string;
-  /** The partner's own site. Opens in a new tab — it is someone else's. */
+  /** The partner own site. Opens in a new tab — it is someone else’s. */
   href: string;
   /**
-   * File in /public/logos/partners, WITHOUT the extension, or null.
+   * File stem in /public/logos/partners, or null.
    *
-   * null renders a monogram plate rather than a broken-image box, which
-   * is the same contract IzIntegrationGrid uses for a brand whose art
-   * has not landed yet. Every entry starts null: the marks were carried
-   * over as a list from the old site, not as files.
-   *
-   * TO ADD A LOGO: drop `<slug>.png` into public/logos/partners/ and
-   * change the null here to "<slug>". Nothing else. See the README in
-   * that folder for sizing.
+   * Every mark ships as `<slug>.webp` (160px tall) with a `<slug>-80.webp`
+   * sibling; the tile serves both through a width-descriptor srcSet, so a
+   * 1x screen never downloads the retina file. null renders the name set
+   * as type instead — see `ptr-logoword` — which is a real state, not a
+   * broken one: a wordmark set in the page own face still reads as a mark.
    */
   logo: string | null;
+  /** Intrinsic px of the 2x file. Drives the srcSet. */
+  w: number;
+  h: number;
+  /**
+   * THE INK BOX, MEASURED OFF THE FILE — not the file’s own dimensions.
+   *
+   * THREE OF THESE FILES ARE NOT TRIMMED TO THEIR INK. Ingram Micro is a
+   * 156x160 canvas holding a 150x30 wordmark: 81% of it is empty. Take
+   * the file’s aspect at face value and Ingram is sized as a square, so
+   * its wordmark comes out a fifth of the height of everything else —
+   * which is exactly how it first rendered. Intelidata (173x41 ink in a
+   * 207x160 canvas) and, less severely, Arrow PC are the same story.
+   *
+   * So the numbers below describe the INK, and the tile crops the rest:
+   *
+   *   rc  — aspect of the smallest file-centred box containing all ink.
+   *   ach — that box’s height as a fraction of the file’s height. The
+   *         tile scales the image by 1/ach and clips the overflow, so
+   *         the ink lands at exactly `mh` however much air it shipped
+   *         with. Centred, because every one of these marks is centred
+   *         in its canvas and a centred crop can then never bite ink.
+   *
+   * Real ink aspects run 1.06 (Celestix, a roundel) to 6.07 (Hitachi) —
+   * a six-to-one spread on one wall.
+   */
+  rc: number;
+  ach: number;
+  /**
+   * DISPLAYED INK HEIGHT IN PX — the whole point of this table.
+   *
+   * Give every mark the same box and Hitachi is a hairline while
+   * Celestix is a billboard; cap the height instead and the failure
+   * inverts. Both have shipped here before (the DSCI badge, the
+   * OpenLDAP mark, the timeline beat marks).
+   *
+   * So size by CONSTANT OPTICAL AREA, softened, then tuned for ink:
+   *
+   *   mh = 41 · rc^-0.32 · (0.33 / density)^0.25
+   *
+   * The -0.32 exponent rather than the pure-area -0.5 is deliberate:
+   * pure area puts Hitachi at 17px, below reading size for its
+   * letterforms, so the law is bent about a third of the way back
+   * toward constant height. `density` is the share of the ink box that
+   * is actually dark pixels, measured off each file; it is what stops a
+   * thin mark like Dixit (19% ink) reading lighter than a heavy one
+   * like CodeGreen (49%) at the same nominal area. Values were then
+   * nudged by eye, within a few px, so the marks in one span bucket
+   * carry similar air.
+   *
+   * Result: heights span 21–38px — 1.8:1 against a 6:1 aspect spread.
+   */
+  mh: number;
+  /**
+   * Columns spanned, out of the wall’s 24 (desktop) or 12 (tablet).
+   *
+   * Bucketed off the mark’s displayed WIDTH (mh × rc): under 60px takes
+   * 2, under 100px takes 3, the rest take 4. That leaves 23–36px of air
+   * either side of every mark on the wall, whatever its shape.
+   *
+   * THE ORDER BELOW IS LOAD-BEARING. The spans are arranged so that
+   * consecutive runs sum to exactly 12, and consecutive PAIRS of those
+   * runs sum to exactly 24, which is what lets both grids pack with no
+   * hole and no stretched final row:
+   *
+   *   12 cols → [4 4 4] [4 3 3 2] [4 4 4] [3 3 3 3]
+   *   24 cols → [4 4 4 4 3 3 2]   [4 4 4 3 3 3 3]
+   *
+   * Add or drop a partner and that arithmetic breaks: a hole opens at
+   * the end of a row and the rule stops short of it. Re-partition the
+   * spans before shipping the change — it is a two-minute job, and the
+   * alternative is a wall with a bite out of it.
+   */
+  span: 2 | 3 | 4;
 };
 
 /* THE DISTRIBUTION AND CHANNEL WALL.
 
    Carried over from the partner page on the previous site, where all
    fourteen were published with their marks — so the relationships are
-   the company's own prior claim rather than something asserted fresh
+   the company’s own prior claim rather than something asserted fresh
    here. An earlier version of this page shipped only the three with a
    newsroom release behind them, because that was the only confirmation
    available at the time.
+
+   TWO OF THE MARKS ARE DERIVED. iValue and CodeGreen were supplied as
+   pure white artwork on transparent — median luminance 254 and 255,
+   not one pixel darker than mid grey — which is dark-background art and
+   invisible on this page. Their alpha channels were filled with ink,
+   which reproduces the letterforms exactly for solid-colour artwork but
+   is still a reconstruction. Ask both partners for their light-ground
+   files and swap them in.
+
+   THREE MORE — Ingram Micro, Dixit and Intelidata — ship an opaque
+   near-white rectangle rather than transparency. The wall handles that
+   in CSS instead of by re-cutting anyone’s file: see the blend modes in
+   partners.css.
 
    Still worth a marketing pass before a campaign: a list is current
    until it is not, and a logo published without written permission is a
    different risk from a name in a sentence. Drop an entry rather than
    carry a stale one. */
 export const PARTNER_LOGOS: PartnerLogo[] = [
-  { name: "Ingram Micro", href: "https://corp.ingrammicro.com/", logo: null },
-  { name: "iValue Infosolutions", href: "https://ivaluegroup.com/", logo: null },
-  { name: "ZNet Technologies", href: "https://www.znetcorp.com/", logo: null },
-  { name: "Syscom Distributions", href: "http://www.sysllc.com/", logo: null },
-  { name: "Intelidata", href: "https://intelidata.co.in/", logo: null },
-  { name: "Celestix", href: "https://celestix.com/", logo: null },
-  { name: "Frux Technologies", href: "https://fruxtech.com/", logo: null },
-  { name: "CodeGreen Systems", href: "https://www.codegreen.ae/", logo: null },
-  { name: "Hitachi Systems", href: "https://www.hitachi.co.in/", logo: null },
-  { name: "Tech9labs", href: "https://tech9labs.com/", logo: null },
-  { name: "Texonic Instruments", href: "https://www.texonicinstruments.com/", logo: null },
-  { name: "Logix InfoSecurity", href: "https://logix.in/", logo: null },
-  { name: "Dixit Infotech", href: "https://dixitindia.com/", logo: null },
-  { name: "Arrow PC Network", href: "https://arrowpcnetwork.com/", logo: null },
+  { name: "Ingram Micro", href: "https://corp.ingrammicro.com/", logo: "ingram-micro", w: 156, h: 160, rc: 5, ach: 0.188, mh: 23, span: 4 },
+  { name: "Hitachi Systems", href: "https://www.hitachi.co.in/", logo: "hitachi", w: 920, h: 160, rc: 6.067, ach: 0.938, mh: 21.5, span: 4 },
+  { name: "iValue Infosolutions", href: "https://ivaluegroup.com/", logo: "ivalue", w: 724, h: 160, rc: 4.711, ach: 0.95, mh: 26, span: 4 },
+  { name: "ZNet Technologies", href: "https://www.znetcorp.com/", logo: "znet", w: 674, h: 160, rc: 4.521, ach: 0.912, mh: 26.5, span: 4 },
+  { name: "Frux Technologies", href: "https://fruxtech.com/", logo: "frux", w: 323, h: 160, rc: 2.032, ach: 0.975, mh: 35, span: 3 },
+  { name: "Dixit Infotech", href: "https://dixitindia.com/", logo: "dixit", w: 329, h: 160, rc: 2.071, ach: 0.975, mh: 37, span: 3 },
+  { name: "Celestix", href: "https://celestix.com/", logo: "celestix", w: 163, h: 160, rc: 1.058, ach: 0.963, mh: 38, span: 2 },
+  { name: "Tech9labs", href: "https://tech9labs.com/", logo: "tech9labs", w: 862, h: 160, rc: 5.287, ach: 1, mh: 24, span: 4 },
+  { name: "Intelidata", href: "https://intelidata.co.in/", logo: "intelidata", w: 207, h: 160, rc: 4.119, ach: 0.263, mh: 28, span: 4 },
+  { name: "Arrow PC Network", href: "https://arrowpcnetwork.com/", logo: "arrow-pc", w: 578, h: 160, rc: 3.863, ach: 0.912, mh: 29, span: 4 },
+  { name: "Syscom Distributions", href: "http://www.sysllc.com/", logo: "syscom", w: 560, h: 160, rc: 3.5, ach: 1, mh: 26, span: 3 },
+  { name: "Logix InfoSecurity", href: "https://logix.in/", logo: "logix", w: 604, h: 160, rc: 3.688, ach: 1, mh: 24.5, span: 3 },
+  { name: "CodeGreen Systems", href: "https://www.codegreen.ae/", logo: "codegreen", w: 630, h: 160, rc: 4.31, ach: 0.887, mh: 21, span: 3 },
+  /* No mark on disk. Set as type at the optical weight of the marks
+     beside it, so the tile is a wordmark rather than a gap. */
+  { name: "Texonic Instruments", href: "https://www.texonicinstruments.com/", logo: null, w: 0, h: 0, rc: 0, ach: 1, mh: 34, span: 3 },
 ];
 
 export const ECOSYSTEM = {

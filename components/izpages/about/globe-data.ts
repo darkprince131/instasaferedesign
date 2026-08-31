@@ -79,11 +79,39 @@ export function latLonToVec3(lat: number, lon: number, r = 1): [number, number, 
    ============================================================ */
 
 const MAP_W = 2100;
-const MAP_H = 1313;
 const CELL = 16.25;
 const CELL_X0 = 46.7;
 const CELL_Y0 = 75;
 const CELL_ROWS = 71;
+
+/* LATITUDE IS NOT LINEAR OVER +-90 ON THIS MAP, and assuming it was is
+   what put Bengaluru in north India.
+
+   The artwork omits Antarctica and stops short of the pole, so its
+   drawn rows do not span 90N..90S. Reading the extreme rows out of the
+   SVG identifies them exactly:
+
+     cy   75.0  — 5 dots, lon -60.6..-49.4  = northern Greenland,  ~83N
+     cy 1212.5  — 2 dots, lon -71.7..-68.9  = Tierra del Fuego,    ~55S
+
+   Two dots at one longitude is the tip of South America; Antarctica
+   would have been a band across every longitude. So the drawn range is
+   83N..55S over 1137.5 units, not 90N..90S over 1313.
+
+   Measured against the old assumption, over fifteen deep-inland cities
+   and seven open-ocean points:
+
+     lat = 90 - cy/1313*180   land mean 16.7u, worst 78.9u, ocean 5.5u
+     this fit                 land mean  7.5u, worst 13.9u, ocean 9.7u
+
+   Cell pitch is 16.25u, so the fit puts every test city inside half a
+   cell of a dot and pushes open ocean further away. Under the old
+   formula Bengaluru sat 90 units — 5.6 cells — north of where it
+   belonged, which is exactly what a reader spotted on the globe. */
+const LAT_TOP = 83;
+const LAT_BOTTOM = -55;
+const Y_BOTTOM = 1212.5;
+const LAT_PER_UNIT = (LAT_BOTTOM - LAT_TOP) / (Y_BOTTOM - CELL_Y0);
 
 /* @generated:land-dots — do not edit by hand */
 const LAND_PACKED =
@@ -167,7 +195,7 @@ export const LAND: Float32Array = (() => {
     const v = parseInt(LAND_PACKED.slice(i * 3, i * 3 + 3), 36);
     const cx = CELL_X0 + Math.floor(v / CELL_ROWS) * CELL;
     const cy = CELL_Y0 + (v % CELL_ROWS) * CELL;
-    out[i * 2] = 90 - (cy / MAP_H) * 180;
+    out[i * 2] = LAT_TOP + (cy - CELL_Y0) * LAT_PER_UNIT;
     out[i * 2 + 1] = (cx / MAP_W) * 360 - 180;
   }
   return out;

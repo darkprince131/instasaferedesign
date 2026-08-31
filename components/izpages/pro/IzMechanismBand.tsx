@@ -27,7 +27,28 @@ import { MechanismEmblem } from "@/components/dev/MechanismEmblem";
    ratio the SVG scales inside.
    ============================================================ */
 
-export function IzMechanismBand() {
+/* INJECTABLE (2026-08-28, user call). The band was written for the
+   platform hub, where its job is to compress the engine for a reader
+   who will not click through, and its CTA points into the deep-dive.
+   The client wants the same emblem section ON the deep-dive, where
+   that CTA would be a self-link and the sub-line would restate the
+   hero. So the heading, sub-line and link are props now; every value
+   defaults to what the hub already shipped, so IzPlatformPage renders
+   byte-identical without passing anything. `link={null}` drops the
+   CTA entirely, which is what the deep-dive wants. */
+export function IzMechanismBand({
+  title = (
+    <>
+      One movement, <em>checked on every beat</em>.
+    </>
+  ),
+  sub = "Identity, device, location, time and risk are not five products taking turns. They are one movement, evaluated together, on every request — and the whole of it runs from one console.",
+  link = { label: "Inside the Trust Engine", href: "/platform/trust-engine" },
+}: {
+  title?: React.ReactNode;
+  sub?: string;
+  link?: { label: string; href: string } | null;
+} = {}) {
   return (
     <section className="izmb" aria-labelledby="izmb-h">
       <div className="iz-wrap izmb-wrap">
@@ -41,12 +62,9 @@ export function IzMechanismBand() {
             <i aria-hidden="true">_</i>
           </p>
           <h2 className="izmb-h" id="izmb-h">
-            One movement, <em>checked on every beat</em>.
+            {title}
           </h2>
-          <p className="izmb-sub">
-            Identity, device, location, time and risk are not five products taking turns. They are one
-            movement, evaluated together, on every request — and the whole of it runs from one console.
-          </p>
+          <p className="izmb-sub">{sub}</p>
           <p className="izmb-meta">
             <span>identity</span>
             <span>device</span>
@@ -54,10 +72,12 @@ export function IzMechanismBand() {
             <span>time</span>
             <span>risk</span>
           </p>
-          <a className="izmb-link" href="/platform/trust-engine">
-            Inside the Trust Engine
-            <i aria-hidden="true">→</i>
-          </a>
+          {link ? (
+            <a className="izmb-link" href={link.href}>
+              {link.label}
+              <i aria-hidden="true">→</i>
+            </a>
+          ) : null}
         </div>
       </div>
     </section>

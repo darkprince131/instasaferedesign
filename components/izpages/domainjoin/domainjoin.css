@@ -1,0 +1,358 @@
+/* ============================================================
+   domainjoin.css — /domain-joining
+
+   Page rhythm, the static hero scene, the claim strip and the two
+   bespoke sections (three situations, the controller stays dark).
+   Everything else on the page is a shared component with its own
+   sheet.
+
+   Spacing tokens only, and only the real steps: 1 2 3 4 5 6 8 10 12.
+   There is no --sp-7 or --sp-9 — an undefined var() invalidates the
+   whole declaration rather than falling back to anything.
+
+   ▸ THE RAIL RULE ◂ `.dj-sit` carries `iz-railed` (it is the shared
+   izug grid). Its wrap is NOT widened anywhere in this file. If it
+   ever needs to be, override `--wrap-max` ON THE SECTION — never
+   `.iz-wrap { max-width }` — or the dashed rails stay at the old
+   width and cut straight through the cells.
+   ============================================================ */
+
+.iz {
+  --zt-nav: 66px;
+}
+
+/* ---------- hero ---------- */
+
+.dj-hero {
+  padding: var(--sp-12) 0 var(--sp-10);
+}
+/* Same reasoning as the posture, always-on and IAM heroes: the scene
+   carries two record plates side by side and needs the extra 140px
+   before they drop to a stack. This header is not railed, so widening
+   its wrap moves nothing else. */
+.dj-hero .iz-wrap {
+  max-width: 1340px;
+}
+.dj-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+/* 500px and 14ch, NOT the 430/20ch this started at. The H1 renders at
+   68px here, so a 430px column gave it about six characters a line and
+   the first sentence alone ran to four — a wall of type beside a scene
+   that had two plates of empty space above it. Measured: 14ch of Geist
+   600 at 68px is ~476px, which fits the column and lands each sentence
+   on two lines. */
+.dj-hero h1 {
+  max-width: 14ch;
+}
+.dj-hero .iz-lead {
+  max-width: 46ch;
+}
+.dj-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+@media (max-width: 1200px) {
+  .dj-hero-in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+  .dj-hero h1 {
+    max-width: 22ch;
+  }
+}
+
+/* ---------- the hero scene ---------- */
+
+.dj-mono {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+.dj-dim {
+  color: var(--tx-mute);
+}
+
+.dj-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(96px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.dj-plate {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--panel-sh);
+  overflow: hidden;
+}
+.dj-plate-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.dj-plate-rows {
+  display: grid;
+  padding: var(--sp-2) 0;
+}
+.dj-plate-row {
+  display: grid;
+  gap: 3px;
+  padding: var(--sp-3) var(--sp-5);
+  min-width: 0;
+}
+.dj-plate-row + .dj-plate-row {
+  border-top: 1px solid var(--line);
+}
+.dj-plate-v {
+  font-size: var(--fs-body-sm);
+  line-height: 1.4;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.dj-plate-v.is-dim {
+  color: var(--tx-dim);
+}
+.dj-plate-v.is-ok {
+  color: var(--allow);
+}
+
+/* the brokered path — the only accent in the composition */
+.dj-link {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.dj-link-line {
+  width: 100%;
+  min-width: 56px;
+  height: 0;
+  border-top: 1.5px dashed var(--orange);
+}
+.dj-link-lbl {
+  text-align: center;
+  max-width: 11ch;
+  line-height: 1.5;
+  color: var(--orange-text);
+}
+.dj-link-arrow {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--orange);
+  color: var(--orange-text);
+}
+
+@media (max-width: 760px) {
+  .dj-scene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+  .dj-link {
+    grid-auto-flow: column;
+    justify-items: start;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .dj-link-line {
+    width: 44px;
+    min-width: 44px;
+  }
+  .dj-link-lbl {
+    max-width: none;
+  }
+}
+
+/* ---------- the claim strip ---------- */
+
+.dj-strip {
+  border-block: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.dj-strip-in {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-8);
+  padding-block: var(--sp-8);
+}
+.dj-claim {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.dj-claim svg {
+  color: var(--orange-text);
+  flex: none;
+}
+.dj-claim b {
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--tx);
+  line-height: 1.35;
+}
+.dj-claim span {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+@media (max-width: 900px) {
+  .dj-strip-in {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6);
+  }
+}
+@media (max-width: 520px) {
+  .dj-strip-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- the standing claim under the strip ---------- */
+
+.dj-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  /* `margin-block`, NOT `margin: 0` — this element also carries
+     `.iz-wrap`, whose `margin: 0 auto` centres the content column. */
+  margin-block: 0;
+  padding-block: var(--sp-6);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+}
+.dj-kicker svg {
+  color: var(--orange-text);
+  flex: none;
+}
+@media (min-width: 768px) {
+  .dj-kicker {
+    justify-content: center;
+  }
+}
+
+/* ---------- section rhythm ---------- */
+
+.dj-sec {
+  padding: var(--sp-section) 0;
+}
+.dj-sec--alt {
+  background: var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+.dj-sec--tight {
+  padding: var(--sp-section) 0 0;
+}
+
+/* Inline prose link, same recipe as `.ao-ilink`. Scoped `.iz .dj-ilink`
+   (0,2,0) ON PURPOSE: the base reset is `.iz a` (0,1,1), so a bare
+   `.dj-ilink` (0,1,0) loses and the link renders as invisible body
+   text. That trap has caught this file family more than once. */
+.iz .dj-ilink {
+  justify-self: start;
+  color: var(--orange-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+  font-size: var(--fs-body-sm);
+}
+.iz .dj-ilink:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- S3 · three situations (shared izug grid) ---------- */
+
+.dj-cell-tag {
+  color: var(--orange-text);
+}
+.dj-cell-name {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+  text-wrap: balance;
+}
+.dj-cell-body {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+/* The three cells carry a full paragraph each, where the always-on
+   signals carry two lines. `min-height` on `.izug-cell` is 260px and
+   would leave the tallest cell setting the row while the others sit
+   short; `align-content: start` keeps every cell's copy top-aligned so
+   the three names line up across the row. */
+.dj-sit .izug-cell {
+  gap: var(--sp-4);
+  align-content: start;
+}
+
+/* ---------- S7 · the controller stays dark ---------- */
+
+.dj-dark {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: var(--sp-12);
+  align-items: center;
+}
+.dj-dark-copy {
+  display: grid;
+  gap: var(--sp-5);
+  min-width: 0;
+  max-width: 58ch;
+}
+.dj-dark-copy h2 {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.dj-dark-copy h2 em {
+  font-style: normal;
+  color: var(--orange-text);
+}
+.dj-dark-copy p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.dj-dark-copy p b {
+  font-weight: 600;
+  color: var(--tx);
+}
+.dj-dark-art {
+  min-width: 0;
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--panel-sh);
+}
+@media (max-width: 1000px) {
+  .dj-dark {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+}

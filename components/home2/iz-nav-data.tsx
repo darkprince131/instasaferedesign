@@ -5,14 +5,18 @@ import {
   Article,
   BookOpenText,
   Briefcase,
+  Buildings,
   Compass,
   DeviceMobile,
   Devices,
   Fingerprint,
   ClipboardText,
+  Handshake,
+  HardDrives,
   Lock,
   Newspaper,
   PlugsConnected,
+  Scales,
   SignIn,
   Trophy,
   type Icon,
@@ -158,6 +162,10 @@ export const PANES: Pane[] = [
           { t: "Device Binding", d: "Every account tied to hardware you have approved", href: "/zero-trust-features/device-binding", Icon: DeviceMobile },
           { t: "Device Posture Check", d: "25 posture checks across 1,500+ OS and device combinations", href: "/zero-trust-features/device-posture-check", Icon: Devices },
           { t: "Always-On Connectivity", d: "Tunnel up at boot, off the device certificate", href: "/zero-trust-features/always-on", Icon: PlugsConnected },
+          /* Beside Always-On and Device Binding on purpose: the three are
+             the infrastructure cluster — what the agent does to the
+             machine itself, before anyone signs in. */
+          { t: "Domain Joining", d: "Remote machines join AD with the controller never exposed", href: "/domain-joining", Icon: HardDrives },
           { t: "Identity & Access Management", d: "Directories, protocols and lifecycle in one console", href: "/platform/iam", Icon: IdentificationCard },
         ],
       },
@@ -169,6 +177,9 @@ export const PANES: Pane[] = [
           { t: "Zero Trust Application Access", d: "Web, SSH, RDP and thick clients under one policy", href: "/zero-trust-application-access", Icon: AppWindow },
           { t: "Endpoint Controls", d: "What the session allows after access is granted", href: "/platform/endpoint-controls", Icon: ClipboardText },
           { t: "Contextual Access", d: "IP, location, time, device and role on every request", href: "/platform/contextual-access", Icon: SlidersHorizontal },
+          /* directly under Contextual Access on purpose: that entry supplies
+             the conditions, this one is what weighs them and answers. */
+          { t: "The Trust Engine", d: "Where the conditions are weighed and the answer comes back", href: "/platform/trust-engine", Icon: Scales },
           { t: "Platform Overview", d: "How the whole console fits together", href: "/platform", Icon: Compass },
         ],
       },
@@ -212,12 +223,22 @@ export const PANES: Pane[] = [
           { t: "Glossary", d: "The vocabulary of zero trust, defined without jargon", href: "/glossary", Icon: BookOpenText },
         ],
       },
+      /* HEADED "Company", not "Company news". About Us and Partners are
+         company pages, not press — and both were indexed, ranking URLs
+         with no nav link at all, which is the one thing the nav is
+         supposed to fix. About Us leads the column because it is the
+         page the other four are evidence for. Partner Program also
+         appears in the Platform pane's strip; that strip is a
+         contextual footer to the product menu ("integrate with us /
+         resell us"), and this is the company-directory slot. */
       {
         kind: "cells",
-        head: "Company news",
+        head: "Company",
         items: [
+          { t: "About Us", d: "Who we are, where we are, and what we have shipped since 2012", href: "/about-us", Icon: Buildings },
           { t: "Awards & Recognition", d: "What juries and analysts have said", href: "/awards", Icon: Trophy },
           { t: "Newsroom", d: "Press, coverage and announcements", href: "/instasafe-newsroom", Icon: Newspaper },
+          { t: "Partner Program", d: "Resell, integrate or deliver InstaSafe with us", href: "/partners", Icon: Handshake },
           { t: "Careers", d: "Open roles, straight from our recruiting system", href: "/careers", Icon: Briefcase, tag: "Hiring" },
         ],
       },

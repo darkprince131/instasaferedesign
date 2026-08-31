@@ -1413,33 +1413,58 @@
 /* ============================================================
    S8 · THE LOGO WALL
 
-   Fourteen distributors, carried over from the previous site. Most
-   have no mark on disk yet, so most tiles render a monogram plate —
-   the same `logo: null` contract IzIntegrationGrid uses.
+   Fourteen distributors: thirteen marks on disk, one — Texonic — set
+   as type. The hard problem is the ASPECT SPREAD. Celestix is a 1.06:1
+   roundel, Hitachi a 6.07:1 wordmark, and the two obvious layouts both
+   fail on a six-to-one range:
 
-   That contract was chosen over an image element with an onError
-   fallback: a null never requests a file that is not there, so it
-   cannot flash a broken box before a handler runs. The markup renders
-   no image at all until a real filename exists.
+     · one box per tile, mark fitted to the box → Hitachi is a
+       hairline and Celestix is a billboard;
+     · one capped HEIGHT for every mark → the same failure inverted,
+       and the one this codebase has already shipped three times (the
+       DSCI badge, the OpenLDAP mark, the timeline beat marks).
 
-   The wall must therefore look deliberate while it is entirely
-   monograms, which is why the plate is a real object with a border
-   rather than a gap waiting to be filled.
+   Those are the aspects of the INK, which is not the same as the
+   aspect of the file: three of these were supplied on an untrimmed
+   canvas, Ingram Micro’s wordmark filling 19% of a square one. Sizing
+   off the file makes Ingram a square, and its wordmark then comes out
+   a fifth of everyone else’s height. See the plate rules below.
+
+   So the mark height is computed per partner from a softened
+   constant-area law, tuned by measured ink density — that arithmetic
+   and its numbers live in partners-data.ts — and the LAYOUT is a
+   24-column grid whose tiles span 2, 3 or 4 columns according to how
+   wide the mark comes out. A roundel gets a narrow cell, a long
+   wordmark a wide one, and the air around each mark stays roughly
+   constant (23–36px) instead of the mark shrinking to fit a box that
+   was never its shape.
+
+   The spans are ordered to sum exactly — 24 across a desktop row, 12
+   across a tablet row — so the wall is a full rectangle at every
+   breakpoint with no stretched last row and no empty cell. See the
+   span comment in the data file before adding a partner.
    ============================================================ */
+
 /* SEPARATORS ARE BORDERS ON THE TILES, not a coloured grid gap.
 
-   The gap trick — colour the container, let 1px gaps show through — is
-   used elsewhere in this sheet and is wrong here: fourteen tiles never
-   fill a five-column row, and the leftover cell showed the container
-   colour as a grey plate that read as a broken logo. Borders on the
-   tiles themselves leave an empty cell invisible, whatever the count
-   and whatever the breakpoint. */
+   The gap trick — colour the container, let 1px gaps show through —
+   is used elsewhere in this sheet and is wrong here: a leftover cell
+   shows the container colour as a grey plate that reads as a broken
+   logo. Borders on the tiles leave an empty cell invisible.
+
+   The container gives up its own inline-end and block-end borders so
+   that the last tile in a row and the last row supply those edges
+   themselves; otherwise the tile border and the frame border stack
+   into a 2px line down the right and along the bottom. */
 .ptr-logowall {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  grid-auto-rows: 104px;
   margin: var(--sp-8) 0 0;
   padding: 0;
   border: var(--bw) solid var(--line);
+  border-inline-end-width: 0;
+  border-block-end-width: 0;
   border-radius: var(--r-md);
   background: var(--surface);
   list-style: none;
@@ -1447,64 +1472,171 @@
 }
 
 .ptr-logowall > li {
+  grid-column: span var(--ptr-span, 4);
+  min-width: 0;
   border-inline-end: var(--bw) solid var(--line);
   border-block-end: var(--bw) solid var(--line);
 }
 
 .iz a.ptr-logotile {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-4);
+  display: grid;
+  place-items: center;
   height: 100%;
-  padding: var(--sp-5);
+  padding: var(--sp-4) var(--sp-3);
   background: var(--surface);
   color: var(--tx);
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--dur-fast) cubic-bezier(0.34, 1.24, 0.5, 1);
 }
 
 .iz a.ptr-logotile:hover {
   background: var(--surface-2);
-  color: var(--accent-text);
 }
 
 .iz a.ptr-logotile:focus-visible {
   outline: 2px solid var(--accent-text);
-  outline-offset: -2px;
+  outline-offset: -3px;
+}
+
+/* THE PLATE IS A WINDOW ONTO THE INK, not a box around the file.
+
+   Three of these files ship an untrimmed canvas — Ingram Micro’s
+   wordmark occupies 19% of its file’s height, Intelidata’s 26% — so
+   sizing the IMAGE gets the wrong answer: the file comes out the right
+   height and the mark inside it comes out a fifth of everyone else’s.
+
+   Instead the plate is set to the ink box exactly (rc × mh), the image
+   is scaled up by 1/ach so its ink lands at mh, and the plate clips
+   whatever canvas that leaves over. The image is centred on the plate
+   because ach is measured as a FILE-CENTRED box — which is what makes
+   a centre crop provably unable to bite ink, however off-centre the
+   artwork sits inside its canvas (Arrow PC’s is 8% high).
+
+   object-fit: cover would nearly do this in one line, but it scales by
+   max(box/file), which for an untrimmed file is the WIDTH ratio — so
+   the ink would land at mh × (inkWidth / fileWidth) and Intelidata
+   would still come out 16% short. The explicit scale is exact. */
+.ptr-logoplate {
+  position: relative;
+  width: calc(var(--ptr-mh) * var(--ptr-rc) * var(--ptr-scale, 1) * 1px);
+  height: calc(var(--ptr-mh) * var(--ptr-scale, 1) * 1px);
+  max-width: 100%;
+  border-radius: var(--r-2xs);
+  overflow: hidden;
+  transition:
+    background-color var(--dur) cubic-bezier(0.34, 1.24, 0.5, 1),
+    box-shadow var(--dur) cubic-bezier(0.34, 1.24, 0.5, 1);
+}
+
+/* The typeset mark sizes itself; there is no ink box to compute. */
+.ptr-logoplate.is-word {
+  width: auto;
+  height: auto;
+  overflow: visible;
 }
 
 .ptr-logomark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: var(--bw) solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--bg-2);
-  overflow: hidden;
-}
-
-.ptr-logomark img {
-  max-width: 132px;
-  max-height: 28px;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  height: calc(var(--ptr-mh) * var(--ptr-scale, 1) / var(--ptr-ach) * 1px);
   width: auto;
-  height: auto;
-  object-fit: contain;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  filter: var(--ptr-filter);
+  opacity: var(--ptr-op);
+  mix-blend-mode: var(--ptr-blend);
+  transition:
+    filter var(--dur) cubic-bezier(0.34, 1.24, 0.5, 1),
+    opacity var(--dur) cubic-bezier(0.34, 1.24, 0.5, 1);
+}
+/* Texonic has no file. Its name is set in the page own face at the
+   optical weight of a mid-aspect wordmark, two lines tight, so the
+   tile reads as a typeset mark among drawn ones rather than as the
+   hole where a logo should be. Mono was the wrong answer here — mono
+   reads as a placeholder, which is exactly what it must not. */
+.ptr-logoword {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-align: center;
+  /* Mixed rather than picked from the palette: this is the SAME tonal
+     recipe the marks get (their ink at --ptr-op over the tile), so the
+     typeset mark lands in the band with them instead of near it. */
+  color: var(--ptr-word);
+  transition: color var(--dur) cubic-bezier(0.34, 1.24, 0.5, 1);
 }
 
-/* The placeholder state. Initials, set in mono so it reads as a
-   stand-in rather than as a badly-set wordmark. */
-.ptr-logomark.is-mono {
-  font-family: var(--mono);
-  font-size: var(--fs-mono);
-  letter-spacing: var(--ls-mono);
-  color: var(--tx-dim);
+.iz a.ptr-logotile:hover .ptr-logoword,
+.iz a.ptr-logotile:focus-visible .ptr-logoword {
+  color: var(--tx);
 }
 
-.ptr-logoname {
-  font-size: var(--fs-body-sm);
-  line-height: 1.35;
+/* ------------------------------------------------------------
+   MONOCHROME, WITH COLOUR ON HOVER.
+
+   Thirteen unrelated brand palettes on one wall is a colour clash
+   nobody wins, and the site already answers this question on the
+   homepage marquee (izlogomarquee.css) with greyscale-then-invert.
+   The tonal targets below match it: ink lands around 26% grey on
+   paper and around 78% white on dark.
+
+   THE BLEND MODES ARE NOT DECORATION. Three of these files — Ingram
+   Micro, Dixit and Intelidata — ship with an opaque white rectangle
+   baked in instead of transparency. multiply on paper drops that
+   white to the surface underneath it, and screen on dark drops the
+   inverted-to-black rectangle to the same, so the plates vanish in
+   both themes with no per-logo special-casing and without re-cutting
+   anyone else’s asset.
+   ------------------------------------------------------------ */
+.iz[data-theme="paper"] .ptr-logowall {
+  --ptr-filter: grayscale(1) contrast(1.3);
+  --ptr-op: 0.72;
+  --ptr-blend: multiply;
+  --ptr-chip: var(--surface);
+  --ptr-word: color-mix(in srgb, var(--tx) 72%, var(--surface));
+}
+
+.iz[data-theme="dark"] .ptr-logowall,
+.iz .iz-inverted .ptr-logowall {
+  --ptr-filter: grayscale(1) invert(1) contrast(1.3);
+  --ptr-op: 0.78;
+  --ptr-blend: screen;
+  /* The dark palette own near-white. Used as a ground rather than as
+     ink, which is unusual, but it is the palette white and the only
+     alternative is a hardcoded hex. */
+  --ptr-chip: var(--tx);
+  --ptr-word: color-mix(in srgb, var(--tx) 78%, var(--surface));
+}
+
+/* Hover and keyboard focus both restore the real brand colour.
+
+   On dark that needs a ground: most of these marks are dark ink cut
+   for light paper, so dropping the invert without a plate would hand
+   back a mark that cannot be seen. The plate is the honest reveal —
+   the logo as its owner supplies it, on the ground it was drawn for.
+   On paper the plate is already the tile colour, so the same rule
+   costs nothing there. */
+.iz a.ptr-logotile:hover .ptr-logomark,
+.iz a.ptr-logotile:focus-visible .ptr-logomark {
+  --ptr-filter: none;
+  --ptr-op: 1;
+  --ptr-blend: normal;
+}
+
+.iz a.ptr-logotile:hover .ptr-logoplate,
+.iz a.ptr-logotile:focus-visible .ptr-logoplate {
+  background: var(--ptr-chip);
+  box-shadow: 0 0 0 var(--sp-3) var(--ptr-chip);
+}
+
+/* A wordmark has no colour to restore, so its plate stays clear. */
+.iz a.ptr-logotile:hover .ptr-logoplate.is-word,
+.iz a.ptr-logotile:focus-visible .ptr-logoplate.is-word {
+  background: transparent;
+  box-shadow: none;
 }
 
 .ptr-ecocloud {
@@ -1517,9 +1649,31 @@
   margin-block-start: var(--sp-10);
 }
 
-@media (max-width: 620px) {
+/* 24 columns needs about 1180px of viewport: below that a 4-span
+   cell stops clearing Hitachi’s 130px mark with air to spare. The
+   same spans are then read against 12 columns — the order in the
+   data table packs both, four rows instead of two. */
+@media (max-width: 1179px) {
   .ptr-logowall {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 100px;
+  }
+}
+
+/* Phones: spans are meaningless at this width, so every tile takes
+   one of two columns and the marks come down a notch together. The
+   count is even, so the wall stays a full rectangle here too. */
+@media (max-width: 659px) {
+  .ptr-logowall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 84px;
+    --ptr-scale: 0.8;
+  }
+  .ptr-logowall > li {
+    grid-column: auto;
+  }
+  .iz a.ptr-logotile {
+    padding: var(--sp-3) var(--sp-2);
   }
 }
 

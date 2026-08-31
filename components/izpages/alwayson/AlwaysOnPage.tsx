@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Broadcast, Laptop, ListChecks, Question, ShieldCheck, Table, UserCircle } from "@phosphor-icons/react";
+import { Broadcast, Laptop, ListChecks, Question, ShieldCheck, Table } from "@phosphor-icons/react";
 
 import { ChatFaq } from "@/components/home2/ChatFaq";
 import { IzAnswerStrip } from "@/components/home2/IzAnswerStrip";
@@ -28,17 +28,28 @@ import { AlwaysOnHeroScene, AlwaysOnKicker, AlwaysOnSignals } from "./AlwaysOnSc
    the v3 stack (blue accents, framer-motion, Tailwind utilities) into
    the `.iz` system so it matches its siblings in this cluster.
 
-   WHAT SURVIVED, because the copy was the good part: the hero line
-   ("Lose the laptop. Keep control."), the five signals, the one-time
-   vs always-on contrast, "a lock that checks once is a lock left
-   open", and the stolen-laptop desktop — whose interaction logic is
-   carried over intact in AlwaysOnDemo while every line of its skin
-   was replaced.
-
-   WHAT DID NOT: the interactive sitting in the hero (heavy
+   WHAT DID NOT SURVIVE: the interactive sitting in the hero (heavy
    interactives belong at fold 2, with a static hero visual), and the
    five-signals section as a heading-and-paragraph list — five names in
    prose is a list nobody counts, so each signal gets a cell.
+
+   ▸ FACTUAL CORRECTION (client, 2026-08) ◂ This page used to define
+   Always-On as "continuous per-request verification". That is the wrong
+   mechanism under the right name. Per Content Master Vol1 s.11
+   (/platform/always-on), Always-On is a CONNECTIVITY guarantee: the
+   agent brings the secure tunnel up the moment the device boots,
+   authenticating silently with the device certificate and running
+   binding, posture and geolocation in the background. No connect
+   button, nothing to forget, no unprotected window between boot and
+   login.
+
+   Always-On does NOT do the verifying. The Trust Engine evaluates every
+   application request, and would do so regardless. The two compose, and
+   the bridge line is the approved benefit "POLICY STILL RULES —
+   always-on ≠ always-allowed". Keep those two beats distinct: beat one
+   is the tunnel at boot, beat two is that a tunnel is not a permission.
+   The stolen-laptop demo is a TRUE illustration of beat two and stays
+   exactly as built.
 
    Section order matches the sibling feature pages — hero, proof, plain
    answer, the signals, signature interactive, the comparison, three
@@ -47,32 +58,36 @@ import { AlwaysOnHeroScene, AlwaysOnKicker, AlwaysOnSignals } from "./AlwaysOnSc
 
 const FAQ = [
   {
-    q: "What is always-on verification in simple terms?",
-    a: "Instead of checking who you are once when you log in, the platform re-checks it every time your session asks for something. Identity, device, posture, policy and context are evaluated on the request in front of it, not on a decision that was taken hours ago.",
+    q: "What is Always-On in simple terms?",
+    a: "The InstaSafe agent brings the secure tunnel up the moment the device boots. It authenticates silently with the device certificate, before anyone signs in. The user never sees a connect button, so there is nothing to forget and no unprotected window between boot and login.",
+  },
+  {
+    q: "Does always-on mean always allowed?",
+    a: "No, and that is the distinction that matters most. The tunnel being up is connectivity, not permission. Every application request still passes the Trust Engine, which reads identity, device, posture, policy and context before anything resolves.",
+  },
+  {
+    q: "What does the agent check while the tunnel comes up?",
+    a: "Binding, posture and geolocation, in the background. The user is not prompted for any of it and does not wait on it.",
   },
   {
     q: "Someone steals a laptop that is unlocked and signed in. What do they get?",
-    a: "Whatever that person was already entitled to, for as long as the signals still add up — and nothing else. Applications outside their scope were never reachable to begin with, and the moment the device is reported stolen or the context stops making sense, the next request is refused. There is no session to inherit.",
+    a: "The tunnel is up, and it gets them nothing extra. They get whatever that person was already entitled to, for as long as the signals still add up, and nothing else. Applications outside their scope were never reachable to begin with, and the moment the device is reported stolen or the context stops making sense, the next request is refused.",
   },
   {
-    q: "Does re-verifying constantly slow things down?",
-    a: "No. The checks run against signals the agent and gateway already hold, so a granted request opens in single-digit milliseconds. The user sees a normal connection; the work happens underneath it.",
+    q: "Why does this matter on public Wi-Fi?",
+    a: "Because the risky part is the beginning. With Always-On the work is inside the tunnel from second one, rather than from whenever somebody remembers to connect.",
+  },
+  {
+    q: "Which operating systems does the agent run on?",
+    a: "Windows, Linux and macOS. Remote devices stay reachable for policy across the fleet without extra hardware and without manually started sessions.",
   },
   {
     q: "Will people be asked to authenticate over and over?",
-    a: "No, and that is the distinction that matters. Re-verification is not re-prompting. A step-up challenge only appears when the risk actually changes — a new device, an impossible journey, a jump in the anomaly score. Otherwise the user is never interrupted.",
-  },
-  {
-    q: "What exactly gets re-checked?",
-    a: "Five families of signal: device health, location and geo-velocity, behaviour against the person's own pattern, network and posture, and session age and idle time. Each one is scored live and folded into a single verdict per request.",
-  },
-  {
-    q: "What happens when a session stops being safe?",
-    a: "It ends where it is. The session is closed mid-flight rather than left to expire, the reason is written to the log, and the person keeps working from any device that still meets the policy. Nobody has to notice and revoke it by hand.",
+    a: "No. Bringing the tunnel up needs no user action at all, and the Trust Engine reading a request is not the same as prompting for one. A step-up challenge appears only when the risk actually changes, such as a new device or an impossible journey.",
   },
   {
     q: "How is this different from a device posture check?",
-    a: "Posture answers what state the machine is in. Always-on verification is the cadence: posture, identity, policy and context all being asked again on every request rather than once at the door. Posture is one of the signals; always-on is when they get read.",
+    a: "Posture is one of the checks the agent runs in the background, and one of the signals the Trust Engine reads. Always-On is about when the tunnel exists: from boot, without anyone asking for it.",
   },
 ];
 
@@ -85,18 +100,24 @@ const ANCHORS = [
   { id: "faq", label: "FAQ", icon: Question },
 ];
 
-/* The one-time vs always-on contrast the v3 page carried as two bullet
-   lists. Same claims, in the component that exists for exactly this.
+/* Connect-on-demand vs Always-On, on the axis Always-On actually owns:
+   WHEN the tunnel exists and WHO has to remember. Every row that used to
+   claim Always-On does the verifying is gone; the last two rows are the
+   "always-on ≠ always-allowed" bridge, and they are the rows that hand
+   the checking back to the Trust Engine where it belongs.
    `diff` marks a real architectural difference, not a wording one. */
 const COMPARE = [
-  { key: "Identity is checked", value: "On every request", legacyValue: "Once, at the front gate", diff: true },
-  { key: "Trust after login", value: "Re-earned each time", legacyValue: "Assumed for the whole session", diff: true },
-  { key: "Stolen unlocked laptop", value: "Out-of-scope apps never resolve", legacyValue: "Sees whatever the session could", diff: true },
-  { key: "Context turns unsafe", value: "Session ends mid-request", legacyValue: "Runs until it expires", diff: true },
-  { key: "Blast radius", value: "One request", legacyValue: "One session, and all of it", diff: true },
-  { key: "What the user does", value: "Nothing — it is silent", legacyValue: "Re-prompted to feel secure" },
-  { key: "Step-up challenge", value: "Only when risk changes", legacyValue: "On a timer, or never" },
-  { key: "Why a request failed", value: "Named signal, in the log", legacyValue: "Session expired" },
+  { key: "Tunnel comes up", value: "At boot, before login", legacyValue: "When someone remembers", diff: true },
+  { key: "What the user does", value: "Nothing. No connect button", legacyValue: "Opens the client and connects", diff: true },
+  { key: "Boot to login window", value: "Already inside the tunnel", legacyValue: "Unprotected", diff: true },
+  { key: "Authenticated by", value: "Device certificate, silently", legacyValue: "A person typing credentials", diff: true },
+  /* These two are consequences of the rows above, not separate
+     architectural differences, so they carry no ▸ — otherwise every
+     row is marked and the marker says nothing. */
+  { key: "Public Wi-Fi work", value: "Covered from second one", legacyValue: "Covered once connected" },
+  { key: "Posture across the fleet", value: "The same on every device", legacyValue: "Varies with individual diligence" },
+  { key: "Being connected means", value: "Reachable, not allowed", legacyValue: "Inside the network", diff: true },
+  { key: "Each application request", value: "Passes the Trust Engine", legacyValue: "Rides the tunnel unchecked", diff: true },
 ];
 
 type Theme = "dark" | "paper";
@@ -126,13 +147,14 @@ export function AlwaysOnPage() {
       <header className="ao-hero">
         <div className="iz-wrap ao-hero-in">
           <div>
-            <span className="iz-ey">Always-on verification</span>
+            <span className="iz-ey">Always-on connectivity</span>
             <h1 className="iz-h1">
-              Lose the laptop. <em>Keep control.</em>
+              Always protected. <em>From the moment you boot.</em>
             </h1>
             <p className="iz-lead">
-              A password is a moment, not a perimeter. Every request is checked again — so a machine walking out of
-              the building walks out with nothing.
+              The InstaSafe agent brings the secure tunnel up the moment the device boots, authenticating with the
+              device certificate before anyone signs in. There is no connect button to press, so there is nothing to
+              forget and no unprotected window between boot and login.
             </p>
             <div className="ao-hero-cta">
               <Magnetic>
@@ -162,43 +184,43 @@ export function AlwaysOnPage() {
         <div className="iz-wrap">
           <IzAnswerStrip
             variant="proof"
-            eyebrow="Always-on verification"
-            heading="What is always-on verification?"
-            question="A lock that checks once"
-            emphasis="is a lock"
-            questionTail="left open."
-            answer="Always-on verification re-decides access on every request instead of trusting a decision taken at login. Identity, device, posture, policy and context are all read again — and when they stop adding up, the session ends where it is."
+            eyebrow="Always-on connectivity"
+            heading="What is Always-On?"
+            question="Every connect-when-you-need-it tool"
+            emphasis="shares one flaw:"
+            questionTail="the human who forgets."
+            answer="Always-On removes the human step. The InstaSafe agent establishes the secure tunnel the moment the device boots, authenticating silently with the device certificate and running its checks, binding, posture and geolocation, in the background. The user never sees a connect button, so there is nothing to forget and no unprotected window between boot and login."
             points={[
               {
-                title: "The session is not the credential",
-                body: "A password proves a secret was known, once. Every request after that is a fresh question: is this still the same person, on the same approved machine, in a situation that still makes sense?",
+                title: "No protection gap",
+                body: "Public Wi-Fi work is inside the tunnel from second one. The minutes between powering on and signing in are covered like every other minute, instead of waiting on somebody to connect.",
               },
               {
-                title: "Five signals, scored live",
-                body: "Device health, location and geo-velocity, behaviour, network and posture, session age and idle time. Each is measured on the request in front of it, not sampled once and cached.",
+                title: "No user dependence",
+                body: "Security posture stops varying with individual diligence. There is no connect button, so there is no habit to build, no training to run and nothing anyone can skip on a bad morning.",
               },
               {
-                title: "Out of scope means out of reach",
-                body: "Applications, databases and sites a person has no rights to are not merely refused — they never resolve. There is no login page to attack and no error to work around.",
+                title: "Policy still rules",
+                body: "Always-on is not always-allowed. The tunnel being up is connectivity, not permission: every application request still passes the Trust Engine before anything resolves.",
               },
               {
-                title: "Silent unless the risk changes",
-                body: "Re-verification is not re-prompting. A step-up challenge appears when something genuinely moves — a new device, an impossible journey — and never as a ritual on a timer.",
+                title: "Fleet simplicity",
+                body: "One agent across Windows, Linux and macOS. Remote devices stay reachable for policy without extra hardware and without manually started sessions.",
               },
             ]}
             ctas={[
               { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "Device posture", href: "/zero-trust-features/device-posture-check" },
+              { label: "The Trust Engine", href: "/platform/trust-engine" },
             ]}
             long={[
-              "Check-once security made a reasonable bet: if the person at the keyboard proved who they were a minute ago, they are probably still that person. Every failure mode people actually meet — a laptop left open in a café, a session token lifted from a browser, an employee who resigned at lunchtime — is that bet losing.",
-              "The alternative is not more prompts. It is moving the decision from the door to the request. Once the platform is answering the question continuously, revocation stops being an event somebody has to remember to trigger: it is just the next request getting a different answer, milliseconds after the signals change.",
+              "Every connect-when-you-need-it tool depends on somebody remembering. A laptop wakes up in an airport lounge, mail starts syncing, a browser restores its tabs, and the tunnel comes up a few minutes later if it comes up at all. The gap is small, it repeats every day on every device, and it sits entirely outside IT's control.",
+              "Always-On closes it by removing the step rather than reminding people about it. The agent authenticates with the device certificate at boot and brings the tunnel up before anyone signs in, running binding, posture and geolocation checks underneath. What that buys is a connectivity guarantee, not a permission one: what the tunnel carries is still decided request by request by the Trust Engine, so a device that is always connected is never automatically allowed.",
             ]}
             slot={{ kind: "art", art: AnswerAlwaysOn }}
             stats={[
-              { n: "5", label: "signals per request" },
-              { n: "1", label: "verdict per request" },
-              { n: "0", label: "sessions left to expire" },
+              { n: "0", label: "connect buttons to press" },
+              { n: "0", label: "gap between boot and login" },
+              { n: "3", label: "operating systems covered" },
             ]}
           />
         </div>
@@ -214,14 +236,19 @@ export function AlwaysOnPage() {
       <section className="ao-sec ao-sec--alt ao-sec--sig" id="signature">
         <div className="iz-wrap">
           <div className="ao-head">
-            <span className="iz-ey">watch it decide_</span>
+            <span className="iz-ey">always-on is not always-allowed_</span>
             <h2>
               Take the laptop. Open <em>anything you like</em>.
             </h2>
             <p>
-              The machine is unlocked, signed in and in the wrong hands. Double-click the apps — the agent opens and
+              The tunnel on this machine came up at boot and it is still up. That is not the same as allowed. The
+              laptop is unlocked, signed in and in the wrong hands, so double-click the apps: the agent opens and
               tells you it is watching, the codebase and the database refuse, and in the browser only what the policy
-              allows ever resolves.
+              allows ever resolves. Every one of those answers comes from the{" "}
+              <a href="/platform/trust-engine" className="ao-ilink">
+                Trust Engine
+              </a>
+              , not from the tunnel.
             </p>
           </div>
           <AlwaysOnDemo />
@@ -229,30 +256,30 @@ export function AlwaysOnPage() {
       </section>
 
       <IzQuietBand
-        statement="Check-once security asks who you are."
-        emphasis="Always-on asks"
-        tail="whether you still are."
+        statement="The tunnel is always up."
+        emphasis="That is not the same"
+        tail="as always allowed."
       />
 
       {/* ---------------- LINE BY LINE ---------------- */}
       <section className="ao-sec" id="compare">
         <div className="iz-wrap">
           <div className="ao-head">
-            <span className="iz-ey">One-time vs always-on</span>
+            <span className="iz-ey">Connect on demand vs always-on</span>
             <h2>
-              Same login. <em>Very different</em> after it.
+              Same laptop. <em>Very different</em> mornings.
             </h2>
             <p>
-              Both models let the same person in on the same morning. Everything that separates them happens in the
-              hours afterwards.
+              Both of them get the person to work. What separates them is the minutes before anyone touches the
+              keyboard, and who has to remember anything.
             </p>
           </div>
 
           <IzSpecTable
             variant="versus"
-            label="line by line _ two ways to hold a session"
+            label="line by line _ two ways to bring a tunnel up"
             usLabel="Always-On"
-            legacyLabel="Check-once security"
+            legacyLabel="Connect on demand"
             rows={COMPARE}
           />
         </div>
@@ -263,25 +290,25 @@ export function AlwaysOnPage() {
         <IzOutcomes
           side="right"
           tag="Always-on outcomes"
-          title={["The login ends.", "The checking", "does not."]}
+          title={["It connects itself.", "It still asks", "permission."]}
           accentFrom={1}
-          sub="One session, re-decided on every request it makes — which is what turns a stolen machine, a drifting device and a quiet resignation into the same non-event."
+          sub="The tunnel is up from boot with nobody deciding to bring it up, and everything that travels through it is still decided request by request."
           artifact={SessionStream}
           outcomes={[
             {
-              Icon: Laptop,
-              title: "A stolen laptop stops being a key",
-              body: "Unlocked and signed in, it still has to pass the next check — and it does not.",
-            },
-            {
               Icon: Broadcast,
-              title: "Sessions that close themselves",
-              body: "Access ends the moment the signals turn, without waiting for anyone to notice.",
+              title: "No gap between boot and login",
+              body: "The tunnel is already up when the login screen appears, so the first minutes are covered like the rest.",
             },
             {
-              Icon: UserCircle,
-              title: "Nothing extra for the user",
-              body: "No re-prompt ritual. A challenge appears only when the risk actually moves.",
+              Icon: Laptop,
+              title: "Nothing left to the user",
+              body: "There is no connect button, so posture stops varying with who remembers and who does not.",
+            },
+            {
+              Icon: ShieldCheck,
+              title: "Connected is not allowed",
+              body: "Every application request still passes the Trust Engine before anything on the far side resolves.",
             },
           ]}
         />
@@ -294,7 +321,7 @@ export function AlwaysOnPage() {
             items={FAQ}
             heading={
               <>
-                Always-on verification, <em>answered</em>.
+                Always-On, <em>answered</em>.
               </>
             }
             sub="Tap a question — or open them all and read straight through."
@@ -310,21 +337,21 @@ export function AlwaysOnPage() {
             links={[
               {
                 kind: "platform",
-                title: "Device posture check",
-                href: "/zero-trust-features/device-posture-check",
-                desc: "The 25 health checks that make up one of the five signals.",
+                title: "The Trust Engine",
+                href: "/platform/trust-engine",
+                desc: "What decides each request travelling inside the always-on tunnel.",
               },
               {
                 kind: "platform",
                 title: "Device binding",
                 href: "/zero-trust-features/device-binding",
-                desc: "Which machine a request came from, and how it got approved.",
+                desc: "How the certificate that opens the tunnel at boot gets approved.",
               },
               {
                 kind: "platform",
-                title: "Multi-Factor Authentication",
-                href: "/multifactor-authentication",
-                desc: "Six methods, and the step-up that only fires when risk moves.",
+                title: "Device posture check",
+                href: "/zero-trust-features/device-posture-check",
+                desc: "The 25 health checks the agent runs in the background.",
               },
               {
                 kind: "resource",

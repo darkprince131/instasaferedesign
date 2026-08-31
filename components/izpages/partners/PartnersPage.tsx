@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
 
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
@@ -48,14 +48,6 @@ import {
    Copy provenance and the twelve unconfirmed claims that were softened
    or dropped: see partners-data.ts and docs/partners-open-items.md.
    ============================================================ */
-
-/* Initials for a partner whose mark has not landed yet — the same
-   fallback IzIntegrationGrid uses, so a missing file reads as a plate
-   rather than a broken image. */
-function monogram(name: string) {
-  const words = name.split(/\s+/).filter(Boolean);
-  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
-}
 
 type Theme = "dark" | "paper";
 
@@ -302,29 +294,59 @@ export function PartnersPage() {
             Already distributing this.
           </h2>
           <h3 className="ptr-ecoh">Distribution and channel</h3>
+          {/* THE WALL. Every tile is the partner's own link, so every tile
+              is focusable; the mark's alt is the accessible name. The two
+              numbers that matter — the mark's displayed height and the
+              columns it spans — come from the data table, which explains
+              the sizing law and why the ORDER of that table cannot be
+              changed casually. */}
           <ul className="ptr-logowall">
             {PARTNER_LOGOS.map((partner) => (
-              <li key={partner.name}>
+              <li
+                key={partner.name}
+                style={
+                  {
+                    "--ptr-span": partner.span,
+                    "--ptr-mh": partner.mh,
+                    "--ptr-rc": partner.rc,
+                    "--ptr-ach": partner.ach,
+                  } as CSSProperties
+                }
+              >
                 <a
                   className="ptr-logotile"
                   href={partner.href}
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  <span className={partner.logo ? "ptr-logomark" : "ptr-logomark is-mono"}>
+                  <span
+                    className={
+                      partner.logo ? "ptr-logoplate" : "ptr-logoplate is-word"
+                    }
+                  >
                     {partner.logo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={`/logos/partners/${partner.logo}.png`}
-                        alt=""
+                        className="ptr-logomark"
+                        src={`/logos/partners/${partner.logo}.webp`}
+                        srcSet={`/logos/partners/${partner.logo}-80.webp ${Math.round(
+                          partner.w / 2,
+                        )}w, /logos/partners/${partner.logo}.webp ${partner.w}w`}
+                        sizes={`${Math.ceil((partner.mh / partner.ach) * (partner.w / partner.h))}px`}
+                        alt={partner.name}
+                        width={partner.w}
+                        height={partner.h}
                         loading="lazy"
                         decoding="async"
                       />
                     ) : (
-                      <span aria-hidden="true">{monogram(partner.name)}</span>
+                      <span className="ptr-logoword">
+                        Texonic
+                        <br />
+                        Instruments
+                      </span>
                     )}
                   </span>
-                  <span className="ptr-logoname">{partner.name}</span>
                 </a>
               </li>
             ))}

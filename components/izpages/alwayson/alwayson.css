@@ -31,11 +31,15 @@
   gap: 56px;
   align-items: center;
 }
+/* 14ch, not 12: the H1 is now the approved boot-led line ("Always
+   protected. From the moment you boot."), which is two short sentences
+   rather than two short phrases. 12ch clamped it narrower than the
+   430px text column and forced a third line. */
 .ao-hero h1 {
-  max-width: 12ch;
+  max-width: 14ch;
 }
 .ao-hero .iz-lead {
-  max-width: 42ch;
+  max-width: 44ch;
 }
 .ao-hero-cta {
   display: flex;
@@ -118,6 +122,20 @@
   font-size: var(--fs-lead);
   line-height: var(--lh-body);
   color: var(--tx-dim);
+}
+
+/* Inline prose link, same recipe as `.qa-link`. It is scoped `.iz
+   .ao-ilink` (0,2,0) ON PURPOSE: the base reset is `.iz a` (0,1,1), so
+   a bare `.ao-ilink` (0,1,0) loses and the link renders as invisible
+   body text. */
+.iz .ao-ilink {
+  color: var(--orange-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+.iz .ao-ilink:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* ============================================================

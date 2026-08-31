@@ -1,15 +1,22 @@
 import { Glyph } from "@/components/izoutcomes/artifacts/DrawnGlyphs";
 
-/* "What is always-on verification?" — the answer-strip illustration
-   for /zero-trust-features/always-on.
+/* "What is Always-On?" — the answer-strip illustration for
+   /zero-trust-features/always-on.
 
-   THE PICTURE IS A LOOP, because the mechanism is a loop. Every other
-   explainer in this family runs top to bottom and finishes; this one
-   has to show the same evaluation happening again, which is the whole
-   distinction from check-once security. So: the login gets one small
-   muted card at the top and is then done with, the panel underneath
-   is ONE request being decided, and a return arc carries it back to
-   the top of that panel before the fork resolves it.
+   ▸ CORRECTED (client, 2026-08) ◂ The geometry was right and the labels
+   were wrong. It used to open on "Sophia signs in / HAPPENS ONCE" and
+   call the loop always-on verification, which credited Always-On with
+   work the Trust Engine does. The shape survives because it still
+   carries the corrected story exactly: ONE thing happens once at the
+   top (the tunnel coming up at boot, on the device certificate, before
+   anyone signs in) and a DIFFERENT thing repeats underneath (the Trust
+   Engine deciding each request that travels inside it). The two beats
+   were always separated by the drawing; only the captions merged them.
+
+   THE PICTURE IS A LOOP, because the second beat is a loop. The boot
+   gets one small muted card at the top and is then done with, the panel
+   underneath is ONE request being decided, and a return arc carries it
+   back to the top of that panel before the fork resolves it.
 
    No step numbers. Nothing here is step one of five — that is the
    claim: it is the same evaluation, repeated.
@@ -52,36 +59,36 @@ export function AnswerAlwaysOn() {
       viewBox={`0 0 ${VB_W} ${VB_H}`}
       className="iz-art iz-ans iz-ans--pos"
       role="img"
-      aria-label="How always-on verification works: one login, then the same five signals re-scored on every request, looping until they stop adding up and the session ends mid-request"
+      aria-label="How Always-On works: the agent brings the tunnel up at boot on the device certificate, before anyone signs in, and every application request travelling inside that tunnel is then scored by the Trust Engine on five signals, again and again, until they stop adding up and a request is refused"
     >
       {/* ================= header ================= */}
       <g className="ap-ink">
         <Glyph name="shield-check" cx={L + 14} cy={54} size={28} tone="accent" />
       </g>
       <text x={L + 40} y={62} className="a-text an-sm a-ink">
-        How always-on verification works
+        How Always-On works
       </text>
       <path d={`M${L} 96 H${L + W}`} className="a-line" />
 
-      {/* ================= the login — small, and over with ================= */}
+      {/* ================= the boot — small, and over with ================= */}
       <rect x={L} y={124} width={W} height={72} rx={14} className="ap-plate" />
       <g className="ap-ink">
         <Glyph name="lock" cx={L + 42} cy={160} size={26} tone="mute" />
       </g>
       <text x={L + 74} y={155} className="a-text an-sm a-ink">
-        Sophia signs in
+        The device boots, the tunnel opens
       </text>
       <text x={L + 74} y={177} className="a-text an-xs a-mute">
-        09:41 · password and MFA, once
+        09:12 · device certificate, before login
       </text>
       <text x={L + W - 24} y={166} textAnchor="end" className="a-text an-xs a-mute">
-        HAPPENS ONCE
+        AT BOOT
       </text>
 
       {/* ================= one request, decided ================= */}
       <rect x={L} y={P_Y} width={W} height={P_H} rx={16} className="an-panel" />
       <text x={L + 28} y={P_Y + 38} className="a-text an-xs a-accent">
-        EVERY REQUEST AFTER THAT
+        TRUST ENGINE, INSIDE THE TUNNEL
       </text>
 
       <rect x={L + 32} y={P_Y + 56} width={W - 64} height={56} rx={12} className="an-node" />
@@ -163,7 +170,7 @@ export function AnswerAlwaysOn() {
         Signals hold
       </text>
       <text x={L + 24} y={F_Y + 116} className="a-text an-xs a-mute">
-        The session carries on.
+        The request resolves.
       </text>
       <text x={L + 24} y={F_Y + 140} className="a-text an-xs a-mute">
         Nobody is re-prompted,
@@ -182,10 +189,10 @@ export function AnswerAlwaysOn() {
         Signals turn
       </text>
       <text x={L + W - F_W + 24} y={F_Y + 116} className="a-text an-xs a-mute">
-        The session ends where
+        The request is refused,
       </text>
       <text x={L + W - F_W + 24} y={F_Y + 140} className="a-text an-xs a-mute">
-        it is — mid-request, and
+        the tunnel stays up, and
       </text>
       <text x={L + W - F_W + 24} y={F_Y + 164} className="a-text an-xs a-mute">
         the signal is named.

@@ -40,6 +40,12 @@ const BESPOKE = [
      is a live indexed URL, so without this line the promotion would
      have quietly WITHDRAWN it from the sitemap. */
   "/about-us",
+  /* /domain-joining left the registry when app/domain-joining landed,
+     for the same reason and with the same consequence. It is the
+     SEO-locked survivor of the /platform/domain-joining duplicate, so
+     dropping it from the sitemap would have been the worst possible
+     outcome of de-duplicating the pair. */
+  "/domain-joining",
   "/multifactor-authentication",
   "/multifactor-authentication/windows-login",
   "/zero-trust-network-access",

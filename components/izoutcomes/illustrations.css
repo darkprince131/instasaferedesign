@@ -1627,3 +1627,30 @@
     display: none;
   }
 }
+
+/* ============================================================
+   Domain register (/domain-joining) — the one artifact that sizes
+   its own type up on a phone instead of only dropping labels.
+
+   Its plane is 640 units and every row is two lines rather than four
+   columns, so there is horizontal room to grow into. 15 units renders
+   at ~15.6 CSS px on desktop; on a 334px column the same face would
+   be 7.8px, which is not small type but unreadable type. 26 units
+   there lands at ~13.6px. Two labels still carry `a-opt` because at
+   26 units they collide with their right-hand neighbour — the
+   `computer objects` caption and the footer's `inbound from the
+   internet`. The accent line stays, per docs/three-outcomes-rule.md.
+
+   Only this artifact does it, and only because its layout was built
+   to survive it. Do not copy the media query onto a four-column
+   plate; size the type up there and the columns overlap instead.
+   ============================================================ */
+
+.iz-art--djreg .a-text {
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .iz-art--djreg .a-text {
+    font-size: 26px;
+  }
+}
