@@ -232,7 +232,7 @@ const SECTIONS: AcaSec[] = [
     id: "audit",
     label: "Visibility & Audit",
     desc:  "Every session logged and searchable. Investigate from user to event to session replay in seconds.",
-    href:  "/solutions/privileged-access-management",
+    href:  "/solutions/privileged-access",
     Left: AuditLeft, Right: AuditRight,
   },
   {

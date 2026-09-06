@@ -48,7 +48,7 @@ export function ConsentBanner() {
         {optOut ? (
           <p className="consent-banner__text">
             We use cookies and similar technologies to run this site, understand how it is used, and
-            measure our marketing. These are on by default — choose{" "}
+            measure our marketing. These are on by default. Choose{" "}
             <button type="button" className="consent-banner__inline" onClick={openCenter}>
               Manage preferences
             </button>{" "}

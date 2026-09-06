@@ -429,6 +429,28 @@
   color: var(--tx-mute);
 }
 
+/* KEYED ROWS. The demo variant numbers its steps, so 44px is a generous
+   column. The contact page puts a word there — SALES, MARKETING, SUPPORT
+   — and MARKETING is 78px of mono, which ran under the address beside it.
+   The column is sized for the longest label the page can carry, and the
+   label no longer wraps mid-word. */
+.izdm-steps--keyed .izdm-step {
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+.izdm-steps--keyed .izdm-stepnum {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (max-width: 560px) {
+  /* Below the label column's own width the row stacks: the key sits on
+     its own line above the address rather than squeezing it. */
+  .izdm-steps--keyed .izdm-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2);
+  }
+}
+
 .izdm-step h3 {
   margin: 0 0 var(--sp-2);
   font-family: var(--disp);

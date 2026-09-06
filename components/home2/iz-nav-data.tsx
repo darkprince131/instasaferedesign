@@ -1,25 +1,63 @@
 import {
-  IdentificationCard,
-  SlidersHorizontal,
   AppWindow,
+  Archive,
+  ArrowsLeftRight,
   Article,
+  Bank,
+  Blueprint,
+  BookOpen,
   BookOpenText,
   Briefcase,
+  Browser,
+  BuildingOffice,
   Buildings,
+  ClipboardText,
+  CloudCheck,
+  Code,
   Compass,
+  CreditCard,
+  Cursor,
+  Database,
   DeviceMobile,
   Devices,
+  Envelope,
+  Factory,
+  Files,
   Fingerprint,
-  ClipboardText,
+  FirstAid,
+  GitMerge,
+  GraduationCap,
   Handshake,
   HardDrives,
+  Headset,
+  HouseLine,
+  IdentificationCard,
+  Key,
+  Laptop,
+  Lightning,
+  LinkedinLogo,
   Lock,
+  MapTrifold,
+  Monitor,
   Newspaper,
+  Phone,
   PlugsConnected,
   Scales,
+  SealCheck,
+  ShieldCheck,
+  ShoppingCart,
   SignIn,
+  SlidersHorizontal,
+  Stack,
+  Storefront,
+  Terminal,
   Trophy,
+  Truck,
   type Icon,
+  Umbrella,
+  UsersThree,
+  Vault,
+  YoutubeLogo,
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { I365Scene, ZtaScene } from "./iz-login-scenes";
@@ -31,9 +69,9 @@ import { I365Scene, ZtaScene } from "./iz-login-scenes";
    ▸ TWO KINDS OF NAV ITEM ◂ A pane with `cols` is a mega-menu: the
    label navigates to the hub page and the caret beside it opens the
    panel. A pane WITHOUT `cols` is a plain link and renders no caret
-   at all — that is Solutions and Why InstaSafe, which go straight to
-   their hub pages. Do not give one an empty `cols: []`; the absence
-   of the key is what suppresses the caret.
+   at all — that is Why InstaSafe, which goes straight to its hub
+   page. Do not give one an empty `cols: []`; the absence of the key
+   is what suppresses the caret.
 
    ▸ URLS ARE SEO-LOCKED ◂ every href here is an existing, indexed
    instasafe.com URL (or a route already in the page registry).
@@ -87,7 +125,13 @@ export type Col =
       desc: string;
       cta: string;
       art: ReactNode;
+      /** render the live "latest from the blog" list under the card
+          (IzNav fetches /api/nav-latest when the pane opens) */
+      latest?: boolean;
     };
+
+/** an off-site profile in a pane's strip — icon + name, new tab */
+export type SocialLink = { label: string; href: string; Icon: Icon };
 
 export type Pane = {
   key: MenuKey;
@@ -99,8 +143,16 @@ export type Pane = {
   href: string;
   /** Omitted entirely for a plain link. See the note at the top. */
   cols?: Col[];
-  strip?: { note: string; links: { label: string; href: string }[] };
+  strip?: { note: string; links: { label: string; href: string }[]; social?: SocialLink[] };
 };
+
+/* ---------- where InstaSafe is, off this site ----------
+   Both verified 2026-09-06 (200 from the handle and the company page).
+   Same objects feed the Resources strip and the mobile sheet. */
+export const SOCIAL_LINKS: SocialLink[] = [
+  { label: "YouTube", href: "https://www.youtube.com/@InstaSafeZT", Icon: YoutubeLogo },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/instasafe/", Icon: LinkedinLogo },
+];
 
 /* ---------- login portals ----------
    The "Log in" dropdown beside Book a demo. Two products, two consoles,
@@ -175,6 +227,7 @@ export const PANES: Pane[] = [
         items: [
           { t: "Zero Trust Network Access", d: "Users reach the app, never the network behind it", href: "/zero-trust-network-access", Icon: Lock },
           { t: "Zero Trust Application Access", d: "Web, SSH, RDP and thick clients under one policy", href: "/zero-trust-application-access", Icon: AppWindow },
+          { t: "Secure Enterprise Browser", d: "Chromium with the controls at the tab: DLP on any device", href: "/secure-enterprise-browser", Icon: Browser },
           { t: "Endpoint Controls", d: "What the session allows after access is granted", href: "/platform/endpoint-controls", Icon: ClipboardText },
           { t: "Contextual Access", d: "IP, location, time, device and role on every request", href: "/platform/contextual-access", Icon: SlidersHorizontal },
           /* directly under Contextual Access on purpose: that entry supplies
@@ -192,7 +245,7 @@ export const PANES: Pane[] = [
           { n: "202", l: "Event log types" },
           { n: "1,500+", l: "OS / device combos" },
         ],
-        note: "Every control is enumerable. Auditors ask for the list — we publish it.",
+        note: "Every control is enumerable. Auditors ask for the list, and we publish it.",
         cta: { label: "Platform overview →", href: "/platform" },
       },
     ],
@@ -205,8 +258,102 @@ export const PANES: Pane[] = [
     },
   },
 
-  /* plain links — no panel, no caret */
-  { key: "solutions", label: "Solutions", href: "/solutions" },
+  /* ---------- Solutions ----------
+     SOLUTIONS IS THE FOURTEEN SITUATIONS, grouped by the question the
+     buyer walked in with — what they are replacing, who they are
+     letting in, what they are guarding — because a solution page is
+     chosen by predicament, not by product. Three columns of cells,
+     5 / 5 / 4, the shortest last where the pane grid narrows.
+
+     INDUSTRIES MOVED INTO THE RAIL, not out of the menu. They are buyer
+     paths, so they belong under Solutions rather than in Resources
+     among whitepapers; and a fifth top-level item does not fit — the
+     link row already ends past 600px at a 1024 viewport with search,
+     login and the demo button on the right. A compact rail of eleven
+     short names keeps them one click away without eleven descriptions
+     competing with fourteen. The rail is the tallest column here, so
+     its rows are set tighter than the industry rail elsewhere
+     (see .izmm-pane[data-pane="solutions"] in iznav.css).
+
+     ONE ICON PER CELL, distinct inside the pane. DeviceMobile also
+     serves Device Binding under Platform — reuse across two panes is
+     survivable, two identical marks in one open panel is not.
+     Every href below is in the sitemap gate (SHIPPED, 2026-09-03). */
+  {
+    key: "solutions",
+    label: "Solutions",
+    href: "/solutions",
+    cols: [
+      {
+        kind: "cells",
+        head: "Replace & modernise",
+        items: [
+          { t: "VPN Alternative", d: "Per-app access, no network membership", href: "/solutions/vpn-alternative", Icon: ArrowsLeftRight },
+          { t: "VDI Alternative", d: "The app, without hosting a desktop farm", href: "/solutions/vdi-alternative", Icon: Monitor },
+          { t: "Legacy Application Access", d: "Governed in front, untouched behind", href: "/solutions/legacy-apps", Icon: Archive },
+          { t: "Secure Cloud & Multi-Cloud Access", d: "SaaS and cloud-private apps, one login", href: "/solutions/secure-cloud-access", Icon: CloudCheck },
+          { t: "Secure VoIP Access", d: "Softphones routed direct, quality intact", href: "/solutions/secure-voip", Icon: Phone },
+        ],
+      },
+      {
+        kind: "cells",
+        head: "People & places",
+        items: [
+          { t: "Secure Remote Access", d: "One portal, every tool, anywhere", href: "/solutions/secure-remote-access", Icon: Laptop },
+          { t: "Hybrid & Work-From-Home", d: "The same door at the office and at home", href: "/solutions/hybrid-work", Icon: HouseLine },
+          { t: "BYOD Security", d: "Personal devices contained, no MDM", href: "/solutions/byod", Icon: DeviceMobile },
+          { t: "Third-Party & Vendor Access", d: "Exactly the systems in scope, time-boxed", href: "/solutions/third-party-access", Icon: UsersThree },
+          { t: "M&A Access Integration", d: "Day-one access, networks kept separate", href: "/solutions/mergers-acquisitions", Icon: GitMerge },
+        ],
+      },
+      {
+        kind: "cells",
+        head: "Privileged & regulated",
+        items: [
+          { t: "Privileged Access", d: "Harder gates, narrow windows, recorded", href: "/solutions/privileged-access", Icon: Key },
+          { t: "DevOps Security", d: "SSH, RDP and the toolchain, no subnet", href: "/solutions/devops-security", Icon: Terminal },
+          { t: "Secure Database Access", d: "Named sessions replace the shared key", href: "/solutions/database-access", Icon: Database },
+          { t: "Compliance & Regulatory", d: "The control is the evidence, ready to export", href: "/solutions/compliance", Icon: SealCheck },
+          { t: "Clientless Remote Access", d: "Web, RDP, SSH and VNC in a tab, nothing installed", href: "/clientless-remote-access", Icon: Cursor },
+        ],
+      },
+      {
+        kind: "rail",
+        head: "By industry",
+        items: [
+          { t: "Banking & Finance", href: "/industries/banking", Icon: Bank },
+          { t: "NBFC & Lending", href: "/industries/nbfc", Icon: Vault },
+          { t: "Fintech", href: "/industries/fintech", Icon: CreditCard },
+          { t: "Insurance", href: "/industries/insurance", Icon: Umbrella },
+          { t: "Manufacturing", href: "/industries/manufacturing", Icon: Factory },
+          { t: "Energy & Utilities", href: "/industries/energy-utilities", Icon: Lightning },
+          { t: "Government & PSU", href: "/industries/government-psu", Icon: BuildingOffice },
+          { t: "Education", href: "/industries/education", Icon: GraduationCap },
+          { t: "IT / ITES", href: "/industries/it-ites", Icon: Code },
+          { t: "BPO & Contact Centres", href: "/industries/bpo", Icon: Headset },
+          { t: "Healthcare & Pharma", href: "/industries/healthcare-pharma", Icon: FirstAid },
+          /* Five added 2026-09-05, taking the rail from eleven to
+             sixteen. Sixteen rows will not stack in a 237px column
+             beside three columns of five link cells — the pane would
+             run half again as tall as the others — so the rail is now
+             a FULL-WIDTH BAND under the three columns, four across, in
+             the same compact grammar. See the `data-pane="solutions"`
+             block in iznav.css; nothing changes here but the rows. */
+          { t: "Logistics", href: "/industries/logistics", Icon: Truck },
+          { t: "Real Estate", href: "/industries/real-estate", Icon: Blueprint },
+          { t: "Retail", href: "/industries/retail", Icon: Storefront },
+          { t: "SaaS & Digital Native", href: "/industries/saas", Icon: Stack },
+          { t: "B2B E-commerce", href: "/industries/b2b-ecommerce", Icon: ShoppingCart },
+        ],
+      },
+    ],
+    strip: {
+      note: "One policy engine, every situation",
+      links: [{ label: "All solutions →", href: "/solutions" }],
+    },
+  },
+
+  /* plain link — no panel, no caret */
   { key: "why", label: "Why InstaSafe", href: "/why-instasafe-zero-trust" },
 
   {
@@ -218,9 +365,25 @@ export const PANES: Pane[] = [
         kind: "cells",
         head: "Learn",
         items: [
+          /* Leads the pane, and the only external cell in the nav. The
+             docs are the answer to "how do I actually run this", which
+             is the question the other three cells do not take. `ext`
+             puts target="_blank" rel="noreferrer" on it (see `ext()` in
+             IzNav.tsx) because the reader is mid-evaluation and losing
+             the tab they came from is the cost of a wrong guess here.
+             BookOpen, not BookOpenText — that mark is already the
+             Glossary's two rows below, and two near-identical books in
+             one open panel reads as a duplicate row. */
+          { t: "Documentation", d: "Admin guides, agents and API", href: "https://docs.instasafe.com/", Icon: BookOpen, ext: true },
           { t: "Resource Center", d: "Whitepapers, datasheets and webinars", href: "/resource-center", Icon: ClipboardText },
           { t: "Blog", d: "Zero Trust, access and India compliance", href: "/blog", Icon: Article },
+          /* eight indexed stories and a hub with no chassis link until
+             2026-09-06 — the one Resources destination a buyer asks for
+             by name ("do you have a customer in my sector?") */
+          { t: "Case Studies", d: "Eight deployments, sector by sector", href: "/case-studies", Icon: Files },
           { t: "Glossary", d: "The vocabulary of zero trust, defined without jargon", href: "/glossary", Icon: BookOpenText },
+          { t: "What is Zero Trust?", d: "The model, the principles, the architecture", href: "/what-is-zero-trust", Icon: ShieldCheck },
+          { t: "Craft a Zero Trust strategy", d: "Five steps, in the order that works", href: "/craft-a-zero-trust-strategy", Icon: MapTrifold },
         ],
       },
       /* HEADED "Company", not "Company news". About Us and Partners are
@@ -240,12 +403,40 @@ export const PANES: Pane[] = [
           { t: "Newsroom", d: "Press, coverage and announcements", href: "/instasafe-newsroom", Icon: Newspaper },
           { t: "Partner Program", d: "Resell, integrate or deliver InstaSafe with us", href: "/partners", Icon: Handshake },
           { t: "Careers", d: "Open roles, straight from our recruiting system", href: "/careers", Icon: Briefcase, tag: "Hiring" },
+          { t: "Contact Us", d: "Sales, support, media, and the three offices", href: "/contact-us", Icon: Envelope },
+          { t: "InstaSafe on GeM", d: "Procure through the Government e-Marketplace", href: "/instasafe-on-gem", Icon: Bank },
         ],
+      },
+      /* ▸ THE THIRD COLUMN ◂ The pane grid has always reserved a 1fr
+         third track (iznav.css: 0.5fr 0.5fr 1fr) and nothing filled it —
+         the "Resources looks empty" the user saw. What goes there is
+         decided by what the reader of a Resources menu is doing: looking
+         for proof, and looking for what is new. Every large B2B menu in
+         the reference set (Cloudflare, Zscaler, Okta, Vercel) closes its
+         Resources pane with a featured item carrying an image and, in
+         the ones that publish often, a short "latest" list. So: ONE
+         featured case study — a real deployment with its own photograph,
+         which is the most accurate thing this site can put a picture on
+         — and under it the three most recent blog posts, fetched live
+         from Ghost when the pane opens (so "latest" is true, not a
+         hand-updated list that rots). Swap the featured story here when
+         a newer one ships; the list needs no upkeep. */
+      {
+        kind: "feature",
+        head: "Featured",
+        href: "/case-studies/Zero-trust-for-logistics",
+        title: "The exposed Linux server stopped being reachable.",
+        desc: "An air-express and cargo operator put one access model in front of every application across its warehouse network.",
+        cta: "Read the case study →",
+        // eslint-disable-next-line @next/next/no-img-element
+        art: <img src="/case-studies/logistics/hero-og.jpg" alt="" width={1200} height={630} loading="lazy" decoding="async" />,
+        latest: true,
       },
     ],
     strip: {
-      note: "Zero Trust, explained",
+      note: "Follow InstaSafe",
       links: [{ label: "Browse all resources →", href: "/resource-center" }],
+      social: SOCIAL_LINKS,
     },
   },
 ];

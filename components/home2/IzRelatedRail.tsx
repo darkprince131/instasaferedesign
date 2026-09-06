@@ -24,8 +24,8 @@ import { SCENE_THUMB } from "@/lib/og-scenes";
    uses (lib/og-scenes.ts, keyed by href), then the drawn placeholder.
    The middle step is the one that matters: a rail card and the preview
    that appears when someone shares the same page are now the same
-   drawing, so the site looks like one hand made it. Fifteen routes have
-   a scene; everything else keeps the motif, and a 404 falls back too, so
+   drawing, so the site looks like one hand made it. Every route with a
+   scene gets it; everything else keeps the motif, and a 404 falls back too, so
    the grid never renders as grey boxes or broken images.
    ============================================================ */
 

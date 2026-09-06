@@ -1,8 +1,15 @@
 /* ============================================================
    00as · IzProofGrid — bento fact-wall, tokens only (iz-system.css).
+   Design notes live in IzProofGrid.tsx; this file carries the
+   geometry, the tilt/spotlight mechanics and the marquee.
    ============================================================ */
 
 .izpg { padding: var(--sp-section) 0; }
+
+.izpg-ey {
+  display: inline-flex;
+  justify-content: center;
+}
 
 .izpg-h {
   text-align: center;
@@ -16,47 +23,233 @@
 }
 .izpg-h em { font-style: normal; font-weight: inherit; color: var(--orange-text); }
 
+/* The stage exists only to hold the perspective for the entrance
+   tilt. Putting `perspective` on the grid itself would apply it to
+   the grid's CHILDREN, not to the grid, and the whole wall would
+   rotate flat instead of leaning. */
+.izpg-stage {
+  perspective: 1600px;
+  margin-top: var(--sp-10);
+}
+
 .izpg-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: minmax(108px, auto);
   grid-auto-flow: dense;
   gap: var(--sp-4);
-  margin-top: var(--sp-10);
+  transform-origin: 50% 0%;
 }
 
 .izpg-cell {
+  position: relative;
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: var(--surface);
   padding: var(--sp-5);
+  transition: border-color var(--dur) var(--ease-out);
 }
 
-/* ---- signal tag stack ---- */
+/* one mono caption shape for every cell that needs a label */
+.izpg-head {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  /* --tx-mute measures under 4.5:1 on --surface at 11px in BOTH
+     themes; every caption in this wall uses --tx-dim for that
+     reason. Same call already made in izfootergrid.css. */
+  color: var(--tx-dim);
+}
+
+/* visually hidden, still read: the animated cells hide their moving
+   text from assistive tech and park the finished sentence here */
+.izpg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   1 · SIGNALS — the live evaluation
+   ============================================================ */
 .izpg-signals {
-  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.izpg-siglist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
   gap: var(--sp-2);
 }
 .izpg-tag {
   display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
   padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
   border-radius: var(--r-pill);
+  background: var(--surface-2);
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
   letter-spacing: 0.03em;
+  /* --tx on both the unlit --surface-2 and every lit pastel clears
+     AA comfortably in both themes — the chips never dim their text,
+     only their ground, so "not yet evaluated" never costs contrast. */
   color: var(--tx);
+  transition: background-color 0.32s var(--ease-out), border-color 0.32s var(--ease-out);
 }
-.izpg-tag.tone-1 { background: var(--past-1); }
-.izpg-tag.tone-2 { background: var(--past-2); }
-.izpg-tag.tone-3 { background: var(--past-3); }
-.izpg-tag.tone-4 { background: var(--past-4); }
+.izpg-tag[data-lit] { border-color: var(--past-line); }
+.izpg-tag.tone-1[data-lit] { background: var(--past-1); }
+.izpg-tag.tone-2[data-lit] { background: var(--past-2); }
+.izpg-tag.tone-3[data-lit] { background: var(--past-3); }
+.izpg-tag.tone-4[data-lit] { background: var(--past-4); }
 
-/* ---- arrow-led claim boxes ---- */
-.izpg-claim { display: flex; align-items: flex-start; gap: var(--sp-4); }
+/* The tick's box is reserved from first paint — only opacity and
+   scale animate — so a chip lighting up never re-wraps its label. */
+.izpg-tick {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--allow);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.24s var(--ease-out), transform 0.24s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.izpg-tick svg { display: block; width: 12px; height: 12px; }
+.izpg-tag[data-lit] .izpg-tick { opacity: 1; transform: none; }
+
+.izpg-verdict {
+  margin: auto 0 0;
+  min-height: 1.6em;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--allow);
+  white-space: nowrap;
+}
+.izpg-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  opacity: 0;
+}
+.izpg-caret[data-on] { animation: izpg-blink 1s steps(2, start) infinite; }
+
+@keyframes izpg-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ============================================================
+   2 · CLAIMS — pointer tilt + cursor spotlight
+
+   Defaults matter: the custom properties below are what a touch
+   device, a keyboard user and the server-rendered HTML all get,
+   because usePointerCells never runs there. Flat card, no light.
+   ============================================================ */
+.izpg-claim {
+  --spot: 0;
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding-right: var(--sp-10);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 460ms cubic-bezier(0.22, 1.15, 0.36, 1),
+    border-color var(--dur) var(--ease-out);
+}
+/* while the pointer is inside, transform follows it almost directly;
+   on exit the longer springy curve above takes over and it settles
+   back to flat. `will-change` is set ONLY while hot — leaving it on
+   nine cells permanently is nine promoted layers for nothing. */
+.izpg-claim[data-hot] {
+  border-color: var(--line-strong);
+  transition:
+    transform 90ms linear,
+    border-color var(--dur) var(--ease-out);
+  will-change: transform;
+}
+
+/* the light itself */
+.izpg-claim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 62%
+  );
+  opacity: var(--spot);
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+/* the same light, masked to the 1px border ring, so the hairline
+   brightens where the cursor is rather than glowing all round */
+.izpg-claim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    160px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 60%, transparent),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spot);
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+
+.izpg-claim > * { position: relative; z-index: 1; }
+
+/* The drawn mark is the cell's second orange, so at rest it is NOT
+   orange — one accent per cell. Hover is what pays it off. */
+.izpg-mark {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  display: block;
+  line-height: 0;
+  color: var(--tx-mute);
+  opacity: 0.6;
+  transition: color var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+.izpg-claim[data-hot] .izpg-mark { color: var(--accent-text); opacity: 1; }
+
 .izpg-claim.span-md { grid-column: span 2; }
 .izpg-claim.span-lg { grid-column: span 3; }
 .izpg-arrow {
@@ -74,51 +267,158 @@
 }
 .izpg-claim p b { color: var(--tx); font-weight: 600; }
 
-/* ---- compliance badge stack ---- */
-.izpg-badges {
-  grid-column: span 1;
-  grid-row: span 2;
+/* ============================================================
+   3 · COMPLIANCE — mono citations over the real artwork
+   ============================================================ */
+.izpg-certs {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
+  gap: var(--sp-5);
+  overflow: hidden;
+}
+.izpg-certs-head {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: var(--sp-3);
+  gap: var(--sp-3) var(--sp-4);
+}
+.izpg-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
 }
 .izpg-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  padding: var(--sp-3);
+  padding: var(--sp-1) var(--sp-3);
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-md);
+  border-radius: var(--r-pill);
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
   letter-spacing: 0.02em;
   color: var(--tx-dim);
+  white-space: nowrap;
 }
 
-/* ---- policy snippet card ---- */
-.izpg-snippet {
-  grid-column: span 3;
-  background: var(--bg-2);
+.izpg-marqs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
 }
-.izpg-snippet-label {
+.izpg-marq {
+  overflow: hidden;
+  /* the rows should read as continuous, not as two lists that stop
+     at the cell padding */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.izpg-marq-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: izpg-drift 34s var(--ease-linear) infinite;
+}
+.izpg-marq[data-dir="r"] .izpg-marq-track { animation-direction: reverse; }
+/* pause on hover so a mark can actually be identified */
+.izpg-certs:hover .izpg-marq-track,
+.izpg-certs:focus-within .izpg-marq-track { animation-play-state: paused; }
+
+.izpg-marq-set {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--sp-12);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+}
+/* A FIXED-HEIGHT box per mark, with the artwork's own height inside
+   it. The set runs from a 0.62:1 portrait plaque (DSCI) to a 4.4:1
+   wordmark (Gartner); one shared height would either shrink the
+   seals to nothing or blow the wordmarks across the row, and a
+   shared BOX with object-fit alone would still size them by the
+   wrong axis. So: fixed 60px lane, per-mark --lh, width auto. */
+.izpg-logo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+}
+.izpg-logo img {
   display: block;
-  margin-bottom: var(--sp-3);
-  font-family: var(--mono);
-  font-size: var(--fs-mono-xs);
-  letter-spacing: var(--ls-mono);
-  text-transform: uppercase;
-  /* --tx-mute measures under 4.5:1 on --bg-2 at this size; see izfootergrid.css */
-  color: var(--tx-dim);
+  height: var(--lh, 34px);
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: opacity var(--dur) var(--ease-out), filter var(--dur) var(--ease-out);
+}
+.izpg-certs:hover .izpg-logo img { filter: none; opacity: 1; }
+
+/* On dark these are certification marks drawn on white or navy
+   plates — left alone they glow as bright rectangles in a near-black
+   cell. Greyscale + invert renders them as white marks, the same
+   rule the customer strip and the footer badge wall already use, and
+   hover lifts weight rather than restoring colour: an INVERTED
+   colour logo is worse than a monochrome one. */
+.iz[data-theme="dark"] .izpg-logo img {
+  filter: grayscale(1) invert(1) contrast(0.9) brightness(1.05);
+  opacity: 0.62;
+}
+.iz[data-theme="dark"] .izpg-certs:hover .izpg-logo img {
+  filter: grayscale(1) invert(1) contrast(0.9) brightness(1.05);
+  opacity: 1;
 }
 
-/* ---- endpoint-count burst ---- */
+@keyframes izpg-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-33.3333%, 0, 0); }
+}
+
+/* ============================================================
+   4 · policy.json — typed in place
+   ============================================================ */
+.izpg-snippet { background: var(--bg-2); }
+
+.izpg-code {
+  position: relative;
+  margin-top: var(--sp-3);
+}
+/* higher specificity than `.izp-json` on purpose: the two files are
+   imported in a different ORDER on different routes, so a bare
+   single-class rule here would win on one page and lose on another. */
+.izpg-code .izp-json {
+  padding: 0;
+  overflow: hidden;
+  white-space: pre;
+}
+/* the finished payload, invisible, holding the cell open */
+.izpg-code .izpg-ghost { visibility: hidden; }
+.izpg-code-live {
+  position: absolute;
+  inset: 0;
+}
+/* caret sits after the last typed character because `code` is inline */
+.izpg-code-live[data-typing] .izp-json code::after {
+  content: "▍";
+  color: var(--accent-text);
+  animation: izpg-blink 1s steps(2, start) infinite;
+}
+.izpg-code .izpg-allow {
+  color: var(--allow);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.izpg-code .izpg-allow[data-on] { opacity: 1; transform: none; }
+
+/* ============================================================
+   5 · 202 — counted, on a grid field
+   ============================================================ */
 .izpg-burst {
-  grid-column: span 1;
-  grid-row: span 2;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -127,11 +427,20 @@
   gap: var(--sp-1);
   overflow: hidden;
 }
+.izpg-field {
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 50%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(120% 100% at 50% 50%, #000 20%, transparent 78%);
+  pointer-events: none;
+}
 .izpg-burst-ring {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  animation: izpg-orbit 28s var(--ease-linear) infinite;
 }
 .izpg-dot {
   position: absolute;
@@ -146,15 +455,26 @@
   position: relative;
   font-family: var(--disp);
   font-weight: var(--fw-disp);
-  font-size: var(--fs-h3);
-  letter-spacing: var(--ls-h3);
+  font-size: var(--fs-stat);
+  line-height: 1;
+  letter-spacing: var(--ls-h2);
+  /* the count-up runs inside a centred flex column, and tabular
+     figures keep every frame the same width, so nothing under it
+     twitches while the number climbs */
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
-.izpg-burst span {
+.izpg-burst-cap {
   position: relative;
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
-  color: var(--tx-mute);
+  color: var(--tx-dim);
   text-align: center;
+}
+
+@keyframes izpg-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* ---- closing proof bar ---- */
@@ -166,12 +486,106 @@
   border-top: 1px solid var(--line);
 }
 
-@media (max-width: 900px) {
-  .izpg-grid { display: flex; flex-direction: column; }
-  .izpg-badges { flex-direction: row; flex-wrap: wrap; }
-  .izpg-badge { width: auto; flex: 1 1 auto; }
+/* ============================================================
+   THE BENTO ACTUALLY TILES.
+
+   Ten cells (signals, five claims, compliance, snippet, burst)
+   total exactly 24 track-units, which is 6 rows of 4 — but
+   `grid-auto-flow: dense` cannot find that packing from span hints
+   alone. Dense flow fills holes with LATER items and never
+   reorders, so no combination of spans fixes it reliably; the
+   previous build left two holes that moved as the claim text
+   reflowed.
+
+   So the ten-cell shape — the only one that ships — is placed
+   explicitly. The spans above still drive any other claim count,
+   and `data-cells` is what selects between them.
+
+         c1        c2       c3        c4
+    r1   signals   claim0   claim0    claim0
+    r2   signals   claim1   claim1    burst
+    r3   claim2    claim2   claim2    burst
+    r4   snippet   snippet  claim3    claim3
+    r5   claim4    claim4   claim4    claim4
+    r6   certs     certs    certs     certs
+
+   The wall opens on a claim and closes on the certification band,
+   which is the right read: assertions first, then the artwork that
+   backs them, then the rating bar underneath.
+   ============================================================ */
+@media (min-width: 761px) {
+  .izpg-grid[data-cells="5"] .izpg-signals { grid-area: 1 / 1 / 3 / 2; }
+  .izpg-grid[data-cells="5"] .izpg-c0      { grid-area: 1 / 2 / 2 / 5; }
+  .izpg-grid[data-cells="5"] .izpg-c1      { grid-area: 2 / 2 / 3 / 4; }
+  .izpg-grid[data-cells="5"] .izpg-burst   { grid-area: 2 / 4 / 4 / 5; }
+  .izpg-grid[data-cells="5"] .izpg-c2      { grid-area: 3 / 1 / 4 / 4; }
+  .izpg-grid[data-cells="5"] .izpg-snippet { grid-area: 4 / 1 / 5 / 3; }
+  .izpg-grid[data-cells="5"] .izpg-c3      { grid-area: 4 / 3 / 5 / 5; }
+  .izpg-grid[data-cells="5"] .izpg-c4      { grid-area: 5 / 1 / 6 / 5; }
+  .izpg-grid[data-cells="5"] .izpg-certs   { grid-area: 6 / 1 / 7 / 5; }
 }
 
+/* ---- tablet: two columns ----
+   Explicit areas are dropped and dense flow takes over. The burst is
+   last in DOM and one track wide, so dense flow tucks it into the
+   hole beside the signals cell; every other cell spans the full two.
+   The marquee keeps running — it is the one thing in the wall that
+   still reads at this width without any pointer at all. */
+@media (max-width: 760px) {
+  .izpg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .izpg-claim.span-md,
+  .izpg-claim.span-lg,
+  .izpg-snippet { grid-column: span 2; }
+  .izpg-signals,
+  .izpg-burst { grid-column: span 1; }
+  .izpg-certs { grid-column: 1 / -1; }
+  .izpg-marq-set { padding-left: var(--sp-8); gap: var(--sp-8); }
+  .izpg-logo { height: 48px; }
+  .izpg-logo img { height: calc(var(--lh, 34px) * 0.82); }
+}
+
+@media (max-width: 480px) {
+  .izpg-grid { grid-template-columns: minmax(0, 1fr); }
+  .izpg-claim.span-md,
+  .izpg-claim.span-lg,
+  .izpg-snippet,
+  .izpg-signals,
+  .izpg-burst,
+  .izpg-certs { grid-column: 1 / -1; }
+  .izpg-cell { padding: var(--sp-4); }
+  .izpg-claim { padding-right: var(--sp-8); }
+}
+
+/* ============================================================
+   REDUCED MOTION — every cell holds its finished state.
+   The JS already stops the clocks (useReducedMotion / a matchMedia
+   check in usePointerCells); this is the CSS half, for the parts
+   that are pure CSS: the drift, the orbit, the blink and the tilt.
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .izpg-dot { transition: none; }
+  .izpg-claim {
+    transform: none;
+    transition: border-color var(--dur) var(--ease-out);
+  }
+  .izpg-claim[data-hot] { transform: none; will-change: auto; }
+  .izpg-burst-ring { animation: none; }
+  .izpg-caret,
+  .izpg-code-live[data-typing] .izp-json code::after { animation: none; }
+  .izpg-caret[data-on] { opacity: 0; }
+  .izpg-tick { transition: none; }
+  .izpg-tag { transition: none; }
+
+  /* the marquee becomes a static, centred wall — the clone sets go */
+  .izpg-marq {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .izpg-marq-track { animation: none; width: auto; }
+  .izpg-marq-set[aria-hidden="true"] { display: none; }
+  .izpg-marq-set {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-left: 0;
+    gap: var(--sp-6) var(--sp-10);
+  }
 }

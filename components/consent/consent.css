@@ -472,11 +472,6 @@ html[data-theme="light"] {
   color: var(--consent-accent);
 }
 
-.consent-legal-flag {
-  color: var(--consent-accent);
-  font-weight: 600;
-}
-
 .consent-dialog__actions {
   display: flex;
   flex-wrap: wrap;

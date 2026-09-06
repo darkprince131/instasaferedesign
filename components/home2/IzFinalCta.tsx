@@ -46,8 +46,10 @@ export function IzFinalCta({
   eyebrow = "Ready when you are",
   title,
   sub = "Runs alongside the VPN you have, app by app, until there is nothing left to switch off. Nothing to rack, no network to re-architect.",
-  secondaryLabel = "See pricing",
-  secondaryHref = "/instasafe-zero-trust-pricing",
+  /* was "See pricing" → the pricing page; retired 2026-09-06 with the
+     comparison pages. The second button is the conversation now. */
+  secondaryLabel = "Talk to sales",
+  secondaryHref = "/contact-us",
   tertiaryLabel = "Regulated, air-gapped, or on-premise? See deployment options",
   tertiaryHref = "/why-instasafe-zero-trust",
 }: {

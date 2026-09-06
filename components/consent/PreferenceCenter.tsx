@@ -134,8 +134,10 @@ export function PreferenceCenter() {
           <p className="consent-dialog__note">
             You can change or withdraw your consent at any time from this panel. Questions about
             your data? Contact our Grievance Officer at{" "}
-            <span className="consent-legal-flag">[LEGAL REVIEW: name/email]</span>. You may also
-            complain to the Data Protection Board of India.{" "}
+            <a href="mailto:hello@instasafe.com" className="consent-dialog__link">
+              hello@instasafe.com
+            </a>
+            . You may also complain to the Data Protection Board of India.{" "}
             <a href="/privacy-policy" className="consent-dialog__link">
               Read our Privacy Policy
             </a>

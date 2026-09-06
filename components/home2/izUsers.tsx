@@ -56,6 +56,12 @@ export type IzUser = {
       exist so scenes that need a contractor, a leaver or a fourth face
       can pull a real person instead of inventing one. */
   extra?: boolean;
+  /** Not your staff. A third party whose device you do not manage and
+      whose email is on somebody else's domain — the third-party-access
+      scenes need a face that a reader can tell apart from the cast at a
+      glance, and the flag is what lets a scene say so without hard-
+      coding four ids. Implies `extra`; never in the portal switcher. */
+  external?: boolean;
   device: { host: string; os: string; make: string; model: string; registered: string };
   webApps: IzUserApp[];
   netApps: { name: string; kind: string }[];
@@ -215,6 +221,118 @@ export const IZ_USERS: IzUser[] = [
       { app: "Splunk", at: "18:52:39 IST" },
       { app: "siem-console", at: "18:48:11 IST" },
       { app: "CrowdStrike", at: "18:31:26 IST" },
+    ],
+  },
+  /* ---------- the four externals ----------
+     /solutions/third-party-access is the one page where the people are
+     not staff, and the argument only lands if the reader can see that:
+     a vendor domain, a laptop nobody here bought, and an app list that
+     stops exactly where the engagement does. Each one carries ONLY the
+     systems its scene puts in scope — the out-of-scope tiles in those
+     scenes are deliberately absent from these records, so a scene
+     cannot accidentally grant something by reading the registry.
+
+     Fictional, and the domains say so. Faces are the head crops of the
+     cutouts they appear in, so the console avatar and the photograph
+     beside it are the same person. */
+  {
+    id: "ext-amc",
+    name: "R. Iyer",
+    initials: "RI",
+    handle: "r.iyer",
+    email: "r.iyer@amc-services.in",
+    role: "AMC Engineer",
+    group: "third-party",
+    tint: "mute",
+    photo: "/people/ext-amc-256.webp",
+    extra: true,
+    external: true,
+    device: { host: "LAPTOP-AMC-4K2", os: "Windows 11 Pro", make: "Acer", model: "TravelMate P2", registered: "2026-09-01 09:04 IST" },
+    webApps: [{ logo: "sap", name: "SAP", kind: "SAML" }],
+    netApps: [{ name: "erp-frontend", kind: "TCP · 8443" }],
+    recent: [
+      { app: "erp-frontend", at: "09:41:22 IST" },
+      { app: "SAP", at: "09:44:06 IST" },
+      { app: "erp-frontend", at: "11:07:38 IST" },
+    ],
+  },
+  {
+    id: "ext-auditor",
+    name: "M. Sundaram",
+    initials: "MS",
+    handle: "m.sundaram",
+    email: "m.sundaram@auditfirm.in",
+    role: "Statutory Auditor",
+    group: "third-party",
+    tint: "mute",
+    photo: "/people/ext-auditor-256.webp",
+    extra: true,
+    external: true,
+    device: { host: "LAPTOP-AUDIT-2J7", os: "Windows 11 Pro", make: "Lenovo", model: "ThinkPad E14", registered: "2026-09-01 10:22 IST" },
+    webApps: [],
+    netApps: [
+      { name: "general-ledger", kind: "TCP · 8443" },
+      { name: "reports-db", kind: "TCP · 1521" },
+      { name: "access-review", kind: "TCP · 443" },
+      { name: "policy-register", kind: "TCP · 443" },
+      { name: "session-replay", kind: "TCP · 443" },
+      { name: "audit-export", kind: "TCP · 443" },
+    ],
+    recent: [
+      { app: "general-ledger", at: "10:31:14 IST" },
+      { app: "access-review", at: "10:52:47 IST" },
+      { app: "session-replay", at: "11:18:02 IST" },
+    ],
+  },
+  {
+    id: "ext-oem",
+    name: "P. Nair",
+    initials: "PN",
+    handle: "p.nair",
+    email: "p.nair@oem-support.in",
+    role: "OEM Support",
+    group: "third-party",
+    tint: "mute",
+    photo: "/people/ext-oem-256.webp",
+    extra: true,
+    external: true,
+    device: { host: "LAPTOP-OEM-8N3", os: "Windows 11 Pro", make: "ASUS", model: "ExpertBook B1", registered: "2026-09-02 08:47 IST" },
+    webApps: [],
+    netApps: [
+      { name: "plc-line-3", kind: "TCP · 102" },
+      { name: "scada-hmi", kind: "RDP · 3389" },
+      { name: "historian", kind: "TCP · 1433" },
+      { name: "vendor-portal", kind: "TCP · 443" },
+    ],
+    recent: [
+      { app: "plc-line-3", at: "14:02:19 IST" },
+      { app: "scada-hmi", at: "14:09:53 IST" },
+      { app: "historian", at: "14:16:31 IST" },
+    ],
+  },
+  {
+    id: "ext-dev",
+    name: "J. Fernandes",
+    initials: "JF",
+    handle: "j.fernandes",
+    email: "j.fernandes@devpartner.io",
+    role: "Offshore Developer",
+    group: "third-party",
+    tint: "mute",
+    photo: "/people/ext-dev-256.webp",
+    extra: true,
+    external: true,
+    device: { host: "LAPTOP-DEV-7Q1", os: "Windows 11 Pro", make: "HP Inc.", model: "ProBook 440 G10", registered: "2026-08-28 19:35 IST" },
+    webApps: [
+      { logo: "bitbucket", name: "Bitbucket", kind: "OIDC" },
+      { logo: "jira", name: "Jira", kind: "SAML" },
+      { logo: "slack", name: "Slack", kind: "OIDC" },
+    ],
+    netApps: [{ name: "staging-api", kind: "TCP · 8080" }],
+    recent: [
+      { app: "staging-api", at: "07:12:44 IST" },
+      { app: "Bitbucket", at: "07:20:09 IST" },
+      { app: "Jira", at: "07:33:26 IST" },
     ],
   },
 ];

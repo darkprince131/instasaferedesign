@@ -129,7 +129,69 @@ function announceLead() {
   }
 }
 
-export function IzBookDemo() {
+/* ---------- the contact page's channels and offices ----------
+   /contact-us renders this page in its `contact` variant: same room,
+   same form (a contact message is a lead the same team answers), the
+   aside carrying where to write instead of what happens next. */
+const CHANNELS = [
+  { n: "SALES", h: "sales@instasafe.com", href: "mailto:sales@instasafe.com", p: "A walkthrough, a quote against your estate, a pilot. This is the address the form reaches." },
+  { n: "MARKETING", h: "marketing@instasafe.com", href: "mailto:marketing@instasafe.com", p: "Media, interviews, events, sponsorships and any marketing collaboration." },
+  { n: "SUPPORT", h: "support.instasafe.com", href: "https://support.instasafe.com/", p: "Existing customers raise tickets in the support portal. Phone: +91 844 844 8548." },
+  { n: "CAREERS", h: "careers@instasafe.com", href: "mailto:careers@instasafe.com", p: "Open roles are on the careers page; applications and questions come here." },
+];
+/* The four Indian locations are the ones /about-us asserts: Bengaluru is
+   the headquarters, Bhubaneswar the second office, Mumbai and Delhi the
+   regional presences. Only Bengaluru's postal address is published, so
+   the others carry what they are instead of an address invented to fill
+   the line. */
+const OFFICES = [
+  { n: "IN", h: "Bengaluru", p: "Headquarters. InstaSafe Technologies, 62, 9th Main Road, 14th Cross Road, 2nd Stage, Eshwara Layout, Bengaluru, Karnataka 560038" },
+  { n: "IN", h: "Bhubaneswar", p: "Second office, covering the eastern region." },
+  { n: "IN", h: "Mumbai · Delhi", p: "Regional presence for the western and northern markets." },
+  { n: "US", h: "Walnut, California", p: "InstaSafe Inc, 340 S Lemon Ave, #1364 Walnut, CA 91789, United States. +1 (408) 400-3673" },
+  { n: "DE", h: "Urbar, Germany", p: "InstaSafe Inc, Alte Strasse 6, 56182 Urbar, Germany" },
+];
+
+function ContactAside() {
+  return (
+    <>
+      <p className="izdm-secnote">Where to write</p>
+      {/* `--keyed`: the demo variant's first column holds a step number
+          and 44px is plenty; here it holds a word, and MARKETING ran
+          straight into the address beside it. */}
+      <ol className="izdm-steps izdm-steps--keyed">
+        {CHANNELS.map((c) => (
+          <li key={c.n} className="izdm-step">
+            <span className="izdm-stepnum">{c.n}</span>
+            <div>
+              <h3>
+                <a className="izdm-link" href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+                  {c.h}
+                </a>
+              </h3>
+              <p>{c.p}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="izdm-secnote izdm-secnote--gap">Our offices</p>
+      <ol className="izdm-steps izdm-steps--keyed">
+        {OFFICES.map((o) => (
+          <li key={o.h} className="izdm-step">
+            <span className="izdm-stepnum">{o.n}</span>
+            <div>
+              <h3>{o.h}</h3>
+              <p>{o.p}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" } = {}) {
+  const contact = variant === "contact";
   const [theme, setTheme] = useState<Theme>("paper");
   useEffect(() => {
     try {
@@ -218,14 +280,28 @@ export function IzBookDemo() {
       <section className="izdm-stage iz-railed">
         <div className="iz-wrap izdm-split">
           <div className="izdm-copy">
-            <p className="izdm-eyebrow">Book a demo</p>
-            <h1 className="izdm-h1">
-              See InstaSafe ZTNA running against <em>your</em> use case.
-            </h1>
-            <p className="izdm-lede">
-              Forty-five minutes with a solutions engineer — your applications, your identity
-              stack, your compliance questions. Not a slide deck.
-            </p>
+            <p className="izdm-eyebrow">{contact ? "Contact us" : "Book a demo"}</p>
+            {contact ? (
+              <>
+                <h1 className="izdm-h1">
+                  Talk to the <em>team</em>.
+                </h1>
+                <p className="izdm-lede">
+                  Sales, support, media, partnerships — pick the channel, or send the form. A
+                  person answers within one working day.
+                </p>
+              </>
+            ) : (
+              <>
+                <h1 className="izdm-h1">
+                  See InstaSafe ZTNA running against <em>your</em> use case.
+                </h1>
+                <p className="izdm-lede">
+                  Forty-five minutes with a solutions engineer — your applications, your identity
+                  stack, your compliance questions. Not a slide deck.
+                </p>
+              </>
+            )}
           </div>
 
           <div className="izdm-roomslot">
@@ -236,7 +312,7 @@ export function IzBookDemo() {
           <div className="izdm-cardwrap">
             <div className="izdm-card">
               <div className="izdm-cardhead">
-                <span className="izdm-tag">Access request — demo environment</span>
+                <span className="izdm-tag">{contact ? "Contact request" : "Access request — demo environment"}</span>
                 <span className="izdm-livedot" aria-hidden="true" />
               </div>
 
@@ -247,8 +323,9 @@ export function IzBookDemo() {
                     Access granted
                   </span>
                   <p>
-                    Your demo request is in. A solutions engineer will reach you within one
-                    working day.
+                    {contact
+                      ? "Your message is in. The right person will reply within one working day."
+                      : "Your demo request is in. A solutions engineer will reach you within one working day."}
                   </p>
                 </div>
               ) : (
@@ -340,7 +417,7 @@ export function IzBookDemo() {
 
                   <div className="izdm-row is-single">
                     <div className={`izdm-field${invalid.notes ? " is-invalid" : ""}`}>
-                      <label htmlFor="izdm-notes">What are you trying to solve?</label>
+                      <label htmlFor="izdm-notes">{contact ? "What can we help with?" : "What are you trying to solve?"}</label>
                       <textarea
                         id="izdm-notes"
                         name="notes"
@@ -366,7 +443,7 @@ export function IzBookDemo() {
                   {checkNode}
 
                   <button type="submit" className="izdm-submit" disabled={sending}>
-                    {sending ? "Booking…" : "Book your demo"}
+                    {sending ? (contact ? "Sending…" : "Booking…") : contact ? "Send message" : "Book your demo"}
                     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                       <path
                         d="M2 8h11m0 0L9 4m4 4-4 4"
@@ -399,7 +476,7 @@ export function IzBookDemo() {
                 reads better here anyway: "what happens next" is the
                 answer to the question the submit button raises, so it
                 belongs directly under the submit button. */}
-            <aside className="izdm-aside">
+            <aside className="izdm-aside">{contact ? <ContactAside /> : (<>
               <p className="izdm-secnote">What happens next</p>
               <ol className="izdm-steps">
                 {STEPS.map((s) => (
@@ -424,7 +501,7 @@ export function IzBookDemo() {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-            </aside>
+            </>)}</aside>
           </div>
         </div>
       </section>

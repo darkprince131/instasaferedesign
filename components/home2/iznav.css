@@ -97,6 +97,22 @@
   right: 0;
   top: 100%;
   z-index: 1;
+
+  /* NEVER TALLER THAN WHAT IS LEFT OF THE VIEWPORT (2026-09-05).
+     The panel opens 59px down (the sticky bar is 66px and overlaps its
+     own border), so anything past 100dvh minus that is simply cut off —
+     and what sits at the bottom of the Solutions panel is the strip
+     carrying "All solutions". Sixteen industries pushed the panel to
+     ~773px, which clips on the two commonest laptops: 71px lost at
+     1366x768, 119px at 1280x720. Everything fit before the band, so
+     this is not a pre-existing quirk — it arrived with the five new
+     verticals. Bounding the height rather than thinning the band keeps
+     every industry name legible and cannot regress the next time a
+     vertical is added. The scroll only engages on a viewport too short
+     for the content; `contain` stops the page scrolling behind it. */
+  max-height: calc(100dvh - 67px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -118,8 +134,42 @@
    columns — it carries a stat block, a rail or a card, none of
    which need the width a two-line link row does. */
 .izmm-pane[data-pane="platform"]  { grid-template-columns: 1fr 1fr 0.82fr; }
-.izmm-pane[data-pane="solutions"] { grid-template-columns: 1fr 1fr 0.72fr; }
 .izmm-pane[data-pane="why"]       { grid-template-columns: 1fr 1fr 0.9fr; }
+/* THE INDUSTRY RAIL IS A BAND, NOT A FOURTH COLUMN (2026-09-05).
+
+   It was a fourth track at 0.74fr — about 237px of the 1200px wrap —
+   holding eleven short industry names in one stack. Five more verticals
+   shipped and sixteen rows will not go there: at the tighter 6px row
+   padding the stack runs past 500px against three columns of five link
+   cells at roughly 340px, so the panel would open half again as tall as
+   Platform's and the rail would be the only thing in it that scrolls
+   the eye. Two sub-columns inside the 237px track fails differently —
+   measured at 14.5px with the icon and the row gutter, each half leaves
+   ~89px for text, and "BPO & Contact Centres" needs about 153px.
+
+   So the three solution columns keep their full width, and the rail
+   drops underneath them as a full-bleed band, four names across. Same
+   compact grammar, same rows, no new component: the band is produced
+   entirely here by spanning the rail's own column shell. */
+.izmm-pane[data-pane="solutions"] { grid-template-columns: 1fr 1fr 1fr; }
+.izmm-pane[data-pane="solutions"] .izmm-col:has(> .izmm-rail) {
+  grid-column: 1 / -1;
+  border-right: 0;
+  border-top: 1px solid var(--line);
+  padding-bottom: var(--sp-6);
+}
+.izmm-pane[data-pane="solutions"] .izmm-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--sp-2);
+}
+.izmm-pane[data-pane="solutions"] .izmm-rl { padding-block: 7px; }
+/* under 1100px four across leaves ~230px a cell, which is still fine —
+   but the wrap's own gutter is tighter there, so drop to three across
+   rather than letting "BPO & Contact Centres" break in two. */
+@media (max-width: 1100px) {
+  .izmm-pane[data-pane="solutions"] .izmm-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 /* Resources carries four links in two columns, not the six-to-eight the
    three-column panes were sized for. Held to the left half of the wrap so
    the panel reads as a short menu rather than a wide one with a hole in
@@ -274,6 +324,42 @@
   overflow: hidden;
 }
 .izmm-viz svg { display: block; width: 100%; height: 100%; }
+/* a photograph in the feature slot (the case-study card): cover the
+   132px band, keep the subject — the OG crops are framed for this */
+.izmm-viz img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- latest from the blog ----------
+   Under the feature card, in the same column: three titles with a date,
+   hairline-separated, no icons — a list, not more cells. */
+.izmm-latest { padding: var(--sp-5) var(--sp-6) 0; }
+.izmm-latest .izmm-head { padding-left: 0; padding-right: 0; }
+.iz a.izmm-post {
+  display: block;
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--line);
+  color: var(--tx);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.iz a.izmm-post:hover,
+.iz a.izmm-post:focus-visible { color: var(--orange-text); }
+.izmm-post-t {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+.izmm-post time {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-mute);
+}
+/* the off-site profiles in the strip: icon + name, ghost-button chrome */
+.izmm-social { display: inline-flex; align-items: center; gap: 6px; }
+.izmm-social svg { flex: none; }
 .izmm-feat-b { padding: var(--sp-4); }
 .izmm-feat-t {
   font-size: var(--fs-body-sm);
@@ -559,4 +645,22 @@
 
 @media (prefers-reduced-motion: reduce) {
   .iz-login-panel, .iz-login-card::after { transition: none; transform: none; }
+}
+
+/* ---------- light ink over a dark hero ----------
+   `overlayInk="light"` (IzNav): the industry plate heroes are dark on
+   BOTH themes, so while the bar is transparent its ink is forced white
+   regardless of theme, and the top scrim is black. The moment it goes
+   solid (scrolled, or a panel/sheet open) every override drops and the
+   theme's own ink takes over — a solid paper bar with white text would
+   be the worse failure. */
+.iz-nav-overlay.is-lightink:not(.is-solid):not(.is-open) {
+  --tx: #fff;
+  --tx-dim: rgba(255, 255, 255, 0.8);
+  --line: rgba(255, 255, 255, 0.28);
+  --line-strong: rgba(255, 255, 255, 0.45);
+  --surface: rgba(255, 255, 255, 0.1);
+  --surface-2: rgba(255, 255, 255, 0.16);
+  --nav-scrim: #000;
+  --nav-scrim-a: 38%;
 }

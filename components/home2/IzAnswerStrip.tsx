@@ -3,6 +3,9 @@
 import { useState, type ComponentType } from "react";
 import { IzJson } from "./IzPanel";
 import { IzAnswerArt } from "@/components/izanswer/IzAnswerArt";
+import { LineArt } from "@/components/lineart/LineArt";
+import type { PlateSlug } from "@/components/lineart/plates";
+import { emph } from "@/components/izpages/solutions/Emph";
 
 /* ============================================================
    00au · IzAnswerStrip — replaces the 1–4 paragraph "Plain answer"
@@ -38,7 +41,11 @@ export type Slot =
      typed proof slots above it carries no refusal of its own, because
      the illustration contains one: see components/izanswer/. Pass the
      component, not an element, so the strip owns the reveal wrapper. */
-  | { kind: "art"; art: ComponentType };
+  | { kind: "art"; art: ComponentType }
+  /* A traced line-art plate from components/lineart — the scene that
+     shows the answer's subject rather than its mechanism. Same reveal
+     wrapper as `art`; the plate brings its own print-in. */
+  | { kind: "plate"; slug: PlateSlug };
 
 export type Point = { title: string; body: string };
 
@@ -93,6 +100,13 @@ function Expander({ long }: { long: string[] }) {
 }
 
 function ProofSlot({ slot }: { slot: Slot }) {
+  if (slot.kind === "plate") {
+    return (
+      <IzAnswerArt>
+        <LineArt slug={slot.slug} />
+      </IzAnswerArt>
+    );
+  }
   if (slot.kind === "art") {
     const Art = slot.art;
     return (
@@ -213,6 +227,14 @@ export function IzAnswerStrip({
   if (variant === "band" || (!slot && variant !== "ledger")) {
     return (
       <div className={`${root} izans-band`}>
+        {/* the band has no graphic, but it is still a plain-answer block:
+            the section heading and the pointed sub-arguments belong to
+            the copy, not to the proof column, so they render here too —
+            otherwise a page that chose the band for variety silently
+            lost half of its content master. */}
+        {heading && (
+          <h2 className="izans-heading">{emph(heading, headingEmphasis)}</h2>
+        )}
         {question && (
           <h3 className="izans-h">
             {question} {emphasis && <em>{emphasis}</em>} {questionTail}
@@ -239,6 +261,16 @@ export function IzAnswerStrip({
             ))}
           </div>
         )}
+        {points.length > 0 && (
+          <ul className="izans-points izans-points--band">
+            {points.map((p) => (
+              <li key={p.title}>
+                <b>{p.title}</b>
+                <span>{p.body}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         <Expander long={long} />
       </div>
     );
@@ -253,10 +285,7 @@ export function IzAnswerStrip({
   return (
     <div className={root}>
       {heading && (
-        <h2 className="izans-heading">
-          {heading}
-          {headingEmphasis && <em> {headingEmphasis}</em>}
-        </h2>
+        <h2 className="izans-heading">{emph(heading, headingEmphasis)}</h2>
       )}
 
       <div className="izans-copy">
@@ -331,7 +360,7 @@ export function IzAnswerStrip({
           {slot && <ProofSlot slot={slot} />}
           {/* the number strip belongs to any slot that PROVED something
               above it — the terminal and the explainer both do */}
-          {(slot?.kind === "terminal" || slot?.kind === "art") && stats && stats.length > 0 && (
+          {(slot?.kind === "terminal" || slot?.kind === "art" || slot?.kind === "plate") && stats && stats.length > 0 && (
             <div className="izans-stats">
               {stats.map((s) => (
                 <div key={s.label} className="izans-stat">

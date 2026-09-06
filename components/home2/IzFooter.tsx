@@ -1,6 +1,6 @@
 import { Logo } from "@/components/brand/Logo";
 import { ConsentTrigger } from "@/components/consent/ConsentTrigger";
-import { FOOTER_COLUMNS } from "./iz-footer-data";
+import { FOOTER_LEGAL, FOOTER_TRACKS } from "./iz-footer-data";
 
 /* ============================================================
    IzFooter — extracted from Home2.tsx (static, no state) so
@@ -18,7 +18,7 @@ export function IzFooter() {
   return (
     <footer role="contentinfo" className="iz-foot">
       <div className="iz-wrap">
-        <div className="iz-foot-grid" style={{ ["--izf-cols" as string]: FOOTER_COLUMNS.length }}>
+        <div className="iz-foot-grid" style={{ ["--izf-cols" as string]: FOOTER_TRACKS.length }}>
           <div>
             <a href="/" className="iz-mark">
               <Logo height={24} />
@@ -28,14 +28,18 @@ export function IzFooter() {
               Unified Zero Trust access for the modern enterprise.
             </p>
           </div>
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.head}>
-              <h3>{col.head}</h3>
-              {col.links.map((l) => (
-                <a key={l.href} href={l.href}>
-                  {l.label}
-                  {l.badge && <span className="iz-foot-hiring">{l.badge}</span>}
-                </a>
+          {FOOTER_TRACKS.map((track) => (
+            <div className="iz-foot-track" key={track.map((c) => c.head).join("+")}>
+              {track.map((col) => (
+                <div key={col.head}>
+                  <h3>{col.head}</h3>
+                  {col.links.map((l) => (
+                    <a key={l.href} href={l.href}>
+                      {l.label}
+                      {l.badge && <span className="iz-foot-hiring">{l.badge}</span>}
+                    </a>
+                  ))}
+                </div>
               ))}
             </div>
           ))}
@@ -49,6 +53,14 @@ export function IzFooter() {
         </div>
         <div className="iz-foot-copy">
           © 2026 InstaSafe Technologies Pvt. Ltd. · Bengaluru · USA · Germany
+          {FOOTER_LEGAL.map((l) => (
+            <span key={l.href}>
+              <span aria-hidden="true"> · </span>
+              <a href={l.href} className="iz-foot-legal">
+                {l.label}
+              </a>
+            </span>
+          ))}
           <span aria-hidden="true"> · </span>
           <ConsentTrigger />
         </div>

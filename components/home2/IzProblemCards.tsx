@@ -1,6 +1,7 @@
 "use client";
 
 import type { Icon } from "@phosphor-icons/react";
+import { emph } from "@/components/izpages/solutions/Emph";
 
 /* ============================================================
    00az · IzProblemCards — the "problem, concretely" block.
@@ -44,8 +45,7 @@ export function IzProblemCards({
       <div className="iz-wrap">
         <div className="izpc-panel">
           <h2 className="izpc-h">
-            {heading}
-            {emphasis && <em> {emphasis}</em>}
+            {emph(heading, emphasis)}
             {headingTail && ` ${headingTail}`}
           </h2>
           <div className="izpc-grid">

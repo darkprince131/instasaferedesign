@@ -3,7 +3,7 @@
 import { Logo } from "@/components/brand/Logo";
 import { ConsentTrigger } from "@/components/consent/ConsentTrigger";
 import { IzShieldField } from "./IzShieldField";
-import { FOOTER_COLUMNS } from "./iz-footer-data";
+import { FOOTER_LEGAL, FOOTER_TRACKS } from "./iz-footer-data";
 
 /* ============================================================
    IzFooterGrid — homepage footer built as a drawn lattice.
@@ -22,29 +22,34 @@ import { FOOTER_COLUMNS } from "./iz-footer-data";
    security buyer scans a footer for and recognises without reading.
    Mixed art (flat SVG wordmarks, round seal rasters) is why each one
    carries its own height — see izfootergrid.css. */
-/* G2 award badges. Six arrived as base64 PNGs wrapped in an SVG
-   (5.6 MB across seven files); they were extracted and re-encoded to
-   240px-tall WebP, which is 65 KB for the set. Only
-   easiest-to-do-business-with is a true vector and stayed .svg —
-   hence filenames carry their own extension here. */
-/* Users Love Us is the odd one out — a red heart badge where the other
-   six are the same white shield with a blue banner. It reads as a
-   different kind of object mid-row, so it sits last rather than
-   second. */
+/* G2 award badges — THE CURRENT SEASON, NOT THE LONGEST ROW (2026-09-07).
+   The footer used to carry seven badges in G2's 2024 template: big
+   category, big year, colour banner. G2 re-cut the template for 2025 —
+   the season sits in a small bar at the top and the category is smaller
+   — so at footer size the newer art reads less loudly than the older
+   art did. It still wins: a badge is dated evidence, and a wall of
+   "WINTER 2024" in the footer of a site shipping in 2026 reads as a
+   company that stopped winning. Five current badges beat seven stale
+   ones, and the height below is up to pay back the legibility.
+
+   The four dated ones are the awards the About page lists for 2025;
+   Users Love Us is a milestone with no season, so it closes the row the
+   way it always did. The other four categories (Best Support, Easiest
+   Setup, Momentum Leader, Easiest To Do Business With) are not dropped
+   from the site — they are on /about-us with the year they were won.
+
+   The year is IN THE FILENAME on purpose. Static assets here are served
+   with max-age=2592000, so replacing artwork at a stable path fixes it
+   only for people who have never seen it — the old file sits in every
+   returning visitor's cache for thirty days. Bump the suffix whenever
+   the badge art changes, or the fix will not reach the people already
+   looking. */
 const G2_AWARDS: { file: string; alt: string }[] = [
-  { file: "high-performer.webp", alt: "G2 High Performer" },
-  { file: "best-support.webp", alt: "G2 Best Support" },
-  { file: "easiest-setup.webp", alt: "G2 Easiest Setup" },
-  /* The year is IN THE FILENAME on purpose. Static assets here are served
-     with max-age=2592000, so replacing artwork at a stable path fixes it
-     only for people who have never seen it — the old file sat in every
-     returning visitor's cache for thirty days. This artwork replaced one
-     whose "2024" was missing its 2. Bump the suffix whenever the badge
-     art changes, or the fix will not reach the people already looking. */
-  { file: "easiest-to-do-business-with-2024.svg", alt: "G2 Easiest To Do Business With" },
-  { file: "momentum-leader.webp", alt: "G2 Momentum Leader" },
-  { file: "most-likely-to-recommend.webp", alt: "G2 Users Most Likely To Recommend" },
-  { file: "users-love-us.webp", alt: "G2 Users Love Us" },
+  { file: "high-performer-spring-2025.svg", alt: "G2 High Performer, Spring 2025" },
+  { file: "most-likely-to-recommend-spring-2025.svg", alt: "G2 Users Most Likely To Recommend, Spring 2025" },
+  { file: "best-relationship-winter-2025.svg", alt: "G2 Best Relationship, Winter 2025" },
+  { file: "easiest-to-use-winter-2025.svg", alt: "G2 Easiest To Use, Winter 2025" },
+  { file: "users-love-us-milestone.svg", alt: "G2 Users Love Us" },
 ];
 
 type Badge = { file: string; alt: string; h: number };
@@ -154,21 +159,25 @@ export function IzFooterGrid() {
         <nav
           className="izfg-links"
           aria-label="Footer"
-          style={{ ["--izfg-cols" as string]: FOOTER_COLUMNS.length }}
+          style={{ ["--izfg-cols" as string]: FOOTER_TRACKS.length }}
         >
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.head} className="izfg-col">
-              <span className="izfg-colhead">{col.head}</span>
-              <ul>
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <a href={l.href} className="izfg-link">
-                      {l.label}
-                      {l.badge && <span className="izfg-hiring">{l.badge}</span>}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+          {FOOTER_TRACKS.map((track) => (
+            <div className="izfg-track" key={track.map((c) => c.head).join("+")}>
+              {track.map((col) => (
+                <div key={col.head} className="izfg-col">
+                  <span className="izfg-colhead">{col.head}</span>
+                  <ul>
+                    {col.links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} className="izfg-link">
+                          {l.label}
+                          {l.badge && <span className="izfg-hiring">{l.badge}</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           ))}
         </nav>
@@ -176,6 +185,11 @@ export function IzFooterGrid() {
         <div className="izfg-base">
           <span>© 2026 InstaSafe Technologies Pvt. Ltd.</span>
           <span className="izfg-base-geo">Bengaluru · USA · Germany</span>
+          {FOOTER_LEGAL.map((l) => (
+            <a key={l.href} href={l.href} className="izfg-base-link">
+              {l.label}
+            </a>
+          ))}
           <ConsentTrigger className="izfg-base-link" />
         </div>
       </div>

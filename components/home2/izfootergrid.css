@@ -250,30 +250,25 @@
    as a wrapping accident rather than as a set. Explicit 4-column grid
    with the last three centred across it makes the pyramid deliberate. */
 .izfg-g2 {
-  /* Twelve columns is the trick: row one is 4 items x 3 columns, row
-     two is 3 items x 4 columns. Both rows therefore span the full
-     width and centre against each other exactly, with no magic
-     offsets to re-tune if a badge is ever added or dropped. */
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  justify-items: center;
-  align-items: end;
-  gap: var(--sp-4) var(--sp-3);
+  /* Was a 12-column grid cut for exactly seven badges (4 + 3). The row is
+     five now and will change again the next time G2 hands one over, so it
+     is a centred wrap instead: any count fills the width, and the phone
+     breaks it wherever it runs out of room rather than at a hard-coded
+     item index. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--sp-4) var(--sp-5);
   margin: var(--sp-8) 0 0;
   padding: 0;
   list-style: none;
-  max-width: 560px;
 }
-.izfg-g2 > :nth-child(-n + 4) { grid-column: span 3; }
-.izfg-g2 > :nth-child(n + 5) { grid-column: span 4; }
-/* Sized off the row, not off a fixed number. The badges are ~0.89 wide
-   for their height, so a flat 96px made them 86px across while a phone
-   row-one cell is only ~58px — seven awards overlapping each other, which
-   reads as a rendering fault rather than as a shelf. `max-width` plus
-   `object-fit` is the belt-and-braces: even if a future badge has a wider
-   aspect it letterboxes inside its cell instead of spilling over. */
+/* Taller than the 2024 art needed: G2's 2025 template sets the season in
+   a small top bar and the category smaller under it, so the same height
+   reads quieter. The clamp still bottoms out where a phone row fits. */
 .izfg-g2 img {
-  height: clamp(52px, 15vw, 96px);
+  height: clamp(58px, 16vw, 104px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -370,6 +365,14 @@
   gap: var(--sp-8) var(--sp-6);
   padding: var(--sp-10) 0 var(--sp-8);
   border-top: 1px solid var(--line);
+}
+/* a track holds one long column or two short ones stacked — see
+   FOOTER_TRACKS in iz-footer-data.ts */
+.izfg-track {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 0;
 }
 .izfg-col {
   display: flex;

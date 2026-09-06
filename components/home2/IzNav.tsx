@@ -80,6 +80,52 @@ function CellRow({ c }: { c: Cell }) {
   );
 }
 
+/* ---------- latest from the blog ----------
+   Three titles from /api/nav-latest (Ghost, cached an hour server-side).
+   Fetched when the Resources pane mounts — panes mount on open, so no
+   page pays for this until someone opens the menu — and remembered for
+   the session. A failed fetch renders nothing: the featured card above
+   still makes the column. */
+type LatestPost = { title: string; url: string; publishedAt: string };
+let latestCache: LatestPost[] | null = null;
+
+function LatestPosts() {
+  const [posts, setPosts] = useState<LatestPost[] | null>(latestCache);
+  useEffect(() => {
+    if (latestCache) return;
+    let live = true;
+    /* slash form: trailingSlash is on, the bare path is a 308 hop */
+    fetch("/api/nav-latest/")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list: LatestPost[]) => {
+        latestCache = Array.isArray(list) ? list.slice(0, 3) : [];
+        if (live) setPosts(latestCache);
+      })
+      .catch(() => {
+        if (live) setPosts([]);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!posts || posts.length === 0) return null;
+  const when = (iso: string) => {
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  };
+  return (
+    <div className="izmm-latest">
+      <div className="izmm-head">Latest from the blog</div>
+      {posts.map((p) => (
+        <a className="izmm-post" key={p.url} href={p.url}>
+          <span className="izmm-post-t">{p.title}</span>
+          {p.publishedAt && <time dateTime={p.publishedAt}>{when(p.publishedAt)}</time>}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function PaneBody({ pane }: { pane: Pane }) {
   if (!pane.cols) return null;
   return (
@@ -121,14 +167,17 @@ function PaneBody({ pane }: { pane: Pane }) {
           )}
 
           {col.kind === "feature" && (
-            <a className="izmm-feat" href={col.href}>
-              <div className="izmm-viz">{col.art}</div>
-              <div className="izmm-feat-b">
-                <div className="izmm-feat-t">{col.title}</div>
-                <div className="izmm-d">{col.desc}</div>
-                <div className="izmm-feat-l">{col.cta}</div>
-              </div>
-            </a>
+            <>
+              <a className="izmm-feat" href={col.href}>
+                <div className="izmm-viz">{col.art}</div>
+                <div className="izmm-feat-b">
+                  <div className="izmm-feat-t">{col.title}</div>
+                  <div className="izmm-d">{col.desc}</div>
+                  <div className="izmm-feat-l">{col.cta}</div>
+                </div>
+              </a>
+              {col.latest && <LatestPosts />}
+            </>
           )}
         </div>
       ))}
@@ -137,6 +186,18 @@ function PaneBody({ pane }: { pane: Pane }) {
         <div className="izmm-strip">
           <span className="izmm-strip-t">{pane.strip.note}</span>
           <span className="izmm-strip-a">
+            {pane.strip.social?.map((sl) => (
+              <a
+                className="iz-btn iz-btn-ghost iz-btn-sm izmm-social"
+                key={sl.href}
+                href={sl.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <sl.Icon size={16} weight="regular" aria-hidden="true" />
+                {sl.label}
+              </a>
+            ))}
             {pane.strip.links.map((l) => (
               <a className="iz-btn iz-btn-ghost iz-btn-sm" key={l.href} href={l.href}>
                 {l.label}
@@ -153,6 +214,7 @@ export function IzNav({
   theme,
   onThemeChange,
   overlay = false,
+  overlayInk,
 }: {
   theme: Theme;
   onThemeChange: (t: Theme) => void;
@@ -161,6 +223,11 @@ export function IzNav({
      already flips with the theme — and the theme also picks the plate,
      so the pairing is always light-on-dark or dark-on-light. */
   overlay?: boolean;
+  /* `overlayInk: "light"` forces white nav ink and the dark-theme
+     lockup while the bar is transparent, for a hero whose field is
+     dark on BOTH themes (the industry plate heroes). Once the bar goes
+     solid it hands back to the theme's own ink. */
+  overlayInk?: "light";
 }) {
   const [solid, setSolid] = useState(!overlay);
   const [open, setOpen] = useState(false);
@@ -255,11 +322,19 @@ export function IzNav({
   return (
     <header
       ref={headerRef}
-      className={`iz-nav${overlay ? " iz-nav-overlay" : ""}${solid || menu ? " is-solid" : ""}${open ? " is-open" : ""}`}
+      className={`iz-nav${overlay ? " iz-nav-overlay" : ""}${overlay && overlayInk === "light" ? " is-lightink" : ""}${solid || menu ? " is-solid" : ""}${open ? " is-open" : ""}`}
       onMouseLeave={closeMenu}
     >
       <div className="iz-wrap iz-nav-in">
-        <a href="/" className="iz-mark" aria-label="InstaSafe home">
+        {/* The Logo reads its nearest [data-theme] ancestor, so with
+            light ink forced the mark carries its own: "dark" (the white
+            lockup) while transparent, the page theme once solid. */}
+        <a
+          href="/"
+          className="iz-mark"
+          aria-label="InstaSafe home"
+          data-theme={overlay && overlayInk === "light" ? (solid || menu || open ? theme : "dark") : undefined}
+        >
           <Logo height={44} />
         </a>
 
@@ -413,6 +488,12 @@ export function IzNav({
               {p.strip?.links.map((l) => (
                 <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
                   {l.label}
+                </a>
+              ))}
+              {p.strip?.social?.map((sl) => (
+                <a key={sl.href} href={sl.href} target="_blank" rel="noreferrer">
+                  <sl.Icon size={17} weight="regular" aria-hidden="true" />
+                  {sl.label}
                 </a>
               ))}
             </div>

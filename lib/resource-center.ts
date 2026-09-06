@@ -397,6 +397,62 @@ export const PRODUCT_VIDEOS: VideoItem[] = [
     title: "InstaSafe Zero Trust — Platform Overview",
     blurb: "A short tour of how the pieces fit together.",
   },
+
+  /* ---- the 2026 demo series (added 2026-09-07) ----
+     Two playlists from the InstaSafe channel, kept in the order the
+     playlists run: six MFA factor demos, then four protocol-access
+     demos. Titles are the videos' own, trimmed of the channel suffix
+     the way every other entry here is. */
+  {
+    id: "roGeNBnYdAw",
+    title: "Email OTP MFA — Setup and Login Demo",
+    blurb: "Enrolling the email factor and signing in with it, start to finish.",
+  },
+  {
+    id: "39vKts2ewVo",
+    title: "SMS OTP MFA — Login Demo",
+    blurb: "The one-time code over SMS, shown on a real login.",
+  },
+  {
+    id: "DsLLixqK2yY",
+    title: "TOTP Authenticator — Setup and Login Demo",
+    blurb: "Pairing an authenticator app and using the rolling code at sign-in.",
+  },
+  {
+    id: "V86bdti9WAQ",
+    title: "Push Notification MFA — Demo",
+    blurb: "Approving a sign-in from the phone, without typing a code.",
+  },
+  {
+    id: "JGEb2QD5VpY",
+    title: "Backup Codes MFA — Setup and Login Demo",
+    blurb: "Issuing single-use codes and getting in when the usual factor is not available.",
+  },
+  {
+    id: "XlK-Z5bHfYo",
+    title: "FIDO2 Passkey Authentication — Demo",
+    blurb: "A passkey signing the user in, with no shared secret to phish.",
+  },
+  {
+    id: "m_6b_z2LSZo",
+    title: "Secure File Sharing (WFS) Access — Demo",
+    blurb: "Reaching a file share through the portal, with no route to the network behind it.",
+  },
+  {
+    id: "O-hA6Lp88rQ",
+    title: "Secure VNC Remote Desktop Access — Demo",
+    blurb: "A VNC desktop opened as a governed session in the browser.",
+  },
+  {
+    id: "EfakH82YL7I",
+    title: "Secure RDP Remote Desktop Access — Demo",
+    blurb: "Windows desktop access published as an application, recorded like any other session.",
+  },
+  {
+    id: "cBCLqp8zsrM",
+    title: "Secure SSH Access — Demo (PEM Authentication)",
+    blurb: "SSH with key-based authentication, brokered without exposing the host.",
+  },
 ];
 
 /** Held back until the real YouTube id is confirmed — see the note above. */

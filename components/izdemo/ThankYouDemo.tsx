@@ -54,7 +54,7 @@ export function ThankYouDemo() {
           <p className="ptr-eyebrow">Book a demo</p>
           <h1 className="ptra-h1">Request received.</h1>
           <p className="ptr-lede">
-            A solutions engineer reads this — not an SDR script — and comes to the call prepared for
+            A solutions engineer reads this, not a script, and comes to the call prepared for
             your environment. Expect a reply within one working day.
           </p>
 
