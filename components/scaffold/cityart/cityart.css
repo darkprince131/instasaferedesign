@@ -1,0 +1,110 @@
+/* ============================================================
+   cityart.css — the ink for CityArt. Scoped `izca-`.
+
+   Imported by CityArt.tsx, so nothing at page level changes.
+
+   FIXED COLOUR, BOTH THEMES, like the rest of IzIndustryHero: the
+   field arrives as --izih-field from the section, the ink is literal
+   white, and the one token is --accent-d.
+
+   NON-SCALING STROKE IS ON PURPOSE. This SVG is stretched from a
+   1500-wide viewBox to whatever the viewport is; without
+   `vector-effect` a hairline would be 1.4px on a 2100px monitor and
+   0.55px on a phone. Pinning the stroke to device pixels is exactly
+   why the drawing is sharper than the JPEG it replaced. (The outcomes
+   artifact library forbids this; that rule is about diagrams that get
+   exported at fixed sizes, which this is not.)
+   ============================================================ */
+
+.izca {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1500 / 600;
+  color: #fff;
+}
+
+.izca path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The plate's own grid, in projection. Replaces the grid that used to
+   be baked into the raster — which is why the section's overlay grid
+   no longer has to be pitch-matched per page. */
+.izca-grid path { stroke-opacity: 0.07; }
+
+/* HIDDEN EDGES ARE THE WHOLE EFFECT. Take this layer away and the
+   drawing collapses into flat outlines; at .16 the far edges are
+   readable as structure without competing with the silhouette. */
+.izca-h path { stroke-opacity: 0.16; }
+.izca-e path { stroke-opacity: 0.62; }
+.izca-w path { stroke-opacity: 0.3; }
+
+/* Aerial perspective, done twice: haze between the rows (the <rect>s)
+   and a flat knock-down per row. Either alone reads as a mistake —
+   fog with no opacity step looks like a smudge, opacity with no fog
+   looks like the far row is simply drawn wrong. */
+.izca-row[data-row="0"] { opacity: 0.6; }
+.izca-row[data-row="1"] { opacity: 0.85; }
+
+.izca-fogdef stop { stop-color: var(--izih-field, #101820); }
+.izca-heatdef stop { stop-color: var(--accent-d, #ff6a2c); }
+
+.izca-fog,
+.izca-heat { pointer-events: none; }
+
+/* THE HEAT. sazabi's low red glow, in our orange: one blurred copy of
+   the near rows' ground lines plus a wide soft wash. It sits low and
+   off-centre by construction (city.ts picks the wash's x from the
+   seed, and only rows 1–2 contribute edges), so it never becomes the
+   subject of the picture. */
+.izca-glow path {
+  stroke: var(--accent-d, #ff6a2c);
+  stroke-opacity: 0.48;
+  stroke-width: 2;
+  vector-effect: none;
+}
+
+/* ---------- entrance ----------
+   ONE MASK SWEEP, NOT 200 DASH-DRAWS. A stroke-dashoffset entrance
+   across this many paths costs a full style recalc per path per frame;
+   a mask is one composited layer. The mask is 320% of the element
+   wide, so the black band covers the whole element at position 0% and
+   none of it at 100% — the animation just slides it. */
+@media (prefers-reduced-motion: no-preference) {
+  .izca {
+    -webkit-mask-image: linear-gradient(
+      96deg,
+      #000 0 40%,
+      rgba(0, 0, 0, 0.4) 52%,
+      transparent 66%
+    );
+    mask-image: linear-gradient(
+      96deg,
+      #000 0 40%,
+      rgba(0, 0, 0, 0.4) 52%,
+      transparent 66%
+    );
+    -webkit-mask-size: 320% 100%;
+    mask-size: 320% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation: izca-sweep 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+}
+
+@keyframes izca-sweep {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
