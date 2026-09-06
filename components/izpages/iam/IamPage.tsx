@@ -110,7 +110,7 @@ const ANCHORS = [
 const FAQ = [
   {
     q: "We already have Azure AD. Why do we need this?",
-    a: "Keep it. InstaSafe syncs from Azure AD and then enforces it everywhere Azure AD alone cannot reach — thick clients, SSH, RDP, network gear over RADIUS and TACACS+, and OS logons — with device posture in the decision.",
+    a: "Keep it. InstaSafe syncs from Azure AD and then enforces it everywhere Azure AD alone cannot reach: thick clients, SSH, RDP, network gear over RADIUS and TACACS+, and OS logons, with device posture in the decision.",
   },
   {
     q: "Can InstaSafe be our only identity provider?",
@@ -118,7 +118,7 @@ const FAQ = [
   },
   {
     q: "What is risk-based authentication in practice?",
-    a: "Rules like “outside India → deny”, “new device → step-up MFA”, “outside 07:00–21:00 → require approval”. Conditions stack per group, so admins and interns do not get the same friction.",
+    a: "Rules like “outside India → deny”, “new device → step-up MFA”, “outside 07:00-21:00 → require approval”. Conditions stack per group, so admins and interns do not get the same friction.",
   },
   {
     q: "Does self-serve password reset really matter?",
@@ -126,7 +126,7 @@ const FAQ = [
   },
   {
     q: "How many MFA methods can one user have?",
-    a: "Multiple methods can be enrolled per user. The auth profile decides which are acceptable for that group and when a step-up is demanded — the user does not choose their own security level.",
+    a: "Multiple methods can be enrolled per user. The auth profile decides which are acceptable for that group and when a step-up is demanded. The user does not choose their own security level.",
   },
   {
     q: "What actually happens when someone leaves?",
@@ -174,7 +174,7 @@ export function IamPage() {
               </span>
             </h1>
             <p className="iz-lead">
-              One identity layer across on-prem, cloud and hybrid — directory sync, SSO, MFA and risk-based decisions
+              One identity layer across on-prem, cloud and hybrid: directory sync, SSO, MFA and risk-based decisions
               from a single control plane.
             </p>
             <div className="iam-hero-cta">
@@ -219,7 +219,7 @@ export function IamPage() {
             points={[
               {
                 title: "Users live in a directory",
-                body: "Not in a spreadsheet and not in a manager's memory. One record per person, synced from Active Directory, LDAP, Azure AD, Google Workspace or O365 — or held in InstaSafe's own directory if you have none.",
+                body: "Not in a spreadsheet and not in a manager's memory. One record per person, synced from Active Directory, LDAP, Azure AD, Google Workspace or O365, or held in InstaSafe's own directory if you have none.",
               },
               {
                 title: "Access is granted to roles, not to people",
@@ -227,7 +227,7 @@ export function IamPage() {
               },
               {
                 title: "Authentication is layered",
-                body: "Something you know, something you have, something you are — password, phone or hardware key, fingerprint or face. Which layers apply is set per group through 8 auth profiles.",
+                body: "Something you know, something you have, something you are: password, phone or hardware key, fingerprint or face. Which layers apply is set per group through 8 auth profiles.",
               },
               {
                 title: "And when someone leaves, one action removes everything",
@@ -239,9 +239,9 @@ export function IamPage() {
               { label: "What is Zero Trust", href: "/what-is-zero-trust" },
             ]}
             long={[
-              "Small companies do this informally — a shared spreadsheet, a manager's memory. It stops working at exactly the moment it starts mattering: the first audit, the first departure of a privileged employee, the first phishing wave.",
+              "Small companies do this informally: a shared spreadsheet, a manager's memory. It stops working at exactly the moment it starts mattering: the first audit, the first departure of a privileged employee, the first phishing wave.",
               "An IAM system makes identity a managed asset instead of an assumption. The directory is the single record, roles carry the entitlements, and authentication is layered so that a stolen password on its own is not a working key.",
-              "InstaSafe's IAM is built into the access platform rather than bolted beside it — which means every identity decision immediately governs real access to real applications, not just a login page. The same record that says who someone is also decides which tunnel opens and which OS logon succeeds.",
+              "InstaSafe's IAM is built into the access platform rather than bolted beside it. Every identity decision governs real access to real applications rather than a login page alone. The same record that says who someone is also decides which tunnel opens and which OS logon succeeds.",
             ]}
             slot={{ kind: "art", art: AnswerIam }}
             stats={[
@@ -293,11 +293,11 @@ export function IamPage() {
         <IzLogoGrid
           kicker="Directory services"
           title={["Bring the accounts", "you already have."]}
-          sub="Sync users and groups from the directory you already run — or let InstaSafe be the directory if you have none. Three provider types can coexist, and group structure carries into policy, so the AD groups you already maintain become your access model."
+          sub="Sync users and groups from the directory you already run, or let InstaSafe be the directory if you have none. Three provider types can coexist, and group structure carries into policy, so the AD groups you already maintain become your access model."
           cta={{ label: "How directory sync works", href: "/solutions/idam-directory-sync" }}
           logos={DIRECTORY_LOGOS}
           copy={{
-            lead: "Or none of them —",
+            lead: "Or none of them:",
             accent: "InstaSafe's own directory",
             tail: "runs the same policy.",
           }}
@@ -349,7 +349,7 @@ export function IamPage() {
               One session, <em>every provisioned app</em>.
             </>
           }
-          body="One authenticated session unlocks every app tile the user has been provisioned for. No second password, no shared credentials, and one place to close when the session should end."
+          body="One authenticated session opens every app tile the user has been provisioned for. No second password, no shared credentials, and one place to close when the session should end."
           facts={[
             ["sign-ins", "1 per session"],
             ["protocols", "SAML 2.0 · OIDC"],
@@ -375,7 +375,7 @@ export function IamPage() {
               One person. <em>Four contexts.</em> Four answers.
             </h2>
             <p>
-              Same user, same entitlements, same password. Only the context around the login changes — and the verdict
+              Same user, same entitlements, same password. Only the context around the login changes, and the verdict
               changes with it. IP, geolocation, device and time are policy conditions, so a login at three in the
               morning from a country this user has never worked from can demand a harder factor or be refused outright,
               without anyone reviewing it by hand. That is what risk-based authentication means in practice, and why a
@@ -400,7 +400,7 @@ export function IamPage() {
               Every login, <em>on the record</em>.
             </h2>
             <p>
-              Login activity, authentication summaries and device login reports — 11 report types, exportable, SIEM
+              Login activity, authentication summaries and device login reports: 11 report types, exportable, SIEM
               ready. Inactive users are warned, suspended or removed on schedule, so the gaps a joiner-mover-leaver
               process leaves open close on their own.
             </p>
@@ -456,7 +456,7 @@ export function IamPage() {
           tag="IAM outcomes"
           title={["One record.", "Every door", "it opens."]}
           accentFrom={1}
-          sub="Sources converge on a single identity, and the estate follows it — including the parts of the estate a browser never touches."
+          sub="Sources converge on a single identity, and the estate follows it, including the parts of the estate a browser never touches."
           artifact={IamDirectory}
           outcomes={[
             {
@@ -467,7 +467,7 @@ export function IamPage() {
             {
               Icon: UserCheck,
               title: "Offboarding in one action",
-              body: "Disable the user once — portal, apps, tunnels and OS logins all close together.",
+              body: "Disable the user once. Portal, apps, tunnels and OS logins all close together.",
             },
             {
               Icon: Fingerprint,
@@ -484,7 +484,7 @@ export function IamPage() {
           <ChatFaq
             items={FAQ}
             heading={<>IAM, <em>answered</em>.</>}
-            sub="Tap a question — or open them all and read straight through."
+            sub="Tap a question, or open them all and read straight through."
           />
         </div>
       </section>
@@ -495,7 +495,7 @@ export function IamPage() {
         question="Six methods, eight profiles. Who"
         emphasis="decides"
         questionTail="which?"
-        stub="the auth profile does — per group, not per user"
+        stub="the auth profile does, per group not per user"
         href="/multifactor-authentication"
       />
 
@@ -507,7 +507,7 @@ export function IamPage() {
             links={[
               { kind: "platform", title: "Single Sign-On", href: "/zero-trust-features/single-sign-on", desc: "One authenticated session, every provisioned tile." },
               { kind: "platform", title: "Multi-Factor Authentication", href: "/multifactor-authentication", desc: "The six methods, and which profile demands which." },
-              { kind: "platform", title: "Device Posture", href: "/zero-trust-features/device-posture-check", desc: "The other half of the decision — 25 checks before the door opens." },
+              { kind: "platform", title: "Device Posture", href: "/zero-trust-features/device-posture-check", desc: "The other half of the decision: 25 checks before the door opens." },
               { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access", desc: "Where an identity decision turns into a governed session." },
             ]}
           />

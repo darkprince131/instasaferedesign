@@ -146,7 +146,7 @@ function DesktopIcon({
       className={`ao-icon${selected ? " is-sel" : ""}${hint ? " is-hint" : ""}`}
       data-kind={app.kind}
       data-tone={app.tone}
-      aria-label={`${app.name} — ${app.sub}. Press Enter to open.`}
+      aria-label={`${app.name}: ${app.sub}. Press Enter to open.`}
       onClick={() => {
         const n = Date.now();
         if (n - last.current < 420) onOpen();
@@ -183,7 +183,7 @@ function AgentBody() {
     <div className="ao-body">
       <div className="ao-note">
         <Art src={ART.brand} />
-        <span>Agent already running — this machine is being watched.</span>
+        <span>Agent already running. This machine is being watched.</span>
       </div>
       <ul className="ao-rows">
         {AGENT_ROWS.map((r) => (
@@ -194,7 +194,7 @@ function AgentBody() {
         ))}
       </ul>
       <p className="ao-fine">
-        The agent re-checks identity, device and policy on every request. Nothing here needs doing — it is the one
+        The agent keeps the tunnel up; the Trust Engine checks identity, device and policy on every request. Nothing here needs doing: it is the one
         window on this desktop that opens.
       </p>
     </div>
@@ -222,7 +222,7 @@ function DeniedBody({ name, scope }: { name: string; scope: string }) {
       </span>
       <b className="ao-deny-h">Access denied</b>
       <p className="ao-deny-p">
-        <em>{name}</em> is outside this user&apos;s access scope, so {scope} is never brokered — the laptop being
+        <em>{name}</em> is outside this user&apos;s access scope, so {scope} is never brokered. The laptop being
         unlocked and signed in changes nothing about that.
       </p>
       <RequestChip />
@@ -278,7 +278,7 @@ function BrowserBody({
     setView(granted ? "granted" : "denied");
     /* the tab is labelled with the PAGE, the way a real one is — a tab
        reading "Google Chrome" is the tell that gives a mock away */
-    onTitle(granted ? "InstaSafe — Zero Trust access" : `${q} is blocked`);
+    onTitle(granted ? "InstaSafe | Zero Trust access" : `${q} is blocked`);
     onDecide(q, granted ? "Resolved" : "Never resolved", granted ? "ok" : "no");
   };
 
@@ -297,7 +297,7 @@ function BrowserBody({
         >
           <LockSimple weight="fill" aria-hidden="true" />
           <label htmlFor="ao-url" className="ao-sr">
-            Address bar — type a URL and press Enter
+            Address bar: type a URL and press Enter
           </label>
           <input
             id="ao-url"
@@ -345,7 +345,7 @@ function BrowserBody({
             <b>Access denied</b>
             <code>{shown}</code>
             <p>
-              is not in this user&apos;s policy, so it never resolves — there is no page to load and no error page to
+              is not in this user&apos;s policy, so it never resolves. There is no page to load and no error page to
               read around.
             </p>
             <RequestChip small />
@@ -556,7 +556,7 @@ export function AlwaysOnDemo() {
     };
     const [label, result, tone] = said[id];
     write(label, result, tone);
-    setLive(`${label} — ${result}`);
+    setLive(`${label}: ${result}`);
   };
 
   const focus = (id: AppId) => setWins((w) => w.map((x) => (x.id === id ? { ...x, z: ++zTop.current } : x)));

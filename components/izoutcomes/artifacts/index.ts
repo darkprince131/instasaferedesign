@@ -24,6 +24,9 @@ import { HybridStack } from "./HybridStack";
 import { BoundDevices } from "./BoundDevices";
 import { SessionStream } from "./SessionStream";
 import { DomainRegister } from "./DomainRegister";
+import { plate } from "./Plate";
+import { SebArchitecture } from "./SebArchitecture";
+import { PLATE_SLUGS, type PlateSlug } from "@/components/lineart/plates";
 
 /* The artifact registry.
 
@@ -36,6 +39,11 @@ import { DomainRegister } from "./DomainRegister";
 
    Seven of the twelve carry no connecting lines. Favour those: lines
    are what make every section read as the same flowchart. */
+const PLATE_ARTIFACTS = Object.fromEntries(PLATE_SLUGS.map((s) => [s, plate(s)])) as Record<
+  PlateSlug,
+  ComponentType<ArtifactProps>
+>;
+
 export const ARTIFACTS = {
   "ledger-plate": LedgerPlate, // T1 · removal, revocation
   "concentric-rings": ConcentricRings, // T2 · many inputs → one decision
@@ -61,6 +69,13 @@ export const ARTIFACTS = {
   "bound-devices": BoundDevices, // per-page · the approved-hardware roster
   "session-stream": SessionStream, // T11 per-page · one session, re-decided per request
   "domain-register": DomainRegister, // per-page · the directory seen from inside
+  "seb-architecture": SebArchitecture, // T10 per-page · the governed window and its controls
+  /* Every traced line-art plate, under its own slug — the 34 scenes in
+     components/lineart/plates.ts. A plate is a THIRTEENTH type in the
+     rule's terms: one drawing, no addressable parts, no hover link.
+     Pick one the way the rule says — the noun, never twice in a
+     cluster — and check /dev/lineart before choosing. */
+  ...PLATE_ARTIFACTS,
 } satisfies Record<string, ComponentType<ArtifactProps>>;
 
 export type ArtifactSlug = keyof typeof ARTIFACTS;

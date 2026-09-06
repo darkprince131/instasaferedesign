@@ -88,7 +88,7 @@ export function MfaPage() {
               A password is a guess. Prove it&apos;s really <em>them</em>.
             </h1>
             <p className="iz-lead">
-              Six authentication methods across web apps, desktops, servers and network equipment — from SMS OTP to
+              Six authentication methods across web apps, desktops, servers and network equipment, from SMS OTP to
               continuous facial verification.
             </p>
             <div className="mfa-hero-cta">
@@ -127,7 +127,7 @@ export function MfaPage() {
             points={[
               {
                 title: "Something you know",
-                body: "A password or a PIN. On its own it fails silently — a stolen credential works perfectly for the thief, and nothing about the login looks wrong.",
+                body: "A password or a PIN. On its own it fails silently. A stolen credential works perfectly for the thief, and nothing about the login looks wrong.",
               },
               {
                 title: "Something you have",
@@ -138,7 +138,7 @@ export function MfaPage() {
                 body: "Your fingerprint or your face. The highest-convenience strong factor, because the person carries it without carrying anything.",
               },
               {
-                title: "MFA vs 2FA — the most-asked question",
+                title: "MFA vs 2FA: the most-asked question",
                 body: "2FA is exactly two factors. MFA is two or more, and in practice means a system that is flexible about which factors, per user and per risk level. Every 2FA is MFA; not every MFA stops at two.",
               },
             ]}
@@ -147,7 +147,7 @@ export function MfaPage() {
               { label: "Identity & Access", href: "/platform/iam" },
             ]}
             long={[
-              "A password alone fails silently. Stolen credentials work exactly as well for the thief as for the owner, which is why credential theft is the single most common way an account is taken over — there is no second obstacle to hit.",
+              "A password alone fails silently. Stolen credentials work exactly as well for the thief as for the owner, which is why credential theft is the single most common way an account is taken over. There is no second obstacle to hit.",
               "Add a factor of a different kind and the stolen password becomes a dead end. Note that the kind is what does the work: two passwords are not two factors, and a security question is the same kind of proof as the password it is protecting.",
             ]}
             slot={{ kind: "art", art: AnswerMfa }}
@@ -174,7 +174,7 @@ export function MfaPage() {
               Which one is <em>yours</em>?
             </h2>
             <p>
-              Not a ranking. Two groups of three, split by the problem each one actually solves — getting the code to
+              Not a ranking. Two groups of three, split by the problem each one actually solves: getting the code to
               the person, and making the approval hard to fake. Pick the situation that is yours, or let it run and
               meet all six. Most organisations need one from each column.
             </p>
@@ -213,7 +213,7 @@ export function MfaPage() {
                 </>
               }
               body={[
-                "Anything that talks SAML 2.0, OAuth or OpenID Connect sits behind the same challenge — the SaaS suite, the internal web app, the vendor portal nobody remembers buying.",
+                "Anything that talks SAML 2.0, OAuth or OpenID Connect sits behind the same challenge: the SaaS suite, the internal web app, the vendor portal nobody remembers buying.",
                 "The factor is not configured in the application. It is a property of the group the person is in, which is why adding an app never means teaching it what MFA is.",
               ]}
               facts={[
@@ -236,7 +236,7 @@ export function MfaPage() {
                 </>
               }
               body={[
-                "Not a browser pretending to be a login screen — the OS logon itself. The InstaSafe agent brings the tunnel up before anyone has signed in, which is what lets a domain login work on a laptop sitting in a hotel.",
+                "This is the OS logon itself, not a browser pretending to be a login screen. The InstaSafe agent brings the tunnel up before anyone has signed in, which is what lets a domain login work on a laptop sitting in a hotel.",
                 "Then the machine asks for the second factor the same way the browser would: SMS, an authenticator code, or the fingerprint reader that is already in the palm rest.",
               ]}
               facts={[
@@ -263,7 +263,7 @@ export function MfaPage() {
                 </>
               }
               body={[
-                "Routers, switches, firewalls and VPN concentrators do not hold their own MFA — they ask something else. InstaSafe answers on RADIUS and TACACS+, which is the language that gear has spoken for thirty years.",
+                "Routers, switches, firewalls and VPN concentrators do not hold their own MFA. They ask something else. InstaSafe answers on RADIUS and TACACS+, which is the language that gear has spoken for thirty years.",
                 "So the engineer who opens a privileged CLI at 2am gets the same challenge as the person opening a SaaS app at 10am, and the same line in the same log.",
               ]}
               facts={[
@@ -310,7 +310,7 @@ export function MfaPage() {
               </h2>
               <p>
                 A full-page demonstration of the second factor at the Windows sign-in. The laptop opens as you scroll,
-                the password goes in, and then the OS asks for one of the six factors — pick whichever you want to
+                the password goes in, and then the OS asks for one of the six factors. Pick whichever you want to
                 watch. Nothing here talks to a live directory, and no account is needed.
               </p>
               <a className="iz-btn iz-btn-pri" href="/multifactor-authentication/windows-login">
@@ -337,7 +337,7 @@ export function MfaPage() {
               Pick a factor. <em>Run the login.</em>
             </h2>
             <p>
-              A real challenge flow for each method — the code, the push approval, the biometric prompt — with the
+              A real challenge flow for each method: the code, the push approval, the biometric prompt, and the
               decision at the end. No account needed, and nothing here talks to a live directory.
             </p>
           </div>
@@ -372,7 +372,7 @@ export function MfaPage() {
           tag="MFA outcomes"
           title={["Every entry point.", "Friction sized", "to the risk."]}
           accentFrom={1}
-          sub="The same six methods reach the SaaS suite, the OS logon, the switch console and the legacy app — and each role gets the factor its risk actually justifies."
+          sub="The same six methods reach the SaaS suite, the OS logon, the switch console and the legacy app. Each role gets the factor its risk actually justifies."
           artifact={MfaEngine}
           outcomes={[
             {
@@ -382,7 +382,7 @@ export function MfaPage() {
             },
             {
               Icon: Fingerprint,
-              title: "MFA everywhere, not just the web",
+              title: "MFA reaches past the browser",
               body: "The OS logon, the switch console and the directory-integrated legacy app get the same protection as the SaaS suite.",
             },
             {

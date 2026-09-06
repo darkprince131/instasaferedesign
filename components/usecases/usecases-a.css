@@ -1,0 +1,483 @@
+/* usecases-a.css — scene styles owned by build lane A (byod/cloud/hybrid/vdi = A; devops/pam/dba/legacy = B; voip/compliance/mna = C). Kept separate from usecases.css so three builds never edit one file. */
+
+/* ============================================================
+   Lane A — four scenes, four gestures that exist nowhere else.
+
+   Everything the four have in common already lives in usecases.css:
+   the stage, the orbit, the console shell, the caption, the pip. What
+   is here is only what each gesture needs, and it is prefixed by that
+   gesture — `.uc-stepper` (BYD-01's three-step sign-in), `.uc-cascade`
+   (CLD-01's sixty-millisecond sign-in), `.uc-steps` (HYB-02's day
+   stepper), `.uc-nest` (VDI-01's collapsing frame) — so a later reader
+   can tell at a glance which scene owns a rule and delete it with the
+   scene.
+
+   TWO RULES ARE SHARED AND BOTH ARE NAMED FOR THE LANE. `.uc-a-btn` is
+   the accent control that CLD-01 and VDI-01 both spend their one orange
+   on, and the `[data-off]` verdict cell is the honest counterpart of
+   usecases.css's `[data-ok]`: a signed-out session has to be able to
+   say so without borrowing the green that means allow.
+
+   COLOUR DISCIPLINE. Orange appears exactly once per scene and always
+   on the control the reader is invited to touch — the selected factor
+   in BYD-01, the button in CLD-01 and VDI-01, the day in HYB-02. It
+   never lands on a verdict, a tile or a row, because a verdict that
+   looks like a control is asking to be clicked and cannot be. Where the
+   accent tints a surface, the text on it stays `--tx`: accent-on-its-
+   own-tint measures under AA, and a control nobody can read is worse
+   than a control nobody notices.
+   ============================================================ */
+
+/* ---------- shared by the lane ---------- */
+
+/* usecases.css gives `dd[data-ok]` the allow green. A panel that can be
+   signed OUT needs the same cell to say `signed out` without claiming a
+   verdict it does not have, so this is the same shape in --tx-dim.
+   --tx-dim rather than --tx-mute: it is real copy, and mute misses AA. */
+.uc-console-rows dd[data-off] {
+  color: var(--tx-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* The lane's one accent control. Border and a 10% wash carry the
+   orange; the label stays on --tx, because accent text over an accent
+   tint measures 3.86:1 at best on this palette and this is 11px type. */
+.uc-a-btn {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+  padding: 9px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  box-shadow: var(--inset);
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.uc-a-btn:hover {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+.uc-a-btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   BYD-01 · the three-step sign-in
+   ============================================================ */
+
+/* Three dots in a row with their names under them. A list, not three
+   spans: they are a sequence, and the order is the argument. Sized in
+   em like everything inside .uc-console, so the card scales with it. */
+.uc-stepper {
+  list-style: none;
+  margin: 0 0 0.9em;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+}
+.uc-stepper-step {
+  display: grid;
+  gap: 0.45em;
+  justify-items: start;
+  min-width: 0;
+}
+.uc-stepper-dot {
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  transition: background 0.22s, border-color 0.22s;
+}
+/* the step that has landed. Green, not orange: this is a verdict, and
+   the scene's orange belongs to the factor chip the reader picked. */
+.uc-stepper-step[data-on] .uc-stepper-dot {
+  background: var(--allow);
+  border-color: var(--allow);
+}
+.uc-stepper-label {
+  font-family: var(--mono);
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.uc-stepper-step[data-on] .uc-stepper-label {
+  color: var(--tx);
+}
+.uc-stepper-verdict {
+  margin-top: 0.9em;
+  padding-top: 0.7em;
+  border-top: 1px solid var(--line);
+}
+
+/* THE COPY ON THE GLASS. The registered quad is roughly 43 x 50 px, so
+   every measure here is in cqw against the stage's screen container:
+   the panel is the same object at whatever size the photograph is
+   rendered, and it fills the phone edge to edge rather than sitting in
+   the middle of it. No type — at this width type is a grey smear — so
+   the factor's mark and the same three dots carry it. */
+.uc-stepper-mini {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11cqw;
+  padding: 8cqw;
+  background: var(--surface);
+}
+.uc-stepper-mini-mark {
+  width: 34cqw;
+  height: 34cqw;
+  display: block;
+}
+.uc-stepper-mini-dots {
+  display: flex;
+  gap: 7cqw;
+}
+.uc-stepper-mini-dots i {
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 999px;
+  display: block;
+  background: var(--line-strong);
+  transition: background 0.22s;
+}
+.uc-stepper-mini-dots i[data-on] {
+  background: var(--allow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-stepper-dot,
+  .uc-stepper-mini-dots i {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   CLD-01 · the sixty-millisecond cascade
+   ============================================================ */
+
+.uc-cascade {
+  list-style: none;
+  margin: 1em 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+}
+/* A LOCKED DOOR IS NOT A FADED ONE. The obvious spelling for "not yet"
+   is opacity, and it puts every label under AA at once. So the closed
+   state keeps full-strength type and says so in three other ways: a
+   quieter border, a grey mark, and a word. */
+.uc-cascade-tile {
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 0.8em 0.5em;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  transform: translateY(2px);
+  transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.24s, background 0.24s;
+}
+.uc-cascade-tile[data-on] {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  transform: none;
+}
+.uc-cascade-mark {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+.uc-cascade-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: filter 0.24s;
+}
+.uc-cascade-tile:not([data-on]) .uc-cascade-mark img {
+  filter: grayscale(1);
+}
+.uc-cascade-name {
+  font-family: var(--mono);
+  font-size: 0.72em;
+  letter-spacing: 0.03em;
+  color: var(--tx-dim);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uc-cascade-v {
+  font-family: var(--mono);
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.uc-cascade-v[data-v="allow"] { color: var(--allow); }
+.uc-cascade-v[data-v="mute"] { color: var(--tx-dim); }
+
+.uc-cascade-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: 1em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--line);
+}
+.uc-cascade-read {
+  font-family: var(--mono);
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-cascade-tile {
+    transition: none;
+    transform: none;
+  }
+  .uc-cascade-mark img { transition: none; }
+}
+
+/* ============================================================
+   HYB-02 · the day stepper
+   ============================================================ */
+
+.uc-steps {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-2);
+}
+.uc-steps-arrow {
+  flex: none;
+  width: 34px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: var(--inset);
+  color: var(--tx-dim);
+  font-family: var(--disp);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s;
+}
+.uc-steps-arrow:hover {
+  color: var(--tx);
+  border-color: var(--tx-mute);
+}
+.uc-steps-arrow:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.uc-steps-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.uc-steps-track > li {
+  min-width: 0;
+  display: grid;
+}
+.uc-steps-seg {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 0 var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: var(--inset);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s;
+}
+.uc-steps-seg:hover {
+  border-color: var(--tx-mute);
+}
+/* the scene's one orange, on the day the reader is standing on */
+.uc-steps-seg[data-on] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.uc-steps-seg:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.uc-steps-pic {
+  grid-row: 1 / span 2;
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.uc-steps-day {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-mono-xs);
+  color: var(--tx);
+}
+.uc-steps-where {
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* three named days do not fit a phone column side by side; the stepper
+   becomes a stack and the arrows keep working */
+@container (max-width: 519px) {
+  .uc-steps-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-steps-seg,
+  .uc-steps-arrow { transition: none; }
+}
+
+/* ============================================================
+   VDI-01 · the frame that leaves
+   ============================================================ */
+
+/* The outer frame is a state, not an element: when the farm goes, the
+   same box loses its border, its ground and its padding, and framer's
+   `layout` animates the inner window into the space. Written as a
+   default-plus-[data-farm] pair so the removed state is the plain one —
+   which is the argument, spelled in CSS. */
+.uc-nest {
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background: none;
+}
+.uc-nest[data-farm] {
+  padding: var(--sp-3);
+  border-color: var(--line-strong);
+  background: var(--bg-2);
+  box-shadow: var(--panel-sh);
+}
+.uc-nest-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-1) var(--sp-3);
+}
+.uc-nest-title,
+.uc-nest-meta {
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* the inner window is a console shell of its own — the em base has to
+   be restated here because it is not inside .uc-console */
+.uc-nest-inner {
+  font-size: 13px;
+  color: var(--tx);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  overflow: hidden;
+}
+.uc-nest-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.uc-nest-tile {
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 0.8em 0.5em;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+}
+.uc-nest-mark {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+.uc-nest-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.uc-nest-name {
+  font-family: var(--mono);
+  font-size: 0.72em;
+  letter-spacing: 0.03em;
+  color: var(--tx-dim);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uc-nest-log {
+  margin: 1em 0 0;
+  padding-top: 0.7em;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.78em;
+  color: var(--tx-dim);
+}
+.uc-nest-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.uc-nest-read {
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* the nested-desktop chrome carries two long mono lines (meta, log);
+   under 640px they ellipsize inside their own box instead of running
+   off the right edge of the phone */
+@media (max-width: 640px) {
+  .uc-nest-meta, .uc-nest-log { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+}

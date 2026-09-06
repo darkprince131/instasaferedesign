@@ -324,7 +324,7 @@ export function AlwaysOnPage() {
                 Always-On, <em>answered</em>.
               </>
             }
-            sub="Tap a question — or open them all and read straight through."
+            sub="Tap a question, or open them all and read straight through."
           />
         </div>
       </section>

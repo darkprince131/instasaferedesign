@@ -1,0 +1,35 @@
+{
+ "id": "sap-access",
+ "w": 1122,
+ "h": 1402,
+ "screens": [
+  {
+   "corners": [
+    [
+     248,
+     326
+    ],
+    [
+     597,
+     245
+    ],
+    [
+     698,
+     540
+    ],
+    [
+     367,
+     672
+    ]
+   ],
+   "bbox": [
+    248,
+    245,
+    450,
+    427
+   ],
+   "note": "laptop"
+  }
+ ],
+ "source": "low-variance screen detection on detail.webp, corners checked against the glass edge by eye"
+}

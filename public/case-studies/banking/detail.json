@@ -1,0 +1,35 @@
+{
+ "id": "banking",
+ "w": 1122,
+ "h": 1402,
+ "screens": [
+  {
+   "corners": [
+    [
+     385,
+     329
+    ],
+    [
+     586,
+     300
+    ],
+    [
+     727,
+     711
+    ],
+    [
+     513,
+     749
+    ]
+   ],
+   "bbox": [
+    385,
+    300,
+    342,
+    449
+   ],
+   "note": "phone, held"
+  }
+ ],
+ "source": "low-variance screen detection on detail.webp, corners checked against the glass edge by eye"
+}

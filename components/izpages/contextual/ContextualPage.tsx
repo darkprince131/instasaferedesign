@@ -133,8 +133,8 @@ export function ContextualPage() {
               The same credentials should not mean the same thing at <em>3 a.m.</em>
             </h1>
             <p className="iz-lead">
-              Identity says who is asking. Context says whether this request — now, from here, on
-              this device — makes sense. Both are checked on every request, and re-checked while the
+              Identity says who is asking. Context says whether this request makes sense now, from
+              here, on this device. Both are checked on every request, and re-checked while the
               session is still open.
             </p>
             <div className="ctx-hero-cta">
@@ -204,7 +204,7 @@ export function ContextualPage() {
             question="A credential says who."
             emphasis="Context"
             questionTail="says whether."
-            answer="Contextual access control evaluates the circumstances of a request — where it came from, when it arrived, what device it runs on, which role is asking — alongside the identity making it, and decides what to do about the combination."
+            answer="Contextual access control evaluates the circumstances of a request (where it came from, when it arrived, what device it runs on, which role is asking) alongside the identity making it, and decides what to do about the combination."
             points={[
               {
                 title: "Identity establishes who, and nothing else",
@@ -212,7 +212,7 @@ export function ContextualPage() {
               },
               {
                 title: "Five signals, combined into one decision",
-                body: "IP and network, geolocation, time, device class and posture, and role. Conditions combine — an office IP and a managed device, or a home IP provided posture passes and step-up is cleared.",
+                body: "IP and network, geolocation, time, device class and posture, and role. Conditions combine: an office IP and a managed device, or a home IP provided posture passes and step-up is cleared.",
               },
               {
                 title: "It sits on top of roles, not instead of them",
@@ -228,7 +228,7 @@ export function ContextualPage() {
               { label: "The Trust Engine", href: "/platform/trust-engine" },
             ]}
             long={[
-              "The distinction that matters is between permission and circumstance. RBAC answers a question about the org chart: this role may reach that application. It has no opinion about the request in front of it — the hour, the country, the machine, the network.",
+              "The distinction that matters is between permission and circumstance. RBAC answers a question about the org chart: this role may reach that application. It has no opinion about the request in front of it: the hour, the country, the machine, the network.",
               "That gap is where the four failures in the next section live. Every one of them authenticates correctly, and every one of them should have been answered differently.",
             ]}
             stats={[
@@ -259,7 +259,7 @@ export function ContextualPage() {
             </h2>
             <p className="iz-lead">
               Every one of these authenticates correctly. In every one, access should not be
-              granted on the same terms — which is the entire job of contextual access.
+              granted on the same terms. That is the entire job of contextual access.
             </p>
           </div>
           <ContextualMisses />
@@ -321,7 +321,7 @@ export function ContextualPage() {
               Two location controls, and they are <em>not the same thing</em>.
             </h2>
             <p>
-              <b>Geo-binding</b> ties access to a jurisdiction — this team works from these
+              <b>Geo-binding</b> ties access to a jurisdiction: this team works from these
               countries, and nowhere else. <b>Geofencing</b> restricts access to an area you draw on
               a map, usually a radius around a site. A country list is not a fence, and a fence is
               not a jurisdiction. Most real policies use both, for different reasons.
@@ -372,7 +372,7 @@ export function ContextualPage() {
               </p>
               <p>
                 Which is why it never stands alone. A request that clears the geofence still has to
-                satisfy device binding, posture and role conditions — so a spoofed location buys an
+                satisfy device binding, posture and role conditions. A spoofed location buys an
                 attacker one condition out of five, on a device we do not recognise, which fails on
                 the next check.
               </p>
@@ -385,7 +385,7 @@ export function ContextualPage() {
               <h3 className="ctx-subh">Legitimate travel</h3>
               <p>
                 The failure mode of every geofence is the employee who lands somewhere the policy
-                has never seen and cannot work. Handled properly that is not a support ticket: a
+                has never seen and cannot work. Handled properly it never reaches the help desk: a
                 time-limited exception on their group with an end date, step-up on the first request
                 from the new location, and an exception that expires by itself and appears in the
                 audit record.
@@ -399,7 +399,7 @@ export function ContextualPage() {
               <p>
                 RBI, IRDAI and SEBI expectations about where regulated data is handled are usually
                 met with contractual and architectural controls. Geofencing adds the enforcement
-                layer underneath them — a demonstration that access to a regulated system happens
+                layer underneath them: a demonstration that access to a regulated system happens
                 from the geography you told the regulator it happens from, with a log entry per
                 decision.
               </p>
@@ -459,8 +459,8 @@ export function ContextualPage() {
           </div>
           <p className="ctx-closer">
             Most access products offer the first and the last. The middle two are where the real
-            work happens — they are what let you tighten policy without generating a queue of
-            exception requests.
+            work happens. They let you tighten policy without generating a queue of exception
+            requests.
           </p>
         </div>
       </section>
@@ -480,7 +480,7 @@ export function ContextualPage() {
             <p>
               Most access control is a gate: it checks once, opens, and stops paying attention. A
               session lasts hours, and the circumstances that justified it do not hold still. Device
-              checks are re-evaluated during the session — when a condition that was true at login
+              checks are re-evaluated during the session. When a condition that was true at login
               stops being true, the session is narrowed, re-verified or ended, and the change is
               written to the log with the condition that triggered it.
             </p>
@@ -602,7 +602,7 @@ export function ContextualPage() {
               Each evaluation is logged with the identity, the request context, the policy that
               applied, the outcome, and the specific condition that produced it. DPDP full
               compliance lands 13 May 2027, and RBI, SEBI and IRDAI frameworks already expect
-              demonstrable access control with an evidence trail — &ldquo;we have policies&rdquo;
+              demonstrable access control with an evidence trail. &ldquo;We have policies&rdquo;
               is not an answer to an auditor.
             </p>
           </div>
@@ -652,7 +652,7 @@ export function ContextualPage() {
             {
               Icon: ShieldCheck,
               title: "A valid credential stops being enough",
-              body: "The four failures that pass authentication — the outlived contractor account, the impossible travel, the shared login, the personal laptop — each fail a condition instead.",
+              body: "The four failures that pass authentication (the outlived contractor account, the impossible travel, the shared login, the personal laptop) each fail a condition instead.",
             },
             {
               Icon: UsersThree,
@@ -679,7 +679,7 @@ export function ContextualPage() {
                 Conditions, <em>answered</em>.
               </>
             }
-            sub="Tap a question — or open them all and read straight through."
+            sub="Tap a question, or open them all and read straight through."
           />
         </div>
       </section>

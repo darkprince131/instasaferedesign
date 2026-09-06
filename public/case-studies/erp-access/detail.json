@@ -1,0 +1,35 @@
+{
+ "id": "erp-access",
+ "w": 1122,
+ "h": 1402,
+ "screens": [
+  {
+   "corners": [
+    [
+     366,
+     484
+    ],
+    [
+     655,
+     411
+    ],
+    [
+     864,
+     785
+    ],
+    [
+     606,
+     884
+    ]
+   ],
+   "bbox": [
+    366,
+    411,
+    498,
+    473
+   ],
+   "note": "tablet, held; the left hand clips the left edge"
+  }
+ ],
+ "source": "low-variance screen detection on detail.webp, corners checked against the glass edge by eye"
+}

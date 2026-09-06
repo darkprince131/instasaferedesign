@@ -248,7 +248,7 @@ export function MfaBadges() {
             The apps that authenticate <em>against your directory</em>.
           </>
         }
-        body="Not everything speaks SAML. Applications wired straight into Active Directory or an LDAP server get the second factor at the directory — without being modified to understand what a factor is."
+        body="Not everything speaks SAML. Applications wired straight into Active Directory or an LDAP server get the second factor at the directory, without being modified to understand what a factor is."
         href="/platform/iam"
         /* rendered back → front so the front screen paints last and
            takes the highest z, exactly as 00r does */

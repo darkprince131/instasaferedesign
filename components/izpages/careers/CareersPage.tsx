@@ -34,7 +34,7 @@ const DRIVES = [
   {
     Icon: Lightning,
     title: "Agility and Persistence",
-    body: "Small teams, hard problems, short loops — and the patience to stay with a problem until it gives.",
+    body: "Small teams, hard problems, short loops, and the patience to stay with a problem until it gives.",
   },
   {
     Icon: Compass,
@@ -185,7 +185,7 @@ export function CareersPage() {
             <span className="iz-ey">Roles</span>
             <h2 className="iz-h2">Our Openings</h2>
             <p className="iz-dim">
-              Live from our recruiting system. If nothing here fits, write to us anyway — we read every one.
+              Live from our recruiting system. If nothing here fits, write to us anyway. We read every one.
             </p>
           </div>
 

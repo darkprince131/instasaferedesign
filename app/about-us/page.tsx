@@ -25,7 +25,7 @@ import "@/components/izpages/about/about.css";
 export const metadata: Metadata = {
   title: "About InstaSafe: Zero Trust since 2012",
   description:
-    "InstaSafe has built Zero Trust access from Bengaluru since 2012 — before the category had a name. The premise, the people, the recognition, and where we are.",
+    "InstaSafe has built Zero Trust access from Bengaluru since 2012, before the category had a name. The premise, the people, the recognition, and where we are.",
   alternates: { canonical: "/about-us" },
 };
 

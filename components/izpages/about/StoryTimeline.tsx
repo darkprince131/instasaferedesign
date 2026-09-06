@@ -102,7 +102,7 @@ const ERAS: Era[] = [
   {
     k: "premise",
     title: "The premise",
-    years: "2012–2014",
+    years: "2012-2014",
     blurb: "An argument, made before anyone had a name for it.",
     x0: 0,
     x1: 1200,
@@ -110,7 +110,7 @@ const ERAS: Era[] = [
   {
     k: "backing",
     title: "The backing",
-    years: "2016–2017",
+    years: "2016-2017",
     blurb: "Capital and credibility arrive on two separate tracks.",
     x0: 1200,
     x1: 2370,
@@ -118,7 +118,7 @@ const ERAS: Era[] = [
   {
     k: "recognition",
     title: "The recognition",
-    years: "2018–2021",
+    years: "2018-2021",
     blurb: "The analysts catch up, and the argument is given its name.",
     x0: 2370,
     x1: 3560,
@@ -173,7 +173,7 @@ const BEATS: Beat[] = [
     side: "up",
     year: "2012",
     title: "Location is not identity",
-    body: "Trust based on network location was already a liability. Verify the person, verify the device, connect them to exactly what they need — and to nothing else.",
+    body: "Trust based on network location was already a liability. Verify the person, verify the device, connect them to exactly what they need and to nothing else.",
     note: "The founding premise",
     hero: true,
     w: 340,
@@ -252,7 +252,7 @@ const BEATS: Beat[] = [
     side: "up",
     year: "2018",
     title: "The premise gets a name",
-    body: "Gartner names InstaSafe a representative vendor for Zero Trust Network Access. Six years on, the category has a name — and we are on the list under it.",
+    body: "Gartner names InstaSafe a representative vendor for Zero Trust Network Access. Six years on, the category has a name, and we are on the list under it.",
     note: "Zero Trust Network Access",
     hero: true,
     w: 320,
@@ -295,9 +295,9 @@ const BEATS: Beat[] = [
     x: 3710,
     y: 280,
     side: "up",
-    year: "2022–2025",
+    year: "2022-2025",
     title: "Fourteen consecutive G2 seasons",
-    body: "Winter 2022 through Spring 2025 — scored on verified customer reviews, not on a submission we wrote about ourselves.",
+    body: "Winter 2022 through Spring 2025, scored on verified customer reviews rather than on a submission we wrote about ourselves.",
   },
   {
     id: "standards",
@@ -307,7 +307,7 @@ const BEATS: Beat[] = [
     side: "down",
     year: "Today",
     title: "Written down, and audited",
-    body: "ISO 27001 certified. SOC 2 compliant. Built to NIST SP 800-207 — a standards body describing, in its own words, the architecture we started with.",
+    body: "ISO 27001 certified. SOC 2 compliant. Built to NIST SP 800-207, a standards body describing, in its own words, the architecture we started with.",
   },
 ];
 
@@ -487,7 +487,7 @@ const END = {
   quote: "Trust based on network location was already a liability.",
   then: "InstaSafe, November 2012",
   now: "ISO 27001 · SOC 2 · NIST SP 800-207, today",
-  body: "Nothing about the premise changed. What changed is who signs it. The temperament did not change either — publish the real numbers, stay out of the customer's data path, and make enterprise-grade security something a lean team can actually run.",
+  body: "Nothing about the premise changed. What changed is who signs it. The temperament did not change either: publish the real numbers, stay out of the customer's data path, and make serious security something a lean team can actually run.",
   foot: "Bengaluru and Bhubaneswar · 150+ enterprises · five continents",
 };
 
@@ -903,7 +903,7 @@ export function StoryTimeline() {
             </div>
 
             <p className={`tl-hint${moved ? " is-gone" : ""}`} aria-hidden="true">
-              Keep scrolling — the story runs sideways
+              Keep scrolling. The story runs sideways
               <i />
             </p>
           </div>

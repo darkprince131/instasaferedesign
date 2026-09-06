@@ -128,21 +128,21 @@ const PEOPLE = [
     figure: "/about/persona-alen.webp",
     name: "Alen Joseph",
     role: "Infrastructure Engineer",
-    body: "IT operations. He writes the policy the other three live inside — and reaches what a browser cannot, a bastion over SSH and a database port, through the same decision.",
+    body: "IT operations. He writes the policy the other three live inside, and through the same decision reaches what a browser cannot: a bastion over SSH and a database port.",
   },
   {
     photo: "/people/sophia-s-640.webp",
     figure: "/about/persona-sophia.webp",
     name: "Sophia S",
     role: "Finance Systems Lead",
-    body: "Office laptop on Monday, home network on Tuesday, the same finance systems either way — because her device passes posture in both places, not because either network is trusted.",
+    body: "Office laptop on Monday, home network on Tuesday, the same finance systems either way. Her device passes posture in both places, which is what earns the access. Neither network is trusted.",
   },
   {
     photo: "/people/arjun-m-640.webp",
     figure: "/about/persona-arjun.webp",
     name: "Arjun M",
     role: "Contractor · Integrations",
-    body: "Time-boxed, application-scoped, expires with the engagement. Never sees the network — only the handful of apps the integration work actually needs.",
+    body: "Time-boxed, application-scoped, expires with the engagement. He never sees the network, only the handful of apps the integration work actually needs.",
   },
   {
     photo: "/people/neha-v-640.webp",
@@ -177,17 +177,17 @@ const MODULES = [
 const VALUES = [
   {
     h: "Transparency",
-    p: "We publish the numbers competitors keep vague — 25 device checks, 202 event log types, all named, all public. Pricing conversations start with a real number. When something breaks, the status page says so.",
+    p: "We publish the numbers competitors keep vague: 25 device checks, 202 event log types, all named, all public. Pricing conversations start with a real number. When something breaks, the status page says so.",
     proof: "25 checks · 202 event types",
   },
   {
     h: "Continuous improvement",
-    p: "The platform ships on a cadence, not an annual release. The 2012 architecture has been rebuilt under customers' feet more than once — without them having to migrate.",
+    p: "The platform ships on a cadence, not an annual release. The 2012 architecture has been rebuilt under customers' feet more than once, and no customer had to migrate.",
     proof: "Rebuilt without a migration",
   },
   {
     h: "Commitment to results",
-    p: "Recognition we cite is dated and sourced. Case studies name outcomes, not sentiments. If a deployment isn't working, our team is in the ticket queue — support is not a separate company.",
+    p: "Recognition we cite is dated and sourced. Case studies name outcomes, not sentiments. If a deployment isn't working, our team is in the ticket queue. Support is not a separate company.",
     proof: "Support is not outsourced",
   },
 ];
@@ -264,12 +264,12 @@ const FOUNDERS = [
     name: "Sandip Kumar Panda",
     initials: "SP",
     role: "Chief Executive Officer",
-    body: "Leading InstaSafe since the premise was unfashionable. Bio line to be supplied with the photograph — one sentence on the founding thesis, one on what he's accountable for now.",
+    body: "Leading InstaSafe since the premise was unfashionable. Bio line to be supplied with the photograph: one sentence on the founding thesis, one on what he's accountable for now.",
     img: "/about/founder-1.webp",
     placeholder: false,
   },
   {
-    name: "Founder name — to be supplied",
+    name: "Founder name to be supplied",
     initials: "??",
     role: "Chief Technology Officer",
     body: "Co-founder profile pending. Name, title and bio to be confirmed before publication.",
@@ -277,7 +277,7 @@ const FOUNDERS = [
     placeholder: true,
   },
   {
-    name: "Founder name — to be supplied",
+    name: "Founder name to be supplied",
     initials: "??",
     role: "Chief Operating Officer",
     body: "Co-founder profile pending. Name, title and bio to be confirmed before publication.",
@@ -306,23 +306,23 @@ const LEDGER = [
      Service · FINALIST · 2016", which is what we print. */
   {
     when: "2016",
-    body: "Cybersecurity Excellence Awards — finalist, Managed Security Service",
+    body: "Cybersecurity Excellence Awards: finalist, Managed Security Service",
     mark: "/awards/awards/cybersecurity-excellence-finalist.webp",
     h: 40,
   },
-  { when: "2017", body: "CIO Choice — recognised in cloud security", mark: "/awards/awards/cio-choice-2017-cloud-security.webp", h: 40 },
+  { when: "2017", body: "CIO Choice: recognised in cloud security", mark: "/awards/awards/cio-choice-2017-cloud-security.webp", h: 40 },
   /* OPEN ITEM: Gartner requires the exact Market Guide title and its
      publication date beside any citation of a representative-vendor
      listing. This row carries the year only; get the title from
      marketing before launch. */
-  { when: "2018", body: "Gartner — representative vendor, Zero Trust Network Access", mark: "/logos/recognition/gartner.svg", h: 20 },
+  { when: "2018", body: "Gartner: representative vendor, Zero Trust Network Access", mark: "/logos/recognition/gartner.svg", h: 20 },
   /* ONE ROW, TWO AWARDS. Fast 500 APAC and Fast 50 India are the same
      Deloitte programme in the same year; two rows would print "2020"
      three times in a nine-row ledger and read as a stutter. The Fast
      500 wordmark stands for both. */
   {
     when: "2020",
-    body: "Deloitte — Technology Fast 500 APAC and Technology Fast 50 India winner",
+    body: "Deloitte: Technology Fast 500 APAC and Technology Fast 50 India winner",
     mark: "/awards/awards/deloitte-fast-500-apac-2020.webp",
     h: 24,
   },
@@ -331,16 +331,16 @@ const LEDGER = [
      the actual ink stood 35px tall and read as a smudge. The asset is
      cropped to its ink now, and 52 area-matches the Gartner wordmark
      beside it (4.40:1 at h20). */
-  { when: "2020", body: "DSCI + Gartner — recommended for securing remote workforces", mark: "/logos/recognition/dsci.png", h: 52 },
+  { when: "2020", body: "DSCI + Gartner: recommended for securing remote workforces", mark: "/logos/recognition/dsci.png", h: 52 },
   /* No mark: the only artwork is the certificate scan, and the DSCI
      mark itself is already on the row above. */
-  { when: "2021", body: "DSCI Excellence Awards — Security Product Company of the Year", mark: null, h: 0 },
+  { when: "2021", body: "DSCI Excellence Awards: Security Product Company of the Year", mark: null, h: 0 },
   /* NOT DATED ON PURPOSE. The VARINDIA certificate's year is not legible
      in the artwork we hold, so this row uses a category token the way
      the two rows below it do rather than a year we inferred. Give it a
      real year the moment marketing confirms one. */
-  { when: "Brand", body: "VARINDIA — Best Zero Trust Security Brand, Make in India", mark: null, h: 0 },
-  { when: "Now", body: "ISO 27001 certified · SOC 2 compliant — current certificates in the Trust Center", mark: null, h: 0 },
+  { when: "Brand", body: "VARINDIA: Best Zero Trust Security Brand, Make in India", mark: null, h: 0 },
+  { when: "Now", body: "ISO 27001 certified · SOC 2 compliant. Certificates in the Trust Center", mark: null, h: 0 },
   { when: "Arch", body: "Built to NIST SP 800-207, the Zero Trust architecture standard", mark: null, h: 0 },
 ];
 
@@ -611,8 +611,8 @@ export function AboutPage() {
             <div className="ab-hero-copy">
               <p className="iz-lead">
                 Founded in Bengaluru in 2012 on a premise the industry took another decade to accept: the perimeter was
-                already dead. We&apos;ve been building what replaced it ever since — and publishing the real numbers as
-                we go.
+                already dead. We&apos;ve been building what replaced it ever since, and publishing the real numbers as we
+                go.
               </p>
               <div className="ab-hero-cta">
                 <Magnetic>
@@ -667,9 +667,9 @@ export function AboutPage() {
               Four people who don&rsquo;t work here. <em>Four people we build for.</em>
             </h2>
             <p className="iz-lead">
-              These are personas, not colleagues — the four access contexts every customer has to cover at once. The
-              same four run through the demos, simulators and console screenshots on this site, so the person answering
-              the auditor here is the person answering it there.
+              These are personas, not colleagues. They are the four access contexts every customer has to cover at
+              once. The same four run through the demos, simulators and console screenshots on this site, so the person
+              answering the auditor here is the person answering it there.
             </p>
           </div>
 
@@ -733,9 +733,9 @@ export function AboutPage() {
             </h2>
             <p>
               InstaSafe was founded in Bengaluru in November 2012 on an unfashionable idea: trust based on network
-              location was already a liability. We built software-defined access — verify the person, verify the device,
-              connect them to exactly what they need and nothing else — before the industry had settled on a name for
-              it.
+              location was already a liability. We built software-defined access before the industry had settled on a
+              name for it. Verify the person, verify the device, connect them to exactly what they need and nothing
+              else.
               {/* VANITY: the preview's version of this paragraph closed with an endpoint
                   count and a Fortune-2000 count. Both are on the never-publish list. */}
             </p>
@@ -784,16 +784,16 @@ export function AboutPage() {
             <span className="ab-mv-k">Mission</span>
             <h3>Make serious security simple enough to actually run.</h3>
             <p>
-              Cybersecurity keeps failing at the same place: not in the cryptography, but in the operating of it. Tools
+              Cybersecurity keeps failing at the same place: the operating of it, rather than the cryptography. Tools
               too complex to configure correctly protect no one. Our mission is access security that a lean IT team
-              deploys in days, understands completely, and can defend in front of an auditor — without a services army.
+              deploys in days, understands completely, and can defend in front of an auditor without a services army.
             </p>
           </article>
           <article className="ab-mv-card is-accent">
             <span className="ab-mv-k">Vision</span>
             <h3>An internet where trust is earned per request.</h3>
             <p>
-              Safe, connected and open — with the abuse of standing trust engineered out. Every request verified against
+              Safe, connected and open, with the abuse of standing trust engineered out. Every request verified against
               identity, device and context; nothing trusted because of where it sits on a network. We want that to be the
               default state of enterprise access, not the aspiration.
             </p>
@@ -859,7 +859,7 @@ export function AboutPage() {
               <span className="ab-partner-k">Partner coverage · 5 continents</span>
               <p>
                 Where we aren&apos;t, our partners are. Deployments on five continents are delivered and supported
-                through a distribution network that includes Ingram Micro globally — so an InstaSafe rollout in Lagos,
+                through a distribution network that includes Ingram Micro globally. An InstaSafe rollout in Lagos,
                 Manila or São Paulo comes with local hands, local hours and local paper.
               </p>
               <a className="ab-link" href="/partners">
@@ -964,7 +964,8 @@ export function AboutPage() {
                   printed. See the block comment on WALL. */}
               <p className="ab-wall-note">
                 Fourteen consecutive G2 report seasons, Winter 2022 through Spring 2025. Every badge is a G2 report
-                InstaSafe placed in — scored on verified customer reviews, not on a submission we wrote about ourselves.
+                InstaSafe placed in, scored on verified customer reviews rather than on a submission we wrote about
+                ourselves.
               </p>
             </div>
 
@@ -1126,7 +1127,7 @@ export function AboutPage() {
             Same premise. <em>Now with the numbers.</em>
           </>
         }
-        sub="Bring us the estate you actually have — the VPN, the contractors, the unmanaged laptops — and we will show you what verify-then-connect does to it."
+        sub="Bring us the estate you actually have: the VPN, the contractors, the unmanaged laptops. We will show you what verify-then-connect does to it."
         secondaryLabel="Meet the team"
         secondaryHref="/careers"
         tertiaryLabel="Regulated, air-gapped, or on-premise? See deployment options"

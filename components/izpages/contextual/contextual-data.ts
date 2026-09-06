@@ -64,13 +64,13 @@ export const SIGNALS: Signal[] = [
     id: "ip",
     Icon: WifiHigh,
     name: "IP and network",
-    body: "Allow, deny or condition access on source address ranges — office egress IPs, partner and vendor networks, data-centre ranges, known-bad blocks. This is the first policy almost every organisation writes: this application is reachable from these ranges, or from a device running our agent.",
+    body: "Allow, deny or condition access on source address ranges: office egress IPs, partner and vendor networks, data-centre ranges, known-bad blocks. This is the first policy almost every organisation writes: this application is reachable from these ranges, or from a device running our agent.",
   },
   {
     id: "geo",
     Icon: GlobeHemisphereEast,
     name: "Geolocation",
-    body: "Two different controls, often confused. Geo-binding ties access to a jurisdiction — this team works from these countries, and nowhere else. Geofencing draws an area on a map and restricts access to inside it. A country list is not a fence; a fence is not a jurisdiction.",
+    body: "Two different controls, often confused. Geo-binding ties access to a jurisdiction: this team works from these countries, and nowhere else. Geofencing draws an area on a map and restricts access to inside it. A country list is not a fence; a fence is not a jurisdiction.",
     links: [{ label: "Both, in full", href: "#geofencing" }],
   },
   {
@@ -83,7 +83,7 @@ export const SIGNALS: Signal[] = [
     id: "device",
     Icon: Laptop,
     name: "Device",
-    body: "The deepest signal, because there is the most to check. Managed, BYOD and unknown are three trust classes, and each earns its own depth of access. Underneath sit 25 named posture checks — antivirus presence and definition age, firewall state, disk encryption, domain membership, OS and patch level, required and forbidden processes, registry and file presence, MDM enrolment.",
+    body: "The deepest signal, because there is the most to check. Managed, BYOD and unknown are three trust classes, and each earns its own depth of access. Underneath sit 25 named posture checks: antivirus presence and definition age, firewall state, disk encryption, domain membership, OS and patch level, required and forbidden processes, registry and file presence, MDM enrolment.",
     links: [
       { label: "Device posture check", href: "/platform/device-posture" },
       { label: "Device binding", href: "/platform/device-binding" },
@@ -103,7 +103,7 @@ export const MISSES = [
   {
     Icon: IdentificationBadge,
     title: "The credential that outlived the employment",
-    body: "An offboarded contractor's account was disabled in the directory on Friday. The service account they were also using was not. Every credential presented on Monday is valid. Only the context — an access window that ended with the engagement — catches it.",
+    body: "An offboarded contractor's account was disabled in the directory on Friday. The service account they were also using was not. Every credential presented on Monday is valid. Only the context catches it: an access window that ended with the engagement.",
   },
   {
     Icon: MapPin,
@@ -118,7 +118,7 @@ export const MISSES = [
   {
     Icon: Desktop,
     title: "The personal laptop on the finance app",
-    body: "A valid user, a valid password, a valid OTP — on an unmanaged device with no disk encryption and an antivirus definition file six weeks old. Authentication has no opinion about this. Context does.",
+    body: "A valid user, a valid password, a valid OTP, on an unmanaged device with no disk encryption and an antivirus definition file six weeks old. Authentication has no opinion about this. Context does.",
   },
 ];
 
@@ -133,12 +133,12 @@ export const OUTCOMES: {
   {
     id: "allow",
     name: "Allow",
-    body: "Conditions met. The user does not see anything happen, which is the point — contextual access is invisible until something is off.",
+    body: "Conditions met. The user does not see anything happen, which is the point. Contextual access is invisible until something is off.",
   },
   {
     id: "stepup",
     name: "Step up",
-    body: "Conditions partially met, or the request is unusual but plausible. The user clears one additional factor and continues. Legitimate work is not blocked; it is verified.",
+    body: "Conditions partially met, or the request is unusual but plausible. The user clears one additional factor and carries on. The work still happens, with one more thing checked.",
     links: [{ label: "Multi-factor authentication", href: "/platform/mfa" }],
   },
   {
@@ -153,7 +153,7 @@ export const OUTCOMES: {
   {
     id: "deny",
     name: "Deny",
-    body: "The request fails a hard condition — a location outside the geofence, an expired access window, a device that cannot be identified. Logged with the reason, so the help-desk call takes thirty seconds instead of thirty minutes.",
+    body: "The request fails a hard condition: a location outside the geofence, an expired access window, a device that cannot be identified. Logged with the reason, so the help-desk call takes thirty seconds instead of thirty minutes.",
   },
 ];
 
@@ -193,7 +193,7 @@ export const GEO_CONTROLS = [
     Icon: MapPin,
     kind: "Geofencing",
     name: "Radius around a site",
-    body: "An area drawn on a map — plant floors, branch networks, secure rooms, campus deployments. Access to the operational systems happens on site, or it does not happen.",
+    body: "An area drawn on a map: plant floors, branch networks, secure rooms, campus deployments. Access to the operational systems happens on site, or it does not happen.",
   },
 ];
 
@@ -213,9 +213,9 @@ export const POLICIES = [
   {
     Icon: Clock,
     title: "Contractor, time-boxed",
-    chips: [{ k: "Group", v: "contractors" }, { k: "Window", v: "Mon–Fri, 09:00–18:00" }, { k: "Expires", v: "engagement end date" }, { k: "Device", v: "managed or passing" }],
+    chips: [{ k: "Group", v: "contractors" }, { k: "Window", v: "Mon-Fri, 09:00-18:00" }, { k: "Expires", v: "engagement end date" }, { k: "Device", v: "managed or passing" }],
     then: "Outside the window: deny, not step-up",
-    body: "Group: contractors. Window: weekday business hours, expiring on the engagement end date. Device: managed, or passing posture. Anything outside the window is denied rather than escalated — a contractor at midnight is not a step-up case.",
+    body: "Group: contractors. Window: weekday business hours, expiring on the engagement end date. Device: managed, or passing posture. Anything outside the window is denied rather than escalated. A contractor at midnight is not a step-up case.",
   },
   {
     Icon: UsersThree,
@@ -236,7 +236,7 @@ export const POLICIES = [
     title: "Admin out-of-hours",
     chips: [{ k: "Role", v: "administrative" }, { k: "Target", v: "production" }, { k: "Time", v: "outside business hours" }],
     then: "Allowed, with step-up and session recording",
-    body: "Administrative roles reaching production outside business hours: allowed, with step-up MFA and privileged session recording on. The work is not blocked; it is witnessed.",
+    body: "Administrative roles reaching production outside business hours: allowed, with step-up MFA and privileged session recording on. The work goes ahead, and it is witnessed.",
     links: [{ label: "Privileged access", href: "/solutions/privileged-access" }],
   },
   {
@@ -244,7 +244,7 @@ export const POLICIES = [
     title: "Third-party vendor, scoped",
     chips: [{ k: "Group", v: "vendor" }, { k: "Apps", v: "named only" }, { k: "Source", v: "declared IP range" }, { k: "Window", v: "maintenance only" }],
     then: "Application access, never network access",
-    body: "Vendor group, restricted to named applications only, from a declared IP range, inside a stated maintenance window. No network access — application access. The vendor never sees anything they were not scoped to.",
+    body: "Vendor group, restricted to named applications only, from a declared IP range, inside a stated maintenance window. The scope is application access, not network access. The vendor never sees anything they were not scoped to.",
     links: [{ label: "Third-party and vendor access", href: "/solutions/third-party-access" }],
   },
   {
@@ -252,7 +252,7 @@ export const POLICIES = [
     title: "Country binding, with an exception path",
     chips: [{ k: "Bound to", v: "operating countries" }, { k: "Travel", v: "time-limited exception" }, { k: "Expiry", v: "automatic" }],
     then: "The policy itself is never edited",
-    body: "Access bound to your operating countries. Travel handled by a time-limited exception on the user's group rather than by disabling the policy — so the exception expires by itself and appears in the audit record.",
+    body: "Access bound to your operating countries. Travel handled by a time-limited exception on the user's group rather than by disabling the policy. The exception expires by itself and appears in the audit record.",
     links: [{ label: "Geo-binding and geofencing", href: "#geofencing" }],
   },
 ];
@@ -269,7 +269,7 @@ export const COMPARISON = {
     { short: "RBAC", long: "Role-based access control" },
     { short: "ABAC", long: "Attribute-based access control" },
     { short: "PBAC", long: "Policy-based access control" },
-    { short: "Contextual", long: "Role plus circumstance — this page" },
+    { short: "Contextual", long: "Role plus circumstance (this page)" },
   ],
   rows: [
     {
@@ -296,7 +296,7 @@ export const COMPARISON = {
         "No",
         "Depends on implementation",
         "Depends on implementation",
-        "Yes — device conditions re-evaluated during the session",
+        "Yes: device conditions re-evaluated during the session",
       ],
     },
     {
@@ -307,9 +307,9 @@ export const COMPARISON = {
       label: "Admin burden",
       cells: [
         "Low, until roles multiply",
-        "High — attribute governance",
-        "Moderate to high — policy authoring",
-        "Moderate — conditions attach to existing groups",
+        "High: attribute governance",
+        "Moderate to high: policy authoring",
+        "Moderate: conditions attach to existing groups",
       ],
     },
     {
@@ -318,7 +318,7 @@ export const COMPARISON = {
         "A valid role is used in an invalid situation",
         "Attribute data is stale or incomplete",
         "Policies conflict or go unmaintained",
-        "A signal is unavailable — policy must state a default",
+        "A signal is unavailable and policy did not state a default",
       ],
     },
   ],
@@ -351,14 +351,14 @@ export const SETUP_STEPS = [
   {
     icon: ShieldWarning,
     title: "Set the default",
-    body: "Decide what happens when a signal is unavailable — an unresolvable IP, a device that will not report posture. This is the step most teams skip, and the one that decides whether the policy enforces anything at all.",
+    body: "Decide what happens when a signal is unavailable: an unresolvable IP, a device that will not report posture. This is the step most teams skip, and the one that decides whether the policy enforces anything at all.",
   },
 ];
 
 export const FAQ = [
   {
     q: "What is contextual access control?",
-    a: "Access control that evaluates the circumstances of each request — source, location, time, device and role — alongside the identity, and decides whether to allow it, require additional verification, reduce what is reachable, or deny it.",
+    a: "Access control that evaluates the circumstances of each request (source, location, time, device and role) alongside the identity, then decides whether to allow it, require additional verification, reduce what is reachable, or deny it.",
   },
   {
     q: "How is it different from RBAC?",
@@ -366,15 +366,15 @@ export const FAQ = [
   },
   {
     q: "Is contextual access the same as adaptive authentication?",
-    a: "They overlap and are not identical. Adaptive authentication changes how hard it is to log in. Contextual access governs what happens after that too — how much is reachable, and what happens if conditions change while the session is open.",
+    a: "They overlap and are not identical. Adaptive authentication changes how hard it is to log in. Contextual access governs what happens after that too: how much is reachable, and what happens if conditions change while the session is open.",
   },
   {
     q: "What is geofencing in access control?",
-    a: "An area restriction: you draw a boundary — typically a radius around a site — and access is permitted inside it and denied or challenged outside it, regardless of credential validity. It is about premises, not jurisdictions.",
+    a: "An area restriction: you draw a boundary, typically a radius around a site, and access is permitted inside it and denied or challenged outside it, regardless of credential validity. It is about premises, not jurisdictions.",
   },
   {
     q: "How is geofencing different from geo-binding?",
-    a: "Geofencing restricts access to an area you draw on a map. Geo-binding ties access to a jurisdiction — a country or a state — as a list rather than a shape. A country list will not keep a contractor off the plant floor, and a radius around the plant says nothing about which countries your data may be reached from. Most policies use both.",
+    a: "Geofencing restricts access to an area you draw on a map. Geo-binding ties access to a jurisdiction, a country or a state, as a list rather than a shape. A country list will not keep a contractor off the plant floor, and a radius around the plant says nothing about which countries your data may be reached from. Most policies use both.",
   },
   {
     q: "How accurate is geofencing and geo-binding?",
@@ -402,7 +402,7 @@ export const FAQ = [
   },
   {
     q: "Can I geofence down to a specific office or plant?",
-    a: "Yes — that is what geofencing is for. A radius around the site restricts access to the area itself, which is a different control from binding access to the country the site sits in.",
+    a: "Yes, that is what geofencing is for. A radius around the site restricts access to the area itself, which is a different control from binding access to the country the site sits in.",
   },
   {
     q: "How does this help with DPDP or RBI expectations?",

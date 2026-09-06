@@ -1,0 +1,35 @@
+{
+ "id": "life-insurance",
+ "w": 1122,
+ "h": 1402,
+ "screens": [
+  {
+   "corners": [
+    [
+     171,
+     294
+    ],
+    [
+     663,
+     190
+    ],
+    [
+     751,
+     534
+    ],
+    [
+     269,
+     682
+    ]
+   ],
+   "bbox": [
+    171,
+    190,
+    580,
+    492
+   ],
+   "note": "laptop"
+  }
+ ],
+ "source": "low-variance screen detection on detail.webp, corners checked against the glass edge by eye"
+}

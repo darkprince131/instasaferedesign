@@ -1233,7 +1233,7 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                   {
                     label: "platform",
                     links: [
-                      { title: "Privileged Access", href: "/solutions/privileged-access-management" },
+                      { title: "Privileged Access", href: "/solutions/privileged-access" },
                       { title: "Device Binding", href: "/zero-trust-features/device-binding" },
                       { title: "Multi-Factor Auth", href: "/multifactor-authentication" },
                     ],
@@ -1243,7 +1243,7 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                     links: [
                       { title: "Secure Remote Access", href: "/secure-remote-access" },
                       { title: "Clientless Access", href: "/clientless-remote-access" },
-                      { title: "DevOps Access", href: "/secure-devops-access" },
+                      { title: "DevOps Access", href: "/solutions/devops-security" },
                     ],
                   },
                   {
@@ -1251,7 +1251,7 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                     links: [
                       { title: "Why InstaSafe", href: "/why-instasafe-zero-trust" },
                       { title: "Case Studies", href: "/case-studies" },
-                      { title: "Pricing", href: "/instasafe-zero-trust-pricing" },
+                      { title: "Pricing", href: "/contact-us" },
                     ],
                   },
                 ]}

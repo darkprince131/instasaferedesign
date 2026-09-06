@@ -1,0 +1,519 @@
+/* ============================================================
+   industries.css — the sections the eleven industry pages own
+   outright: the regulatory strip (fallback pages only), the plain
+   answer, the honest-scope aside, and the "where InstaSafe lands"
+   ledger. Everything else on the page is a shared component with
+   its own sheet.
+
+   Scoped `izin-`. Tokens only, from iz-system.css, so both themes
+   follow the page rather than being restated here. The one section
+   on these pages that does NOT follow the theme is the plate hero,
+   and it says so in its own file.
+   ============================================================ */
+
+/* ---------- shared bits ---------- */
+
+.izin-ey {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izin-head {
+  max-width: 46ch;
+  margin-bottom: clamp(var(--sp-8), 4vw, var(--sp-12));
+}
+
+.izin-h2 {
+  max-width: 100%;
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  color: var(--tx);
+  text-wrap: balance;
+}
+.izin-h2 em { font-style: normal; color: var(--accent-text); }
+
+/* ---------- regulatory strip ----------
+   Every industry page: under the plate hero it carries the hero's
+   proof items (the marquee rail that used to sit on the hero's bottom
+   edge was retired 2026-09-05 as noise under the art); on a fallback
+   page it carries body.reg. Same hairline-cell grammar as IzStatRibbon
+   so it reads as one device across the site. */
+
+.izin-reg {
+  /* the nav is fixed over the hero above; an anchor landing here
+     would otherwise put the strip under the bar */
+  scroll-margin-top: var(--nav-h, 66px);
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.izin-reg-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Every cell carries the left hairline and the first one drops it —
+   unlike the hero rail, this list is finite and has a real first cell,
+   so the leading rule would just be a stray mark at the wrap edge. */
+.izin-reg-cell {
+  display: inline-flex;
+  align-items: baseline;
+  padding: var(--sp-2) var(--sp-5);
+  border-left: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izin-reg-cell:first-child { border-left: 0; padding-left: 0; }
+.izin-reg-cell i { font-style: normal; color: var(--accent-text); }
+
+/* ---------- the sector's access problem ---------- */
+
+.izin-answer {
+  position: relative;
+  padding: var(--sp-section) 0;
+  background: var(--bg);
+}
+
+.izin-answerwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* Held to a real measure. This is the one section on the page that is
+   pure prose, and prose set to the full 1200px wrap is unreadable
+   however good the sentences are. */
+.izin-prose {
+  max-width: 68ch;
+  margin-top: var(--sp-6);
+}
+.izin-prose p {
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+.izin-prose p:last-child { margin-bottom: 0; }
+/* the opening paragraph carries the argument — it gets full ink */
+.izin-prose p:first-child { color: var(--tx); }
+
+/* ---------- honest-scope aside ----------
+   Manufacturing and Energy. A bordered note, NOT a warning: the whole
+   point of the paragraph is that admitting the boundary is an asset
+   with an audience that knows where it lies. Warning chrome — a
+   triangle, an amber wash — would turn the asset back into a
+   disclaimer.
+
+   NO ACCENT SIDE-TAB. A coloured left edge on a bordered box is the
+   generic-AI callout tell (see feedback_avoid_generic_ai_look) and the
+   site does not use it anywhere. The mono uppercase accent LABEL is the
+   house way of marking an aside as a different kind of block, and it is
+   already doing that job here. Separation from the prose comes from a
+   dashed edge — izgrid's own vocabulary — plus the inset surface tone,
+   not from a colour bar. */
+
+.izin-scope {
+  max-width: 68ch;
+  margin-top: var(--sp-10);
+  padding: var(--sp-6);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.izin-scope-lab {
+  display: block;
+  margin-bottom: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.izin-scope p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+
+/* ---------- "where InstaSafe lands" ledger ----------
+   Mono key left, body right, one hairline per row. This is the 00am
+   rail grammar again rather than a card grid: five or six cards would
+   claim these are six equal features, and they are not — they are six
+   places in one estate, which is what a ledger says. */
+
+.izin-lands {
+  position: relative;
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.izin-ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.izin-row {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: var(--sp-6) var(--sp-10);
+  padding: var(--sp-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.izin-k {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--tx);
+}
+.izin-k svg { flex: none; margin-top: 1px; color: var(--accent-text); }
+
+.izin-v {
+  min-width: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+
+/* Vol3's `[→ Something]` cross-references. Rendered inline at the end
+   of the paragraph rather than as a row of their own, because that is
+   where they were written and a separate link row would read as a
+   second navigation. `.iz a { color: inherit }` in home2.css is (0,1,1)
+   and beats a bare class, so this names the anchor. */
+.iz a.izin-xref {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.iz a.izin-xref svg { width: 11px; height: 11px; }
+.iz a.izin-xref:hover { border-bottom-color: var(--accent-text); }
+
+/* ---------- story band ----------
+   The sector's own customer story, inline between the outcomes and the
+   stability strip. It has one job the related rail could not do: read
+   as PROOF rather than as another place to click. So it is a band, not
+   a card — full width, its own tinted surface, its own hairlines top
+   and bottom — and the loudest line in it is the outcome, at the same
+   display scale as a section heading.
+
+   NO ACCENT SIDE-TAB, same rule as the honest-scope aside above. The
+   mono accent eyebrow carrying the sector descriptor is what marks the
+   band as a different kind of block; a coloured left edge is the
+   generic-AI callout tell and the site does not use it anywhere.
+
+   Nothing here animates on load — the only transition is on the link's
+   hover rule, and it is switched off under reduced motion at the foot
+   of this file. */
+
+.izin-story {
+  position: relative;
+  padding: var(--sp-section) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  /* the fixed nav would otherwise sit over the eyebrow if an anchor
+     lands here — same guard as the regulatory strip */
+  scroll-margin-top: var(--nav-h, 66px);
+}
+
+/* THE BAND HAS TO REGISTER AS A BAND ON PAPER TOO (2026-09-05).
+   `--surface-2` is #f6f5f1 against a #f9f9f7 page — a three-point step,
+   which disappears. Measured on the built page: the only things marking
+   the band were its hairlines, so the section that carries the customer
+   proof read as one more block of prose. That defeats the point of
+   moving it from 74% scroll depth to 43%. `--bg-2` (#f2f1ec) is the step
+   the regulatory strip already uses on this page, so the band is
+   distinct without inventing a value.
+
+   Dark keeps `--surface-2`: there it is #171a1e against #0a0b0d, already
+   a thirteen-point step, while `--bg-2` (#0e0f12) would be four and
+   would break the band on dark to fix it on paper. */
+.iz[data-theme="paper"] .izin-story { background: var(--bg-2); }
+
+/* TWO COLUMNS FROM 860px (2026-09-05, with the case-study
+   photography). The band already earned its place by moving the proof
+   from 74% scroll depth to 43%; the photograph is what makes it read
+   as proof rather than as one more block of type. The image is the
+   linked story's own hero, in the story page's plate chrome —
+   `--line-strong`, `--r-lg`, no shadow — so the same picture means the
+   same thing on both pages.
+
+   `align-items: center` rather than `start`: the copy column here is
+   short (an eyebrow, one h2 line, one paragraph, three marks) and a
+   4:3 plate hung from the top of a short column leaves a hole under
+   the type. */
+/* TWO COLUMNS AND TWO ROWS (2026-09-05, second pass). Row 1 is the
+   argument — copy left, photograph right. Row 2 is the ledger strip
+   and its link, and it spans the FULL band width, because inside the
+   ~560px copy column three mono cells had about fourteen characters
+   each and "registered devices" and "application by application"
+   broke onto a second line on insurance and manufacturing. A ledger
+   row whose cells are different heights is no longer a ledger row.
+   Across the whole 1096px wrap each cell has ~365px, which every
+   control name in the set fits on one line.
+
+   The placement is explicit rather than left to auto-flow: the plate
+   is DOM-third (after the foot) so that the single-column case can
+   put it first with `order`, and auto-flow would otherwise drop it
+   into row 2. */
+.izin-storygrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(var(--sp-8), 4vw, var(--sp-12));
+  align-items: center;
+}
+
+/* Defensive: `storyImage` is looked up by href in CASE_STUDY, so a story
+   whose link stops resolving renders the band with no plate. Without this
+   the copy would hold a 1.15fr column open against nothing. */
+.izin-storygrid:not(:has(.izin-storyplate)) { grid-template-columns: minmax(0, 1fr); }
+
+.izin-storywrap {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.izin-storyfoot {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.izin-storyplate {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.izin-storyplate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* the story's focus point, written inline — one file survives the
+     3:2 plate, this 4:3 band, the 4:3 hub card and the 16:9 thumb */
+  object-position: var(--focus, 50% 50%);
+}
+
+/* h2-adjacent, and deliberately narrower than `.izin-h2`'s measure:
+   these are one-sentence outcomes and they want to break into two or
+   three short lines, not run the full wrap. */
+.izin-story-h {
+  max-width: 32ch;
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+.izin-story-sub {
+  max-width: 62ch;
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+
+/* The three control marks, in the regulatory strip's cell grammar so
+   the page says "here are the controls" in a language it has already
+   taught the reader one section down from the hero. */
+/* No top margin: the strip is its own grid row now, and the grid's own
+   row gap is the space above it. Keeping the margin as well double-spaced
+   the band in both the two-column and the stacked case. */
+.izin-story-marks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.izin-story-mark {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-5) var(--sp-6);
+  border-left: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--tx-dim);
+}
+.izin-story-mark:first-child { border-left: 0; padding-left: 0; }
+.izin-story-mark i { font-style: normal; color: var(--accent-text); }
+
+/* `.iz a { color: inherit }` in home2.css is (0,1,1) and beats a bare
+   class — same trap the cross-reference link records above. */
+.iz a.izin-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: clamp(var(--sp-6), 3vw, var(--sp-8));
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.iz a.izin-story-link svg { width: 12px; height: 12px; }
+.iz a.izin-story-link:hover { border-bottom-color: var(--accent-text); }
+.iz a.izin-story-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- spec highlights ---------- */
+
+.izin-specs {
+  position: relative;
+  padding: var(--sp-section) 0;
+  background: var(--bg);
+}
+
+/* ---------- related ---------- */
+
+.izin-related {
+  position: relative;
+  padding: var(--sp-section) 0 var(--sp-section);
+  background: var(--bg-2);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* THE LEDGER STACKS AT 940, NOT AT THE BAND'S OWN 860. Measured
+   2026-09-05: the longest control name in the set, "Application by
+   application" on insurance, needs 227px of line including its trailing
+   `_`; three cells share the wrap minus 104px of gutter, and with the
+   cells' own `--sp-6` side padding that only clears from about 938px up.
+   Between 861 and 940 the copy and the photograph are still two columns
+   while this strip is one — which is fine, because a ledger row is a
+   ledger row at any width, and a cell wrapping to two lines is the one
+   thing that stops it reading as one. */
+@media (max-width: 940px) {
+  .izin-story-marks { grid-template-columns: minmax(0, 1fr); }
+  .izin-story-mark {
+    padding: var(--sp-4) 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .izin-story-mark:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 860px) {
+  /* The ledger stacks: at this width a 260px key column leaves the body
+     around 40 characters, which breaks every third word. */
+  .izin-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+  .izin-prose p { font-size: var(--fs-body); }
+  .izin-scope { padding: var(--sp-5); }
+
+  .izin-story-h { max-width: 100%; }
+
+  /* One column, PHOTOGRAPH FIRST — see the note in IndustryPage. The
+     plate is capped because a 4:3 image at full wrap width on a
+     tablet is most of a viewport before the headline is reached.
+     The explicit row/column placement is dropped here so the three
+     children flow in `order`: plate, copy, then the marks and link. */
+  .izin-storygrid { grid-template-columns: minmax(0, 1fr); }
+  .izin-storywrap,
+  .izin-storyfoot,
+  .izin-storyplate {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .izin-storyplate {
+    order: -1;
+    width: 100%;
+    max-height: 320px;
+    margin-bottom: var(--sp-6);
+  }
+}
+
+@media (max-width: 620px) {
+  .izin-reg-row { gap: var(--sp-1) 0; }
+  .izin-reg-cell { padding: var(--sp-2) var(--sp-4); }
+  .izin-reg-cell:first-child { padding-left: 0; }
+  .izin-xref { margin-left: 0; }
+  /* the cross-reference gets its own line once the measure is this
+     narrow — trailing it inline pushes a two-word link onto a line by
+     itself anyway, but without the space above it that makes it read
+     as deliberate */
+  .iz a.izin-xref { display: flex; margin: var(--sp-3) 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iz a.izin-story-link { transition: none; }
+}
+
+/* ---------- FAQ ----------
+   The section had no padding of its own: the chat thread's last bubble
+   sat 2px above the section's bottom rail on every industry page
+   (measured 2026-09-06, top 0 / bottom 0 against 140/140 everywhere
+   else). Same rhythm as the answer, lands and specs sections. */
+.izin-faq {
+  padding: var(--sp-section) 0;
+}

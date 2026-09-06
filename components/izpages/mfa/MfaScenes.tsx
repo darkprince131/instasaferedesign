@@ -139,7 +139,7 @@ export function MfaHeroScene() {
 const METHODS: { t: string; d: string; Icon: Icon }[] = [
   { t: "SMS OTP", d: "One-time codes delivered to your mobile. Works on any handset, with no rollout friction.", Icon: ChatCircleDots },
   { t: "Authenticator app", d: "Time-based codes generated on the device, in InstaSafe Authenticator or any standard TOTP app.", Icon: Numpad },
-  { t: "Email OTP", d: "One-time codes sent to your registered email — the fallback when a handset is not to hand.", Icon: EnvelopeSimple },
+  { t: "Email OTP", d: "One-time codes sent to your registered email, the fallback when a handset is not to hand.", Icon: EnvelopeSimple },
   { t: "Security key", d: "Hardware tokens using FIDO2 and WebAuthn, for the roles that need the highest assurance.", Icon: Key },
   { t: "Facial recognition", d: "Verify with your face, with liveness detection so that a photograph is not a face.", Icon: ScanSmiley },
   { t: "Continuous auth", d: "Verification that keeps running after login, on user behaviour and device signals.", Icon: Pulse },

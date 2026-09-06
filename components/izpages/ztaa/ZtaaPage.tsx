@@ -450,7 +450,7 @@ export function ZtaaPage() {
             links={[
               { kind: "platform", title: "ZTNA", href: "/zero-trust-network-access", desc: "The network-layer sibling, for anything a browser cannot reach." },
               { kind: "solution", title: "Third-Party Access", href: "/solutions/third-party-access", desc: "Clientless, time-boxed and recorded access for people you don't employ." },
-              { kind: "solution", title: "DevOps Access", href: "/secure-devops-access", desc: "Governed SSH, RDP and repository paths without changing how developers work." },
+              { kind: "solution", title: "DevOps Access", href: "/solutions/devops-security", desc: "Governed SSH, RDP and repository paths without changing how developers work." },
               { kind: "platform", title: "Secure Enterprise Browser", href: "/secure-enterprise-browser", desc: "Where the data controls live once the app is open." },
             ]}
           />

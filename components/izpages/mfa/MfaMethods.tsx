@@ -65,7 +65,7 @@ const METHODS: Query[] = [
       <>
         <p>
           <b>The code is generated on the phone itself, not sent to it.</b> The InstaSafe Authenticator produces a fresh
-          time-based code every 30 seconds with no network of any kind — no SMS, no data, no Wi-Fi.
+          time-based code every 30 seconds with no network of any kind: no SMS, no data, no Wi-Fi.
         </p>
         <p>The phone and the server agree on the time, and that is the entire dependency.</p>
       </>
@@ -74,14 +74,14 @@ const METHODS: Query[] = [
   {
     icon: IcSms,
     title: "SMS OTP",
-    desc: "Nothing on the handset — no app, no smartphone, no enrolment.",
+    desc: "Nothing on the handset: no app, no smartphone, no enrolment.",
     q: "A large part of my field team is on basic handsets. They are not installing an authenticator app, and half of them wouldn't know how.",
     readMs: 8000,
     foot: "any handset · no app, no enrolment",
     a: (
       <>
         <p>
-          <b>SMS OTP needs nothing on the handset</b> — no app, no smartphone, no enrolment beyond a verified number.
+          <b>SMS OTP needs nothing on the handset:</b> no app, no smartphone, no enrolment beyond a verified number.
         </p>
         <p>
           It is the lowest common denominator, and that is exactly why it is in the list: you can put head-office staff
@@ -93,7 +93,7 @@ const METHODS: Query[] = [
   {
     icon: IcEmail,
     title: "Email OTP",
-    desc: "Authenticates against an address you already hold — no device to issue.",
+    desc: "Authenticates against an address you already hold. No device to issue.",
     q: "We onboard contractors for six-week projects. We are not issuing each of them a company SIM just so they can receive a code.",
     readMs: 9500,
     foot: "no device to issue · pair with TOTP for tunnelled mail",
@@ -105,7 +105,7 @@ const METHODS: Query[] = [
         </p>
         <p>
           One caveat worth naming: don&apos;t make it the <b>only</b> factor for users whose corporate mailbox sits
-          behind the tunnel they are trying to open — that is a deadlock. Pair it with TOTP for those groups.
+          behind the tunnel they are trying to open. That is a deadlock. Pair it with TOTP for those groups.
         </p>
       </>
     ),
@@ -116,7 +116,7 @@ const METHODS: Query[] = [
     icon: IcPush,
     title: "Push approval",
     desc: "No code at all. A notification, and one tap to approve.",
-    q: "Every morning my helpdesk gets the same calls — people mistyping the six digits, or the code expiring while they type it.",
+    q: "Every morning my helpdesk gets the same calls: people mistyping the six digits, or the code expiring while they type it.",
     readMs: 9000,
     foot: "one tap · nothing to retype",
     a: (
@@ -126,7 +126,7 @@ const METHODS: Query[] = [
           across, retype, or race the clock on. It is the factor that reduces helpdesk volume rather than adding to it.
         </p>
         <p>
-          Worth knowing before you standardise on it: push is offered on Windows, Android and iOS — macOS and Linux
+          Worth knowing before you standardise on it: push is offered on Windows, Android and iOS. macOS and Linux
           users get the OTP field directly instead of the method menu.
         </p>
       </>
@@ -194,7 +194,7 @@ export function MfaMethods() {
           hardware keys is only interesting inside one policy. */}
       <p className="mfm-tie">
         Six methods, and <em>no requirement to pick one</em>. Auth profiles are set globally and then overridden per
-        user or per group — so the field team can be on SMS while treasury is on hardware keys, inside the same policy.
+        user or per group, so the field team can be on SMS while treasury is on hardware keys, inside the same policy.
       </p>
     </div>
   );

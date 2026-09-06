@@ -1,0 +1,62 @@
+{
+ "id": "real-estate",
+ "w": 1122,
+ "h": 1402,
+ "screens": [
+  {
+   "corners": [
+    [
+     295,
+     339
+    ],
+    [
+     692,
+     297
+    ],
+    [
+     769,
+     588
+    ],
+    [
+     379,
+     692
+    ]
+   ],
+   "bbox": [
+    295,
+    297,
+    474,
+    395
+   ],
+   "note": "laptop"
+  },
+  {
+   "corners": [
+    [
+     18,
+     384
+    ],
+    [
+     183,
+     362
+    ],
+    [
+     291,
+     679
+    ],
+    [
+     126,
+     701
+    ]
+   ],
+   "bbox": [
+    18,
+    362,
+    273,
+    339
+   ],
+   "note": "tablet, propped; the helmet clips the lower-left corner"
+  }
+ ],
+ "source": "low-variance screen detection on detail.webp, corners checked against the glass edge by eye"
+}

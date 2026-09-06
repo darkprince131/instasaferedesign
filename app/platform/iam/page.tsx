@@ -33,9 +33,9 @@ import "@/components/izpages/iam/iam.css";
    its description are already linked from the nav, the footer and
    every sibling platform page. */
 export const metadata: Metadata = {
-  title: "Identity & Access Management (IAM) — InstaSafe ZTNA",
+  title: "Identity & Access Management (IAM): InstaSafe ZTNA",
   description:
-    "InstaSafe's Identity Cloud: 8 authentication profiles, 6 MFA methods, directory sync, SSO, risk-based access — and InstaSafe as your own IdP. Watch identity verified continuously, in real time.",
+    "InstaSafe's Identity Cloud: 8 authentication profiles, 6 MFA methods, directory sync, SSO, risk-based access, and InstaSafe as your own IdP. Watch identity verified continuously, in real time.",
   alternates: { canonical: "/platform/iam" },
 };
 

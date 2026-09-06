@@ -24,18 +24,16 @@ const columns: { title: string; links: Link[] }[] = [
     links: [
       { label: "VPN Alternative", href: "/vpn-alternative" },
       { label: "Secure Remote Access", href: "/secure-remote-access" },
-      { label: "Cloud Applications", href: "/secure-cloud-applications" },
-      { label: "DevOps Access", href: "/secure-devops-access" },
+      { label: "Cloud Applications", href: "/solutions/secure-cloud-access" },
+      { label: "DevOps Access", href: "/solutions/devops-security" },
       { label: "Domain Joining", href: "/domain-joining" },
-      { label: "PAM", href: "/solutions/privileged-access-management" },
+      { label: "PAM", href: "/solutions/privileged-access" },
     ],
   },
   {
     title: "Compare",
     links: [
-      { label: "vs Zscaler", href: "/instasafe-zero-trust-vs-zscaler-private-access" },
-      { label: "vs Fortinet", href: "/instasafe-zero-trust-vs-fortinet-vpn" },
-      { label: "vs VPN", href: "/zero-trust-vs-vpn" },
+      { label: "What is Zero Trust", href: "/what-is-zero-trust" },
     ],
   },
   {

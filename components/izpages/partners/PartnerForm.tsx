@@ -146,7 +146,7 @@ export function PartnerForm() {
           <p className="ptra-doneh">Application received.</p>
           <p>
             The partner team reads these directly. You will hear from a person, not an autoresponder
-            sequence — and if the fit is wrong we will tell you that too.
+            sequence. If the fit is wrong we will tell you that too.
           </p>
           <p className="ptra-back">
             <a href="/book-a-demo">See the demo you would be running</a>
@@ -225,7 +225,7 @@ export function PartnerForm() {
             autoComplete="email"
           />
           <span className="ptra-err">
-            Use your company address — partner agreements are issued against a domain.
+            Use your company address. Partner agreements are issued against a domain.
           </span>
         </div>
 
@@ -266,7 +266,7 @@ export function PartnerForm() {
             placeholder="e.g. Mid-size BFSI in Maharashtra, mostly network and endpoint refresh; two PSU accounts on tender cycles."
           />
           <span className="ptra-err">
-            This is the part we actually read — a line or two is enough.
+            This is the part we actually read. A line or two is enough.
           </span>
         </div>
 

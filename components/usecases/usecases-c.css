@@ -1,0 +1,363 @@
+/* usecases-c.css — scene styles owned by build lane C (byod/cloud/hybrid/vdi = A; devops/pam/dba/legacy = B; voip/compliance/mna = C). Kept separate from usecases.css so three builds never edit one file. */
+
+/* ============================================================
+   Three scenes, three blocks, one surface language. Nothing here
+   invents a panel: `.uc-call`, `.uc-evidence` and `.uc-bridge` are all
+   `.uc-console` bodies, so the bar, the dots, the border and the em
+   interior come from usecases.css and only the body layout is written
+   below. Everything is on the token ramp; the three window dots are the
+   only literal colours in the kit and they live in the components.
+
+   ONE ORANGE PER SCENE, and in all three it is the control the reader
+   is holding — an engaged softphone toggle, Export evidence, Publish.
+   The rows, ticks and traces stay on the neutral and traffic-light
+   ramps, so nothing competes with the thing that can be pressed.
+   ============================================================ */
+
+/* ---- the primary control ----
+   TPA's `.uc-attempt` is a button that expects to be REFUSED, so it is
+   neutral by design. Two of these scenes have a button that is the
+   point of the scene instead, and it carries the accent — the same
+   9% mix a selected chip uses, so a reader who has seen one recognises
+   the other as "this is the live one". */
+.uc-attempt--go {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  color: var(--tx);
+}
+.uc-attempt--go:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+}
+
+/* A two-state control: engaged is the same accent, because the reader
+   is holding it down rather than having fired it once. The doubled
+   selector is deliberate — `.uc-attempt:hover:not(:disabled)` resets the
+   border to a neutral, and a control that drops its accent the moment
+   the cursor lands on it reads as having turned itself off. */
+.uc-attempt.uc-toggle[aria-pressed="true"],
+.uc-attempt.uc-toggle[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  color: var(--tx);
+}
+.uc-attempt.uc-toggle[aria-pressed="true"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+}
+
+/* ============================================================
+   VOI-01 — the softphone and the two traces
+   ============================================================ */
+
+/* a term of the call has a name and a value, no third verdict column —
+   the same two-column shape the third-party session console uses */
+.uc-call .uc-console-rows > div { grid-template-columns: 7em minmax(0, 1fr); }
+
+.uc-call-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-bottom: 0.9em;
+}
+.uc-call-head .izav { flex: none; }
+.uc-call-peer { display: grid; min-width: 0; }
+.uc-call-peer b {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 1.05em;
+  color: var(--tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.uc-call-peer > span {
+  font-family: var(--mono);
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  color: var(--tx-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* tabular, so a call that ticks past a 1 does not shuffle the digits
+   beside it once a second */
+.uc-call-timer {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 1.15em;
+  letter-spacing: 0.04em;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.uc-call-state {
+  display: flex;
+  align-items: center;
+  margin: 0.9em 0 0;
+  padding-top: 0.7em;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.uc-call-state[data-s="connected"] { color: var(--allow); }
+.uc-call-state[data-s="held"] { color: var(--tx-mute); }
+
+/* ---- the traces ----
+   Two panels, one shared y-domain, drawn in the components. Side by
+   side above 520px so the eye compares shapes horizontally; stacked
+   below it, where two 120px-wide traces would each be too short to
+   have a shape at all. */
+.uc-spark-pair {
+  display: grid;
+  gap: var(--sp-3);
+}
+@container (min-width: 520px) {
+  .uc-spark-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+.uc-spark {
+  min-width: 0;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--inset);
+}
+.uc-spark-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-2);
+}
+.uc-spark-label {
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the readout redraws two and a half times a second; tabular figures
+   are the difference between a number and a flicker */
+.uc-spark-read {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.04em;
+  color: var(--tx);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* the trace itself. preserveAspectRatio is none, so the box stretches
+   to the panel and the stroke has to opt out of stretching with it. */
+.uc-spark-svg { display: block; width: 100%; height: 44px; }
+.uc-spark-svg polyline {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* backhauled: on the neutral ramp. It is not a failure state - it is
+   allowed traffic taking a long way round, and painting it red would be
+   saying something the product does not say. */
+.uc-spark[data-tone="vpn"] polyline { stroke: var(--tx-dim); }
+.uc-spark[data-tone="direct"] polyline { stroke: var(--allow); }
+
+/* ============================================================
+   CMP-01 — the evidence already on file
+   ============================================================ */
+
+.uc-evidence-head {
+  margin: 0 0 0.9em;
+  font-family: var(--mono);
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+.uc-evidence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3em;
+}
+.uc-evidence-item {
+  display: grid;
+  grid-template-columns: 1.4em minmax(0, 1fr) auto;
+  gap: 0 0.6em;
+  align-items: center;
+  min-height: 2.4em;
+  padding: 0.35em 0.7em;
+  border: 1px solid var(--line);
+  border-radius: 0.45em;
+  background: var(--bg-2);
+}
+.uc-evidence-mark { display: block; width: 1.4em; height: 1.4em; }
+.uc-evidence-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.uc-evidence-name {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  color: var(--tx);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uc-evidence-state {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--allow);
+  white-space: nowrap;
+}
+
+/* The track is always in the layout, empty; only the fill comes and
+   goes. A bar that appears on press would grow the panel by its own
+   height and shove everything under it down at the moment the reader
+   is looking at it. */
+.uc-evidence-track {
+  height: 2px;
+  margin: 0.9em 0 0;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.uc-evidence-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.uc-evidence-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7em;
+  /* the row is reserved too, for the same reason as the track */
+  min-height: 2.2em;
+  margin-top: 0.7em;
+}
+.uc-evidence-file {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.45em;
+  background: var(--bg-2);
+  font-family: var(--mono);
+  font-size: 0.78em;
+  letter-spacing: 0.03em;
+  color: var(--tx);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   MNA-01 — the day-one bridge
+   ============================================================ */
+
+/* The two groups need the width more than the walking figure does — he
+   is a full-length cutout with a lot of air in him, and at the kit's
+   default 1.1 / 1 the tiles wrap to three rows. */
+@container (min-width: 900px) {
+  .uc-scene--bridge .uc-scene-grid { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); }
+}
+
+.uc-bridge-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.1em;
+}
+.uc-bridge-col { min-width: 0; display: grid; align-content: start; gap: 0.7em; }
+/* THE LINE THAT NEVER MOVES. A company boundary, not a connector: it
+   joins nothing and points at nothing, it only says where one side
+   stops. Dashed is this kit's spelling for a thing that is not solid
+   ground, which is exactly what a day-one boundary is. */
+.uc-bridge-col--far {
+  padding-left: 1.1em;
+  border-left: 1px dashed var(--line-strong);
+}
+.uc-bridge-col-head {
+  margin: 0;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uc-bridge-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  /* three 48px squares plus gaps, so a group that empties keeps its
+     height and the panel does not jump on publish */
+  min-height: 48px;
+}
+/* the kit's chip, standing still: 48px, icon only, name visually hidden
+   by `.uc-orb > span:not(.izav)`. It is not a control here — pressing a
+   published application would promise a screen this scene does not have
+   — so it loses the pointer and the hover lift. */
+.uc-bridge-tile { cursor: default; }
+.uc-bridge-tile:hover { transform: none; border-color: var(--line-strong); }
+
+/* what a published application leaves behind: the shape it had, empty
+   and dashed, the same spelling every absent row in the kit uses */
+.uc-bridge-slot {
+  width: 48px;
+  height: 48px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  background: none;
+}
+
+/* The row that is identical on both sides and identical in both states.
+   It is the argument, so it is written in the same mono as a log line
+   and never lights up. */
+.uc-bridge-note {
+  margin: 0;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.72em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+/* under 520px the two groups stack, and the boundary lies down with
+   them — a 1px dashed rule above the far group says the same thing a
+   vertical one does when there is no width left to say it in */
+@container (max-width: 519px) {
+  .uc-bridge-cols { grid-template-columns: minmax(0, 1fr); }
+  .uc-bridge-col--far {
+    padding-left: 0;
+    padding-top: 1.1em;
+    border-left: 0;
+    border-top: 1px dashed var(--line-strong);
+  }
+}

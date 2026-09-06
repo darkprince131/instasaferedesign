@@ -144,7 +144,7 @@ const SITUATIONS = [
   {
     tag: "onboarding",
     name: "The new hire who never comes in",
-    body: "A laptop is drop-shipped to a home address and boots for the first time in a living room 2,000 km from the nearest office. Nothing on it has ever seen the corporate network — and the join has to happen before the user has an account to log in with. The usual answers are couriering the machine to IT, walking someone through it on a call, or leaving the device unmanaged.",
+    body: "A laptop is drop-shipped to a home address and boots for the first time in a living room 2,000 km from the nearest office. Nothing on it has ever seen the corporate network, and the join has to happen before the user has an account to log in with. The usual answers are couriering the machine to IT, walking someone through it on a call, or leaving the device unmanaged.",
   },
   {
     tag: "credentials",
@@ -154,7 +154,7 @@ const SITUATIONS = [
   {
     tag: "policy drift",
     name: "Group policy that quietly stops applying",
-    body: "The device was joined properly, in the office, before everything went remote. It has not seen a domain controller in eleven months. It is still joined — it just is not governed. Policy drifts, configuration decays, and the fleet inventory says everything is fine because the object still exists in AD.",
+    body: "The device was joined properly, in the office, before everything went remote. It has not seen a domain controller in eleven months. It is still joined, but it is not governed. Policy drifts, configuration decays, and the fleet inventory says everything is fine because the object still exists in AD.",
   },
 ];
 
@@ -177,7 +177,7 @@ export function DomainSituations() {
             <p>
               <b>In all three the domain is intact and the device is compliant on paper.</b>
               <br />
-              The connection between them is what is missing. None of these is an exotic failure — they are the
+              The connection between them is what is missing. None of these is an exotic failure. They are the
               ordinary consequence of a procedure that assumed the machine and the directory were on the same
               network, at a time when they usually are not.
             </p>
@@ -188,7 +188,7 @@ export function DomainSituations() {
               key={s.name}
               className={`izug-cell dj-cell${canHover && index === i ? " is-live" : ""}`}
               tabIndex={0}
-              aria-label={`${s.name} — ${s.body}`}
+              aria-label={`${s.name}: ${s.body}`}
             >
               <span className="izug-field iz-gridfield" aria-hidden="true" />
               <span className="izug-sel" aria-hidden="true">

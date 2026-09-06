@@ -148,7 +148,7 @@ const SIGNALS: Signal[] = [
     name: "Device health",
     tag: "endpoint",
     Icon: ArrowsClockwise,
-    body: "Disk encryption, patch level, antivirus and firewall — re-checked continuously, not just at login.",
+    body: "Disk encryption, patch level, antivirus and firewall, re-checked continuously rather than only at login.",
   },
   {
     name: "Location & geo-velocity",
@@ -209,7 +209,7 @@ export function AlwaysOnSignals() {
               key={s.name}
               className={`izug-cell aos-cell${canHover && index === i ? " is-live" : ""}`}
               tabIndex={0}
-              aria-label={`${s.name} — ${s.body}`}
+              aria-label={`${s.name}: ${s.body}`}
             >
               <span className="izug-field iz-gridfield" aria-hidden="true" />
               <span className="izug-sel" aria-hidden="true">

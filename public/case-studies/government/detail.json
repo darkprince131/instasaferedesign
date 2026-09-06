@@ -1,0 +1,35 @@
+{
+ "id": "government",
+ "w": 1122,
+ "h": 1402,
+ "screens": [
+  {
+   "corners": [
+    [
+     309,
+     158
+    ],
+    [
+     462,
+     126
+    ],
+    [
+     555,
+     500
+    ],
+    [
+     407,
+     543
+    ]
+   ],
+   "bbox": [
+    309,
+    126,
+    246,
+    417
+   ],
+   "note": "phone, propped"
+  }
+ ],
+ "source": "low-variance screen detection on detail.webp, corners checked against the glass edge by eye"
+}

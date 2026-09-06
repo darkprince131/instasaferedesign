@@ -249,7 +249,7 @@ const SCENARIOS: Scenario[] = [
   {
     id: "normal",
     label: "Office login",
-    blurb: "Known device, corporate network, business hours. Nothing to challenge — the friction is invisible.",
+    blurb: "Known device, corporate network, business hours. Nothing to challenge, and the friction is invisible.",
     gates: {
       Location: { v: "Bangalore, IN", state: "ok" },
       Device: { v: "Enrolled · compliant", state: "ok" },
@@ -263,7 +263,7 @@ const SCENARIOS: Scenario[] = [
   {
     id: "country",
     label: "New country",
-    blurb: "Same credentials, same laptop — somewhere the policy has never seen this user. The factor gets harder, the session does not open on trust alone.",
+    blurb: "Same credentials, same laptop, somewhere the policy has never seen this user. The factor gets harder, and the session does not open on trust alone.",
     gates: {
       Location: { v: "Frankfurt, DE", state: "warn" },
       Device: { v: "Enrolled · compliant", state: "ok" },
@@ -298,7 +298,7 @@ const SCENARIOS: Scenario[] = [
       Network: { v: "Corporate", state: "ok" },
       Time: { v: "09:02 IST", state: "ok" },
       MFA: { v: "Not reached", state: "no" },
-      "Risk score": { v: "—", state: "no" },
+      "Risk score": { v: "Not scored", state: "no" },
     },
     log: "09:02:11  alen.j@instasafe.com  DENY  reason: identity-disabled",
   },
@@ -362,10 +362,10 @@ export function IamPolicyLab() {
    the directory and a second diagram of it would be a repeat. */
 export function IamSources() {
   const rows: { k: string; v: string; Icon: Icon }[] = [
-    { k: "Directory sync", v: "Active Directory, LDAP, Azure AD, Google Workspace, O365 — or InstaSafe's built-in directory", Icon: Database },
-    { k: "As an IdP", v: "SAML 2.0, RADIUS, OIDC, OAuth, JWT, CAS, TACACS+ — IdP-initiated and SP-initiated", Icon: IdentificationCard },
+    { k: "Directory sync", v: "Active Directory, LDAP, Azure AD, Google Workspace, O365, or InstaSafe's built-in directory", Icon: Database },
+    { k: "As an IdP", v: "SAML 2.0, RADIUS, OIDC, OAuth, JWT, CAS, TACACS+, IdP-initiated and SP-initiated", Icon: IdentificationCard },
     { k: "Behind your IdP", v: "InstaSafe can equally sit as the service provider to an IdP you already run", Icon: Lock },
-    { k: "OS-level", v: "Windows logon MFA, RDP and SSH authentication, VDI — identity reaches past the browser", Icon: DesktopTower },
+    { k: "OS-level", v: "Windows logon MFA, RDP and SSH authentication, VDI: identity reaches past the browser", Icon: DesktopTower },
   ];
   return (
     <div className="iam-sources">

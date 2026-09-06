@@ -1,0 +1,988 @@
+/* ============================================================
+   Use-case scenes — photographed person, live DOM around them.
+
+   The surface language is the product console's (IzAppWindow): 1px
+   --line borders, --r-card radius, --inset, no drop shadows. Nothing
+   here invents a new panel style, because the point of the scenes is
+   that the visitor is looking at the actual product.
+
+   ONE ORANGE PER SCENE. The accent belongs to the active connector and
+   the tile it leaves. Everything else — rows, tiles, labels, the screen
+   — is on the neutral ramp. A second warm thing turns the argument
+   into decoration.
+   ============================================================ */
+
+.uc-scene {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* ---------- stage ----------
+   The gaze direction decides which side the near slot lands on, so a
+   scene reads the same way regardless of which cutout fills it. */
+.uc-stage {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* BETWEEN 640 AND 900 THE STAGE STAYS STACKED. Splitting into two
+   columns halves the figure, and half a figure is a 92px device screen
+   - less usable than the same scene one column wide. Stacked, the
+   photograph keeps the full width and the screen stays around 190px. */
+@container (min-width: 900px) {
+  .uc-stage {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+  /* looking right: figure first, panel to its right */
+  .uc-stage[data-gaze="down-right"] .uc-stage-figure,
+  .uc-stage[data-gaze="up-right"] .uc-stage-figure,
+  .uc-stage[data-gaze="right"] .uc-stage-figure,
+  .uc-stage[data-gaze="forward"] .uc-stage-figure { order: 1; }
+  .uc-stage[data-gaze="down-right"] .uc-slot--near,
+  .uc-stage[data-gaze="up-right"] .uc-slot--near,
+  .uc-stage[data-gaze="right"] .uc-slot--near,
+  .uc-stage[data-gaze="forward"] .uc-slot--near { order: 2; }
+
+  /* looking left: panel first, figure to its right */
+  .uc-stage[data-gaze="down-left"] .uc-slot--near,
+  .uc-stage[data-gaze="up-left"] .uc-slot--near,
+  .uc-stage[data-gaze="left"] .uc-slot--near { order: 1; }
+  .uc-stage[data-gaze="down-left"] .uc-stage-figure,
+  .uc-stage[data-gaze="up-left"] .uc-stage-figure,
+  .uc-stage[data-gaze="left"] .uc-stage-figure { order: 2; }
+}
+
+.uc-stage-figure {
+  position: relative;
+  min-width: 0;
+}
+.uc-stage-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  /* the cutouts are lit from the upper left on a neutral ground; a
+     hairline of the old backdrop can survive the matte at the hair, and
+     this keeps it from reading as a halo on the paper theme */
+  mix-blend-mode: normal;
+}
+
+/* the registered screen: positioned and transformed inline by UcStage */
+.uc-stage-screen {
+  position: absolute;
+  transform-origin: 0 0;
+  will-change: transform;
+  /* the mapped pane sizes itself to the screen it is on: type in cqw,
+     overflow clipped, so a wide monitor is filled rather than left half
+     empty and a small laptop never spills past its bezel */
+  container-type: inline-size;
+  overflow: hidden;
+}
+.uc-stage-screen .uc-console--mini,
+.uc-stage-screen .uc-log--mini,
+.uc-stage-screen .uc-paths--mini { font-size: 4.6cqw; }
+
+/* ---------- the screen surface ---------- */
+.uc-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 10px;
+  background: #101114;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.uc-screen-body { min-height: 0; }
+.uc-screen-status {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* on the fixed dark screen ground this measures 7.4:1 */
+  color: #b6b8bf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- panels ---------- */
+.uc-slot { min-width: 0; }
+
+.uc-panel {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--inset);
+  overflow: hidden;
+}
+.uc-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 10px var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.uc-panel-label,
+.uc-panel-meta {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+.uc-panel-label { color: var(--tx); }
+.uc-panel-meta { color: var(--tx-mute); }
+.uc-panel-body { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+
+/* ---------- tiles ---------- */
+.uc-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.uc-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  text-align: center;
+  transition: border-color 0.18s, background 0.18s;
+}
+.uc-tile--absent { border-style: dashed; background: none; opacity: 0.5; }
+
+/* the scene's one orange, shared with the tab underline and nothing else */
+.uc-tile[data-state="active"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg-2));
+}
+.uc-tile-mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.uc-tile-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.uc-tile-name {
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: 0.04em;
+  color: var(--tx-dim);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* ---------- resource rows ---------- */
+.uc-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.uc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name note" "kind note";
+  gap: 0 var(--sp-3);
+  align-items: center;
+  padding: 10px var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  transition: border-color 0.18s, background 0.18s;
+}
+/* The live row's border is the far end of the active connector, so it
+   is held to the same 3:1 a meaningful graphic needs. A 55% mix of the
+   accent into the line colour measured 2.44:1 on paper; --accent-text
+   is the accent cut for exactly this problem and measures 5.0. */
+.uc-row[data-state="live"] {
+  border-color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-2));
+}
+.uc-row-name { grid-area: name; font-family: var(--mono); font-size: var(--fs-mono-xs); color: var(--tx); }
+.uc-row-kind { grid-area: kind; font-family: var(--mono); font-size: var(--fs-3xs); color: var(--tx-mute); letter-spacing: 0.04em; }
+.uc-row-note {
+  grid-area: note;
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* ---------- connectors ----------
+   One SVG over the whole scene, because the two ends of a wire live in
+   different stacking contexts — one inside a transformed screen, one in
+   a panel — and no shared parent can hold a line between them. */
+.uc-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.uc-wire-line { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.uc-wire-cap { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+
+.uc-wire[data-state="active"] .uc-wire-line {
+  stroke: var(--accent);
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: uc-draw 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* The ghost wires say "these other reaches exist", which makes them
+   meaningful rather than decorative, so they carry contrast too: muted
+   ink at half opacity measured 1.98:1 on paper. */
+.uc-wire[data-state="ghost"] .uc-wire-line {
+  stroke: var(--tx-dim);
+  stroke-dasharray: 3 4;
+  opacity: 0.75;
+}
+.uc-wire[data-state="blocked"] .uc-wire-line,
+.uc-wire[data-state="blocked"] .uc-wire-cap { stroke: var(--deny); }
+
+@keyframes uc-draw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-wire[data-state="active"] .uc-wire-line { animation: none; }
+  .uc-tile, .uc-row, .uc-win-tab { transition: none; }
+}
+
+/* ---- window ----
+   The browser that stands beside the person. Its surface is the
+   product console's: --surface ground, 1px --line-strong edge, --r-lg
+   corners and --panel-sh, which is an offset blurred shadow where a
+   real window would cast one — never a halo around the whole box.
+   Width is not set here; the scene's column decides it. */
+.uc-win {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--panel-sh);
+  overflow: hidden;
+}
+
+.uc-win-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+/* geometry copied from .iaw-dots so a visitor who has seen the product
+   console reads this as the same window, not a second window language */
+.uc-dots { display: flex; gap: 6px; flex: none; }
+.uc-dots i { width: 11px; height: 11px; border-radius: 999px; display: inline-block; }
+.uc-win-title {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--tx);
+  margin-left: 4px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- tab strip ---- */
+.uc-win-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 var(--sp-2);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  /* four tabs at 375px are within a few pixels of fitting; scrolling is
+     the failure mode that keeps every label at its readable size */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.uc-win-tabs::-webkit-scrollbar { display: none; }
+
+.uc-win-tab {
+  position: relative;
+  flex: none;
+  appearance: none;
+  margin: 0;
+  padding: 9px var(--sp-3) 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  white-space: nowrap;
+  transition: color 0.18s;
+}
+.uc-win-tab:hover { color: var(--tx); }
+.uc-win-tab[data-on="true"] { color: var(--tx); }
+.uc-win-tab:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -3px;
+  border-radius: var(--r-sm);
+}
+.uc-win-underline {
+  position: absolute;
+  left: var(--sp-2);
+  right: var(--sp-2);
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* ---- address bar ---- */
+.uc-win-addr {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin: var(--sp-3) var(--sp-4) 0;
+  padding: 6px 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--tx-mute);
+}
+.uc-win-addr svg { width: 12px; height: 12px; flex: none; }
+.uc-win-url {
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: 0.03em;
+  color: var(--tx-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- content pane ----
+   A floor under the pane so a shorter tab does not collapse the window
+   and shove the caption up mid-transition. */
+.uc-win-body { padding: var(--sp-4); min-height: 190px; }
+
+/* ---- the honest app placeholder ---- */
+.uc-app-head { font-family: var(--disp); font-weight: 600; font-size: var(--fs-sm); color: var(--tx); }
+.uc-app-rows { display: grid; gap: var(--sp-3); margin: var(--sp-4) 0; }
+.uc-app-row { display: block; height: 10px; border-radius: 999px; background: var(--line); }
+.uc-app-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+/* ---- scene composition ----
+   Stacked by default: figure, caption, window. The window only leaves
+   the flow at the width where overlapping it onto the figure reads as
+   one composition rather than as a collision. */
+.uc-scene-grid {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: start;
+}
+.uc-scene-figure { min-width: 0; }
+.uc-scene-window { min-width: 0; }
+
+/* This scene gives UcStage no slots, so its own two-column split would
+   leave the figure holding 55% of a column it already owns. The stage
+   is one column here at every width; the split lives on .uc-scene-grid. */
+.uc-scene-figure .uc-stage { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+.uc-caption {
+  margin: var(--sp-3) 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+@container (min-width: 900px) {
+  /* gap is zero because the overlap is the gap: the window sits 40px
+     back over the figure's top-right corner */
+  .uc-scene-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; }
+  .uc-scene-window {
+    position: relative;
+    z-index: 1;
+    align-self: start;
+    margin-top: 6%;
+    max-width: 520px;
+    /* 40px read as two objects side by side; 72 puts the window's edge
+       over the laptop lid, which is what makes them one composition */
+    transform: translateX(-72px);
+  }
+}
+
+@container (max-width: 639px) {
+  /* UcStage writes crop and aspect inline from the registry, so the one
+     place a scene overrides them has to out-specify an inline style.
+     On a phone the frame is square and cropped to the bust; the desk
+     and the laptop have no room left to say anything. */
+  .uc-scene .uc-stage-img {
+    object-position: 50% 18% !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+}
+
+/* ---- orbit: the applications around the person ----
+   Tiles sit BEHIND the cutout (z 0 vs the figure's z 1). The photograph
+   is transparent, so a tile that passes behind her shoulder reads as
+   sharing her space. They are positioned as % of the figure box so the
+   arrangement scales with the photograph. */
+.uc-scene--orbit .uc-scene-figure { position: relative; }
+/* the photograph is transparent but its element is not: without this
+   the stage swallows every click meant for a tile behind it */
+.uc-scene--orbit .uc-stage { position: relative; z-index: 1; pointer-events: none; }
+.uc-scene--orbit .uc-stage-screen { pointer-events: auto; }
+.uc-orbit { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 0; }
+/* CENTRED WITH `translate`, NOT `transform`: the chips animate in on
+   framer's y, which writes transform inline and would throw away a
+   translate(-50%,-50%) written there. The independent property composes
+   with it instead, so the entrance cannot move the ring. */
+.uc-orbit li { position: absolute; translate: -50% -50%; }
+/* ICON ONLY. The name is the button's accessible name and its tooltip;
+   on screen the chip is the pictogram in a square, so six of them can
+   sit around a person without their labels colliding or reading as a
+   row of pills. A square with small corners, not a circle: the marks
+   are square-ish assets and the site's tiles are square. */
+.uc-orb {
+  display: grid; place-items: center;
+  width: 48px; height: 48px; padding: 0;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  box-shadow: var(--inset); cursor: pointer;
+  transition: border-color 0.18s, transform 0.18s, background 0.18s;
+}
+/* only the label is hidden - the avatar is a span too, and it is the mark */
+.uc-orb > span:not(.izav) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.uc-orb .izav { --izav-size: 26px !important; }
+.uc-orb img, .uc-orb .uc-orb-pic { width: 26px; height: 26px; display: block; }
+.uc-orb:hover { transform: translateY(-1px); border-color: var(--tx-mute); }
+.uc-orb[data-on="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+.uc-orb:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* ---- console ----
+   One component, two sizes. Everything inside is em, so the mini copy
+   mapped onto the laptop is the big one at a smaller font-size. */
+.uc-console {
+  font-size: 13px;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+  box-shadow: var(--panel-sh); overflow: hidden; color: var(--tx);
+}
+.uc-console--mini { font-size: 6.5px; border-radius: 0.6em; border: 0; height: 100%; }
+.uc-console-bar {
+  display: flex; align-items: center; gap: 0.7em; height: 2.6em; padding: 0 1em;
+  background: var(--surface-2); border-bottom: 1px solid var(--line);
+}
+.uc-console--mini .uc-dots i { width: 0.6em; height: 0.6em; }
+.uc-console-title { font-family: var(--disp); font-weight: 600; font-size: 0.95em; }
+.uc-console-body { padding: 1em 1.15em 1.1em; }
+.uc-console-app { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: 0.9em; }
+.uc-console-app b { font-family: var(--disp); font-weight: 600; font-size: 1.15em; }
+.uc-console-app span { font-family: var(--mono); font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-mute); }
+.uc-console-rows { margin: 0; display: grid; gap: 1px; }
+.uc-console-rows > div {
+  display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; gap: 0.8em; align-items: baseline;
+  padding: 0.55em 0; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.8em; letter-spacing: 0.03em;
+}
+.uc-console-rows dt { color: var(--tx-mute); text-transform: uppercase; letter-spacing: 0.08em; }
+.uc-console-rows dd { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uc-console-rows dd[data-ok] { color: var(--allow); text-transform: uppercase; letter-spacing: 0.08em; }
+.uc-console-log { margin-top: 0.9em; padding-top: 0.7em; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.78em; color: var(--tx-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the registered screen shows the mini console edge to edge */
+.uc-scene--orbit .uc-screen { padding: 0; }
+
+/* stacked: tiles become a row above the photograph, no mapping */
+@container (max-width: 639px) {
+  .uc-orbit { position: static; display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+  .uc-orbit li { position: static; translate: none; }
+}
+
+.uc-orb .izav { flex: none; }
+
+/* she looks up-left, so the console takes the left column and the ring
+   leans right — the same composition as SRA-01, reflected */
+@container (min-width: 900px) {
+  .uc-scene--mirror .uc-scene-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .uc-scene--mirror .uc-scene-window { order: 1; transform: translateX(72px); }
+  .uc-scene--mirror .uc-scene-figure { order: 2; }
+}
+
+.uc-log {
+  font-size: 13px;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+  box-shadow: var(--panel-sh); overflow: hidden; color: var(--tx);
+}
+.uc-log--mini { font-size: 6px; border-radius: 0.6em; border: 0; height: 100%; }
+.uc-log--mini .uc-dots i { width: 0.6em; height: 0.6em; }
+.uc-log-body { padding: 1em 1.15em 1.1em; }
+.uc-log-head {
+  font-family: var(--mono); font-size: 0.78em; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--tx-mute); margin-bottom: 0.9em;
+}
+.uc-log-lines { display: grid; gap: 1px; }
+.uc-log-line {
+  margin: 0; padding: 0.55em 0; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.8em; letter-spacing: 0.03em; color: var(--tx-dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* the line just written is the only one at full text weight; that is
+   what makes the strip read as still being written, without spending a
+   second colour on it */
+.uc-log-line[data-new] { color: var(--tx); }
+
+/* ---- the path list on the second monitor ---- */
+.uc-paths {
+  font-size: 13px; height: 100%; overflow: hidden; color: var(--tx);
+  background: var(--surface); padding: 1em 1.15em;
+}
+.uc-paths--mini { font-size: 6px; }
+.uc-paths-head {
+  font-family: var(--mono); font-size: 0.78em; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--tx-mute); margin-bottom: 0.9em;
+}
+.uc-paths ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.uc-paths li {
+  padding: 0.5em 0; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.8em; letter-spacing: 0.03em; color: var(--tx-dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* the scene's one orange, shared with the selected tile */
+.uc-paths li[data-on] { color: var(--accent-text); }
+
+/* the signed-in person, bar corner — where every real app keeps it */
+.uc-console-who { margin-left: auto; display: flex; }
+.uc-console-who .izav { flex: none; }
+.uc-log-line { display: flex; align-items: center; gap: 0.6em; }
+.uc-log-line .izav { flex: none; }
+
+/* ---- the section on a solution page ----
+   Head, then one case after another: kicker, lead, scene. Type and
+   spacing are the site's; nothing here is new language. */
+.uc-section { padding-block: var(--sp-section); }
+.uc-section-head { max-width: 46ch; margin-bottom: var(--sp-12); }
+.uc-kicker {
+  display: block; font-family: var(--mono); font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono); text-transform: uppercase;
+  color: var(--accent-text); margin-bottom: var(--sp-4);
+}
+.uc-h2 {
+  font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-h2);
+  line-height: var(--lh-h2); letter-spacing: var(--ls-h2); margin: 0;
+}
+.uc-h2 em { font-style: normal; color: var(--accent); }
+.uc-case { padding-block: var(--sp-12); border-top: 1px solid var(--line); }
+.uc-case:first-of-type { border-top: 0; padding-top: 0; }
+.uc-case-copy { max-width: 58ch; margin-bottom: var(--sp-8); }
+.uc-case-copy h3 {
+  font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-h3);
+  line-height: var(--lh-tight); letter-spacing: var(--ls-h3); margin: 0 0 var(--sp-3);
+}
+.uc-case-copy p { font-size: var(--fs-body-sm); line-height: var(--lh-body); color: var(--tx-dim); margin: 0; }
+
+/* ---- reach: the two-column verdict (VPN-01) ----
+   Shares UcConsole's surface, bar and em interior — this block only adds
+   the body layout, because the argument is the comparison, not a new
+   panel. Big is two columns; mini is the InstaSafe column alone, mapped
+   onto the laptop. */
+.uc-reach-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1em; }
+.uc-reach--big .uc-reach-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2em; }
+.uc-reach-col { min-width: 0; }
+.uc-reach-col-head {
+  margin: 0 0 0.7em; padding-bottom: 0.5em; border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-weight: 400; font-size: 0.78em;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-mute);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* name and kind stack against a verdict held right, so the two columns
+   line up row for row and the eye compares horizontally */
+.uc-reach-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name verdict" "kind verdict";
+  gap: 0 0.8em; align-items: center;
+  min-height: 3.4em; padding: 0.55em 0.75em;
+  border: 1px solid var(--line); border-radius: 0.45em; background: var(--bg-2);
+}
+.uc-reach-name {
+  grid-area: name; font-family: var(--mono); font-size: 0.82em; color: var(--tx);
+  min-height: 1.2em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-reach-kind {
+  grid-area: kind; font-family: var(--mono); font-size: 0.7em;
+  letter-spacing: 0.04em; color: var(--tx-mute); min-height: 1.2em;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-reach-verdict {
+  grid-area: verdict; font-family: var(--mono); font-size: 0.74em;
+  letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+/* reachable is never green: being reachable is the problem being shown */
+.uc-reach-verdict[data-v="reachable"] { color: var(--tx-mute); }
+.uc-reach-verdict[data-v="allow"] { color: var(--allow); }
+.uc-reach-verdict[data-v="absent"] { color: var(--tx-mute); }
+/* the row for something that is not there: an empty dashed outline, no
+   name inside it and nothing struck through */
+.uc-reach-row--absent { border-style: dashed; background: none; }
+
+/* a Phosphor mark in a tile is a filled path, not a stroked glyph, so it
+   has to opt out of the drawn-glyph rule above */
+.uc-orb .uc-orb-ic { fill: currentColor; stroke: none; }
+
+/* ---- pictograms inside the consoles ----
+   The same mark a tile carries reappears in the row it drives, so the
+   tile and the console read as one thing. Sized in em so the mini copy
+   on a screen keeps the proportion. */
+.uc-console-pic, .uc-reach-pic {
+  width: 1.25em; height: 1.25em; vertical-align: -0.28em; margin-right: 0.45em; display: inline-block;
+}
+.uc-verdict-pic { width: 1em; height: 1em; vertical-align: -0.18em; margin-right: 0.35em; display: inline-block; }
+.uc-console-app b { display: inline-flex; align-items: center; }
+
+/* the mini pane fills the screen it is mapped on */
+.uc-console--mini, .uc-log--mini { display: flex; flex-direction: column; }
+.uc-console--mini > .uc-console-body, .uc-log--mini > .uc-log-body { flex: 1; }
+.uc-reach-list { display: grid; gap: 0.35em; align-content: start; }
+.uc-reach-list .uc-reach-row[data-on] { border-color: var(--accent); }
+
+/* ---- session: the third-party console (TPA) ----
+   Shares UcConsole's surface, bar and em interior; what it adds is a
+   two-column row grid (a term of engagement has a name and a value, no
+   third verdict column), the window clock, and the catalogue list that
+   is the whole panel when it is mapped onto a laptop. */
+.uc-session .uc-console-rows > div { grid-template-columns: 7em minmax(0, 1fr); }
+
+/* the one thing on the page that moves without being asked. Tabular
+   figures so the seconds column does not shift the digits beside it. */
+.uc-session-clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0 0 0.9em;
+  font-family: var(--mono);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.uc-session-clock b {
+  font-weight: 400;
+  font-size: 1.5em;
+  letter-spacing: 0.04em;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* the result of the terms above it, on the traffic-light ramp only —
+   expired is --deny because a closed window is a refusal, not a warning */
+.uc-session-verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  margin: 0.9em 0 0;
+  padding-top: 0.7em;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.82em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.uc-session-verdict[data-v="allow"] { color: var(--allow); }
+.uc-session-verdict[data-v="deny"] { color: var(--deny); }
+.uc-session-verdict[data-v="mute"] { color: var(--tx-mute); }
+
+/* ---- the catalogue on the glass ----
+   Six single-line rows, because six of UcReach's three-line rows do not
+   fit a photographed laptop lid. Out-of-scope entries carry no name:
+   the claim is that there is nothing there, and a struck-through label
+   would draw the door it is denying. */
+.uc-session-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3em; align-content: start; }
+.uc-session-item {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr) auto;
+  gap: 0 0.5em;
+  align-items: center;
+  min-height: 2.2em;
+  padding: 0.3em 0.6em;
+  border: 1px solid var(--line);
+  border-radius: 0.45em;
+  background: var(--bg-2);
+}
+.uc-session-item--absent { border-style: dashed; background: none; }
+/* the scene's one orange, the same one the selected chip spends */
+.uc-session-item[data-on] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg-2));
+}
+.uc-session-item-mark { display: block; width: 1.3em; height: 1.3em; }
+.uc-session-item-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.uc-session-item-name {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  color: var(--tx);
+  min-height: 1.2em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uc-session-item-v {
+  font-family: var(--mono);
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.uc-session-item-v[data-v="allow"] { color: var(--allow); }
+.uc-session-item-v[data-v="mute"] { color: var(--tx-mute); }
+
+/* ---- switch ----
+   Two ends, one track, one thumb that travels. The track is --bg-2 so
+   the inactive end reads as a well and the thumb as a --surface card
+   lifted out of it — the same relationship the console has to the page,
+   at control scale. The thumb's --accent border is the scene's ONE
+   orange; where a switch and chips coexist the chips give it up (see
+   [data-accent="control"] below). */
+.uc-switch {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+  padding: 3px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.uc-switch:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.uc-switch-end {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: calc(var(--r-sm) - 2px);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  transition: color 0.18s;
+}
+.uc-switch-end[data-on] { color: var(--tx); }
+/* behind the label, inside the end's own stacking context, so the
+   travelling thumb never covers the word it is under */
+.uc-switch-thumb {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: calc(var(--r-sm) - 2px);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  box-shadow: var(--inset);
+}
+.uc-switch-pic { width: 20px; height: 20px; flex: none; display: block; }
+.uc-switch-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The scene's orange lives on the control the reader is holding, so
+   the selected chip and the row it lights step back to a neutral
+   border. One orange, and it is under their cursor. */
+.uc-scene[data-accent="control"] .uc-orb[data-on="true"] {
+  border-color: var(--line-strong);
+  background: var(--bg-2);
+}
+.uc-scene[data-accent="control"] .uc-reach-row[data-on],
+.uc-scene[data-accent="control"] .uc-session-item[data-on] {
+  border-color: var(--tx-mute);
+  background: var(--bg-2);
+}
+
+/* ---- pip: a decision that has not landed ---- */
+.uc-pip-slot { display: inline-flex; }
+.uc-pip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25em 0.65em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.uc-pip-inner { display: inline-flex; align-items: center; gap: 0.5em; }
+.uc-pip-dot { width: 0.5em; height: 0.5em; border-radius: 999px; background: currentColor; flex: none; }
+.uc-pip[data-s="pending"] { color: var(--tx-dim); border-color: var(--line-strong); background: var(--surface); }
+.uc-pip[data-s="approved"] { color: var(--allow); border-color: color-mix(in srgb, var(--allow) 40%, transparent); }
+.uc-pip[data-s="denied"],
+.uc-pip[data-s="expired"] { color: var(--deny); border-color: color-mix(in srgb, var(--deny) 40%, transparent); }
+/* dashed is already this kit's spelling for "there is no door here" */
+.uc-pip[data-s="missing"] { color: var(--tx-mute); border: 1px dashed var(--line-strong); background: var(--surface); }
+
+/* ---- the control sits with the panel it governs ---- */
+.uc-scene-window { display: grid; gap: var(--sp-4); align-content: start; }
+.uc-caption + .uc-caption { margin-top: var(--sp-1); }
+
+/* ---- attempt buttons (TPA-02) and the extension request (TPA-04) ---- */
+.uc-attempts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.uc-extend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.uc-attempt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  box-shadow: var(--inset);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s;
+}
+.uc-attempt:hover:not(:disabled) { color: var(--tx); border-color: var(--tx-mute); }
+.uc-attempt:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.uc-attempt:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* The row that just refused, for 400ms. A pointer, not a state: the
+   term is still blocked when the flash ends. */
+.uc-console-rows > div { transition: background 0.2s; }
+.uc-console-rows > div[data-flash] { background: color-mix(in srgb, var(--deny) 13%, transparent); }
+.uc-console-rows > div[data-flash] dt,
+.uc-console-rows > div[data-flash] dd { color: var(--deny); }
+
+/* a stack of refusals, newest first */
+.uc-console-logs { margin-top: 0.9em; padding-top: 0.7em; border-top: 1px solid var(--line); }
+.uc-console-logs .uc-console-log { margin-top: 0; padding-top: 0; border-top: 0; }
+.uc-console-logs .uc-console-log + .uc-console-log { margin-top: 0.35em; opacity: 0.72; }
+
+/* only the network name swaps; the four checks above it never redraw */
+.uc-console-swap { display: inline-flex; align-items: center; }
+
+/* ---- time-of-day scrubber (TPA-01) ----
+   The hours row is the one a reader can disbelieve, so it is the one
+   they get to hold. The thumb carries the scene's one orange. */
+.uc-scrub { display: grid; gap: var(--sp-2); }
+.uc-scrub-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.uc-scrub-read { color: var(--tx); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.uc-scrub-read[data-out] { color: var(--deny); }
+.uc-scrub input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.uc-scrub input[type="range"]:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; border-radius: 999px; }
+.uc-scrub input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--line); border-radius: 999px; }
+.uc-scrub input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px; height: 14px; margin-top: -6px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--accent);
+}
+.uc-scrub input[type="range"]::-moz-range-track { height: 2px; background: var(--line); border-radius: 999px; }
+.uc-scrub input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; box-sizing: border-box;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--accent);
+}
+
+/* ---- a chip for something that is not there (TPA-03) ----
+   No pictogram inside it, because there is nothing to draw; dashed,
+   because that is how the rows and the pip spell the same idea. */
+.uc-orb--absent { border-style: dashed; background: none; box-shadow: none; }
+.uc-orb--absent:hover { background: none; }
+.uc-orb-pip {
+  position: absolute;
+  left: calc(100% + var(--sp-2));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+/* the ring is a flex row on a phone, so the li has to become the pip's
+   containing block again */
+@container (max-width: 639px) {
+  .uc-orbit li { position: relative; }
+  .uc-orb-pip { left: auto; right: 0; top: calc(100% + var(--sp-1)); transform: none; }
+}
+
+/* ---- the countdown's digit ticker (TPA-04) ----
+   One box per character, so a digit that changes flips in place and the
+   ones beside it hold still; tabular figures keep the box widths equal
+   whatever is inside them. */
+.uc-tick {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  min-width: 0.62em;
+  text-align: center;
+}
+.uc-tick > span { display: inline-block; }
+
+/* the readable value behind a decorative ticker */
+.uc-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* the mono caption under a figure is one line on a desktop and must be
+   allowed to break on a phone — nowrap walked it past the viewport edge
+   on the VDI page ("where the desktop IS the product · …") */
+@media (max-width: 640px) {
+  .uc-caption { white-space: normal; overflow-wrap: anywhere; }
+}

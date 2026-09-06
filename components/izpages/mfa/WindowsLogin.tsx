@@ -403,12 +403,12 @@ export function WindowsLogin() {
       : phase === "verify"
         ? "the password was the easy part"
         : phase === "pick"
-          ? "pick any method — this is the InstaSafe step"
+          ? "pick any method: this is the InstaSafe step"
           : phase === "run"
             ? (active?.tip ?? "")
             : phase === "granted"
               ? "second factor accepted"
-              : "signed in — at the OS, not in a browser";
+              : "signed in at the OS, not in a browser";
 
   const shown = reveal ? PASSWORD.slice(0, typed) : "•".repeat(typed);
 
@@ -731,7 +731,7 @@ function LockScreen({
                   <button
                     className="wl-fieldbtn"
                     onClick={onType}
-                    aria-label="Password field — click to sign in as Alen Joseph"
+                    aria-label="Password field: click to sign in as Alen Joseph"
                   >
                     {typed === 0 ? (
                       <span className="wl-ph">Password</span>
@@ -821,7 +821,7 @@ function LockScreen({
                   <BellRinging weight="fill" />
                 </span>
                 <p className="wl-flow-s">
-                  {arrived ? arrowTo(`Sent to ${PHONE_NAME} — approve it there`) : "Sending the request…"}
+                  {arrived ? arrowTo(`Sent to ${PHONE_NAME}. Approve it there`) : "Sending the request…"}
                 </p>
               </>
             )}
@@ -833,7 +833,7 @@ function LockScreen({
                   <Key weight="fill" />
                 </span>
                 <p className="wl-flow-s">
-                  {arrived ? arrowTo("Key detected — tap the gold disc") : "Looking for an enrolled FIDO2 key…"}
+                  {arrived ? arrowTo("Key detected. Tap the gold disc") : "Looking for an enrolled FIDO2 key…"}
                 </p>
               </>
             )}
@@ -862,7 +862,7 @@ function LockScreen({
                     if (e.key === " " || e.key === "Enter") holdEnd();
                   }}
                   onContextMenu={(e) => e.preventDefault()}
-                  aria-label="Fingerprint reader — press and hold to scan"
+                  aria-label="Fingerprint reader: press and hold to scan"
                 >
                   <Fingerprint weight="duotone" aria-hidden="true" />
                   <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -877,7 +877,7 @@ function LockScreen({
                 </button>
                 <p className="wl-flow-s">
                   {holdHint
-                    ? "Too quick — hold until the ring fills"
+                    ? "Too quick. Hold until the ring fills"
                     : scan > 0
                       ? "Keep holding…"
                       : "Press and hold the pad"}

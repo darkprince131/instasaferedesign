@@ -28,7 +28,7 @@ const PANELS = [
   {
     id: "outlived",
     title: "The outlived credential",
-    body: "An offboarded contractor's account was disabled in the directory on Friday. The service account they were also using was not. Every credential presented on Monday is valid — only an access window that ended with the engagement catches it.",
+    body: "An offboarded contractor's account was disabled in the directory on Friday. The service account they were also using was not. Every credential presented on Monday is valid. Only an access window that ended with the engagement catches it.",
   },
   {
     id: "travel",
@@ -43,7 +43,7 @@ const PANELS = [
   {
     id: "byod",
     title: "The personal laptop on the finance app",
-    body: "A valid user, a valid password, a valid OTP — on an unmanaged device with no disk encryption and an antivirus definition file six weeks old. Authentication has no opinion about this. Context does.",
+    body: "A valid user, a valid password, a valid OTP, on an unmanaged device with no disk encryption and an antivirus definition file six weeks old. Authentication has no opinion about this. Context does.",
   },
 ];
 
@@ -161,7 +161,7 @@ function DiagramTravel() {
     <div
       className="ctxm-dia"
       role="img"
-      aria-label="The same person logs in from Pune at 09:14 and from Amsterdam at 09:41 — an implied speed of 41,200 km/h"
+      aria-label="The same person logs in from Pune at 09:14 and from Amsterdam at 09:41, an implied speed of 41,200 km/h"
     >
       {/* The same face at both ends. That is the whole picture: identity
           is not the thing that is wrong here, the pair of places is. */}

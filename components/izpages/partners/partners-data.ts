@@ -116,7 +116,7 @@ export const TRACKS: Track[] = [
     gets: [
       "Multi-tenant management, with per-tenant policy and posture separation",
       "Audit output your customer can hand to their regulator without you assembling it",
-      "202 event log types exporting in 7 SIEM formats — telemetry without a custom integration project",
+      "202 event log types exporting in 7 SIEM formats: telemetry without a custom integration project",
     ],
     owns: "The service wrapper, the SLA, and the recurring revenue.",
   },
@@ -140,13 +140,13 @@ export const CLOCKS = [
   {
     Icon: Gavel,
     title: "The compliance clock",
-    body: "The DPDP Rules were notified on 13 November 2025. From 13 November 2026 the Data Protection Board can receive complaints, run inquiries and impose penalties. Full substantive compliance — security safeguards, breach reporting, data principal rights — is due 13 May 2027, with penalties reaching ₹250 crore per violation. Access control is in scope, and every regulated account is re-scoping it now.",
+    body: "The DPDP Rules were notified on 13 November 2025. From 13 November 2026 the Data Protection Board can receive complaints, run inquiries and impose penalties. Full substantive compliance is due 13 May 2027, covering security safeguards, breach reporting and data principal rights. Penalties reach ₹250 crore per violation. Access control is in scope, and every regulated account is re-scoping it now.",
     strip: "13 Nov 2026 → enforcement powers · 13 May 2027 → full compliance",
   },
   {
     Icon: ChartLineUp,
     title: "The service shift",
-    body: "Managed security is the fastest-growing part of Indian security spend, outpacing traditional product sales. Buyers have stopped purchasing tools and started purchasing outcomes — which means the vendor that makes multi-tenant delivery easy wins the partner's attention.",
+    body: "Managed security is the fastest-growing part of Indian security spend, outpacing traditional product sales. Buyers have stopped purchasing tools and started purchasing outcomes. The vendor that makes multi-tenant delivery easy wins the partner's attention.",
     strip: "Outcomes bought as a service, not tools bought as a licence",
   },
   {
@@ -166,7 +166,7 @@ export const ENABLEMENT = [
   {
     Icon: Browsers,
     title: "Partner portal",
-    body: "Deal status, collateral, quotes and co-branding assets in one place. Not an email thread with a partner manager.",
+    body: "Deal status, collateral, quotes and co-branding assets in one place, instead of an email thread with a partner manager.",
   },
   {
     Icon: Megaphone,
@@ -196,14 +196,14 @@ export const ARGUMENTS = [
   {
     Icon: MonitorPlay,
     title: "The demo is the pitch.",
-    body: "The console is the product, and it demonstrates in thirty minutes against the customer's own applications — cloud, on-premise or hybrid. Most access deals stall in a six-week technical evaluation. Ours tends to end in the first call, because there is nothing to take on faith.",
+    body: "The console is the product, and it demonstrates in thirty minutes against the customer's own applications, whether cloud, on-premise or hybrid. Most access deals stall in a six-week technical evaluation. Ours tends to end in the first call, because there is nothing to take on faith.",
     href: "/book-a-demo",
     linkLabel: "See the demo they will see",
   },
   {
     Icon: ShieldCheck,
     title: "Their traffic never transits us.",
-    body: "The architecture is split-plane: the control plane makes decisions, the data plane is theirs, and user traffic goes device to application without passing through our infrastructure. In a DPDP or RBI conversation this closes the data-residency objection outright — and it is not an answer the global SASE platforms can give, because their architecture routes customer traffic through their own edge.",
+    body: "The architecture is split-plane: the control plane makes decisions, the data plane is theirs, and user traffic goes device to application without passing through our infrastructure. In a DPDP or RBI conversation this closes the data-residency objection outright. The global SASE platforms cannot give the same answer, because their architecture routes customer traffic through their own edge.",
     href: "/why-instasafe/privacy-first",
     linkLabel: "Take the data path apart",
   },
@@ -249,7 +249,7 @@ export const OBJECTIONS: Objection[] = [
     id: "residency",
     chip: "Where does our data go?",
     response:
-      "It does not go to the vendor. The control plane decides, the data plane is yours — traffic goes device to application and never transits our infrastructure.",
+      "It does not go to the vendor. The control plane decides and the data plane is yours. Traffic goes device to application and never transits our infrastructure.",
     href: "/why-instasafe/privacy-first",
     linkLabel: "The split-plane architecture",
   },
@@ -258,15 +258,15 @@ export const OBJECTIONS: Objection[] = [
     chip: "We already have a VPN, it works.",
     response:
       "It works until an audit asks who accessed what, from which device, in what posture. A VPN grants network access. This grants application access, and records it.",
-    href: "/zero-trust-vs-vpn",
+    href: "/what-is-zero-trust",
     linkLabel: "VPN against Zero Trust access",
   },
   {
     id: "incumbent",
     chip: "We are a Zscaler / Netskope shop.",
     response:
-      "Those route customer traffic through the vendor's own edge. If the account is DPDP- or RBI-sensitive, that is the conversation — and it is an architecture question, not a feature question.",
-    href: "/instasafe-zero-trust-vs-zscaler-private-access",
+      "Those route customer traffic through the vendor's own edge. If the account is DPDP- or RBI-sensitive, that is the conversation to have, and it is an architecture question rather than a feature question.",
+    href: "/why-instasafe-zero-trust",
     linkLabel: "Where the two architectures differ",
   },
   {
@@ -297,7 +297,7 @@ export const SECTORS = [
 
 /* Budget does not move on a schedule, it moves on an event. */
 export const TRIGGERS = [
-  { Icon: ArrowsClockwise, text: "A VPN licence renewal — the cleanest entry point there is" },
+  { Icon: ArrowsClockwise, text: "A VPN licence renewal, the cleanest entry point there is" },
   { Icon: Warning, text: "An audit finding on access control or privileged access" },
   { Icon: Scales, text: "A DPDP gap assessment that reaches identity and access" },
   { Icon: UsersFour, text: "Contractor or BPO onboarding at scale" },
@@ -454,7 +454,7 @@ export const JOIN_STEPS = [
   },
   {
     title: "Enablement",
-    body: "Two sessions — one commercial, one technical. Portal access and collateral at the end of it.",
+    body: "Two sessions: one commercial, one technical. Portal access and collateral at the end of it.",
   },
   {
     title: "First registered deal",
@@ -473,7 +473,7 @@ export const FAQ = [
   },
   {
     q: "Can I manage multiple customers from one console?",
-    a: "Yes — the MSSP track is built on multi-tenant management, with policy and posture separated per tenant.",
+    a: "Yes. The MSSP track is built on multi-tenant management, with policy and posture separated per tenant.",
   },
   {
     q: "Who owns the renewal?",

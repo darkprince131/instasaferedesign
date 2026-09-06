@@ -19,7 +19,7 @@ import "@/components/izpages/partners/partners.css";
    this route landed; leaving it would have put /partners in
    generateStaticParams AND in this static route and collided. */
 export const metadata: Metadata = {
-  title: { absolute: "Partner Program — Reseller, MSSP, Referral & Alliances | InstaSafe" },
+  title: { absolute: "Partner Program: Reseller, MSSP, Referral & Alliances | InstaSafe" },
   description:
     "India's Zero Trust refresh is a partner-led cycle. Four tracks, registered deals, MSSP multi-tenancy, and a demo that finishes the technical evaluation in the first call.",
   alternates: { canonical: "/partners" },
@@ -44,7 +44,7 @@ const faqLd = {
     },
     {
       q: "Can I manage multiple customers from one console?",
-      a: "Yes — the MSSP track is built on multi-tenant management, with policy and posture separated per tenant.",
+      a: "Yes. The MSSP track is built on multi-tenant management, with policy and posture separated per tenant.",
     },
     {
       q: "Who owns the renewal?",

@@ -42,7 +42,7 @@ export function IzMechanismBand({
       One movement, <em>checked on every beat</em>.
     </>
   ),
-  sub = "Identity, device, location, time and risk are not five products taking turns. They are one movement, evaluated together, on every request — and the whole of it runs from one console.",
+  sub = "Identity, device, location, time and risk are one movement, evaluated together, on every request. The whole of it runs from one console.",
   link = { label: "Inside the Trust Engine", href: "/platform/trust-engine" },
 }: {
   title?: React.ReactNode;

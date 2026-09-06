@@ -68,11 +68,11 @@ const FAQ = [
   },
   {
     q: "Does the domain controller need to be exposed to the internet?",
-    a: "No — and that is the point. It sits on the private network with no public listener and no inbound rule. The gateway reaches it from inside.",
+    a: "No, and that is the point. It sits on the private network with no public listener and no inbound rule. The gateway reaches it from inside.",
   },
   {
     q: "What is the difference between AD and LDAP?",
-    a: "LDAP is the protocol; Active Directory is a directory server that speaks it, among other things. The relationship is the same as HTTP and Apache — one is how you talk, the other is a thing you talk to.",
+    a: "LDAP is the protocol; Active Directory is a directory server that speaks it, among other things. The relationship is the same as HTTP and Apache: one is how you talk, the other is a thing you talk to.",
   },
   /* ▸ WITHHELD FAQs ◂ four more are written and not published:
        · "Does this work with Entra ID?"  — waiting on the same
@@ -132,7 +132,7 @@ export function DomainJoinPage() {
             </h1>
             <p className="iz-lead">
               Domain-joined Windows devices are the ones IT can actually govern. Remote work broke the assumption
-              underneath — that joining a domain meant being on the corporate network. We put the domain within reach
+              underneath: that joining a domain meant being on the corporate network. We put the domain within reach
               of the device instead of the device within reach of the domain.
             </p>
             <div className="dj-hero-cta">
@@ -190,7 +190,7 @@ export function DomainJoinPage() {
               },
               {
                 title: "The controller brokers it instead",
-                body: "The connection between the remote device and your AD is brokered, so the device can join, receive policy and stay governed from anywhere — with no office visit and no VPN concentrator in the path.",
+                body: "The connection between the remote device and your AD is brokered, so the device can join, receive policy and stay governed from anywhere, with no office visit and no VPN concentrator in the path.",
               },
               {
                 title: "The directory does not move",
@@ -202,8 +202,8 @@ export function DomainJoinPage() {
               { label: "Always-On connectivity", href: "/zero-trust-features/always-on" },
             ]}
             long={[
-              "Domain joining is the act of registering a Windows device with an Active Directory domain, so the machine has its own identity in the directory and comes under central control — group policy, centrally managed credentials, enforced configuration, revocation from one place.",
-              "Traditionally it required the device to be on the corporate network, because the join process needs to find and talk to a domain controller. That assumption was fine when every laptop was issued at a desk. It broke the moment fleets went remote — and the fallout was fleets of laptops running outside AD governance entirely, or IT couriering machines to an office for a five-minute procedure.",
+              "Domain joining is the act of registering a Windows device with an Active Directory domain, so the machine has its own identity in the directory and comes under central control: group policy, centrally managed credentials, enforced configuration, revocation from one place.",
+              "Traditionally it required the device to be on the corporate network, because the join process needs to find and talk to a domain controller. That assumption was fine when every laptop was issued at a desk. It broke the moment fleets went remote. The fallout was fleets of laptops running outside AD governance entirely, or IT couriering machines to an office for a five-minute procedure.",
               "Remote domain joining removes the network dependency without removing the domain. The ZTNA controller brokers the connection between the remote device and your AD, so the device can join, receive policy, and stay governed from anywhere. The directory itself stays where it is: private, unexposed, reachable only through the gateway.",
             ]}
             slot={{
@@ -302,7 +302,7 @@ export function DomainJoinPage() {
             <p>
               The alternative most organisations reach for is exposing something. Publish the domain controller, open
               a VPN concentrator, put a directory endpoint on a public IP with a firewall rule in front of it. All of
-              them create an internet-facing target for the most valuable system on the network — a domain controller
+              them create an internet-facing target for the most valuable system on the network. A domain controller
               is the whole estate in one box.
             </p>
             <p>
@@ -365,7 +365,7 @@ export function DomainJoinPage() {
           tag="Domain joining outcomes"
           title={["The domain reaches", "further.", "Nothing else does."]}
           accentFrom={1}
-          sub="Three things change once the join stops depending on which network the machine is sitting on — and one thing pointedly does not."
+          sub="Three things change once the join stops depending on which network the machine is sitting on, and one thing pointedly does not."
           artifact={DomainRegister}
           outcomes={[
             {
@@ -412,7 +412,7 @@ export function DomainJoinPage() {
                 Domain joining, <em>answered</em>.
               </>
             }
-            sub="Tap a question — or open them all and read straight through."
+            sub="Tap a question, or open them all and read straight through."
           />
         </div>
       </section>

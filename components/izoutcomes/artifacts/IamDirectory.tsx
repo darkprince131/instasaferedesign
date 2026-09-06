@@ -130,7 +130,7 @@ export function IamDirectory({ highlightIndex }: ArtifactProps) {
       viewBox="0 0 980 620"
       className="iz-art iz-art--iam"
       role="img"
-      aria-label="Five identity sources resolving into one directory record — three named people — that grants and revokes access across the whole application estate, driven by a single lifecycle event"
+      aria-label="Five identity sources resolving into one directory record (three named people) that grants and revokes access across the whole application estate, driven by a single lifecycle event"
     >
       <defs>
         <clipPath id={FACE_CLIP} clipPathUnits="objectBoundingBox">

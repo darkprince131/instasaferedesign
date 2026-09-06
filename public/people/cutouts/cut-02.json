@@ -1,0 +1,16 @@
+{
+ "id": "cut-02",
+ "w": 2400,
+ "h": 1792,
+ "screens": [],
+ "lidBack": {
+  "bbox": [
+   1226,
+   1108,
+   748,
+   590
+  ],
+  "note": "lid back faces camera; no screen to register"
+ },
+ "source": "canva background-removed export, 2x"
+}

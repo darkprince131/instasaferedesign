@@ -422,8 +422,8 @@ export function PartnersPage() {
             </h2>
             <p className="ptr-lede">
               Four fields beyond your details. We read it, and if your customer base fits we
-              book thirty minutes to say so honestly — and if it does not, we say that instead
-              of enrolling you into a portal you will never open.
+              book thirty minutes to say so. If it does not fit, we say that too, instead of
+              enrolling you into a portal you will never open.
             </p>
 
             {/* NOT the join steps — those are two sections up. These are

@@ -45,7 +45,7 @@ export function TrustRecord() {
       }
       body={[
         "Every input read, every decision made and every action taken becomes structured, exportable evidence. Logins, failures, posture results, policy decisions, session starts and ends, and in-session actions are all one of 202 event types.",
-        "The part that matters at audit time is not the count. It is that the entry keeps the readings that produced the verdict, so the answer to a question about last March is a log line rather than a meeting.",
+        "What matters at audit time is that the entry keeps the readings that produced the verdict, so the answer to a question about last March is a log line rather than a meeting.",
       ]}
       facts={[
         ["202", "event types"],

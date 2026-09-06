@@ -128,7 +128,7 @@ const PEOPLE: Person[] = [
     issue: "geo",
     remedy: "Grant a 7-day travel exception",
     remedyNote:
-      "He is at a customer site abroad. The exception goes on him with an end date — the policy is never edited.",
+      "He is at a customer site abroad. The exception goes on him with an end date. The policy is never edited.",
     fixedNote: "Travel exception active on the user, expiring in 7 days and logged as a decision.",
   },
   {
@@ -184,7 +184,7 @@ function withSkipped(rows: Row[]): Row[] {
     (label) =>
       rows.find((r) => r.label === label) ?? {
         label,
-        detail: "Not evaluated — the decision was already made",
+        detail: "Not evaluated: the decision was already made",
         state: "skip" as const,
       }
   );
@@ -202,7 +202,7 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
   rows.push({
     label: "Location",
     detail: travelException
-      ? "Outside both — travel exception active, expires in 7 days"
+      ? "Outside both, travel exception active, expires in 7 days"
       : inside
         ? "Inside the geofence, and in a bound country"
         : "Outside the geofenced area, and in a country the policy does not bind to",
@@ -212,7 +212,7 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
     return {
       outcome: "deny",
       reason:
-        "Denied — outside the geofenced area and outside the bound countries. Location is a hard condition, not a negotiation.",
+        "Denied: outside the geofenced area and outside the bound countries. Location is a hard condition, not a negotiation.",
       rows: withSkipped(rows),
       decidedBy: "Location",
     };
@@ -222,9 +222,9 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
   rows.push({
     label: "Access window",
     detail: badHours
-      ? "23:41 — outside the group's access window"
+      ? "23:41, outside the group's access window"
       : p.issue === "hours"
-        ? "23:41 — inside the approved out-of-hours window"
+        ? "23:41, inside the approved out-of-hours window"
         : "Inside the group's access window",
     state: badHours ? "warn" : "pass",
   });
@@ -233,7 +233,7 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
   rows.push({
     label: "Device class",
     detail: byod
-      ? "Personal laptop — known, but not managed or bound"
+      ? "Personal laptop: known, but not managed or bound"
       : "Managed and bound to this user",
     state: byod ? "warn" : "pass",
   });
@@ -241,7 +241,7 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
   const badPosture = p.issue === "posture" && !fixed;
   rows.push({
     label: "Device posture",
-    detail: badPosture ? "21 of 25 — firewall off, definitions stale" : "25 of 25 checks pass",
+    detail: badPosture ? "21 of 25: firewall off, definitions stale" : "25 of 25 checks pass",
     state: badPosture ? "fail" : "pass",
   });
 
@@ -251,7 +251,7 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
     return {
       outcome: "restrict",
       reason:
-        "Restricted — the identity is trusted, the device is not. Browser-only session, no local data, finance apps withdrawn until posture returns.",
+        "Restricted: the identity is trusted, the device is not. Browser-only session, no local data, finance apps withdrawn until posture returns.",
       rows: withSkipped(rows),
       decidedBy: "Device posture",
     };
@@ -260,7 +260,7 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
     return {
       outcome: "restrict",
       reason:
-        "Restricted — a personal device gets the email client, not the production database. Clipboard and download controls applied.",
+        "Restricted: a personal device gets the email client, not the production database. Clipboard and download controls applied.",
       rows: withSkipped(rows),
       decidedBy: "Device class",
     };
@@ -269,14 +269,14 @@ function resolve(p: Person, radius: number, fixed: boolean): Verdict {
     return {
       outcome: "stepup",
       reason:
-        "Step up — outside the window, but plausible. One additional factor and the session continues.",
+        "Step up: outside the window, but plausible. One additional factor and the session continues.",
       rows: withSkipped(rows),
       decidedBy: "Access window",
     };
   }
   return {
     outcome: "allow",
-    reason: "Allowed — every condition met. The user sees nothing happen, which is the point.",
+    reason: "Allowed: every condition met. The user sees nothing happen, which is the point.",
     rows: withSkipped(rows),
     decidedBy: null,
   };
@@ -310,7 +310,7 @@ export function ContextualPolicyTrace() {
             One policy. <em>Four colleagues. Four different answers.</em>
           </h2>
           <p>
-            Pick a face. The trace names the condition that decided their request and why — then fix
+            Pick a face. The trace names the condition that decided their request and why. Then fix
             it, without editing the policy, and watch the same request resolve differently.
           </p>
         </div>
@@ -360,7 +360,7 @@ export function ContextualPolicyTrace() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.photo} alt="" aria-hidden="true" />
                   <span className="ctx-sr">
-                    {p.name}, {p.role} — {OUTCOME_COPY[v.outcome]}
+                    {p.name}, {p.role}: {OUTCOME_COPY[v.outcome]}
                   </span>
                   <span className="ctx-facetag" aria-hidden="true">
                     {p.name.split(" ")[0]}
@@ -499,7 +499,7 @@ export function ContextualPolicyTrace() {
                 <p className="ctx-winchip">Allow</p>
                 <p className="ctx-winh">{person.name.split(" ")[0]} is working again.</p>
                 <p className="ctx-winp">
-                  No policy was edited and no exception was left open — and the decision is in the
+                  No policy was edited and no exception was left open. The decision is in the
                   log with the condition that produced it. That is the difference between a rule you
                   can tighten and a rule you end up loosening.
                 </p>

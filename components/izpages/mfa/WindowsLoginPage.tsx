@@ -50,7 +50,7 @@ const SUMMARY: { Icon: Icon; label: string; body: string }[] = [
   {
     Icon: Timer,
     label: "Authenticator",
-    body: "A TOTP code that rotates on a fixed period. Nothing is transmitted to be intercepted — the code is derived from a shared secret and the clock.",
+    body: "A TOTP code that rotates on a fixed period. Nothing is transmitted to be intercepted: the code is derived from a shared secret and the clock.",
   },
   {
     Icon: BellRinging,
@@ -104,7 +104,7 @@ export function WindowsLoginPage() {
             </h2>
             <p className="iz-lead">
               The Windows logon is the surface most MFA never reaches, because most MFA lives in a browser. InstaSafe
-              puts the challenge in the OS sign-in itself — the agent brings the tunnel up before anyone has signed in,
+              puts the challenge in the OS sign-in itself. The agent brings the tunnel up before anyone has signed in,
               which is what lets a domain login work on a laptop sitting in a hotel.
             </p>
           </div>

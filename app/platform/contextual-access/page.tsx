@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     absolute: "Contextual Access Control | Geofencing, Geo-Binding, Time & Device Policy | InstaSafe",
   },
   description:
-    "Access decisions built from IP, geolocation, time, device and role — including geo-binding to a country and geofencing a radius around a site. Evaluated on every request and re-checked during the session, not just at login.",
+    "Access decisions built from IP, geolocation, time, device and role, including geo-binding to a country and geofencing a radius around a site. Evaluated on every request and re-checked while the session is open.",
   alternates: { canonical: "/platform/contextual-access" },
 };
 
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const FAQ_LD = [
   [
     "What is contextual access control?",
-    "Access control that evaluates the circumstances of each request — source, location, time, device and role — alongside the identity, and decides whether to allow it, require additional verification, reduce what is reachable, or deny it.",
+    "Access control that evaluates the circumstances of each request (source, location, time, device and role) alongside the identity, then decides whether to allow it, require additional verification, reduce what is reachable, or deny it.",
   ],
   [
     "How is it different from RBAC?",
@@ -54,15 +54,15 @@ const FAQ_LD = [
   ],
   [
     "Is contextual access the same as adaptive authentication?",
-    "They overlap and are not identical. Adaptive authentication changes how hard it is to log in. Contextual access governs what happens after that too — how much is reachable, and what happens if conditions change while the session is open.",
+    "They overlap and are not identical. Adaptive authentication changes how hard it is to log in. Contextual access governs what happens after that too: how much is reachable, and what happens if conditions change while the session is open.",
   ],
   [
     "What is geofencing in access control?",
-    "An area restriction: you draw a boundary — typically a radius around a site — and access is permitted inside it and denied or challenged outside it, regardless of credential validity. It is about premises, not jurisdictions.",
+    "An area restriction: you draw a boundary, typically a radius around a site, and access is permitted inside it and denied or challenged outside it, regardless of credential validity. It is about premises, not jurisdictions.",
   ],
   [
     "How is geofencing different from geo-binding?",
-    "Geofencing restricts access to an area you draw on a map. Geo-binding ties access to a jurisdiction — a country or a state — as a list rather than a shape. A country list will not keep a contractor off the plant floor, and a radius around the plant says nothing about which countries your data may be reached from. Most policies use both.",
+    "Geofencing restricts access to an area you draw on a map. Geo-binding ties access to a jurisdiction, a country or a state, as a list rather than a shape. A country list will not keep a contractor off the plant floor, and a radius around the plant says nothing about which countries your data may be reached from. Most policies use both.",
   ],
   [
     "How accurate is geofencing and geo-binding?",
@@ -90,7 +90,7 @@ const FAQ_LD = [
   ],
   [
     "Can I geofence down to a specific office or plant?",
-    "Yes — that is what geofencing is for. A radius around the site restricts access to the area itself, which is a different control from binding access to the country the site sits in.",
+    "Yes, that is what geofencing is for. A radius around the site restricts access to the area itself, which is a different control from binding access to the country the site sits in.",
   ],
   [
     "How does this help with DPDP or RBI expectations?",

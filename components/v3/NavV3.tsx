@@ -49,23 +49,23 @@ const platformPillars: Item[] = [
   { title: "Secure Browser", desc: "Hardened Chromium with built-in DLP", href: "/secure-enterprise-browser", Icon: GlobeSimple },
 ];
 const platformWide: Item[] = [
-  { title: "Privileged Access (PAM)", desc: "Record & govern every session", href: "/solutions/privileged-access-management", Icon: Key },
-  { title: "Secure Web Gateway", desc: "Cloud web filtering, no appliance", href: "/solutions/instasafe-secure-web-gateway", Icon: Funnel },
-  { title: "Data Loss Prevention", desc: "Stop data before it walks out", href: "/solutions/data-loss-prevention", Icon: Prohibit },
+  { title: "Privileged Access (PAM)", desc: "Record & govern every session", href: "/solutions/privileged-access", Icon: Key },
+  { title: "Secure Web Gateway", desc: "Cloud web filtering, no appliance", href: "/secure-enterprise-browser", Icon: Funnel },
+  { title: "Data Loss Prevention", desc: "Stop data before it walks out", href: "/platform/endpoint-controls", Icon: Prohibit },
 ];
 
 /* ── SOLUTIONS (use-case cards + industry list) ── */
 const useCases: Item[] = [
   { title: "VPN Alternative", desc: "Retire the VPN, app by app", href: "/vpn-alternative", Icon: ArrowsClockwise },
   { title: "Secure Remote Access", desc: "Every worker, every device", href: "/secure-remote-access", Icon: Laptop },
-  { title: "DevOps Access", desc: "Governed SSH, RDP & web", href: "/secure-devops-access", Icon: GitBranch },
-  { title: "Cloud Applications", desc: "Extend zero trust to SaaS", href: "/secure-cloud-applications", Icon: Cloud },
+  { title: "DevOps Access", desc: "Governed SSH, RDP & web", href: "/solutions/devops-security", Icon: GitBranch },
+  { title: "Cloud Applications", desc: "Extend zero trust to SaaS", href: "/solutions/secure-cloud-access", Icon: Cloud },
 ];
 const moreSolutions: Item[] = [
   { title: "Clientless / Agentless Access", href: "/clientless-remote-access" },
-  { title: "Secure VoIP Access", href: "/secure-voip-access" },
+  { title: "Secure VoIP Access", href: "/solutions/secure-voip" },
   { title: "Domain Joining", href: "/domain-joining" },
-  { title: "VDI Alternative", href: "/solutions/vdi-secure-digital-workspace" },
+  { title: "VDI Alternative", href: "/solutions/vdi-alternative" },
 ];
 const industries: Item[] = [
   { title: "Banking & BFSI", href: "/case-studies/Zero-trust-for-banking", Icon: Bank },
@@ -96,7 +96,7 @@ const updates: Item[] = [
 const directLinks: Item[] = [
   { title: "Why InstaSafe", href: "/why-instasafe-zero-trust" },
   { title: "Customers", href: "/case-studies" },
-  { title: "Pricing", href: "/instasafe-zero-trust-pricing" },
+  { title: "Pricing", href: "/contact-us" },
 ];
 
 type MenuKey = "Platform" | "Solutions" | "Resources";

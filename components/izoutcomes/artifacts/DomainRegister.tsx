@@ -55,7 +55,7 @@ export function DomainRegister({ highlightIndex }: ArtifactProps) {
       viewBox="0 0 640 470"
       className="iz-art iz-art--djreg"
       role="img"
-      aria-label="A directory register: four computer objects, where each one joined from, and the policy each received — under a domain controller with no public listener"
+      aria-label="A directory register: four computer objects, where each one joined from, and the policy each received, under a domain controller with no public listener"
     >
       <rect x="24" y="20" width="592" height="430" rx="10" className="a-plate" />
 

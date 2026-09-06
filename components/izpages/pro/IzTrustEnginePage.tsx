@@ -114,7 +114,7 @@ const ANCHORS = [
 const EVAL_STEPS: Step[] = [
   {
     title: "A request arrives",
-    body: "One person, one application, one moment. Nothing is open yet — the gateway stays dark until the engine has answered, so evaluation happens before a packet reaches the app rather than after.",
+    body: "One person, one application, one moment. Nothing is open yet. The gateway stays dark until the engine has answered, so evaluation happens before a packet reaches the app rather than after.",
     icon: SignIn,
   },
   {
@@ -124,12 +124,12 @@ const EVAL_STEPS: Step[] = [
   },
   {
     title: "The readings score",
-    body: "Twelve trigger types move the number at runtime — impossible travel, posture drift, repeated auth failures, unusual-hours access, new-device patterns, and behavioural classes scored against each user's own baseline.",
+    body: "Twelve trigger types move the number at runtime: impossible travel, posture drift, repeated auth failures, unusual-hours access, new-device patterns, and behavioural classes scored against each user's own baseline.",
     icon: Waveform,
   },
   {
     title: "The threshold decides",
-    body: "One line, not a debate. Under it the session opens on the standard path. Over it, the band the score has landed in decides which response fires — and none of the five readings gets to overrule that on its own.",
+    body: "One line, not a debate. Under it the session opens on the standard path. Over it, the band the score has landed in decides which response fires. None of the five readings gets to overrule that on its own.",
     icon: Gauge,
   },
   {
@@ -146,7 +146,7 @@ const FAQ = [
   },
   {
     q: "What are the 21 policy combinations?",
-    a: "They are the condition combinations an administrator can compose from identity, device, location, time and risk. Not 21 preset policies to choose between: 21 ways of combining the condition types, which is enough grammar to write what you mean and few enough dimensions that the result stays auditable.",
+    a: "They are the condition combinations an administrator can compose from identity, device, location, time and risk. That is 21 ways of combining the condition types rather than 21 presets to pick from: enough grammar to write what you mean, and few enough dimensions that the result stays auditable.",
   },
   {
     q: "Which risk triggers can you name?",
@@ -250,7 +250,7 @@ export function IzTrustEnginePage() {
             question="Administrators compose the conditions."
             emphasis="It returns one verdict,"
             questionTail="per session."
-            answer="The Trust Engine is the policy evaluation layer of the InstaSafe controller, not a marketing name for a firewall rule. Administrators compose conditions; it resolves them into one verdict, per session."
+            answer="The Trust Engine is the policy evaluation layer of the InstaSafe controller. Administrators compose the conditions, and it resolves them into one verdict, per session."
             facts={[
               { n: "21", text: "combinations of identity, device, location, time and risk" },
               { n: "12", text: "trigger types feeding the risk score" },
@@ -262,7 +262,7 @@ export function IzTrustEnginePage() {
                 body: "Identity, device posture, location, time window and behavioural deviation combine. An administrator writes the rule that says which combination opens which resource, and for how long.",
               },
               {
-                title: "One verdict, not five pass/fail results",
+                title: "The five resolve into one verdict",
                 body: "The inputs are weighed as a set and resolved once. A perfect identity does not rescue a failing device, and a compliant device does not rescue an impossible journey.",
               },
               {
@@ -271,7 +271,7 @@ export function IzTrustEnginePage() {
               },
               {
                 title: "Every decision is written down",
-                body: "Allow, step-up, restrict or terminate. Each verdict lands in the event log with the inputs that produced it, so an auditor reads the reasoning and not just the outcome.",
+                body: "Allow, step-up, restrict or terminate. Each verdict lands in the event log with the inputs that produced it, so an auditor reads the reasoning as well as the outcome.",
               },
             ]}
             slot={{
@@ -325,7 +325,7 @@ export function IzTrustEnginePage() {
             One movement, <em>checked on every beat</em>.
           </>
         }
-        sub="Not five gates in series, each waving the request through to the next. One mechanism, turning once per request, that only opens when every part of it lines up."
+        sub="One mechanism, turning once per request. It opens only when every part of it lines up, and the five are read in the same turn rather than one after another."
         link={null}
       />
 

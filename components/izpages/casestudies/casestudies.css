@@ -1,0 +1,1006 @@
+/* ============================================================
+   .izcs-* — the customer stories: /case-studies and the eight
+   story pages under it.
+
+   THIS SHEET IS DELIBERATELY SMALL. The head grammar, the keyed
+   list, the section shell and the docs cards are the solution
+   pages' (`.izso-*`, loaded from solutions.css by the same
+   catch-all route), used unchanged. What lives here is only what
+   is genuinely new: the hero band and its profile card, the
+   situation prose, and the hub's filters and cards. A `.izcs-head`
+   that was a copy of `.izso-head` with a different prefix is how
+   two page families drift apart six months later.
+
+   Three rules, the same three solutions.css is written to:
+
+   1. TOKENS ONLY, and only the spacing steps that exist: 1 2 3 4 5
+      6 8 10 12. There is no --sp-7, --sp-9 or --sp-11 — a
+      declaration naming one is invalid at computed-value time and
+      the whole rule disappears silently.
+   2. ONE ORANGE PER SECTION. The chip OR the key OR the headline
+      accent, never all three.
+   3. `.iz a { color: inherit }` in home2.css is (0,1,1) and beats
+      a bare class selector, so every link rule here names the
+      anchor (`.iz a.izcs-product`) or it will not apply.
+
+   AA in both themes: labels are `--tx-dim` (not `--tx-mute`, which
+   measured below 4.5:1 on `--surface` — recorded in the firecrawl
+   footer notes), and every interactive element carries a visible
+   focus ring rather than relying on the border change.
+   ============================================================ */
+
+/* ============================================================
+   1 · STORY HERO BAND
+   Two columns on desktop: the outcome on the left, the profile
+   card on the right. The card is the reason the band is not just
+   the scaffold hero — a reader deciding whether to spend four
+   minutes wants sector, shape and deployment model before the
+   first paragraph, not after the third section.
+   ============================================================ */
+
+.izcs-hero {
+  position: relative;
+  padding: var(--sp-12) 0 var(--sp-10);
+  background: var(--bg);
+}
+
+/* EQUAL COLUMNS, NOT 1.35 / 1 (2026-09-05). At 1.35 the media column
+   came out 444px wide and the 3:2 plate 295px tall — smaller than the
+   h1 beside it, which duly won largest-contentful-paint on seven of
+   the eight story pages. The photograph is the thing this page type
+   has that the old one did not; it cannot be the second-biggest
+   object in its own hero.
+
+   THE SPLIT COSTS THE COPY NOTHING, which is why it can go all the
+   way to 1:1. The h1 is capped at 20ch (488px at `--fs-hero`) and the
+   summary at 58ch, both narrower than the 524px an equal column gives
+   inside the 1096px railed wrap — so every pixel handed to the media
+   column came out of whitespace the copy was not using. 1.1 / 1 was
+   tried first and left the plate at 499×374, which the four-line h1
+   on the real-estate story (488×387) still beat by 4,032px²; at 524
+   the plate leads the largest h1 in the set by about 8%. */
+.izcs-herowrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(var(--sp-8), 4vw, var(--sp-12));
+}
+
+.izcs-herolead { min-width: 0; }
+
+.izcs-chip {
+  display: inline-block;
+  padding: 3px var(--sp-3);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izcs-h1 {
+  margin: var(--sp-5) 0 0;
+  max-width: 20ch;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero, -0.02em);
+  color: var(--tx);
+  text-wrap: balance;
+}
+.izcs-h1 em { font-style: normal; color: var(--accent-text); }
+
+.izcs-summary {
+  margin: var(--sp-5) 0 0;
+  max-width: 58ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+
+/* `.izsc-btn` comes from scaffold.css — the buttons are the site's,
+   only their spacing is local. */
+.izcs-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+
+/* ---------- the photo plate ----------
+   A CONTAINED PLATE, NOT A FULL-BLEED HERO, and the reasoning is
+   recorded in docs/case-study-imagery-plan.md: the industry pages
+   already own the full-bleed immersive hero, one file has to survive
+   five different crops, and text over photography on paper would
+   need a scrim this system does not have. So: 4:3, the hairline and
+   radius every other panel on the site uses, and NO SHADOW — the
+   house rule.
+
+   4:3 RATHER THAN THE PLAN'S 3:2 (2026-09-05): height is what the
+   plate was short of. At 3:2 in a 524px column it stands 349px; at
+   4:3 it stands 393px, which is what puts it past the h1 in the
+   largest-contentful-paint measurement and stops the profile card
+   below it reading as a caption bar. The masters are 3:2 files, so
+   `object-fit: cover` is doing real work here and `--focus` is what
+   decides which 4:3 of the 3:2 survives. The only thing that varies
+   per image is `--focus`,
+   written inline from the story's focus point, which is what keeps
+   the subject inside the 3:2, 4:3, 16:9 and 21:9 crops of the same
+   file. `--line-strong` rather than `--line`: a photograph fills its
+   box edge to edge, so a 7%-alpha hairline disappears into it. */
+
+.izcs-plate {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.izcs-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+/* THE CARD OVERLAPS ONE CORNER OF THE PLATE, BY DESIGN. Pulled up
+   40px, left-aligned and NARROWER THAN THE COLUMN, so it covers the
+   plate's lower-LEFT corner and leaves the right edge and lower-right
+   corner of the photograph showing past it. That is the whole
+   difference between "a photograph with a card on its corner" and "a
+   card with a photo header" — a full-width card pulled up 40px is the
+   second thing, which is what the first build shipped. The overlap is
+   still UP AND LEFT only: a negative left margin would put the card
+   into the hero's column gap and, at the narrow end of that clamp,
+   into the headline. */
+.izcs-heroaside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---------- the profile card ----------
+   Hairline + --surface, mono labels. No fill beyond the surface
+   token and no icon: this is a spec block, and dressing it up
+   would make it compete with the headline beside it. */
+
+.izcs-profile {
+  padding: var(--sp-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+/* 78% of the column, left-aligned. `width` (not a right margin) is
+   what does it: a definite cross-size in a `align-items: stretch`
+   flex column plants the item at the start of the cross axis, so the
+   card sits on the plate's LEFT corner with ~115px of photograph
+   still visible to its right at 1440. `min-width` is the floor for
+   the 900–1100px band, where 78% of a ~380px column would be too
+   narrow to hold "On-premise" beside its 8.5em label. */
+.izcs-heroaside .izcs-profile {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  min-width: min(100%, 320px);
+  margin-top: -40px;
+  margin-right: 0;
+}
+
+.izcs-profile-lab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izcs-profile-lab i { font-style: normal; color: var(--accent-text); }
+.izcs-profile-lab--2 { margin-top: var(--sp-6); }
+
+.izcs-profile-rows { margin: 0; }
+
+.izcs-profile-row {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: baseline;
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--line);
+}
+.izcs-profile-row:first-child { border-top: 0; padding-top: 0; }
+
+.izcs-profile-row dt {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izcs-profile-row dd {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx);
+}
+
+.izcs-products {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iz a.izcs-product {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.iz a.izcs-product svg { width: 12px; height: 12px; color: var(--accent-text); }
+.iz a.izcs-product:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
+.iz a.izcs-product:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ============================================================
+   2 · THE SITUATION
+   Prose, measure-capped. The first paragraph is the one that has
+   to work for a reader who does not know what ZTNA stands for.
+   ============================================================ */
+
+.izcs-prose {
+  max-width: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.izcs-prose p {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+.izcs-prose p:first-child { color: var(--tx); }
+
+/* ============================================================
+   2b · THE TWO SECTION FIGURES
+   The situation strip and the put-in-place portrait. Both are
+   `<figure>` and both carry the plate's chrome, so a photograph
+   reads the same way wherever it turns up on the page.
+
+   ONE CAPTION, AND IT IS A SCENE LINE. The wide figure gets a mono
+   caption because a 21:9 strip dropped between a heading and three
+   paragraphs otherwise reads as decoration; the portrait beside the
+   rail does not, because the rail row next to it already names what
+   is happening. Neither caption ever carries a claim.
+   ============================================================ */
+
+.izcs-fig {
+  margin: 0;
+  min-width: 0;
+}
+
+.izcs-fig img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+}
+
+/* the wide strip: full wrap width, between the heading and the prose */
+.izcs-fig--wide {
+  margin: 0 0 clamp(var(--sp-8), 4vw, var(--sp-10));
+}
+.izcs-fig--wide img { aspect-ratio: 21 / 9; }
+
+
+/* the portrait: a 4:5 column beside the rail from 1100px, stacked
+   ABOVE it below that — see the note in CaseStudyPage.
+
+   `order: -1` is what puts it above: the rail is first in the DOM
+   because it is the argument and a screen reader should meet it
+   first, and a 4:5 portrait between the heading and the first rail
+   row is the wrong reading order to hard-code into the markup.
+
+   `max-width` in the stacked case is not cosmetic — a 4:5 image at
+   the full 1096px wrap is 1370px tall, which is two viewports of one
+   photograph before the first control is named. */
+.izcs-fig--detail {
+  order: -1;
+  max-width: 380px;
+}
+.izcs-fig--detail img { aspect-ratio: 4 / 5; }
+
+.izcs-build { display: grid; gap: clamp(var(--sp-8), 4vw, var(--sp-10)); }
+.izcs-build-rail { min-width: 0; }
+
+@media (min-width: 1100px) {
+  .izcs-build {
+    /* 50%, not the 38% the plan first said. The detail photograph is
+       the one place the story's control is SHOWN happening — live UI
+       registered onto the device glass (CsScreenFigure). At 38% the
+       figure rendered 414px wide, and a held phone's screen came out at
+       57–78px, under the kit's readability floor, so the very subject
+       of the banking and government details drew as a blank. At 50%
+       the same phones land at ~75–103px and read. The rail beside it is
+       a keyed ledger of short rows; it loses nothing at half width. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
+    align-items: start;
+  }
+  .izcs-fig--detail {
+    order: 0;
+    max-width: none;
+    /* the portrait's top edge lines up with the first rail row's
+       text rather than with the rail's own padding */
+    padding-top: var(--sp-5);
+  }
+}
+
+/* Two cards where a solution page carries three: a two-up grid, so
+   the block does not read as a card that failed to load. */
+.izcs-related .izso-docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* FIVE RELATED CARDS, THREE UP. Three of the eight stories now serve
+   two industries each — one org sits in more than one segment — so
+   their related rails carry five links against IzRelatedRail's default
+   four columns, which leaves a single quarter-width card stranded on a
+   second row. Three columns turns that into 3 + 2, which reads as a
+   deliberate two-row block. Scoped to the story pages: nothing else on
+   the site links five ways. */
+.izcs-related .izrr-cards:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ============================================================
+   3 · THE HUB HEAD
+   ============================================================ */
+
+.izcs-hubhead {
+  padding: var(--sp-12) 0 var(--sp-10);
+  background: var(--bg);
+}
+
+.izcs-hubey {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izcs-hubh1 {
+  margin: var(--sp-5) 0 0;
+  max-width: 16ch;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+.izcs-hubsub {
+  margin: var(--sp-5) 0 0;
+  max-width: 62ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+
+/* ============================================================
+   4 · FILTERS
+   Toggle buttons, not tabs. Pressed state is a filled accent tint
+   with an accent border — the border alone is not enough of a
+   difference to read at a glance, and colour alone would fail for
+   anyone who cannot see it, which is why the border changes too.
+   ============================================================ */
+
+.izcs-grid-sec { padding-top: 0; }
+
+.izcs-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-bottom: clamp(var(--sp-8), 4vw, var(--sp-10));
+  padding-bottom: var(--sp-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.izcs-filterrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.izcs-filterlab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 8em;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izcs-filterlab i { font-style: normal; color: var(--accent-text); }
+
+.izcs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.izcs-fchip {
+  appearance: none;
+  padding: 5px var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.izcs-fchip:hover { border-color: var(--line-strong); color: var(--tx); }
+.izcs-fchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.izcs-fchip[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--tx);
+}
+
+.izcs-count {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.izcs-reset {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: none;
+  font: inherit;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+.izcs-reset:hover { border-bottom-color: var(--accent-text); }
+.izcs-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ============================================================
+   5 · THE CARD GRID
+   Plain cards, not BookCards: a proof grid is scanned, not read
+   cover to cover, so there is no spine metaphor here. The stretched
+   link keeps the whole card clickable while leaving exactly one
+   anchor in the accessibility tree.
+   ============================================================ */
+
+.izcs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.izcs-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur) var(--ease);
+}
+.izcs-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: var(--panel-sh);
+}
+.izcs-card:focus-within { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* ---------- the card's photograph ----------
+   The story's hero, cropped to the card. It bleeds to the card's
+   edges — negative margins against `.izcs-card`'s own padding —
+   because a photograph inset inside a padded card reads as a
+   thumbnail pasted on, not as the card's own face.
+
+   `aspect-ratio` plus `max-height` rather than a bare ratio: at
+   three up the card is ~352px, where a true 4:3 would be 264px of
+   picture above 90 words of text, and at one up on a phone it would
+   be 250px+. The cap holds the image at the ~200px the plan asks
+   for at every width, and the focus point decides which 200px. */
+.izcs-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: calc(var(--sp-6) * -1) calc(var(--sp-6) * -1) var(--sp-1);
+  aspect-ratio: 4 / 3;
+  max-height: 200px;
+  border-bottom: 1px solid var(--line);
+  border-radius: calc(var(--r-card) - 1px) calc(var(--r-card) - 1px) 0 0;
+  background: var(--surface-2);
+}
+
+.izcs-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+/* THE CHIP SITS ON A PHOTOGRAPH — the only text on the site that
+   does — so it carries an opaque `--surface` panel rather than
+   trusting the crop underneath it. Measured before the decision:
+   the accent text scores 1.46–3.77:1 on paper and 2.38–2.86:1 on
+   dark against the darkest and lightest pixels behind it across the
+   eight heroes, all under 4.5:1. On `--surface` it is the 5.04:1 /
+   6.89:1 the token was chosen for. A gradient scrim would have been
+   the other way to do it, and this system does not do scrims. */
+.izcs-card-chip {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  padding: 3px var(--sp-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izcs-card-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+.izcs-card-sub {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* the three control marks — what the story actually put in place,
+   which is the fastest way to see whether it is the story you came
+   looking for */
+.izcs-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.izcs-marks li {
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.iz a.izcs-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.iz a.izcs-card-cta svg {
+  width: 13px;
+  height: 13px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.izcs-card:hover .izcs-card-cta svg { transform: translateX(3px); }
+/* the stretched hit area — the card is the target, the anchor is
+   still the only link */
+.iz a.izcs-card-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-card);
+}
+.iz a.izcs-card-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.izcs-empty {
+  margin: var(--sp-8) 0 0;
+  max-width: 52ch;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.iz .izcs-empty a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ============================================================
+   6 · SECTOR BAND
+   ============================================================ */
+
+.izcs-band {
+  padding: var(--sp-10) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.izcs-bandlab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izcs-bandlab i { font-style: normal; color: var(--accent-text); }
+
+.izcs-bandrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iz .izcs-bandrow a {
+  display: inline-block;
+  padding: 5px var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.iz .izcs-bandrow a:hover { border-color: var(--line-strong); color: var(--tx); }
+.iz .izcs-bandrow a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ============================================================
+   7 · RESPONSIVE
+   The rule that matters on a phone: nothing here may make the BODY
+   scroll sideways. Every grid collapses; the profile card moves
+   under the headline rather than shrinking into a column too narrow
+   to hold "On-premise".
+   ============================================================ */
+
+@media (max-width: 1000px) {
+  .izcs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* THE HERO COLLAPSES AT 900, NOT 860, because the plate is what runs
+   out of room first: below this the right column is too narrow to
+   hold a 4:3 photograph and a spec card, so the band goes to one
+   column — plate at full width, THEN the profile card at full width,
+   and both the 40px overlap and the 78% inset are removed. An overlap
+   in a single column is just a card sitting on a picture, and a card
+   indented from one edge of a single column is just a card that
+   failed to reach it. */
+@media (max-width: 900px) {
+  .izcs-herowrap { grid-template-columns: minmax(0, 1fr); }
+  .izcs-h1 { max-width: none; }
+  .izcs-heroaside .izcs-profile {
+    width: 100%;
+    min-width: 0;
+    margin-top: var(--sp-6);
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .izcs-related .izso-docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .izcs-hero,
+  .izcs-hubhead { padding: var(--sp-10) 0 var(--sp-8); }
+  .izcs-cards { grid-template-columns: minmax(0, 1fr); }
+  .izcs-related .izso-docs-grid { grid-template-columns: minmax(0, 1fr); }
+  .izcs-filterlab { min-width: 0; width: 100%; }
+  .izcs-profile-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izcs-card,
+  .izcs-card-cta svg { transition: none; }
+  .izcs-card:hover { transform: none; }
+  .izcs-card:hover .izcs-card-cta svg { transform: none; }
+}
+
+/* ============================================================
+   Registered screens — live product surface on the photographed glass
+
+   The detail photograph in the put-in-place section was shot with a
+   BLANK MATTE SCREEN so a DOM rectangle could be mapped onto it. The
+   quad and the matrix3d are CsScreenFigure's job; this is the surface
+   treatment, and it is deliberately thin — a screen that renders at
+   106-186px holds a few marks and a status line, and nothing else at
+   a size a reader could check.
+
+   THE MATTE RULES ARE SCOPED, NOT IMPORTED. `.uc-screen` lives in
+   components/usecases/usecases.css, which is ~1500 lines of scene
+   choreography that no case-study route loads and none of which this
+   page needs. Rather than pull it in for one surface — or fork the
+   component — the four rules the matte needs are restated under
+   `.izcs-screen`, where their scope says they belong to this instance
+   and are not a second global definition competing with the kit's.
+
+   THE COLOURS ARE FIXED, NOT THEMED. The ground behind them is the
+   same dark matte in paper and in dark, so `--tx-dim` — which flips
+   to near-black on paper — would vanish. Same call, and the same
+   reason, as `.uc-screen-status`'s hard-coded `#b6b8bf`. Measured on
+   the #101114 ground: #b6b8bf is 7.4:1, #e8e9ec is 12.6:1, and the
+   dimmed tile label #7e828c is 3.4:1 — which is why a dim tile never
+   carries a name a reader is expected to read.
+
+   NO ACCENT HERE. One orange per figure, and each of these
+   photographs already spends it on a real object in the frame. */
+
+.izcs-screenfig { position: relative; }
+
+.izcs-screen {
+  position: absolute;
+  transform-origin: 0 0;
+  /* the mapped pane sizes its own type: everything inside is in cqw,
+     so a 186px laptop and a 106px tablet get the same design rather
+     than the same pixels */
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- a captured surface instead of DOM type ----------
+
+   Four rows of mono at 8px say "a screen with writing on it". A
+   screenshot of the product says WHICH product, and that is the whole
+   reason these photographs were shot with blank screens. So a screen
+   may be a picture — a capture of one of the site's own simulators, or
+   a real app screenshot — dropped into the same quad the DOM screens
+   get.
+
+   THE MATTE IS UNCHANGED. Same fixed dark ground as `.uc-screen`
+   (which the note above explains is fixed in BOTH themes), and the
+   same 1px inner edge — but the edge is drawn by ::after so it lands
+   ON TOP of the picture rather than under it, which is where an inset
+   shadow would otherwise paint. The ground only shows through when
+   `fit: contain` letterboxes a shot whose aspect does not match its
+   quad; on `cover` the picture covers it entirely.
+
+   TOP-ANCHORED BY DEFAULT, because an app screen is: what a reader
+   recognises is the title bar and the first row of content, never the
+   bottom of a list. */
+.izcs-screen-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #101114;
+  overflow: hidden;
+}
+.izcs-screen-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* `.izcs-fig img` rounds every photograph in a figure; a screen
+     registered onto a bezel is not a photograph and a rounded panel
+     on a square screen read as a sticker. Measured on the laptop and
+     tablet figures, 2026-09-06. */
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.izcs-screen-shot[data-fit="contain"] img { object-fit: contain; }
+.izcs-screen-shot[data-align="center"] img { object-position: 50% 50%; }
+.izcs-screen-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+/* ---------- the matte (see the scoping note above) ---------- */
+.izcs-screen .uc-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4cqw;
+  padding: 5cqw 5.5cqw;
+  background: #101114;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.izcs-screen .uc-screen-body { min-height: 0; }
+.izcs-screen .uc-screen-status {
+  font-family: var(--mono);
+  /* the longest status on any of these screens is SAP-access's
+     26-character line on a 132px laptop; at anything larger it runs
+     past the bezel and ellipsises mid-word */
+  font-size: clamp(6px, 5.2cqw, 9.5px);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #b6b8bf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- rows: a check and its verdict ---------- */
+.izcs-screen-rows {
+  margin: 0;
+  display: grid;
+  gap: 3.4cqw;
+  font-family: var(--mono);
+  font-size: clamp(6px, 5.2cqw, 9px);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+.izcs-screen-rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3cqw;
+  min-width: 0;
+  padding-bottom: 3cqw;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.izcs-screen-rows > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.izcs-screen-rows dt {
+  color: #9b9ea6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.izcs-screen-rows dd {
+  margin: 0;
+  color: #e8e9ec;
+  white-space: nowrap;
+  flex: none;
+}
+
+/* ---------- a prompt: what InstaSafe is asking for ---------- */
+.izcs-screen-prompt { display: grid; gap: 4cqw; }
+.izcs-screen-title {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(6.5px, 6cqw, 10px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #e8e9ec;
+}
+
+/* ---------- tiles: what one login published ----------
+   A blank cell is a tile with no name, not a greyed-out lock: these
+   stories argue that a user cannot SEE what they are not entitled to,
+   and a greyed tile says the opposite. */
+.izcs-screen-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 3.4cqw;
+}
+.izcs-screen-tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 4.5cqw 2cqw;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2cqw;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--mono);
+  font-size: clamp(6px, 5.2cqw, 9px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #e8e9ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.izcs-screen-tile[data-dim] {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: none;
+  color: #7e828c;
+}
+
+/* ---------- the same thing as a column, for a portrait screen ---------- */
+.izcs-screen-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3cqw;
+}
+.izcs-screen-list li {
+  padding: 3.6cqw 4cqw;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2cqw;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--mono);
+  font-size: clamp(6px, 5.2cqw, 9px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #e8e9ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.izcs-screen-list li[data-dim] {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: none;
+  color: #7e828c;
+}

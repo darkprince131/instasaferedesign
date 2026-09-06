@@ -1,0 +1,341 @@
+/* usecases-b.css — scene styles owned by build lane B (byod/cloud/hybrid/vdi = A; devops/pam/dba/legacy = B; voip/compliance/mna = C). Kept separate from usecases.css so three builds never edit one file. */
+
+/* ============================================================
+   Lane B — four scenes, four gestures that exist nowhere else.
+
+   Everything here sits ON TOP of the kit rather than beside it: the
+   panels are `.uc-console` shells from usecases.css, the buttons are
+   `.uc-attempt`, the pips are `UcPip`. What this file adds is the four
+   bodies those shells carry — a server wall, a tick timeline, a
+   retirement, and a green screen — plus the small number of rules a
+   scene without an orbit needs.
+
+   THE INTERIORS ARE SIZED IN em, WITHOUT EXCEPTION. Every one of these
+   bodies is rendered twice, big beside the person and mini registered
+   onto a photographed monitor, and the mini copy is the same markup at
+   a smaller font-size. A px anywhere in here would be a second layout
+   that drifts from the first the moment someone edits one of them.
+
+   ONE ORANGE PER SCENE, AND IT IS THE BUTTON. All four gestures are a
+   press — request, play, retire, run — so the accent goes to the
+   control the reader is reaching for and the chips give it up through
+   the kit's own [data-accent="control"] switch.
+   ============================================================ */
+
+/* ---- scenes without an orbit still fill their glass ----
+   `.uc-scene--orbit` is what zeroes the photographed screen's padding
+   in usecases.css; three of these four have no ring, and a mapped pane
+   inset by 9px inside a 200px monitor reads as a floating sticker
+   rather than as what is on the screen. */
+.uc-scene--ticks .uc-screen,
+.uc-scene--retire .uc-screen,
+.uc-scene--green .uc-screen { padding: 0; }
+
+/* a title bar is a flex row and a title is the only thing in it that
+   can give; without this a long one pushes the account avatar off the
+   end of the window instead of shortening itself */
+.uc-scene--wall .uc-console-title,
+.uc-scene--ticks .uc-console-title,
+.uc-scene--retire .uc-console-title,
+.uc-scene--green .uc-console-title {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ============================================================
+   DEV-01 · the server wall
+   ============================================================ */
+
+/* Six rows, and five of them are shut. The wall is the argument, so it
+   is a list of equals with one difference — not a card for the open one
+   and a footnote for the rest. */
+.uc-wall { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3em; align-content: start; }
+.uc-wall-row {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr) auto;
+  grid-template-areas: "mark name v" "mark kind v";
+  gap: 0 0.6em;
+  align-items: center;
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--line);
+  border-radius: 0.45em;
+  background: var(--bg-2);
+  transition: border-color 0.18s, background 0.18s;
+}
+/* the selected row is named by the chip above it; it is a pointer, not
+   a verdict, so it borrows the neutral strong line and no colour */
+.uc-wall-row[data-on] { border-color: var(--tx-mute); }
+/* an open session is the one thing on the wall that is not shut, and
+   the traffic-light ramp is where that belongs */
+.uc-wall-row[data-s="open"] { border-color: color-mix(in srgb, var(--allow) 45%, var(--line)); }
+.uc-wall-mark { grid-area: mark; display: block; width: 1.3em; height: 1.3em; }
+.uc-wall-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.uc-wall-name {
+  grid-area: name; font-family: var(--mono); font-size: 0.8em; color: var(--tx);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-wall-kind {
+  grid-area: kind; font-family: var(--mono); font-size: 0.68em;
+  letter-spacing: 0.04em; color: var(--tx-mute);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-wall-v {
+  grid-area: v; font-family: var(--mono); font-size: 0.68em;
+  letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  display: inline-block; position: relative;
+}
+.uc-wall-v[data-v="sealed"] { color: var(--tx-mute); }
+.uc-wall-v[data-v="pending"] { color: var(--tx-dim); }
+.uc-wall-v[data-v="open"] { color: var(--allow); }
+
+/* MINI DROPS THE PROTOCOL LINE. His left monitor renders about 120px
+   tall at the width this scene actually gets, and six two-line rows do
+   not fit in it — they would be clipped mid-wall, which reads as a
+   broken panel rather than as a short one. What the reader needs from
+   the small copy is the SHAPE of the wall (five shut, one open), and
+   that survives as six single lines. The big panel beside him is where
+   `SSH · 22` is legible anyway. */
+.uc-console--mini .uc-wall { gap: 0.25em; }
+.uc-console--mini .uc-wall-row { grid-template-areas: "mark name v"; padding: 0.35em 0.5em; }
+.uc-console--mini .uc-wall-kind { display: none; }
+
+/* the right monitor: one line, and most of the time it says there is
+   nothing to say. An idle terminal is the honest resting state of a
+   product whose claim is that no port is standing open. */
+.uc-wall-session {
+  display: flex; flex-direction: column; gap: 0.5em; height: 100%;
+  font-family: var(--mono);
+}
+.uc-wall-session-head {
+  font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-mute);
+}
+.uc-wall-session-line {
+  margin: 0; padding: 0.5em 0.6em;
+  border: 1px solid var(--line); border-radius: 0.45em; background: var(--bg-2);
+  font-size: 0.78em; letter-spacing: 0.03em; color: var(--tx);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-wall-session-line[data-idle] { border-style: dashed; background: none; color: var(--tx-mute); }
+
+/* the control row under the wall: the request, then whatever the
+   approver has said about it so far */
+.uc-wall-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+/* THE SCENE'S ONE ORANGE. Everything else on the wall is on the
+   neutral ramp or the traffic-light ramp; the accent is on the thing
+   the reader presses. */
+.uc-wall-cta .uc-attempt:not(:disabled) { border-color: var(--accent); color: var(--tx); }
+.uc-wall-cta .uc-attempt:hover:not(:disabled) { border-color: var(--accent); }
+
+/* ============================================================
+   PRV-03 · the tick timeline
+   ============================================================ */
+
+/* The command itself, in a well, because it is the evidence and the
+   rows around it are only its metadata. */
+.uc-ticks-actor { display: flex; align-items: center; gap: 0.6em; margin-bottom: 0.7em; }
+.uc-ticks-actor .izav { flex: none; }
+.uc-ticks-actor b {
+  font-family: var(--disp); font-weight: 600; font-size: 1.05em; color: var(--tx);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-ticks-actor span {
+  font-family: var(--mono); font-size: 0.74em; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--tx-mute); margin-left: auto; white-space: nowrap;
+}
+/* two columns, not the console's three: a replayed command has a name
+   and a value, and there is no third verdict cell to leave empty */
+.uc-ticks-rows > div { grid-template-columns: 6.5em minmax(0, 1fr); }
+.uc-ticks-cmd {
+  margin: 0 0 0.9em;
+  padding: 0.65em 0.75em;
+  border: 1px solid var(--line); border-radius: 0.45em; background: var(--bg-2);
+  font-family: var(--mono); font-size: 0.8em; letter-spacing: 0.02em; color: var(--tx);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* `recorded` is not an allow and not a deny — the session happened and
+   there is a tape of it. Neutral ink with the reel beside it says that
+   without borrowing the traffic light for a word that is not a verdict
+   about permission. */
+.uc-ticks-v {
+  display: flex; align-items: center; gap: 0.15em;
+  margin: 0.9em 0 0; padding-top: 0.7em; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.82em; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--tx);
+}
+
+/* ---- the rail ----
+   Twelve discrete ticks, not a scrubber: a recording of privileged
+   work is a list of things that were typed, and dragging a continuous
+   handle over it would imply a video with frames between them. */
+.uc-ticks { display: grid; gap: var(--sp-3); }
+.uc-ticks-bar { display: flex; align-items: center; gap: var(--sp-3); }
+.uc-ticks-read {
+  margin: 0; font-family: var(--mono); font-size: var(--fs-3xs);
+  letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--tx-mute);
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-ticks-rail {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px;
+}
+.uc-ticks-slot { position: relative; }
+.uc-ticks-tick {
+  display: block; width: 100%; height: 30px; padding: 0; margin: 0;
+  appearance: none; border: 0; background: none; cursor: pointer;
+}
+/* the tick mark itself is the child, so the hit area stays 30px tall
+   while the drawn bar can be 14 — a 2px target is not a control */
+.uc-ticks-tick::after {
+  content: ""; display: block; width: 100%; height: 14px; margin-top: 8px;
+  border-radius: 2px; background: var(--line-strong); transition: background 0.18s;
+}
+.uc-ticks-tick:hover::after { background: var(--tx-mute); }
+.uc-ticks-tick:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 3px; }
+/* THE PLAYHEAD IS THE SCENE'S ONE ORANGE and it is a shared element:
+   one layoutId travelling from tick to tick, so the reader's eye is
+   carried along the recording instead of being asked to notice that a
+   different bar lit up. */
+.uc-ticks-head {
+  position: absolute; left: 0; right: 0; top: 4px; bottom: 4px;
+  border-radius: 3px; background: var(--accent); pointer-events: none;
+}
+
+/* the same 120px of glass as the wall: the replay panel keeps every
+   row it has and buys the space back out of its padding rather than by
+   dropping a term, because three terms is already the minimum honest
+   set (where, what let them in, whose name is on it) */
+.uc-console--mini .uc-ticks-actor { margin-bottom: 0.55em; }
+.uc-console--mini .uc-ticks-cmd { padding: 0.5em 0.6em; margin-bottom: 0.7em; }
+.uc-console--mini .uc-ticks-rows > div { padding: 0.4em 0; }
+.uc-console--mini .uc-ticks-v { margin-top: 0.7em; padding-top: 0.55em; }
+
+/* the twelve-line index on the right monitor reuses the kit's path
+   list; its lit row spends the accent, which this scene has already
+   given to the playhead */
+.uc-scene--ticks .uc-paths li[data-on] { color: var(--tx); }
+
+/* ============================================================
+   DBA-01 · the shared key retires
+   ============================================================ */
+
+/* One row that stands for the whole problem: a string in a wiki that
+   any of them can paste and none of them signed for. */
+.uc-retire-shared {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr) auto;
+  gap: 0 0.6em; align-items: center;
+  padding: 0.55em 0.6em; margin-bottom: 0.5em;
+  border: 1px solid var(--line); border-radius: 0.45em; background: var(--bg-2);
+}
+.uc-retire-shared img { width: 1.3em; height: 1.3em; object-fit: contain; display: block; }
+.uc-retire-shared-name {
+  font-family: var(--mono); font-size: 0.8em; color: var(--tx);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-retire-shared-v {
+  font-family: var(--mono); font-size: 0.68em; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--tx-mute); white-space: nowrap;
+}
+/* STRUCK THROUGH, NOT REMOVED. The reader has to see the thing that
+   used to be there stop being usable; a row that simply vanished would
+   leave three named sessions with nothing to have replaced. */
+.uc-retire-shared[data-gone] { border-style: dashed; background: none; }
+.uc-retire-shared[data-gone] .uc-retire-shared-name {
+  color: var(--tx-mute); text-decoration: line-through; text-decoration-thickness: 1px;
+}
+
+.uc-retire-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3em; }
+.uc-retire-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 0.6em; align-items: center;
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--line); border-radius: 0.45em; background: var(--bg-2);
+}
+.uc-retire-row .izav { flex: none; }
+.uc-retire-who {
+  font-family: var(--mono); font-size: 0.78em; color: var(--tx);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-retire-v {
+  font-family: var(--mono); font-size: 0.68em; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--allow); white-space: nowrap;
+}
+/* the empty state under the shared row, before the press: dashed,
+   because that is this kit's spelling for "nothing here" */
+.uc-retire-empty {
+  margin: 0; padding: 0.9em 0.6em;
+  border: 1px dashed var(--line-strong); border-radius: 0.45em;
+  font-family: var(--mono); font-size: 0.72em; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--tx-mute); text-align: center;
+}
+.uc-retire-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+/* the scene's one orange, on the press */
+.uc-retire-cta .uc-attempt:not(:disabled) { border-color: var(--accent); color: var(--tx); }
+
+/* ============================================================
+   LGY-02 · the green screen
+   ============================================================ */
+
+/* THE PHOSPHOR IS A THEME INVERSION, NOT A HEX. A 3270 is green on
+   near-black in any room, so the terminal carries `.iz-inverted` — the
+   system's own always-dark band — and paints itself from --bg and
+   --allow inside it. That measures 10.3:1, comfortably AA, on a paper
+   page and on a dark one alike, and the file still contains no colour
+   of its own. The obvious spelling (--allow on --tx) fails both
+   themes: on paper it is dark green on near-black at 2.9:1, and on
+   dark it is green on near-WHITE at 1.7:1. */
+.uc-green {
+  background: var(--bg);
+  color: var(--allow);
+  font-family: var(--mono);
+  font-size: 0.82em;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  padding: 1em 1.1em;
+  overflow: hidden;
+}
+.uc-green pre { margin: 0; font: inherit; letter-spacing: inherit; white-space: pre; }
+/* the prompt is where the transaction is typed, so it is the one line
+   the reader is meant to watch */
+.uc-green-prompt { display: block; margin-top: 0.6em; }
+/* a block cursor, filled with the phosphor and knocked out in the
+   ground — the way a real terminal draws it */
+.uc-green-cur {
+  display: inline-block; width: 0.62em; height: 1.05em;
+  vertical-align: -0.18em; background: var(--allow);
+}
+/* the mini copy fills its monitor: same markup, container-sized type,
+   matching the kit's mapped panes */
+/* the legend sits at the foot of the form the way it does on the real
+   thing — and it is what stops the mapped copy from being a third of a
+   screen of text floating in two thirds of empty glass */
+.uc-green-foot { display: block; margin-top: 1.2em; }
+/* 4cqw is the largest type that keeps 33 columns inside her lid; wider
+   and the form runs off the bezel, which is worse than smaller */
+.uc-green--mini { height: 100%; padding: 0.9em 1em; }
+.uc-stage-screen .uc-green--mini { font-size: 4cqw; }
+
+/* the governed frame around it. The terminal is unchanged 1970s
+   software; everything in this strip is what InstaSafe put in front of
+   it, so the strip sits outside the green and reads as the site's. */
+.uc-green-frame { padding: 0; }
+.uc-green-strip {
+  display: flex; flex-wrap: wrap; gap: 0.5em 1.1em;
+  padding: 0.8em 1.15em;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.74em;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-mute);
+}
+.uc-green-strip b { font-weight: 400; color: var(--tx); }
+.uc-green-log {
+  padding: 0.7em 1.15em 0.9em; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.76em; color: var(--tx-dim);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.uc-green-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.uc-green-cta .uc-attempt:not(:disabled) { border-color: var(--accent); color: var(--tx); }
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-wall-row, .uc-ticks-tick::after { transition: none; }
+}

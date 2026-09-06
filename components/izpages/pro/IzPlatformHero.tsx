@@ -116,7 +116,7 @@ const UNREACHABLE = [
 const PILLARS = [
   { Ic: ShieldCheck, k: "Verify every layer", v: "Identity, device, network and application verified on every request." },
   { Ic: Faders, k: "One rulebook", v: "The same access rules apply to every person, every app, every location." },
-  { Ic: Cube, k: "One agent", v: "Lightweight agent for posture, tunnel and secure access — everywhere." },
+  { Ic: Cube, k: "One agent", v: "Lightweight agent for posture, tunnel and secure access, everywhere." },
   { Ic: Terminal, k: "One console", v: "See everything. Control everything. Prove everything." },
   { Ic: Lock, k: "Built for zero trust", v: "No inbound access. No lateral movement. No unnecessary exposure." },
 ];

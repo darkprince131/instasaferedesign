@@ -1,0 +1,35 @@
+{
+ "id": "cut-11",
+ "w": 2048,
+ "h": 3072,
+ "screens": [
+  {
+   "corners": [
+    [
+     1262,
+     726
+    ],
+    [
+     1718,
+     726
+    ],
+    [
+     1718,
+     1138
+    ],
+    [
+     1262,
+     1138
+    ]
+   ],
+   "bbox": [
+    1262,
+    726,
+    456,
+    412
+   ],
+   "note": "declared; detection missed"
+  }
+ ],
+ "source": "canva background-removed export, 2x"
+}

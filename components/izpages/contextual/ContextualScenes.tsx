@@ -287,28 +287,28 @@ const STEPS: Step[] = [
     kind: "Auth",
     detail: "Office IP · managed laptop · all 25 checks pass",
     outcome: "allow",
-    result: "Allow — full access",
+    result: "Allow: full access",
   },
   {
     time: "11:40",
     kind: "Re-check",
     detail: "Firewall disabled on the endpoint",
     outcome: "restrict",
-    result: "Restrict — finance apps withdrawn",
+    result: "Restrict: finance apps withdrawn",
   },
   {
     time: "11:52",
     kind: "Re-check",
     detail: "Firewall re-enabled",
     outcome: "allow",
-    result: "Allow — access restored",
+    result: "Allow: access restored",
   },
   {
     time: "16:20",
     kind: "Re-check",
     detail: "Device now on an unrecognised network",
     outcome: "stepup",
-    result: "Step up — one factor to continue",
+    result: "Step up: one factor to continue",
   },
 ];
 

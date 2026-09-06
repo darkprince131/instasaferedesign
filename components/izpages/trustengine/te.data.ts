@@ -167,7 +167,7 @@ export const RULES: Rule[] = [
   {
     conditions: ["finance group", "unmanaged device"],
     result: "Clientless portal, watermarked, no download",
-    note: "The same group, one condition changed. Access is not refused, it is reshaped.",
+    note: "The same group, one condition changed. Access continues in a narrower shape.",
   },
   {
     conditions: ["anyone", "anywhere", "posture failed"],

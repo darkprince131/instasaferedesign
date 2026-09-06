@@ -129,7 +129,7 @@ const HEAD = (
     </h2>
     <p className="izts-sub">
       A browser-based identity provider stops at the browser. InstaSafe enforces the same identity at the operating
-      system — Windows logon, remote desktop, SSH and virtual desktops all ask the same policy engine, and get the same
+      system. Windows logon, remote desktop, SSH and virtual desktops all ask the same policy engine, and get the same
       kind of answer back.
     </p>
     <span className="izts-ctas">

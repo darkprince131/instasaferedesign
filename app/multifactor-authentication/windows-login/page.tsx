@@ -20,7 +20,7 @@ import "@/components/izpages/mfa/windowslogin.css";
 export const metadata: Metadata = {
   title: "The Windows login, with a second factor",
   description:
-    "Open the laptop, sign in as Alen, and clear MFA at the Windows logon with any of six factors — SMS, email, TOTP, push, a hardware key or a fingerprint. An interactive demonstration; no account needed.",
+    "Open the laptop, sign in as Alen, and clear MFA at the Windows logon with any of six factors: SMS, email, TOTP, push, a hardware key or a fingerprint. An interactive demonstration; no account needed.",
   alternates: { canonical: "/multifactor-authentication/windows-login" },
 };
 

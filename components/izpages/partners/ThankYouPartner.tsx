@@ -49,8 +49,8 @@ export function ThankYouPartner() {
           <h1 className="ptra-h1">Application received.</h1>
           <p className="ptr-lede">
             The partner team reads these directly. You will hear from a person, not an autoresponder
-            sequence — and if the fit is wrong we will tell you that too, rather than enrolling you
-            into a portal you will never open.
+            sequence. If the fit is wrong we will tell you that too, rather than enrolling you into a
+            portal you will never open.
           </p>
 
           <ol className="ptra-next">

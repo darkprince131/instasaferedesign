@@ -53,7 +53,7 @@ export function IamProtocols() {
             <b>InstaSafe issues identity as well as consuming it.</b>
             <br />
             That is how one account reaches modern SaaS, the equipment in the rack and the systems nobody has touched
-            in a decade — from a single source. It can equally sit <b>behind</b> an identity provider you already run,
+            in a decade, from a single source. It can equally sit <b>behind</b> an identity provider you already run,
             as the service provider.
           </p>
         </div>
@@ -63,7 +63,7 @@ export function IamProtocols() {
             key={p.name}
             className={`izug-cell iamp-cell${canHover && index === i ? " is-live" : ""}`}
             tabIndex={0}
-            aria-label={`${p.name} — ${p.reach}`}
+            aria-label={`${p.name}: ${p.reach}`}
           >
             <span className="izug-field iz-gridfield" aria-hidden="true" />
             <span className="izug-sel" aria-hidden="true">
