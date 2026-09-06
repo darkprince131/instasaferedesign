@@ -1307,12 +1307,42 @@ def solve_scene(fn):
     raise AssertionError("%s: canvas/type fixed point did not settle" % fn.__name__)
 
 
+
+# ── extension modules ─────────────────────────────────────────────────────
+# Three families of scenes were added on 2026-09-05 by three parallel
+# builds. Each lives in its own module beside this file and exports a
+# PAGES list in the same shape as the one above, so nobody edits this
+# file's PAGES at the same time as somebody else. Missing modules are
+# skipped, so the kit still builds while a lane is mid-flight.
+EXT_MODULES = ("scenes_solutions", "scenes_industries", "scenes_company",
+               "scenes_pages2")
+
+
+def all_pages():
+    import importlib
+    import sys
+    # Run as a script this file is `__main__`; the lane modules then
+    # `import gen_og_kit` and Python loads a SECOND copy, with its own
+    # LOGO_COLORS / PALETTE registries, so every brand mark a lane drew
+    # read as off-palette. Register this running module under its import
+    # name first, and the lanes get the same objects verify() checks.
+    sys.modules.setdefault("gen_og_kit", sys.modules[__name__])
+    pages = list(PAGES)
+    for name in EXT_MODULES:
+        try:
+            mod = importlib.import_module(name)
+        except ModuleNotFoundError:
+            continue
+        pages += list(getattr(mod, "PAGES", []))
+    return pages
+
+
 def build():
     # hand the kit the real Phosphor Fingerprint before anything renders
     set_fingerprint('<g transform="translate(9,24)">%s</g>'
                     % phosphor("Fingerprint", 26, 26, C["acc"]))
     built = []
-    for pg in PAGES:
+    for pg in all_pages():
         sc = solve_scene(pg["fn"])
         svg, aspect, met = wrap_fit(sc)
         built.append(dict(pg, svg=svg, aspect=aspect, met=met, scene=sc))
@@ -1377,7 +1407,7 @@ def build():
     # the table ships as data instead. sort_keys + a trailing newline keep
     # the file byte-stable across runs.
     manifest = [dict(slug=b["slug"], file=route_slug(b["slug"]) + ".svg",
-                     eyebrow=b["eyebrow"], h1=b["h1"], comp=b["comp"])
+                     eyebrow=b["eyebrow"], h1=b["h1"], comp=b["comp"], alt=b.get("alt", ""))
                 for b in built]
     open(os.path.join(sdir, "manifest.json"), "w", encoding="utf-8", newline="").write(
         json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n")

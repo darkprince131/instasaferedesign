@@ -1,0 +1,1 @@
+Two rails that never meet: a narrow control rail carrying one tower that lamps a verdict, and a wide data rail carrying the route from laptop to application.

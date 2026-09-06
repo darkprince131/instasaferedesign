@@ -2,7 +2,16 @@
    Route -> the isometric scene that route's social card uses, served
    from /public/og/scenes. IzRelatedRail reads this so a rail card and
    a shared link show the same drawing. Re-run the generator after
-   adding or renaming a scene. */
+   adding or renaming a scene.
+
+   PHOTOGRAPHY OVERRIDE — the eight /case-studies/* story routes do NOT
+   point at a drawn scene. They point at the baked 1200x630 crop of the
+   story's own hero photograph, because those pages are photographed and
+   a shared link that showed an isometric drawing would not match the
+   page it opens. The override lives in the generator (PHOTO_THUMB /
+   EXTRA_THUMB in lib/scripts/gen-og-pages.mjs), so re-running it keeps
+   the photographs rather than restoring the drawings. The drawn
+   case-study scenes are superseded — see docs/og-scenes-brief.md. */
 export const SCENE_THUMB: Record<string, string> = {
   "/platform": "/og/scenes/platform.svg",
   "/solutions": "/og/scenes/solutions.svg",
@@ -19,4 +28,63 @@ export const SCENE_THUMB: Record<string, string> = {
   "/careers": "/og/scenes/careers.svg",
   "/resource-center": "/og/scenes/resource-center.svg",
   "/book-a-demo": "/og/scenes/book-a-demo.svg",
+  "/solutions/vpn-alternative": "/og/scenes/solutions_vpn-alternative.svg",
+  "/solutions/secure-remote-access": "/og/scenes/solutions_secure-remote-access.svg",
+  "/solutions/third-party-access": "/og/scenes/solutions_third-party-access.svg",
+  "/solutions/byod": "/og/scenes/solutions_byod.svg",
+  "/solutions/secure-cloud-access": "/og/scenes/solutions_secure-cloud-access.svg",
+  "/solutions/devops-security": "/og/scenes/solutions_devops-security.svg",
+  "/solutions/secure-voip": "/og/scenes/solutions_secure-voip.svg",
+  "/solutions/hybrid-work": "/og/scenes/solutions_hybrid-work.svg",
+  "/solutions/privileged-access": "/og/scenes/solutions_privileged-access.svg",
+  "/solutions/compliance": "/og/scenes/solutions_compliance.svg",
+  "/solutions/mergers-acquisitions": "/og/scenes/solutions_mergers-acquisitions.svg",
+  "/solutions/legacy-apps": "/og/scenes/solutions_legacy-apps.svg",
+  "/solutions/database-access": "/og/scenes/solutions_database-access.svg",
+  "/solutions/vdi-alternative": "/og/scenes/solutions_vdi-alternative.svg",
+  "/industries/banking": "/og/scenes/industries_banking.svg",
+  "/industries/nbfc": "/og/scenes/industries_nbfc.svg",
+  "/industries/fintech": "/og/scenes/industries_fintech.svg",
+  "/industries/insurance": "/og/scenes/industries_insurance.svg",
+  "/industries/it-ites": "/og/scenes/industries_it-ites.svg",
+  "/industries/bpo": "/og/scenes/industries_bpo.svg",
+  "/industries/healthcare-pharma": "/og/scenes/industries_healthcare-pharma.svg",
+  "/industries/manufacturing": "/og/scenes/industries_manufacturing.svg",
+  "/industries/government-psu": "/og/scenes/industries_government-psu.svg",
+  "/industries/education": "/og/scenes/industries_education.svg",
+  "/industries/energy-utilities": "/og/scenes/industries_energy-utilities.svg",
+  "/industries/logistics": "/og/scenes/industries_logistics.svg",
+  "/industries/real-estate": "/og/scenes/industries_real-estate.svg",
+  "/case-studies": "/og/scenes/case-studies.svg",
+  "/case-studies/Zero-trust-for-banking": "/case-studies/banking/hero-og.jpg",
+  "/case-studies/Zero-trust-for-IT-sector": "/case-studies/it-sector/hero-og.jpg",
+  "/case-studies/Zero-trust-for-logistics": "/case-studies/logistics/hero-og.jpg",
+  "/case-studies/Zero-trust-for-real-estate": "/case-studies/real-estate/hero-og.jpg",
+  "/case-studies/Zero-trust-for-SAP-Access": "/case-studies/sap-access/hero-og.jpg",
+  "/case-studies/Zero-trust-for-ERP-Access": "/case-studies/erp-access/hero-og.jpg",
+  "/case-studies/Zero-trust-On-Premise-for-Government-enterprises": "/case-studies/government/hero-og.jpg",
+  "/platform/iam": "/og/scenes/platform_iam.svg",
+  "/platform/contextual-access": "/og/scenes/platform_contextual-access.svg",
+  "/platform/trust-engine": "/og/scenes/platform_trust-engine.svg",
+  "/zero-trust-features/always-on": "/og/scenes/zero-trust-features_always-on.svg",
+  "/clientless-remote-access": "/og/scenes/clientless-remote-access.svg",
+  "/secure-enterprise-browser": "/og/scenes/secure-enterprise-browser.svg",
+  "/integrations": "/og/scenes/integrations.svg",
+  "/secure-voip-access": "/og/scenes/secure-voip-access.svg",
+  "/why-instasafe-zero-trust": "/og/scenes/why-instasafe-zero-trust.svg",
+  "/why-instasafe/privacy-first": "/og/scenes/why-instasafe_privacy-first.svg",
+  "/instasafe-zero-trust-pricing": "/og/scenes/instasafe-zero-trust-pricing.svg",
+  "/security": "/og/scenes/security.svg",
+  "/what-is-zero-trust": "/og/scenes/what-is-zero-trust.svg",
+  "/craft-a-zero-trust-strategy": "/og/scenes/craft-a-zero-trust-strategy.svg",
+  "/instasafe-on-gem": "/og/scenes/instasafe-on-gem.svg",
+  "/glossary": "/og/scenes/glossary.svg",
+  "/the-state-of-zero-trust-security-2023": "/og/scenes/the-state-of-zero-trust-security-2023.svg",
+  "/contact-us": "/og/scenes/contact-us.svg",
+  "/privacy-policy": "/og/scenes/privacy-policy.svg",
+  "/terms-and-conditions": "/og/scenes/terms-and-conditions.svg",
+  "/ios-app-terms-of-use": "/og/scenes/ios-app-terms-of-use.svg",
+  "/about-us": "/og/scenes/about-us.svg",
+  "/sitemap": "/og/scenes/sitemap.svg",
+  "/case-studies/zero-trust-for-life-insurance": "/case-studies/life-insurance/hero-og.jpg",
 };

@@ -1,5 +1,6 @@
 [
   {
+    "alt": "",
     "comp": "HUB",
     "eyebrow": "Platform",
     "file": "platform.svg",
@@ -7,6 +8,7 @@
     "slug": "/platform"
   },
   {
+    "alt": "",
     "comp": "FLOW",
     "eyebrow": "Solutions",
     "file": "solutions.svg",
@@ -14,6 +16,7 @@
     "slug": "/solutions"
   },
   {
+    "alt": "",
     "comp": "HUB",
     "eyebrow": "Platform",
     "file": "multifactor-authentication.svg",
@@ -21,6 +24,7 @@
     "slug": "/multifactor-authentication"
   },
   {
+    "alt": "",
     "comp": "FLOW",
     "eyebrow": "Platform",
     "file": "zero-trust-features_single-sign-on.svg",
@@ -28,6 +32,7 @@
     "slug": "/zero-trust-features/single-sign-on"
   },
   {
+    "alt": "",
     "comp": "FLOW",
     "eyebrow": "Platform",
     "file": "zero-trust-network-access.svg",
@@ -35,6 +40,7 @@
     "slug": "/zero-trust-network-access"
   },
   {
+    "alt": "",
     "comp": "FLOW",
     "eyebrow": "Platform",
     "file": "zero-trust-application-access.svg",
@@ -42,6 +48,7 @@
     "slug": "/zero-trust-application-access"
   },
   {
+    "alt": "",
     "comp": "PEDESTAL",
     "eyebrow": "Platform",
     "file": "zero-trust-features_device-binding.svg",
@@ -49,6 +56,7 @@
     "slug": "/zero-trust-features/device-binding"
   },
   {
+    "alt": "",
     "comp": "PEDESTAL",
     "eyebrow": "Platform",
     "file": "zero-trust-features_device-posture-check.svg",
@@ -56,6 +64,7 @@
     "slug": "/zero-trust-features/device-posture-check"
   },
   {
+    "alt": "",
     "comp": "PEDESTAL",
     "eyebrow": "Platform",
     "file": "platform_endpoint-controls.svg",
@@ -63,6 +72,7 @@
     "slug": "/platform/endpoint-controls"
   },
   {
+    "alt": "",
     "comp": "PEDESTAL",
     "eyebrow": "Company",
     "file": "awards.svg",
@@ -70,6 +80,7 @@
     "slug": "/awards"
   },
   {
+    "alt": "",
     "comp": "PEDESTAL",
     "eyebrow": "Company",
     "file": "instasafe-newsroom.svg",
@@ -77,6 +88,7 @@
     "slug": "/instasafe-newsroom"
   },
   {
+    "alt": "",
     "comp": "PEDESTAL",
     "eyebrow": "Resources",
     "file": "blog.svg",
@@ -84,6 +96,7 @@
     "slug": "/blog"
   },
   {
+    "alt": "",
     "comp": "FLOW",
     "eyebrow": "Company",
     "file": "careers.svg",
@@ -91,6 +104,7 @@
     "slug": "/careers"
   },
   {
+    "alt": "",
     "comp": "PEDESTAL",
     "eyebrow": "Resources",
     "file": "resource-center.svg",
@@ -98,10 +112,475 @@
     "slug": "/resource-center"
   },
   {
+    "alt": "",
     "comp": "PEDESTAL",
     "eyebrow": "Company",
     "file": "book-a-demo.svg",
     "h1": "See InstaSafe ZTNA running against your use case.",
     "slug": "/book-a-demo"
+  },
+  {
+    "alt": "A ghosted, crossed-out network estate on one side of a dashed line and a single lit application console on the other, joined by one orange route.",
+    "comp": "SPLIT",
+    "eyebrow": "Solutions",
+    "file": "solutions_vpn-alternative.svg",
+    "h1": "VPN Alternative",
+    "slug": "/solutions/vpn-alternative"
+  },
+  {
+    "alt": "Three small location plinths — home, office and hotel — with routes converging on one lit doorway standing on a central plinth.",
+    "comp": "HUB",
+    "eyebrow": "Solutions",
+    "file": "solutions_secure-remote-access.svg",
+    "h1": "Secure Remote Access",
+    "slug": "/solutions/secure-remote-access"
+  },
+  {
+    "alt": "A vendor pass card standing on a plinth inside an orange countdown ring, with a dashed line running out to a faded node.",
+    "comp": "RING",
+    "eyebrow": "Solutions",
+    "file": "solutions_third-party-access.svg",
+    "h1": "Third-Party Access",
+    "slug": "/solutions/third-party-access"
+  },
+  {
+    "alt": "One phone standing on a plinth with a dashed policy line down the middle: the personal half grey, the work half lit orange.",
+    "comp": "SPLIT",
+    "eyebrow": "Solutions",
+    "file": "solutions_byod.svg",
+    "h1": "BYOD",
+    "slug": "/solutions/byod"
+  },
+  {
+    "alt": "Three cloud slabs carrying AWS, Azure and Google Cloud marks hovering in a staircase over one wide plinth with a lit edge.",
+    "comp": "STACK",
+    "eyebrow": "Solutions",
+    "file": "solutions_secure-cloud-access.svg",
+    "h1": "Cloud Access",
+    "slug": "/solutions/secure-cloud-access"
+  },
+  {
+    "alt": "Six small build cubes in a row inside an orange envelope on a long plinth, with a dark terminal console standing at the end.",
+    "comp": "FLOW",
+    "eyebrow": "Solutions",
+    "file": "solutions_devops-security.svg",
+    "h1": "DevOps Security",
+    "slug": "/solutions/devops-security"
+  },
+  {
+    "alt": "A telephone handset on a plinth above two flat meter panels reading delay and jitter, with the call route running straight past on the ground.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Solutions",
+    "file": "solutions_secure-voip.svg",
+    "h1": "Secure VoIP",
+    "slug": "/solutions/secure-voip"
+  },
+  {
+    "alt": "A four-tier stack on a plinth with three flat location chips — home, desk and office — docking onto it, the office chip lit.",
+    "comp": "STACK",
+    "eyebrow": "Solutions",
+    "file": "solutions_hybrid-work.svg",
+    "h1": "Hybrid Work",
+    "slug": "/solutions/hybrid-work"
+  },
+  {
+    "alt": "An admin console raised on a stepped plinth behind a tall gate wall, with a hardware key lying in a lit slot and a session reel on the front pad.",
+    "comp": "GATE",
+    "eyebrow": "Solutions",
+    "file": "solutions_privileged-access.svg",
+    "h1": "Privileged Access",
+    "slug": "/solutions/privileged-access"
+  },
+  {
+    "alt": "An upright ledger sheet with six ticked rows and an orange stamp, standing on a plinth above an export tray.",
+    "comp": "LEDGER",
+    "eyebrow": "Solutions",
+    "file": "solutions_compliance.svg",
+    "h1": "Compliance",
+    "slug": "/solutions/compliance"
+  },
+  {
+    "alt": "Two company plinths either side of a dashed line, joined by one orange bridge carrying tiles across while the ghosted networks below stay apart.",
+    "comp": "SPLIT",
+    "eyebrow": "Solutions",
+    "file": "solutions_mergers-acquisitions.svg",
+    "h1": "M&A Access",
+    "slug": "/solutions/mergers-acquisitions"
+  },
+  {
+    "alt": "A green-screen terminal on a plinth standing behind a governed rectangular frame whose base rail carries lit indicators.",
+    "comp": "GATE",
+    "eyebrow": "Solutions",
+    "file": "solutions_legacy-apps.svg",
+    "h1": "Legacy Apps",
+    "slug": "/solutions/legacy-apps"
+  },
+  {
+    "alt": "Three database cylinders on one plinth, each with a named session tag and one lit, above a crossed-out shared credential lying on the ground.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Solutions",
+    "file": "solutions_database-access.svg",
+    "h1": "Database Access",
+    "slug": "/solutions/database-access"
+  },
+  {
+    "alt": "A desktop window nested inside two more windows folding shut, with three application tiles standing free beside it, one lit.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Solutions",
+    "file": "solutions_vdi-alternative.svg",
+    "h1": "VDI Alternative",
+    "slug": "/solutions/vdi-alternative"
+  },
+  {
+    "alt": "A small isometric bank with columns and a pediment stands on a plinth beside an RBI chip, with one orange access route arriving at its corner.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Industries",
+    "file": "industries_banking.svg",
+    "h1": "Banking & BFSI",
+    "slug": "/industries/banking"
+  },
+  {
+    "alt": "A lending branch block with a signboard post and a ledger sheet on a plinth, reached by one orange access route.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Industries",
+    "file": "industries_nbfc.svg",
+    "h1": "NBFC & Lending",
+    "slug": "/industries/nbfc"
+  },
+  {
+    "alt": "A card payment terminal beside a stack of four API cubes on a plinth, with NPCI and PCI DSS chips at its edge.",
+    "comp": "STACK",
+    "eyebrow": "Industries",
+    "file": "industries_fintech.svg",
+    "h1": "Fintech",
+    "slug": "/industries/fintech"
+  },
+  {
+    "alt": "An agent laptop on a small pad connects by one orange route to a pavilion under a scalloped canopy carrying an IRDAI chip.",
+    "comp": "FLOW",
+    "eyebrow": "Industries",
+    "file": "industries_insurance.svg",
+    "h1": "Insurance",
+    "slug": "/industries/insurance"
+  },
+  {
+    "alt": "Two glass office towers of different heights stand on one plinth with a dashed partition line drawn between them.",
+    "comp": "SPLIT",
+    "eyebrow": "Industries",
+    "file": "industries_it-ites.svg",
+    "h1": "IT / ITES",
+    "slug": "/industries/it-ites"
+  },
+  {
+    "alt": "Rows of desks sit inside a translucent glass floorplate on a plinth, with a headset badge standing at the front edge.",
+    "comp": "LEDGER",
+    "eyebrow": "Industries",
+    "file": "industries_bpo.svg",
+    "h1": "BPO & Contact Centres",
+    "slug": "/industries/bpo"
+  },
+  {
+    "alt": "A hospital block with a cross above its gate porch and a capsule beside it, reached by one orange access route.",
+    "comp": "GATE",
+    "eyebrow": "Industries",
+    "file": "industries_healthcare-pharma.svg",
+    "h1": "Healthcare & Pharma",
+    "slug": "/industries/healthcare-pharma"
+  },
+  {
+    "alt": "A sawtooth-roofed factory shed with a chimney and a raised boom gate, labelled with a six-to-six time window.",
+    "comp": "GATE",
+    "eyebrow": "Industries",
+    "file": "industries_manufacturing.svg",
+    "h1": "Manufacturing",
+    "slug": "/industries/manufacturing"
+  },
+  {
+    "alt": "A domed secretariat with a flag mast on an on-premise plinth, carrying CERT-In and on-prem chips.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Industries",
+    "file": "industries_government-psu.svg",
+    "h1": "Government & PSU",
+    "slug": "/industries/government-psu"
+  },
+  {
+    "alt": "A campus gate arch beside a clock tower on one plinth, with an exam console sheet at the front.",
+    "comp": "GATE",
+    "eyebrow": "Industries",
+    "file": "industries_education.svg",
+    "h1": "Education",
+    "slug": "/industries/education"
+  },
+  {
+    "alt": "A tapering lattice transmission pylon rises over three substation boxes on a plinth marked with a CEA chip.",
+    "comp": "HUB",
+    "eyebrow": "Industries",
+    "file": "industries_energy-utilities.svg",
+    "h1": "Energy & Utilities",
+    "slug": "/industries/energy-utilities"
+  },
+  {
+    "alt": "A long warehouse whose front face is four dock doors, with a blackened Linux server cabinet standing at its corner.",
+    "comp": "FLOW",
+    "eyebrow": "Industries",
+    "file": "industries_logistics.svg",
+    "h1": "Logistics",
+    "slug": "/industries/logistics"
+  },
+  {
+    "alt": "An unfinished concrete frame under a lattice tower crane, with a site drawing sheet propped at the front of the plinth.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Industries",
+    "file": "industries_real-estate.svg",
+    "h1": "Real Estate",
+    "slug": "/industries/real-estate"
+  },
+  {
+    "alt": "A rail of small story cards stands on one plinth, one of them taller and ringed in orange.",
+    "comp": "LEDGER",
+    "eyebrow": "Case study",
+    "file": "case-studies.svg",
+    "h1": "Customer stories",
+    "slug": "/case-studies"
+  },
+  {
+    "alt": "Two phones route through a posture gate to a mail-server rack, beside a quote card from an IT manager.",
+    "comp": "GATE",
+    "eyebrow": "Case study",
+    "file": "case-studies_Zero-trust-for-banking.svg",
+    "h1": "Bank mail server",
+    "slug": "/case-studies/Zero-trust-for-banking"
+  },
+  {
+    "alt": "A desk phone connects to a browser portal console while a ghosted laptop above is crossed out.",
+    "comp": "SPLIT",
+    "eyebrow": "Case study",
+    "file": "case-studies_Zero-trust-for-IT-sector.svg",
+    "h1": "BPM voice",
+    "slug": "/case-studies/Zero-trust-for-IT-sector"
+  },
+  {
+    "alt": "Two blackened Linux server cabinets stand behind a gate on a plinth, with the exposed estate ghosted and crossed out above.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Case study",
+    "file": "case-studies_Zero-trust-for-logistics.svg",
+    "h1": "Logistics Linux",
+    "slug": "/case-studies/Zero-trust-for-logistics"
+  },
+  {
+    "alt": "A site laptop with its tunnel already lit at boot, ringed in orange and routed to a small app tower.",
+    "comp": "FLOW",
+    "eyebrow": "Case study",
+    "file": "case-studies_Zero-trust-for-real-estate.svg",
+    "h1": "Real estate Always-On",
+    "slug": "/case-studies/Zero-trust-for-real-estate"
+  },
+  {
+    "alt": "Three unmanaged laptops route through one device gate into a SAP console tower on a plinth.",
+    "comp": "HUB",
+    "eyebrow": "Case study",
+    "file": "case-studies_Zero-trust-for-SAP-Access.svg",
+    "h1": "Fertiliser SAP",
+    "slug": "/case-studies/Zero-trust-for-SAP-Access"
+  },
+  {
+    "alt": "A cloud ERP sheet and an on-premise web app sheet stand side by side under one policy bar.",
+    "comp": "STACK",
+    "eyebrow": "Case study",
+    "file": "case-studies_Zero-trust-for-ERP-Access.svg",
+    "h1": "Snacks ERP",
+    "slug": "/case-studies/Zero-trust-for-ERP-Access"
+  },
+  {
+    "alt": "A controller cabinet stands inside a caged data-centre frame with an orange MFA ring around its fingerprint reader.",
+    "comp": "RING",
+    "eyebrow": "Case study",
+    "file": "case-studies_Zero-trust-On-Premise-for-Government-enterprises.svg",
+    "h1": "Insurance PSU on-prem",
+    "slug": "/case-studies/Zero-trust-On-Premise-for-Government-enterprises"
+  },
+  {
+    "alt": "Three directory sources on small plinths feed orange routes into one identity record card on a central platform.",
+    "comp": "HUB",
+    "eyebrow": "Platform",
+    "file": "platform_iam.svg",
+    "h1": "Identity & Access",
+    "slug": "/platform/iam"
+  },
+  {
+    "alt": "Three dials for time, place and device sit on a console whose single orange route runs to a verdict panel reading ALLOW.",
+    "comp": "FLOW",
+    "eyebrow": "Platform",
+    "file": "platform_contextual-access.svg",
+    "h1": "Contextual Access",
+    "slug": "/platform/contextual-access"
+  },
+  {
+    "alt": "A balance on a plinth weighs three signal blocks in one pan against a single request block in the other, with a lit verdict lamp on the pivot.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Platform",
+    "file": "platform_trust-engine.svg",
+    "h1": "The Trust Engine",
+    "slug": "/platform/trust-engine"
+  },
+  {
+    "alt": "A laptop with its lid half open still showing the boot mark, while an orange tunnel already runs from it to an application console.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Platform",
+    "file": "zero-trust-features_always-on.svg",
+    "h1": "Always-On",
+    "slug": "/zero-trust-features/always-on"
+  },
+  {
+    "alt": "A browser window stands alone on a plinth while a greyed, crossed-out agent laptop floats away above it.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Platform",
+    "file": "clientless-remote-access.svg",
+    "h1": "Clientless Access",
+    "slug": "/clientless-remote-access"
+  },
+  {
+    "alt": "A browser window whose page is tiled with a repeating watermark, with a padlocked clipboard standing beside it.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Platform",
+    "file": "secure-enterprise-browser.svg",
+    "h1": "Secure Browser",
+    "slug": "/secure-enterprise-browser"
+  },
+  {
+    "alt": "Six product marks stand docked in the cells of a lattice board, with one orange rail running through the row between them.",
+    "comp": "STACK",
+    "eyebrow": "Platform",
+    "file": "integrations.svg",
+    "h1": "Integrations",
+    "slug": "/integrations"
+  },
+  {
+    "alt": "A PBX rack of six units connects by one direct orange route to a handset on its own plinth, with the internet path ghosted and crossed out above.",
+    "comp": "FLOW",
+    "eyebrow": "Platform",
+    "file": "secure-voip-access.svg",
+    "h1": "Secure VoIP Access",
+    "slug": "/secure-voip-access"
+  },
+  {
+    "alt": "Two rails that never meet: a narrow control rail carrying one tower that lamps a verdict, and a wide data rail carrying the route from laptop to application.",
+    "comp": "SPLIT",
+    "eyebrow": "Company",
+    "file": "why-instasafe-zero-trust.svg",
+    "h1": "Why InstaSafe",
+    "slug": "/why-instasafe-zero-trust"
+  },
+  {
+    "alt": "A padlocked payload rides the wide data rail from device to application while a control tower set back on its own plinth only lamps a verdict.",
+    "comp": "SPLIT",
+    "eyebrow": "Company",
+    "file": "why-instasafe_privacy-first.svg",
+    "h1": "Privacy First",
+    "slug": "/why-instasafe/privacy-first"
+  },
+  {
+    "alt": "A ledger sheet on a plinth with one line lit and ticked and four point-product lines struck through.",
+    "comp": "LEDGER",
+    "eyebrow": "Company",
+    "file": "instasafe-zero-trust-pricing.svg",
+    "h1": "Pricing",
+    "slug": "/instasafe-zero-trust-pricing"
+  },
+  {
+    "alt": "A vault door with a spoked hub stands on a plinth with three sealed certificate sheets leaning at its foot.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Company",
+    "file": "security.svg",
+    "h1": "Trust Center",
+    "slug": "/security"
+  },
+  {
+    "alt": "A doorway with a lit threshold, three check lamps for identity, device and context standing before it, and the connection starting only on the far side.",
+    "comp": "GATE",
+    "eyebrow": "Resources",
+    "file": "what-is-zero-trust.svg",
+    "h1": "What is Zero Trust",
+    "slug": "/what-is-zero-trust"
+  },
+  {
+    "alt": "Five blocks climbing like steps with an orange route running over their tops, and a checklist standing on the highest one.",
+    "comp": "FLOW",
+    "eyebrow": "Resources",
+    "file": "craft-a-zero-trust-strategy.svg",
+    "h1": "Craft a Zero Trust plan",
+    "slug": "/craft-a-zero-trust-strategy"
+  },
+  {
+    "alt": "A catalogue listing on a plinth with three rows, the first one marked in orange, and a stamped seal leaning at its foot.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Company",
+    "file": "instasafe-on-gem.svg",
+    "h1": "InstaSafe on GeM",
+    "slug": "/instasafe-on-gem"
+  },
+  {
+    "alt": "A tray of upright index cards with staggered tabs, one card pulled forward and marked with an orange spine.",
+    "comp": "STACK",
+    "eyebrow": "Resources",
+    "file": "glossary.svg",
+    "h1": "Zero Trust glossary",
+    "slug": "/glossary"
+  },
+  {
+    "alt": "A report standing on a plinth with a small bar chart on its cover, beside four blocks of rising height, the tallest orange.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Resources",
+    "file": "the-state-of-zero-trust-security-2023.svg",
+    "h1": "State of Zero Trust",
+    "slug": "/the-state-of-zero-trust-security-2023"
+  },
+  {
+    "alt": "A front desk with a board behind it carrying two envelope rows, the first marked orange, and an orange route arriving at it.",
+    "comp": "GATE",
+    "eyebrow": "Company",
+    "file": "contact-us.svg",
+    "h1": "Talk to InstaSafe",
+    "slug": "/contact-us"
+  },
+  {
+    "alt": "A document standing on a plinth with two pages tucked behind it and an orange seal stamped in its lower corner.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Company",
+    "file": "privacy-policy.svg",
+    "h1": "Privacy Policy",
+    "slug": "/privacy-policy"
+  },
+  {
+    "alt": "A document standing on a plinth with two pages tucked behind it and an orange seal stamped in its lower corner.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Company",
+    "file": "terms-and-conditions.svg",
+    "h1": "Terms & Conditions",
+    "slug": "/terms-and-conditions"
+  },
+  {
+    "alt": "A document standing on a plinth with two pages tucked behind it and an orange seal stamped in its lower corner.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Company",
+    "file": "ios-app-terms-of-use.svg",
+    "h1": "iOS App Terms",
+    "slug": "/ios-app-terms-of-use"
+  },
+  {
+    "alt": "A company plate standing at the centre of a lit orange ring with four office blocks placed around it.",
+    "comp": "RING",
+    "eyebrow": "Company",
+    "file": "about-us.svg",
+    "h1": "About InstaSafe",
+    "slug": "/about-us"
+  },
+  {
+    "alt": "A trunk plate on the left with four branches of small page plates running off it, the first plate marked in orange.",
+    "comp": "LEDGER",
+    "eyebrow": "Company",
+    "file": "sitemap.svg",
+    "h1": "Sitemap",
+    "slug": "/sitemap"
   }
 ]

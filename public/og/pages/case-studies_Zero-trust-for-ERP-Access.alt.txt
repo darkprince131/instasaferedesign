@@ -1,0 +1,1 @@
+A cloud ERP sheet and an on-premise web app sheet stand side by side under one policy bar.
