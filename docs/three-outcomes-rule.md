@@ -65,8 +65,46 @@ So:
 | T10 | Cross-section | architecture, depth | yes |
 | T11 | Terminal transcript | a decision happening | no |
 | T12 | Wire map | geography, residency | no |
+| T13 | Traced plate | a whole scene — the noun as a place | n/a |
 
 Per-page assignments live in `IzOutcomes_Spec_v3.md` §3.
+
+### T13 · Traced plates (added 2026-09-05)
+
+The 34 line-art scenes in `components/lineart/` (`public/lineart/<slug>.svg`,
+catalogue at `/dev/lineart`) are a thirteenth type: one traced isometric
+blueprint per plate — a building, a vault, a corridor, a city — instead of a
+diagram. They are registered under their own slugs in `ARTIFACTS` through
+`artifacts/Plate.tsx`, and `IzAnswerStrip` takes one as
+`slot: { kind: "plate", slug }`.
+
+What changes, and what does not:
+
+- **The noun rule holds harder, not softer.** A plate is a place, so it must be
+  the place the three outcomes happen in — two-corridors is the VPN tower and
+  the ZTNA tower, named-cards-vault is the database. A plate chosen because it
+  is handsome reads as stock art within a page.
+- **Never twice in a cluster, and never the same plate for a page's answer
+  strip and its outcomes.** Two pictures on one page must be two kinds of
+  picture (the answer teaches, the outcomes argue); a plate in the answer slot
+  and a drawn artifact in outcomes, or the reverse, is the safe pairing.
+- **No hover link.** A plate has no addressable parts, so it takes
+  `highlightIndex` and ignores it. Columns still hover; nothing lights.
+- **Its own reveal, not illustrations.css.** A plate is NOT an `.iz-art` — it
+  must not be, or the hide-until-`.izo.in` rules blank it (the answer-strip
+  trap, again). `lineart.css` wipes it in top-to-bottom once loaded AND in
+  view, with a hairline accent scan. Phones and reduced motion: static.
+- **Theme is classes, not attributes.** bake-lineart.mjs turns every
+  `var(--illus-…)` presentation attribute into `la-ink / la-label /
+  la-accent / la-grid …` and lineart.css paints them from tokens; the field
+  rect is dropped so the page surface is the field. The ink paths are drawn
+  through `<use>`, so the colour class sits on the `<use>` and inherits in —
+  document selectors never reach a use's clone.
+- **Observed box ≠ clipped box.** Chrome's IntersectionObserver reports a
+  clip-path'd element as intersecting nothing, so LineArt observes an outer
+  box and clips an inner one. Do not merge them.
+- **Weight.** 54–665 KB raw, 19–199 KB gzipped, fetched only within ~900px of
+  the viewport and never in the HTML. One or two per page; not a spot icon.
 
 ## 3 · Anatomy
 
