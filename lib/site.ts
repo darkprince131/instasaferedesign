@@ -86,78 +86,12 @@ const platform: PageDef[] = [
       { h: "Cross-platform", p: "Runs on Windows, Linux and macOS." },
     ],
   }),
-  P({
-    path: "/solutions/instasafe-secure-web-gateway",
-    kind: "platform",
-    eyebrow: "Secure Web Gateway",
-    title: "Secure Web Gateway (SWG) — Cloud Web Filtering",
-    h1: "Filter the web. Without the appliance.",
-    highlight: ["Without", "the", "Appliance."],
-    sub: "Cloud-delivered web filtering: URL, content category, file type and domain controls, enforced through the same access rules as the rest of InstaSafe ZTNA.",
-    points: [
-      { h: "URL filtering", p: "Exact, wildcard or regex rules with Allow / Deny / Bypass." },
-      { h: "Content categories", p: "Six content categories filtered through one policy engine." },
-      { h: "File-type control", p: "Seven file-type categories blocked or allowed per rule." },
-      { h: "No appliance", p: "One policy engine shared with ZTNA — no separate console." },
-    ],
-  }),
-  P({
-    path: "/solutions/privileged-access-management",
-    kind: "platform",
-    eyebrow: "Privileged Access Management",
-    title: "Privileged Access Management (PAM) — Session Recording",
-    h1: "Privileged access, fully accountable.",
-    highlight: ["Fully", "Accountable."],
-    sub: "Record every RDP, SSH and VNC session. Watermark it. Block copy-paste and downloads. Grant time-boxed elevated access, all without a separate PAM product.",
-    points: [
-      { h: "Session recording", p: "RDP/SSH/VNC capture with watermark and copy-paste/download blocking." },
-      { h: "Time-boxed access", p: "Elevated access with timeout and optional auto-approve." },
-      { h: "Database governance", p: "Session governance across 8 drivers, no bastion." },
-      { h: "Full audit", p: "202 event types with SIEM export." },
-    ],
-  }),
-  P({
-    path: "/solutions/data-loss-prevention",
-    kind: "platform",
-    eyebrow: "Data Loss Prevention",
-    title: "Data Loss Prevention (DLP) — Stop Data Walking Out",
-    h1: "Stop data before it walks out.",
-    highlight: ["Walks", "Out."],
-    sub: "Block copy-paste, downloads and screen capture inside protected sessions. Watermark every screen. Filter risky file types and content categories.",
-    points: [
-      { h: "Session DLP", p: "Copy-paste block, download block and watermark on protected sessions." },
-      { h: "File-type filtering", p: "Seven file-type categories controlled per rule." },
-      { h: "Content filtering", p: "Six content categories filtered at the gateway." },
-      { h: "Browser DLP", p: "Enforced through the Secure Enterprise Browser." },
-    ],
-  }),
-  P({
-    path: "/solutions/pam-privilege-session-manager",
-    kind: "platform",
-    eyebrow: "PAM · Session Manager",
-    title: "PAM Privilege Session Manager",
-    h1: "Record and govern every privileged session.",
-    highlight: ["Every", "Privileged", "Session."],
-    sub: "Capture RDP, SSH and VNC sessions with watermark and copy-paste blocking, and route the full audit trail to your SIEM.",
-  }),
-  P({
-    path: "/solutions/pam-privilege-password-manager",
-    kind: "platform",
-    eyebrow: "PAM · Password Manager",
-    title: "PAM Privilege Password Manager",
-    h1: "Privileged credentials, under control.",
-    highlight: ["Under", "Control."],
-    sub: "Vault, rotate and broker privileged credentials so secrets never live on the endpoint. Access is granted just in time and fully logged.",
-  }),
-  P({
-    path: "/solutions/documentation-secure-web-gateway",
-    kind: "platform",
-    eyebrow: "Secure Web Gateway · Docs",
-    title: "Secure Web Gateway Documentation",
-    h1: "Secure Web Gateway, documented.",
-    highlight: ["Documented."],
-    sub: "Configuration reference for URL, content, file-type and domain filtering rules in the InstaSafe Secure Web Gateway.",
-  }),
+
+
+
+
+
+
 ];
 
 /* ───────────────────────── SOLUTIONS · USE CASE ───────────────────────── */
@@ -203,48 +137,9 @@ const solutions: PageDef[] = [
       { h: "Still enforced", p: "MFA, device check, session recording and DLP all apply." },
     ],
   }),
-  P({
-    path: "/secure-devops-access",
-    kind: "solution",
-    eyebrow: "DevOps Access",
-    title: "Secure DevOps Access — Governed SSH & RDP",
-    h1: "Ship fast. Stay secure.",
-    highlight: ["Stay", "Secure."],
-    sub: "Give developers governed SSH, RDP and web access to Jenkins, GitLab, Jira and production, with session recording and no exposed ports.",
-    points: [
-      { h: "No shared keys", p: "Identity-bound access replaces shared SSH keys and exposed bastions." },
-      { h: "Recorded sessions", p: "Every SSH/RDP/web session is governed and recorded." },
-      { h: "Direct DB access", p: "DBAs reach databases across 8 drivers — no bastion." },
-    ],
-  }),
-  P({
-    path: "/secure-voip-access",
-    kind: "solution",
-    eyebrow: "VoIP Access",
-    title: "Secure VoIP Access for Remote Teams",
-    h1: "Secure VoIP for remote teams.",
-    highlight: ["Remote", "Teams."],
-    sub: "AES-256-encrypted access to VoIP infrastructure for remote agents and contact centres. Works with the VoIP gateways you already have.",
-    points: [
-      { h: "AES-256 tunnel", p: "Encrypted UDP transport carries voice without exposing the gateway." },
-      { h: "Gateway-compatible", p: "Works with your existing VoIP infrastructure." },
-      { h: "Contact-centre scale", p: "Proven on the world's largest BPM provider's remote agents." },
-    ],
-  }),
-  P({
-    path: "/secure-cloud-applications",
-    kind: "solution",
-    eyebrow: "Cloud Applications",
-    title: "Secure Cloud Applications — Extend Zero Trust to SaaS",
-    h1: "Extend Zero Trust to every cloud app.",
-    highlight: ["Every", "Cloud", "App."],
-    sub: "Bring AD/LDAP identity, MFA and device trust to your SaaS and cloud workloads, and cut access-related OpEx by up to 40%.",
-    points: [
-      { h: "Multi-cloud", p: "One access layer across AWS, Azure and GCP." },
-      { h: "Extend your directory", p: "Bring on-prem AD/LDAP identity to the cloud." },
-      { h: "SSO + MFA for SaaS", p: "Layer single sign-on and MFA onto every cloud app." },
-    ],
-  }),
+
+
+
   /* /domain-joining is BESPOKE — app/domain-joining. Its PageDef was
      removed when that static segment landed: leaving it here would put
      the path into the catch-all's generateStaticParams as well and the
@@ -257,60 +152,12 @@ const solutions: PageDef[] = [
      The duplicate /platform/domain-joining scaffold is retired into this
      path by lib/redirects.ts. */
   // VDI alternative cluster
-  P({
-    path: "/solutions/vdi-secure-digital-workspace",
-    kind: "solution",
-    eyebrow: "VDI Alternative",
-    title: "VDI Alternative — Secure Digital Workspace",
-    h1: "The security of VDI. Without the cost.",
-    highlight: ["Without", "the", "Cost."],
-    sub: "Most teams deploy VDI just for secure access. InstaSafe ZTNA delivers that security (device trust, session control, DLP) without the virtualisation overhead.",
-  }),
-  P({
-    path: "/solutions/vdi-remote-application-server",
-    kind: "solution",
-    eyebrow: "VDI Alternative",
-    title: "Remote Application Server — VDI Alternative",
-    h1: "Publish apps without a VDI farm.",
-    highlight: ["Without", "a", "VDI", "Farm."],
-    sub: "Deliver remote applications securely over the InstaSafe tunnel: the access security of a published-app server, without the hosting overhead.",
-  }),
-  P({
-    path: "/solutions/vdi-desktop-and-application-virtualization",
-    kind: "solution",
-    eyebrow: "VDI Alternative",
-    title: "Desktop & Application Virtualization Alternative",
-    h1: "Secure access, not virtual desktops.",
-    highlight: ["Not", "Virtual", "Desktops."],
-    sub: "When the goal is secure access rather than a full virtual desktop, InstaSafe ZTNA delivers device trust, DLP and session control without virtualization licensing.",
-  }),
-  P({
-    path: "/solutions/vdi-desktop-as-a-service",
-    kind: "solution",
-    eyebrow: "VDI Alternative",
-    title: "DaaS Alternative — Desktop as a Service Cost Comparison",
-    h1: "The DaaS bill, without the DaaS.",
-    highlight: ["Without", "the", "DaaS."],
-    sub: "Compare the cost of Desktop-as-a-Service against zero trust access, and see why most DaaS deployments only ever needed secure access.",
-  }),
-  P({
-    path: "/solutions/website-traffic-filtering",
-    kind: "solution",
-    eyebrow: "Web Filtering",
-    title: "Website Traffic Filtering",
-    h1: "Filter web traffic at the edge.",
-    highlight: ["at", "the", "Edge."],
-    sub: "Apply URL, category and file-type filtering to outbound web traffic through the same policy engine that runs your zero trust access.",
-  }),
-  P({
-    path: "/solutions/internet-access-control",
-    kind: "solution",
-    eyebrow: "Internet Access Control",
-    title: "Internet Access Control",
-    h1: "Control what the internet can reach.",
-    highlight: ["the", "Internet", "Can", "Reach."],
-    sub: "Allow, deny or bypass internet destinations per user, group and device. Enforced in the cloud, with no appliance to rack.",
-  }),
+
+
+
+
+
+
 ];
 
 /* ───────────────────────── IDAM CLUSTER (→ IAM) ───────────────────────── */
@@ -346,33 +193,9 @@ const features: PageDef[] = [
 
 /* ───────────────────────── COMPARE ───────────────────────── */
 const compare: PageDef[] = [
-  P({
-    path: "/zero-trust-vs-vpn",
-    kind: "compare",
-    eyebrow: "Compare · vs VPN",
-    title: "Zero Trust vs VPN — The Full Comparison",
-    h1: "Your VPN trusts the whole network. InstaSafe ZTNA trusts one app.",
-    highlight: ["One", "App."],
-    sub: "A side-by-side comparison: what each one trusts, what each one exposes, and how far an attacker can travel inside. Plus the path off your VPN.",
-  }),
-  P({
-    path: "/instasafe-zero-trust-vs-zscaler-private-access",
-    kind: "compare",
-    eyebrow: "Compare · vs Zscaler",
-    title: "InstaSafe vs Zscaler Private Access",
-    h1: "Zscaler routes your traffic through their cloud. We don't.",
-    highlight: ["We", "Don't."],
-    sub: "InstaSafe ZTNA keeps traffic device-to-app with inbuilt MFA, SSO, IdP, session recording and an on-premise option Zscaler ZPA doesn't offer.",
-  }),
-  P({
-    path: "/instasafe-zero-trust-vs-fortinet-vpn",
-    kind: "compare",
-    eyebrow: "Compare · vs Fortinet",
-    title: "InstaSafe vs Fortinet VPN",
-    h1: "Hardware and legacy pricing, or cloud-native Zero Trust.",
-    highlight: ["Cloud-Native", "Zero", "Trust."],
-    sub: "Fortinet is appliance-based with no Linux/macOS/iOS parity. InstaSafe ZTNA is cloud-native zero trust with identity, device and session built in.",
-  }),
+
+
+
 ];
 
 /* ───────────────────────── INTEGRATIONS ───────────────────────── */
@@ -406,6 +229,21 @@ const caseStudies: [string, string, string][] = [
   ["/case-studies/Zero-trust-for-real-estate", "Zero Trust for Real Estate.", "Agentless access, DLP and device binding for distributed sites, large workforces and third-party brokers."],
   ["/case-studies/Zero-trust-for-SAP-Access", "Zero Trust for SAP Access.", "Govern SAP access for employees and contractors with device trust, contextual policy and recorded sessions — no exposed ports."],
   ["/case-studies/Zero-trust-for-ERP-Access", "Zero Trust for ERP Access.", "Secure ERP access across plants and sites with on-prem deployment, device posture and contextual access control."],
+  /* The seventh story. It has always been a live URL on the old site
+     but was never in this registry, so nothing resolved it and the
+     hub could not link it. It is NOT in SHIPPED in lib/indexable.ts:
+     the sitemap gate governs the global nav, and neither the nav nor
+     the footer points here — the hub does, which the link audit
+     permits. Add it to SHIPPED when the set is signed off. */
+  ["/case-studies/Zero-trust-On-Premise-for-Government-enterprises", "Zero Trust On-Premise for Government Enterprises.", "Contextual access, inbuilt MFA and endpoint controls for a public-sector insurer — deployed end to end inside the customer's own data centre."],
+  /* The eighth story, 2026-09-05, and the first that is NOT an old-site
+     URL: it comes from InstaSafe's own case-study PDF (pp.9–10) and has
+     never been published. Lowercase, because the capitalised paths above
+     are inherited from the 2019 site rather than a convention worth
+     extending. It IS in SHIPPED — a brand-new URL with a full body has
+     nothing to lose from being advertised, which is the opposite of the
+     seventh story's position. */
+  ["/case-studies/zero-trust-for-life-insurance", "Zero Trust for a Private Life Insurer.", "MFA at the Windows login, device binding and posture checks for a private life insurer — application-level access, deployed across its own data centre and DR site."],
 ];
 
 const industry: PageDef[] = [
@@ -503,36 +341,12 @@ const company: PageDef[] = [
      Same arrangement as /blog, /awards, /resource-center and
      /instasafe-newsroom. /about-us is the LIVE, INDEXED URL and it
      stays — the real page moved onto it. */
-  P({
-    path: "/instasafe-zero-trust-pricing",
-    kind: "company",
-    eyebrow: "Pricing",
-    title: "Pricing — Enterprise Security, Startup Pricing",
-    h1: "Enterprise security. Startup pricing.",
-    highlight: ["Startup", "Pricing."],
-    sub: "Three plans, billed annually. Start small and scale. Talk to us for a quote against your own user count.",
-    points: [
-      /* Plan CONTENTS, not plan prices — the site does not publish
-         numbers for customers, devices or money. The quote carries the
-         figure. */
-      { h: "SSO", p: "Unlimited SAML/OAuth/OIDC, desktop SSO, directory sync, device auth, SIEM, 11 reports." },
-      { h: "MFA", p: "TOTP, FIDO2, push, biometrics, passwordless, OS MFA, backup codes, conditional MFA." },
-      { h: "Zero Trust Platform", p: "25 device checks, 7 app types, session recording, agent + agentless, 7 SIEM formats, 202 event types." },
-    ],
-  }),
+
   /* /book-a-demo is BESPOKE — app/book-a-demo, backed by
      components/izdemo. Its registry entry was removed when that route
      landed; leaving it here would put the path in generateStaticParams
      as well and collide. Same arrangement as /resource-center above. */
-  P({
-    path: "/contact-us",
-    kind: "company",
-    eyebrow: "Contact",
-    title: "Contact InstaSafe",
-    h1: "Talk to the team.",
-    highlight: ["the", "Team."],
-    sub: "Reach support at +91 844 844 8548, or contact sales for a tailored walkthrough. Offices in Bengaluru, Walnut CA and Urbar, Germany.",
-  }),
+
   /* /careers is BESPOKE — app/careers, backed by
      components/izpages/careers. Its registry entry was removed when
      that route landed; leaving it here would put the path in

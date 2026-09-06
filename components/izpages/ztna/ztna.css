@@ -32,6 +32,24 @@
 /* alternating ground so consecutive sections never read as one slab */
 .ztna-sec--alt { background: var(--bg-2); border-block: 1px solid var(--line); }
 
+/* ---------- the centred hero ----------
+   The console below the copy is the point of the page, so the fold has
+   to show the top of it. Two things buy that room: the copy is centred
+   (a centred column is shorter than a ragged-right one at the same
+   measure) and the section's own padding is cut. Nothing about the type
+   scale changes. */
+.ztna-hero { padding: clamp(64px, 7vw, 92px) 0 0; }
+/* `.iz-ey` is an inline-flex chip with a rule drawn as ::before, so
+   text-align cannot move it — the wrap centres its inline content and
+   the block children take the centre from their own auto margins. */
+.ztna-hero .iz-wrap { text-align: center; }
+.ztna-hero .iz-h1,
+.ztna-hero .iz-lead { margin-inline: auto; }
+.ztna-hero .iz-lead { max-width: 62ch; }
+.ztna-hero .iz-hero-cta { justify-content: center; }
+/* the console needs air under the buttons or the two read as one control */
+.ztna-hero-console { margin-top: var(--sp-10); text-align: left; }
+
 .ztna-head { margin-bottom: var(--sp-10); max-width: 60ch; }
 .ztna-head.center { margin-inline: auto; text-align: center; }
 .ztna-head h2 {

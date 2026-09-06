@@ -1,0 +1,10 @@
+sku,description,list_price_inr,contract_price_inr,margin_pct,renewal
+ACM-1001,Acme Freight Portal - Standard,180000,148000,17.8,2027-03-31
+ACM-1002,Acme Freight Portal - Enterprise,420000,344000,18.1,2027-03-31
+ACM-2010,Warehouse Scanner Kit (25 units),265000,219500,17.2,2026-12-31
+ACM-2011,Warehouse Scanner Kit - Extended care,48000,39000,18.8,2026-12-31
+ACM-3040,Route Optimiser add-on,96000,79000,17.7,2027-06-30
+ACM-3041,Route Optimiser - API tier,144000,118000,18.1,2027-06-30
+ACM-4400,Cold-chain telemetry (per site),72000,58500,18.8,2027-01-31
+ACM-5500,Onboarding and migration,150000,150000,0.0,one-off
+NOTE,"Sample file. Fictional pricing, used to demonstrate a download policy in the InstaSafe secure enterprise browser.",,,,

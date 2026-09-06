@@ -103,7 +103,7 @@ export const NEW_IA: PageDef[] = [
     kind: "platform",
     eyebrow: "Platform",
     title: "Integrations",
-    h1: "Integrations & Ecosystem",
+    h1: "Integrations & Connectors",
     sub: "Directories, identity providers, SIEM, and the app stack: where InstaSafe plugs into what you already run.",
   }),
   P({
@@ -273,6 +273,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for Banking & Financial Services",
     h1: "Banking & Financial Services",
     sub: "RBI-aligned access control: MFA everywhere, vendor session recording, geofenced admin access, and complete audit trails.",
+    desc:
+      "RBI-aligned access control: MFA everywhere, vendor session recording, geofenced admin access, and complete audit trails.",
   }),
   P({
     path: "/industries/bpo",
@@ -281,6 +283,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for BPO & Contact Centres",
     h1: "BPO / KPO / Contact Centres",
     sub: "Work-from-home seats with floor-grade controls: VoIP-friendly access, watermarking, per-seat attribution, and client-auditable evidence.",
+    desc:
+      "Work-from-home seats with floor-grade controls: VoIP-friendly access, watermarking, per-seat attribution, and client-auditable evidence.",
   }),
   P({
     path: "/industries/education",
@@ -289,6 +293,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for Education",
     h1: "Education",
     sub: "Campus systems, research data, and a population that turns over every year. Access control built for churn, BYOD, and lean IT.",
+    desc:
+      "Campus systems, research data, and a population that turns over every year. Access control built for churn, BYOD, and lean IT.",
   }),
   P({
     path: "/industries/energy-utilities",
@@ -297,6 +303,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for Energy & Utilities",
     h1: "Energy & Utilities",
     sub: "Critical-infrastructure operators under CEA/CERT-In expectations: governed access to enterprise and plant-adjacent applications, vendor channels with replay, and an honest account of OT scope.",
+    desc:
+      "Critical-infrastructure operators under CEA and CERT-In expectations: governed access to enterprise and plant-adjacent applications, vendor channels with replay, and an honest account of OT scope.",
   }),
   P({
     path: "/industries/fintech",
@@ -305,6 +313,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for Fintech",
     h1: "Fintech",
     sub: "Move fast without exposed staging servers. SSH, CI/CD, and production access stay governed, invisible, and audit-ready for partner due diligence.",
+    desc:
+      "Move fast without exposed staging servers. SSH, CI/CD, and production access stay governed, invisible, and audit-ready for partner due diligence.",
   }),
   P({
     path: "/industries/government-psu",
@@ -313,6 +323,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for Government & PSUs",
     h1: "Government & PSU",
     sub: "NIST SP 800-207-aligned access for departments and public enterprises: vendor oversight, data sovereignty posture, and audit evidence at institutional scale.",
+    desc:
+      "NIST SP 800-207-aligned access for departments and public enterprises: vendor oversight, data sovereignty posture, and audit evidence at institutional scale.",
   }),
   P({
     path: "/industries/healthcare-pharma",
@@ -320,7 +332,9 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Industries",
     title: "Zero Trust for Healthcare & Pharma",
     h1: "Healthcare & Pharma",
-    sub: "Patient data, research IP, and third-party ecosystems under least-privilege access, with DPDP and HIPAA evidence built in.",
+    sub: "Patient data, research IP, and the third parties who touch both, under least-privilege access, with DPDP and HIPAA evidence built in.",
+    desc:
+      "Patient data, research IP, and the third parties who touch both, under least-privilege access. DPDP and HIPAA-supporting evidence built in.",
   }),
   P({
     path: "/industries/insurance",
@@ -329,6 +343,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for Insurance",
     h1: "Insurance",
     sub: "IRDAI-aligned access control for insurers, brokers, and corporate agents. Agent networks, TPAs, and policyholder data under one governed access model.",
+    desc:
+      "IRDAI-aligned access control for insurers, brokers, and corporate agents. Agent networks, TPAs, and policyholder data under one governed access model.",
   }),
   P({
     path: "/industries/it-ites",
@@ -337,6 +353,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for IT Services & ITES",
     h1: "IT / ITES",
     sub: "Client-auditable access control for delivery centres: project-scoped access, ODC-equivalent controls without the physical ODC, and clean evidence for every client audit.",
+    desc:
+      "Client-auditable access control for delivery centres: project-scoped access, ODC-equivalent controls without the physical ODC, and clean evidence for every client audit.",
   }),
   P({
     path: "/industries/manufacturing",
@@ -345,6 +363,8 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for Manufacturing",
     h1: "Manufacturing",
     sub: "Plant systems, OEM support access, design IP, and a multi-site workforce. Governed remote access for a connected shop floor.",
+    desc:
+      "Plant systems, OEM support access, design IP, and a multi-site workforce. Governed remote access for a connected shop floor.",
   }),
   P({
     path: "/industries/nbfc",
@@ -353,6 +373,66 @@ export const NEW_IA: PageDef[] = [
     title: "Zero Trust for NBFCs",
     h1: "NBFCs",
     sub: "RBI's NBFC cyber norms with a lean IT team: MFA, vendor control, and audit evidence without enterprise-scale overhead.",
+    desc:
+      "RBI's NBFC cyber norms with a lean IT team: MFA, vendor control, and audit evidence without enterprise-scale overhead.",
+  }),
+  /* Five verticals added 2026-09-05, rebuilt from the old Zoho campaign
+     landing pages. Two of them have a customer story behind them
+     (logistics → Zero-trust-for-logistics, real estate →
+     Zero-trust-for-real-estate) and three are argued from platform
+     capability. None of these titles or subs carries a customer,
+     device or user count: the landing pages led on them, the docs rule
+     bans them, and the numbers that were doing real work live on the
+     case studies behind `cleared: false`. */
+  P({
+    path: "/industries/logistics",
+    kind: "industry",
+    eyebrow: "Industries",
+    title: "Zero Trust for Logistics & Supply Chain",
+    h1: "Logistics & Supply Chain",
+    sub: "Warehouses, franchise sites and a Linux-heavy estate on one access path, with the servers that publish enterprise applications taken off the public internet.",
+    desc:
+      "Warehouses, franchise sites and a Linux-heavy estate on one access path, with the servers that publish enterprise applications taken off the public internet.",
+  }),
+  P({
+    path: "/industries/real-estate",
+    kind: "industry",
+    eyebrow: "Industries",
+    title: "Zero Trust for Real Estate & Construction",
+    h1: "Real Estate & Construction",
+    sub: "SAP and the design package reached from any site, on a session that survives the move between them. Contractor access ends with the project.",
+    desc:
+      "SAP and the design package reached from any site, on a session that survives the move between them. Contractor access ends with the project.",
+  }),
+  P({
+    path: "/industries/retail",
+    kind: "industry",
+    eyebrow: "Industries",
+    title: "Zero Trust for Retail",
+    h1: "Retail",
+    sub: "Stores, warehouses and head office reaching POS back ends, inventory and ERP through one access model, cloud and on-premise, from one console.",
+    desc:
+      "Stores, warehouses and head office reaching POS back ends, inventory and ERP through one access model, cloud and on-premise, from one console.",
+  }),
+  P({
+    path: "/industries/saas",
+    kind: "industry",
+    eyebrow: "Industries",
+    title: "Zero Trust for SaaS & Digital Native Companies",
+    h1: "SaaS & Digital Native",
+    sub: "Production, staging and the toolchain governed by identity and device rather than VPN membership, with nothing added to the data path.",
+    desc:
+      "Production, staging and the toolchain governed by identity and device rather than VPN membership, with nothing added to the data path.",
+  }),
+  P({
+    path: "/industries/b2b-ecommerce",
+    kind: "industry",
+    eyebrow: "Industries",
+    title: "Zero Trust for B2B E-commerce",
+    h1: "B2B E-commerce",
+    sub: "Buyer and vendor portals, the ERP behind them and field sales on tablets. Each is scoped to what it is entitled to see, with nothing reachable behind it.",
+    desc:
+      "Buyer and vendor portals, the ERP behind them and field sales on tablets. Each is scoped to what it is entitled to see, with nothing reachable behind it.",
   }),
   P({
     path: "/resources/glossary",
@@ -392,7 +472,7 @@ export const NEW_IA: PageDef[] = [
     eyebrow: "Resources",
     title: "What is SSO?",
     h1: "What is SSO?",
-    sub: "Single Sign-On explained: SAML, OAuth and OIDC in plain language, why one login beats password sprawl, and how InstaSafe SSO includes the network path, not just the app.",
+    sub: "Single Sign-On explained: SAML, OAuth and OIDC in plain language, why one login beats password sprawl, and how InstaSafe SSO covers the network path as well as the app.",
   }),
   P({
     path: "/resources/what-is-zero-trust",

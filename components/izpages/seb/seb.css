@@ -1,0 +1,1013 @@
+/* ============================================================
+   seb.css — the secure enterprise browser simulator (SebSimulator).
+
+   Two colour worlds inside one window: the browser chrome and the
+   search engine pages follow the site theme through the `--sg-*`
+   tokens below (paper = the light look, dark = the dark look), and
+   the instasafe.com replica is always dark, because the real hero is.
+   Nothing here is a screenshot.
+   ============================================================ */
+
+.seb {
+  display: grid;
+  gap: var(--sp-8);
+}
+/* The console is the first thing under a centred hero, so its own head
+   is centred too — a left-aligned kicker under a centred lead reads as
+   the page changing its mind. */
+.seb-head {
+  max-width: 62ch;
+  margin: 0 auto;
+  text-align: center;
+}
+/* visually hidden, still read — the section keeps a heading in the
+   outline while the reader sees one line of instruction */
+.seb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.seb-lead {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.seb-ey {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--orange-text);
+  margin-right: var(--sp-3);
+}
+.seb-h2 {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--tx);
+}
+.seb-h2 em {
+  font-style: normal;
+  color: var(--orange-text);
+}
+.seb-sub {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---------- the window ---------- */
+.seb-win {
+  /* search-engine palette, per theme */
+  --sg-bg: #ffffff;
+  --sg-bg-2: #f8f9fa;
+  --sg-tx: #202124;
+  --sg-tx-2: #5f6368;
+  --sg-line: #dadce0;
+  --sg-link: #1a0dab;
+  --sg-crumb: #202124;
+  --sg-chrome: #dee1e6;
+  --sg-chrome-2: #ffffff;
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--sg-chrome);
+  color: var(--sg-tx);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+/* THE PAGE INSIDE THE WINDOW IS SELECTABLE. A governed browser lets you
+   highlight text — it stops the clipboard, not the mouse — and the
+   demonstration only works if the reader can make a selection and then
+   fail to take it. The window chrome above stays unselectable, the way
+   real chrome is. */
+.seb-page,
+.seb-page * {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.seb-page ::selection {
+  background: rgba(26, 115, 232, 0.28);
+}
+.iz[data-theme="dark"] .seb-page ::selection {
+  background: rgba(138, 180, 248, 0.34);
+}
+.iz[data-theme="dark"] .seb-win {
+  --sg-bg: #202124;
+  --sg-bg-2: #303134;
+  --sg-tx: #e8eaed;
+  --sg-tx-2: #9aa0a6;
+  --sg-line: #3c4043;
+  --sg-link: #8ab4f8;
+  --sg-crumb: #bdc1c6;
+  --sg-chrome: #202124;
+  --sg-chrome-2: #35363a;
+}
+.seb-win:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.seb-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 0;
+  height: 40px;
+  font-size: 12px;
+  color: var(--sg-tx-2);
+}
+.seb-dots {
+  display: inline-flex;
+  gap: 6px;
+  margin-right: 6px;
+}
+.seb-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.seb-dots i:nth-child(2) {
+  background: #febc2e;
+}
+.seb-dots i:nth-child(3) {
+  background: #28c840;
+}
+.seb-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px 8px 0 0;
+  background: var(--sg-chrome-2);
+  color: var(--sg-tx);
+  font-weight: 500;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seb-tab .seb-shield {
+  color: var(--orange-text);
+  flex: none;
+}
+.seb-tab-plus {
+  font-size: 16px;
+  padding: 0 6px;
+}
+.seb-profile {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--orange) 40%, transparent);
+  background: color-mix(in srgb, var(--orange) 10%, transparent);
+  color: var(--orange-text);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+.seb-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 8px;
+  background: var(--sg-chrome-2);
+  border-bottom: 1px solid var(--sg-line);
+}
+.seb-nav {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--sg-tx-2);
+  cursor: pointer;
+}
+.seb-nav:hover {
+  background: var(--sg-bg-2);
+}
+.seb-lock {
+  color: var(--sg-tx-2);
+  display: inline-flex;
+  margin-left: 4px;
+}
+.seb-url {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sg-bg-2);
+  color: var(--sg-tx);
+  font-family: var(--body);
+  font-size: 13px;
+  outline: none;
+}
+.seb-url:focus {
+  background: var(--sg-bg);
+  border-color: var(--sg-line);
+}
+.seb-policy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--sg-tx-2);
+  white-space: nowrap;
+}
+.seb-policy i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--allow);
+}
+.seb-policy[data-off] {
+  color: var(--orange-text);
+}
+.seb-policy[data-off] i {
+  background: var(--orange);
+}
+
+/* ---------- the page area ---------- */
+.seb-page {
+  position: relative;
+  height: clamp(360px, 42vw, 560px);
+  background: var(--sg-bg);
+  overflow: hidden;
+  animation: seb-in 320ms ease-out;
+}
+@keyframes seb-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* the watermark: what a governed session prints over every page */
+.seb-wm {
+  position: absolute;
+  inset: -20%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: space-around;
+  justify-items: center;
+  transform: rotate(-24deg);
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--orange) 55%, transparent);
+  opacity: 0.16;
+  white-space: nowrap;
+}
+
+/* ---------- search home ---------- */
+.seb-g {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+.seb-g-top {
+  align-self: stretch;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 4px;
+  font-size: 12.5px;
+  color: var(--sg-tx);
+}
+.seb-g-apps {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  gap: 2.5px;
+}
+.seb-g-apps i {
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--sg-tx-2);
+}
+.seb-g-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+.seb-g-logo,
+.seb-r-logo {
+  font-family: var(--disp);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.seb-g-logo {
+  font-size: clamp(52px, 7vw, 84px);
+  margin: clamp(24px, 6vw, 72px) 0 24px;
+}
+.seb-g-logo .b,
+.seb-r-logo .b {
+  color: #4285f4;
+}
+.seb-g-logo .r,
+.seb-r-logo .r {
+  color: #ea4335;
+}
+.seb-g-logo .y,
+.seb-r-logo .y {
+  color: #fbbc05;
+}
+.seb-g-logo .g,
+.seb-r-logo .g {
+  color: #34a853;
+}
+.seb-g-box {
+  position: relative;
+  width: min(584px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--sg-line);
+  border-radius: 24px;
+  background: var(--sg-bg);
+  color: var(--sg-tx);
+}
+.seb-g-box:focus-within {
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+  border-color: transparent;
+}
+.seb-g-box.has-sug {
+  border-radius: 24px 24px 0 0;
+}
+.seb-g-glass,
+.seb-g-mic {
+  color: var(--sg-tx-2);
+  display: inline-flex;
+  flex: none;
+}
+.seb-g-mic {
+  color: #4285f4;
+}
+.seb-g-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--sg-tx);
+  font-family: var(--body);
+  font-size: 15px;
+  outline: none;
+}
+.seb-g-sug {
+  position: absolute;
+  top: 100%;
+  left: -1px;
+  right: -1px;
+  margin: 0;
+  padding: 6px 0 10px;
+  list-style: none;
+  background: var(--sg-bg);
+  border: 1px solid var(--sg-line);
+  border-top: 0;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 8px 18px rgba(32, 33, 36, 0.2);
+  z-index: 2;
+}
+.seb-g-sug button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 9px 20px;
+  border: 0;
+  background: none;
+  color: var(--sg-tx);
+  font-family: var(--body);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.seb-g-sug button:hover,
+.seb-g-sug button:focus-visible {
+  background: var(--sg-bg-2);
+  outline: none;
+}
+.seb-g-sug-ico {
+  display: inline-flex;
+  flex: none;
+  color: var(--sg-tx-2);
+}
+.seb-g-sug-t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the tail Chrome puts on the query row itself; it must never be the
+   thing that gets read first, so it stays at the muted tone */
+.seb-g-sug-k {
+  flex: none;
+  color: var(--sg-tx-2);
+}
+.seb-g-sug svg {
+  color: inherit;
+  flex: none;
+}
+.seb-g-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+.seb-g-btns span {
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: var(--sg-bg-2);
+  border: 1px solid transparent;
+  font-size: 13px;
+  color: var(--sg-tx);
+}
+.seb-g-shortcuts {
+  display: flex;
+  gap: 26px;
+  margin-top: clamp(24px, 4vw, 40px);
+  font-size: 11.5px;
+  color: var(--sg-tx);
+}
+.seb-g-sc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.seb-g-sc i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sg-bg-2);
+  display: grid;
+  place-items: center;
+}
+.seb-g-sc i img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+/* ---------- results ---------- */
+.seb-r {
+  height: 100%;
+  overflow: hidden;
+  padding: 0 clamp(16px, 4vw, 40px);
+}
+.seb-r-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 32px);
+  padding: 14px 0 8px;
+}
+.seb-r-logo {
+  font-size: 26px;
+}
+.seb-r-box {
+  flex: 1;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--sg-bg-2);
+  color: var(--sg-tx);
+  font-size: 14px;
+}
+.seb-r-box svg {
+  color: #4285f4;
+}
+.seb-r-tabs {
+  display: flex;
+  gap: 18px;
+  padding: 6px 0 0 clamp(0px, 5vw, 78px);
+  border-bottom: 1px solid var(--sg-line);
+  font-size: 12.5px;
+  color: var(--sg-tx-2);
+}
+.seb-r-tabs span {
+  padding: 6px 0 10px;
+  border-bottom: 2px solid transparent;
+}
+.seb-r-tabs .is-on {
+  color: var(--sg-tx);
+  border-bottom-color: var(--sg-tx);
+}
+.seb-r-list {
+  padding: 14px 0 0 clamp(0px, 5vw, 78px);
+  max-width: 620px;
+}
+.seb-r-count {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--sg-tx-2);
+}
+.seb-r-item + .seb-r-item {
+  margin-top: 22px;
+}
+.seb-r-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sg-crumb);
+}
+.seb-r-crumb i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sg-bg-2);
+  color: var(--orange-text);
+  font-style: normal;
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 11px;
+}
+.seb-r-title {
+  display: block;
+  margin: 4px 0 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--sg-link);
+  cursor: pointer;
+}
+.seb-r-title:hover {
+  text-decoration: underline;
+}
+.seb-r-snip {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sg-tx-2);
+}
+
+/* THE ECHO CARD. Same result grammar, one hairline down its left edge
+   so it reads as the session answering rather than as a fourth hit. */
+.seb-r-item--echo {
+  padding-left: 12px;
+  border-left: 2px solid var(--orange);
+  margin-bottom: 22px;
+}
+.seb-r-echo-q {
+  margin: 4px 0 3px;
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--sg-tx);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- instasafe.com, as a screenshot ----------
+   The window used to hold a hand-built replica of the homepage: two
+   homepages to keep in step, and the copy in the small one always a
+   version behind. It is a capture now, one per theme, swapped here so
+   the page inside the browser matches the page around it. The image is
+   top-anchored and cropped by the window — a browser shows the top of
+   a page, not a fitted thumbnail of the whole thing. */
+.seb-shot {
+  height: 100%;
+  overflow: hidden;
+  background: var(--sg-bg-2);
+}
+.seb-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.seb-shot-dark {
+  display: none;
+}
+.iz[data-theme="dark"] .seb-shot-paper {
+  display: none;
+}
+.iz[data-theme="dark"] .seb-shot-dark {
+  display: block;
+}
+
+/* ---------- the policy interstitial ---------- */
+.seb-b {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--sg-bg-2);
+}
+.seb-b-card {
+  max-width: 440px;
+  padding: 28px;
+  border-radius: 12px;
+  background: var(--sg-bg);
+  border: 1px solid var(--sg-line);
+  color: var(--sg-tx);
+}
+.seb-b-card .seb-shield {
+  width: 28px;
+  height: 28px;
+  color: var(--orange-text);
+}
+.seb-b-card h3 {
+  margin: 12px 0 8px;
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.seb-b-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sg-tx-2);
+}
+.seb-b-card code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--sg-tx);
+}
+.seb-b-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 16px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--sg-line);
+  border-bottom: 1px solid var(--sg-line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.seb-b-card dt {
+  color: var(--sg-tx-2);
+  text-transform: uppercase;
+}
+.seb-b-card dd {
+  margin: 0;
+}
+.seb-b-card button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--sg-line);
+  background: none;
+  color: var(--sg-tx);
+  font-family: var(--body);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ---------- the refusal ---------- */
+.seb-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(520px, calc(100% - 32px));
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--tx);
+  color: var(--bg);
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  animation: seb-toast 220ms ease-out;
+  z-index: 3;
+}
+.seb-toast .seb-shield {
+  color: var(--orange);
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.seb-toast b {
+  font-weight: 600;
+}
+/* allowed reads green, refused reads orange — the only colour in the
+   window that is not the search engine's */
+.seb-toast[data-allowed] .seb-shield {
+  color: #46d38a;
+}
+@keyframes seb-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---------- the controls under the window ---------- */
+.seb-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+.seb-try-lab {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  margin-right: var(--sp-2);
+}
+.seb-try-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--tx);
+  font-family: var(--body);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.seb-try-btn:hover,
+.seb-try-btn:focus-visible {
+  border-color: var(--orange-text);
+  color: var(--orange-text);
+  outline: none;
+}
+.seb-try-ico {
+  display: inline-flex;
+  color: var(--tx-dim);
+}
+.seb-try-btn:hover .seb-try-ico {
+  color: var(--orange-text);
+}
+/* ---------- the four policy switches ----------
+   One pill, two halves: the left half performs the gesture, the right
+   half is the policy. Splitting them is the point — pressing "Download"
+   and being refused, then flipping the switch and being obeyed, is the
+   argument the page is making. */
+.seb-sw {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  overflow: hidden;
+}
+.seb-sw-do,
+.seb-sw-tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--tx);
+  font-family: var(--body);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+.seb-sw-do {
+  padding-left: 14px;
+}
+.seb-sw-do:hover,
+.seb-sw-do:focus-visible {
+  color: var(--orange-text);
+  outline: none;
+}
+.seb-sw-do:hover .seb-try-ico {
+  color: var(--orange-text);
+}
+.seb-sw-tg {
+  border-left: 1px solid var(--line);
+  padding-right: 14px;
+  color: var(--tx-mute);
+}
+.seb-sw-tg:focus-visible {
+  outline: 2px solid var(--orange-text);
+  outline-offset: -2px;
+}
+.seb-sw-tg em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+/* the track */
+.seb-sw-tg i {
+  position: relative;
+  width: 26px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.seb-sw-tg i::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.seb-sw[data-on] {
+  border-color: color-mix(in srgb, var(--orange) 45%, var(--line-strong));
+}
+.seb-sw[data-on] .seb-sw-tg {
+  color: var(--orange-text);
+}
+.seb-sw[data-on] .seb-sw-tg i {
+  background: var(--orange);
+}
+.seb-sw[data-on] .seb-sw-tg i::after {
+  transform: translateX(11px);
+}
+
+.seb-try-note {
+  max-width: 68ch;
+  margin: calc(var(--sp-3) * -1) auto 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+}
+
+/* ---------- the context menu ---------- */
+.seb-menu {
+  position: absolute;
+  z-index: 4;
+  min-width: 232px;
+  padding: 6px 0;
+  border-radius: 8px;
+  border: 1px solid var(--sg-line);
+  background: var(--sg-bg);
+  color: var(--sg-tx);
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  user-select: none;
+}
+.seb-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--body);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.seb-menu button span {
+  flex: 1;
+  min-width: 0;
+}
+.seb-menu button i {
+  font-style: normal;
+  color: var(--sg-tx-2);
+  font-size: 11.5px;
+  flex: none;
+}
+.seb-menu button:hover {
+  background: var(--sg-bg-2);
+}
+/* a governed item is not greyed out — it is present, and marked. The
+   refusal has to happen on the click, where the person can feel it. */
+.seb-menu button[data-governed] .seb-shield {
+  color: var(--orange-text);
+  flex: none;
+}
+.seb-menu hr {
+  margin: 5px 0;
+  border: 0;
+  border-top: 1px solid var(--sg-line);
+}
+
+/* ---------- the download shelf ---------- */
+.seb-shelf {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sg-line);
+  background: var(--sg-bg);
+  color: var(--sg-tx);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.45);
+  animation: seb-toast 220ms ease-out;
+}
+.seb-shelf-ico {
+  display: inline-flex;
+  color: #1a73e8;
+}
+.seb-shelf[data-blocked] .seb-shelf-ico {
+  color: var(--orange-text);
+}
+.seb-shelf-t {
+  display: grid;
+  line-height: 1.3;
+}
+.seb-shelf-t b {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.seb-shelf-t i {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--sg-tx-2);
+}
+.seb-shelf button {
+  border: 0;
+  background: none;
+  color: var(--sg-tx-2);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+@media (max-width: 760px) {
+  .seb-profile,
+  .seb-policy,
+  .seb-g-top,
+  .seb-is-links,
+  .seb-r-tabs,
+  .seb-is-chip--r {
+    display: none;
+  }
+  .seb-page {
+    height: 420px;
+  }
+  .seb-g-shortcuts {
+    gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seb-page,
+  .seb-toast {
+    animation: none;
+  }
+}

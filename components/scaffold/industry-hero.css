@@ -1,0 +1,472 @@
+/* ============================================================
+   industry-hero.css — full-bleed hero for the industry pages.
+   Scoped `izih-`. Imported by IzIndustryHero.tsx.
+
+   THE SCENE SITS BEHIND THE COPY (2026-09-05)
+   -------------------------------------------
+   The traced plate is no longer a band under the copy; it is a layer
+   the copy sits ON, filling ~78 % of the viewport height and anchored
+   to the bottom edge, with the nav floating transparent above it. That
+   is the single structural difference between "a hero with a picture
+   under it" and an immersive one: the city surrounds the words.
+
+   THE INK IS PAINTED THROUGH A MASK
+   ---------------------------------
+   The plate SVG is white ink on transparent ground. Loaded as an <img>
+   the ink could only ever be white. Here the SVG is a CSS mask over a
+   gradient-painted layer, so the ink is whatever the gradient says:
+   transparent at the top (the copy zone), full colour at the ground,
+   white-hot at the very bottom. One set of plates, every colour
+   treatment, no re-tracing. The tracer's blur-glow pass is baked into
+   the SVG and comes through the mask as a soft halo for free.
+
+   THEMES ARE REAL AGAIN
+   ---------------------
+   Paper: the field is the industry colour, run as a vertical gradient
+          from a deeper shade at the top to a warm (accent-shifted)
+          shade at the ground. White ink. Colour is the differentiator.
+   Dark:  near-black field that only remembers the industry colour at
+          the ground. Ink runs accent-orange into white-hot. The bloom
+          is orange. This is the "some things orange" theme.
+
+   VARIANTS (data-v) — the lab at /dev/industry-hero compares them:
+     ember  the default described above
+     mono   Sazabi-faithful single hue: ink is the field's own tint,
+            no orange anywhere but the CTA
+     sheet  the drafting-sheet identity: flat field, full-hero grid with
+            edge rulers, city in a band under the copy (the old layout,
+            with the band taller)
+
+   AA: copy is white on a field that is never lighter than the industry
+   colour, which is ≥ 7:1 on every page. The upper third of the ink is
+   faded to ≤ 55 % and a radial scrim sits behind the copy, so the
+   headline never fights a line.
+   ============================================================ */
+
+.izih {
+  --izih-accent: var(--accent-d, #ff6a2c);
+  --izih-tint: color-mix(in oklab, var(--izih-field), #fff 62%);
+
+  /* LAYOUT KNOBS. --izih-band is the spacer under the copy, i.e. it
+     decides where the copy's vertical centre lands (copy is centred in
+     the space above it). --izih-scene is the height of the ink layer,
+     anchored to the bottom edge, so scene − band is how far the city
+     rises up behind the copy. */
+  --izih-band: 34svh;
+  --izih-scene: 82svh;
+  --izih-focus: 50%;
+
+  /* PAPER (base). The ground lightens toward the field's OWN tint, not
+     toward orange: mixing the accent into a cool field (energy's teal,
+     it-ites' blue) made mud. On paper the only orange is the CTA and
+     the eyebrow rules — colour is the differentiator here, and the
+     field is the colour. */
+  --izih-g0: color-mix(in oklab, var(--izih-field), #000 42%);
+  --izih-g1: var(--izih-field);
+  --izih-g2: color-mix(in oklab, var(--izih-field), #fff 14%);
+  --izih-ink-a: rgba(255, 255, 255, 0);
+  --izih-ink-b: rgba(255, 255, 255, 0.5);
+  --izih-ink-c: #fff;
+  --izih-ink-d: #fff;
+  --izih-bloom: color-mix(in srgb, var(--izih-tint) 26%, transparent);
+  --izih-scrim: color-mix(in srgb, var(--izih-g0) 62%, transparent);
+  --izih-glow: none;
+  --izih-cta-bg: var(--izih-accent);
+  --izih-cta-ink: #0b0d11;
+  --izih-cta-hover: color-mix(in srgb, var(--izih-accent), #fff 12%);
+
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* the nav floats over this hero (IzNav overlay), so it owns the
+     whole first screen and pads its copy down by the bar's height */
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--izih-g0) 0%, var(--izih-g1) 50%, var(--izih-g2) 100%);
+  color: #fff;
+}
+
+/* DARK: near-black that remembers the industry colour only at the
+   ground; orange ink that goes white-hot where it meets the horizon. */
+.iz[data-theme="dark"] .izih {
+  --izih-g0: #07080a;
+  --izih-g1: #0b0d11;
+  --izih-g2: color-mix(in oklab, #0b0d11, var(--izih-field) 64%);
+  --izih-ink-a: rgba(255, 106, 44, 0);
+  --izih-ink-b: color-mix(in srgb, var(--izih-accent) 46%, transparent);
+  --izih-ink-c: var(--izih-accent);
+  --izih-ink-d: #ffd9c6;
+  --izih-bloom: color-mix(in srgb, var(--izih-accent) 32%, transparent);
+  --izih-scrim: rgba(7, 8, 10, 0.72);
+  --izih-glow: 0 0 28px rgba(255, 255, 255, 0.22);
+}
+
+/* MONO: one hue. The ink is the field's own light tint, the bloom is
+   the same tint, and the only orange on the screen is the CTA. */
+.izih[data-v="mono"] {
+  --izih-g2: color-mix(in oklab, var(--izih-field), #fff 8%);
+  --izih-ink-b: color-mix(in srgb, var(--izih-tint) 50%, transparent);
+  --izih-ink-c: var(--izih-tint);
+  --izih-ink-d: #fff;
+  --izih-bloom: color-mix(in srgb, var(--izih-tint) 22%, transparent);
+}
+.iz[data-theme="dark"] .izih[data-v="mono"] {
+  --izih-g2: color-mix(in oklab, #0b0d11, var(--izih-field) 74%);
+  --izih-ink-a: rgba(255, 255, 255, 0);
+  --izih-ink-b: color-mix(in srgb, var(--izih-tint) 48%, transparent);
+  --izih-ink-c: var(--izih-tint);
+  --izih-ink-d: #fff;
+  --izih-bloom: color-mix(in srgb, var(--izih-field) 70%, transparent);
+}
+
+/* SHEET: the drafting identity. Flat field, the city in a band UNDER
+   the copy (scene = band), a full-hero grid with rulers, ink barely
+   faded because nothing sits on it. */
+.izih[data-v="sheet"] {
+  --izih-band: 48svh;
+  --izih-scene: 48svh;
+  --izih-g0: var(--izih-field);
+  --izih-g1: var(--izih-field);
+  --izih-g2: var(--izih-field);
+  --izih-ink-a: rgba(255, 255, 255, 0.35);
+  --izih-ink-b: rgba(255, 255, 255, 0.8);
+  --izih-bloom: transparent;
+  --izih-scrim: transparent;
+  --izih-glow: none;
+}
+.iz[data-theme="dark"] .izih[data-v="sheet"] {
+  --izih-g0: #0b0d11;
+  --izih-g1: #0b0d11;
+  --izih-g2: #0b0d11;
+  --izih-ink-a: color-mix(in srgb, var(--izih-accent) 30%, transparent);
+  --izih-ink-b: color-mix(in srgb, var(--izih-accent) 75%, transparent);
+  --izih-ink-c: var(--izih-accent);
+  --izih-ink-d: #ffd9c6;
+}
+
+/* ============================================================
+   STUDY KNOBS (2026-09-05) — data-ink / data-cta / data-paper.
+   Compared side by side in /dev/industry-hero; defaults are what the
+   pages ship with. Kept so the direction can be changed later without
+   rebuilding anything.
+   ============================================================ */
+
+/* INK — dark theme only (paper is always white ink).
+   white: the plate stays white; orange is only the bloom at the ground.
+   spot:  white plate with ONE structure in orange: a tall, narrow
+          radial column centred on the plate's focus (the phone crop
+          anchor, which is the focal building on every plate) paints
+          that building's lines orange top to bottom and lets the
+          street either side stay white. This is the illustration
+          system's own rule — one orange focal per drawing — and it is
+          the default. ember (whole city orange) stays for comparison. */
+.iz[data-theme="dark"] .izih[data-ink="white"],
+.iz[data-theme="dark"] .izih[data-ink="spot"] {
+  --izih-ink-a: rgba(255, 255, 255, 0);
+  --izih-ink-b: rgba(255, 255, 255, 0.5);
+  --izih-ink-c: #fff;
+  --izih-ink-d: #fff;
+  --izih-bloom: color-mix(in srgb, var(--izih-accent) 24%, transparent);
+}
+.iz[data-theme="dark"] .izih[data-ink="spot"] .izih-ink {
+  background:
+    radial-gradient(ellipse 15% 96% at var(--izih-focus) 100%, var(--izih-accent) 0%, var(--izih-accent) 58%, color-mix(in srgb, var(--izih-accent) 60%, transparent) 76%, transparent 100%),
+    linear-gradient(to bottom, var(--izih-ink-a) 0%, var(--izih-ink-b) 34%, var(--izih-ink-c) 72%, var(--izih-ink-d) 100%);
+}
+
+/* CTA — white primary with the field as its ink (the pre-rebuild pair)
+   for fields where orange-on-warm has no hue contrast. */
+.izih[data-cta="white"] {
+  --izih-cta-bg: #fff;
+  --izih-cta-ink: var(--izih-field);
+  --izih-cta-hover: rgba(255, 255, 255, 0.88);
+}
+.iz[data-theme="dark"] .izih[data-cta="white"] {
+  --izih-cta-ink: #0b0d11;
+}
+
+/* PAPER TONE — deep: the field never lifts at the ground (no lighter
+   band, no bloom to speak of), it only darkens toward the top. For the
+   warm fields (maroon, brown, wine) where lifting toward a tint reads
+   as pink. */
+.izih[data-paper="deep"] {
+  --izih-g0: color-mix(in oklab, var(--izih-field), #000 55%);
+  --izih-g1: color-mix(in oklab, var(--izih-field), #000 14%);
+  --izih-g2: var(--izih-field);
+  --izih-bloom: color-mix(in srgb, var(--izih-tint) 14%, transparent);
+}
+.iz[data-theme="dark"] .izih[data-paper="deep"] {
+  --izih-g0: #07080a;
+  --izih-g1: #0b0d11;
+  --izih-g2: color-mix(in oklab, #0b0d11, var(--izih-field) 64%);
+  --izih-bloom: color-mix(in srgb, var(--izih-accent) 32%, transparent);
+}
+
+/* ---------- scene: everything behind the copy ---------- */
+.izih-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* the drafting sheet — only the sheet variant shows it */
+.izih-sheet {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+.izih[data-v="sheet"] .izih-sheet {
+  display: block;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.085) 0 1px, transparent 1px 160px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.085) 0 1px, transparent 1px 160px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+}
+/* edge rulers: a tick every 32px, a long tick every 160px */
+.izih[data-v="sheet"] .izih-sheet::before,
+.izih[data-v="sheet"] .izih-sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 160px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 32px) 0 0 / 7px 100% no-repeat;
+}
+.izih[data-v="sheet"] .izih-sheet::before { left: 0; }
+.izih[data-v="sheet"] .izih-sheet::after { right: 0; transform: scaleX(-1); }
+
+/* horizon bloom: light rises from the ground */
+.izih-bloom {
+  position: absolute;
+  left: 50%;
+  bottom: -12%;
+  width: 130%;
+  height: 72%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 100%, var(--izih-bloom), transparent 62%);
+}
+
+/* THE ONLY THING THAT COUNTER-PARALLAXES. Anchored to the bottom
+   edge, with 20px hidden below it for the downward half of the travel
+   (every plate keeps ~8 % blank ground margin, 35–58 image px). */
+.izih-mv {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -20px;
+  height: calc(var(--izih-scene) + 20px);
+  will-change: transform;
+}
+
+/* the ink: a gradient seen THROUGH the plate. Cover-fit, anchored
+   bottom-centre (or the plate's own focus), so sky crops on desktop and
+   the sides crop on a phone. */
+.izih-ink {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--izih-ink-a) 0%,
+    var(--izih-ink-b) 34%,
+    var(--izih-ink-c) 72%,
+    var(--izih-ink-d) 100%
+  );
+  -webkit-mask-image: var(--izih-plate);
+  -webkit-mask-size: cover;
+  -webkit-mask-position: var(--izih-focus) 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--izih-plate);
+  mask-size: cover;
+  mask-position: var(--izih-focus) 100%;
+  mask-repeat: no-repeat;
+}
+
+/* ---------- copy ---------- */
+.izih-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding-top: var(--nav-h, 66px);
+}
+/* radial scrim behind the copy: the one place the ink is pushed back */
+.izih-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1100px, 120vw);
+  height: 90%;
+  transform: translate(-50%, -46%);
+  background: radial-gradient(ellipse at 50% 50%, var(--izih-scrim), transparent 68%);
+  pointer-events: none;
+}
+.izih-plate {
+  flex: none;
+  height: var(--izih-band);
+}
+
+.izih-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(40px, 6vh, 72px) var(--wrap-gutter, 28px) clamp(24px, 4vh, 40px);
+}
+
+.izih-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: var(--mono);
+  font-size: var(--fs-mono, 11.5px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+.izih-eyebrow::before,
+.izih-eyebrow::after {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 1px;
+  background: var(--izih-accent);
+}
+
+.izih-h1 {
+  max-width: 18ch;
+  margin: 0 0 18px;
+  font-family: var(--disp);
+  /* the `.iz` system tops out at 600 — nothing here goes heavier */
+  font-weight: var(--fw-disp, 600);
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: var(--lh-hero, 1.06);
+  letter-spacing: var(--ls-hero, -0.025em);
+  color: #fff;
+  text-shadow: var(--izih-glow);
+  text-wrap: balance;
+}
+.izih[data-v="sheet"] .izih-h1 { font-size: clamp(30px, 3.6vw, 50px); }
+
+.izih-sub {
+  max-width: 58ch;
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  text-wrap: pretty;
+}
+
+.izih-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* `.iz a { color: inherit }` in home2.css is (0,1,1) and outranks a bare
+   class, so these are written as `.iz a.izih-btn` — the same trap that
+   flattened the footer badges and the review-wall badge. */
+.iz a.izih-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill, 999px);
+  font-family: var(--body);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--dur, 0.3s) var(--ease, ease),
+    border-color var(--dur, 0.3s) var(--ease, ease), transform var(--dur, 0.3s) var(--ease, ease);
+}
+/* Primary defaults to the accent on both themes — on the colour field
+   it is the one warm object; on dark it matches the ink. data-cta="white"
+   swaps the pair (see the study knobs). Near-black ink on the orange is
+   ≥ 8:1; field ink on white is ≥ 7:1 on every field. */
+.iz a.izih-btn--primary {
+  background: var(--izih-cta-bg);
+  color: var(--izih-cta-ink);
+}
+.iz a.izih-btn--primary:hover {
+  background: var(--izih-cta-hover);
+  transform: translateY(-1px);
+}
+.iz a.izih-btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #fff;
+}
+.iz a.izih-btn--ghost:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+.iz a.izih-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   TRANSPARENT NAV OVER THE HERO
+   The bar is IzNav in overlay mode with light ink forced (see
+   IzNav `overlayInk`). Nothing here; the rules live in iznav.css.
+   ============================================================ */
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Short viewports: compress the copy before anything else gives. */
+@media (max-height: 760px) {
+  .izih-copy { padding-top: 32px; padding-bottom: 16px; }
+  .izih-h1 { font-size: clamp(30px, 3.6vw, 46px); margin-bottom: 12px; }
+  .izih-sub { font-size: 15.5px; margin-bottom: 20px; }
+}
+
+@media (max-width: 820px) {
+  /* The city keeps 60svh of the screen and the copy sits in the top
+     40. Cover-fit is height-driven here, so at 390px about a quarter
+     of a 3:1 plate is on screen — HARD side crop, on purpose; a
+     full-width band would be a sliver of hatching. `--izih-focus`
+     picks which quarter. */
+  .izih {
+    --izih-band: 30svh;
+    --izih-scene: 62svh;
+  }
+  .izih[data-v="sheet"] {
+    --izih-band: 40svh;
+    --izih-scene: 46svh;
+  }
+  .izih-copy { padding: 36px 20px 20px; }
+  .izih-h1 { font-size: clamp(30px, 8.6vw, 40px); max-width: 100%; }
+  .izih-sub { font-size: 15.5px; }
+  .izih-ctas { width: 100%; }
+  .iz a.izih-btn { flex: 1 1 100%; }
+  .izih-stage::before { width: 140vw; }
+
+  .izih[data-v="sheet"] .izih-sheet::before,
+  .izih[data-v="sheet"] .izih-sheet::after { display: none; }
+}
+
+/* ============================================================
+   REDUCED MOTION — marquee off, and the JS parallax bails out
+   before it ever writes a transform. Static scene.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .iz a.izih-btn { transition: none; }
+  .iz a.izih-btn:hover { transform: none; }
+}

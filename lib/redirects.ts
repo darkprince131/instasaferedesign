@@ -31,6 +31,32 @@ export type Redirect = { source: string; destination: string; permanent: boolean
    Sources stay unslashed: Next matches them after normalisation, so one
    entry covers both forms. */
 export const REDIRECTS: Redirect[] = [
+  /* ▸ RETIRED 2026-09-06 ◂ The pricing page and the three comparison
+     pages are not kept: the site does not publish prices, and the
+     comparison argument now lives on Why InstaSafe and the Zero Trust
+     guide. Data-loss prevention IS the endpoint-controls page. The nine
+     old solution URLs below duplicated a /solutions/* page written
+     since; each goes to the page that superseded it. All were indexed,
+     so each is a 308 — equity passes, nothing 404s. */
+  { source: "/instasafe-zero-trust-pricing", destination: "/contact-us/", permanent: true },
+  { source: "/zero-trust-vs-vpn", destination: "/what-is-zero-trust/", permanent: true },
+  { source: "/instasafe-zero-trust-vs-zscaler-private-access", destination: "/why-instasafe-zero-trust/", permanent: true },
+  { source: "/instasafe-zero-trust-vs-fortinet-vpn", destination: "/why-instasafe-zero-trust/", permanent: true },
+  { source: "/solutions/data-loss-prevention", destination: "/platform/endpoint-controls/", permanent: true },
+  { source: "/solutions/instasafe-secure-web-gateway", destination: "/secure-enterprise-browser/", permanent: true },
+  { source: "/solutions/documentation-secure-web-gateway", destination: "/secure-enterprise-browser/", permanent: true },
+  { source: "/solutions/internet-access-control", destination: "/secure-enterprise-browser/", permanent: true },
+  { source: "/solutions/website-traffic-filtering", destination: "/secure-enterprise-browser/", permanent: true },
+  { source: "/solutions/privileged-access-management", destination: "/solutions/privileged-access/", permanent: true },
+  { source: "/solutions/pam-privilege-session-manager", destination: "/solutions/privileged-access/", permanent: true },
+  { source: "/solutions/pam-privilege-password-manager", destination: "/solutions/privileged-access/", permanent: true },
+  { source: "/secure-cloud-applications", destination: "/solutions/secure-cloud-access/", permanent: true },
+  { source: "/secure-devops-access", destination: "/solutions/devops-security/", permanent: true },
+  { source: "/secure-voip-access", destination: "/solutions/secure-voip/", permanent: true },
+  { source: "/solutions/vdi-desktop-and-application-virtualization", destination: "/solutions/vdi-alternative/", permanent: true },
+  { source: "/solutions/vdi-desktop-as-a-service", destination: "/solutions/vdi-alternative/", permanent: true },
+  { source: "/solutions/vdi-remote-application-server", destination: "/solutions/vdi-alternative/", permanent: true },
+  { source: "/solutions/vdi-secure-digital-workspace", destination: "/solutions/vdi-alternative/", permanent: true },
   /* Old build paths → canonical sitemap URLs (SEO-locked). */
   { source: "/platform/ztna", destination: "/zero-trust-network-access/", permanent: true },
   { source: "/platform/sso", destination: "/zero-trust-features/single-sign-on/", permanent: true },
@@ -51,7 +77,7 @@ export const REDIRECTS: Redirect[] = [
   { source: "/secure-identity-cloud", destination: "/platform/iam/", permanent: true },
   { source: "/instasafe-secure-access", destination: "/zero-trust-network-access/", permanent: true },
   { source: "/zero-trust-ransomware", destination: "/what-is-zero-trust/", permanent: true },
-  { source: "/cybersecurity-cost", destination: "/instasafe-zero-trust-pricing/", permanent: true },
+  { source: "/cybersecurity-cost", destination: "/contact-us/", permanent: true },
   { source: "/business-continuity-planning", destination: "/secure-remote-access/", permanent: true },
   /* An editorial listicle with no product equivalent. The newsroom is
      where that kind of writing lives now — closer than any product page
@@ -143,150 +169,154 @@ export const REDIRECTS: Redirect[] = [
    themselves ranked, and re-publishing them at their own URLs would
    recover the impressions rather than forwarding them.
    ============================================================ */
+/* ▸ 2026-09-06 ◂ Every term now has its own entry on /glossary
+   (components/izpages/glossary/glossary-data.ts, anchored by the old
+   slug), so each old term URL lands on its definition rather than on a
+   product page. The entry links onward to the product. */
 export const GLOSSARY_REDIRECTS: Redirect[] = [
   /* Authentication factors and methods */
-  { source: "/glossary/what-is-two-factor-authentication", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-three-factor-authentication", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-single-factor-authentication", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-cloud-mfa", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/how-to-set-up-mfa-for-remote-desktop", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-biometric-authentication", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-biometric-verification", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-certificate-based-authentication", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-fido-authentication", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-webauthn", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-a-time-based-one-time-password-totp", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/limitations-of-knowledge-based-authentication", destination: "/multifactor-authentication/", permanent: true },
-  { source: "/glossary/what-is-modern-authentication", destination: "/multifactor-authentication/", permanent: true },
+  { source: "/glossary/what-is-two-factor-authentication", destination: "/glossary/#what-is-two-factor-authentication", permanent: true },
+  { source: "/glossary/what-is-three-factor-authentication", destination: "/glossary/#what-is-three-factor-authentication", permanent: true },
+  { source: "/glossary/what-is-single-factor-authentication", destination: "/glossary/#what-is-single-factor-authentication", permanent: true },
+  { source: "/glossary/what-is-cloud-mfa", destination: "/glossary/#what-is-cloud-mfa", permanent: true },
+  { source: "/glossary/how-to-set-up-mfa-for-remote-desktop", destination: "/glossary/#how-to-set-up-mfa-for-remote-desktop", permanent: true },
+  { source: "/glossary/what-is-biometric-authentication", destination: "/glossary/#what-is-biometric-authentication", permanent: true },
+  { source: "/glossary/what-is-biometric-verification", destination: "/glossary/#what-is-biometric-verification", permanent: true },
+  { source: "/glossary/what-is-certificate-based-authentication", destination: "/glossary/#what-is-certificate-based-authentication", permanent: true },
+  { source: "/glossary/what-is-fido-authentication", destination: "/glossary/#what-is-fido-authentication", permanent: true },
+  { source: "/glossary/what-is-webauthn", destination: "/glossary/#what-is-webauthn", permanent: true },
+  { source: "/glossary/what-is-a-time-based-one-time-password-totp", destination: "/glossary/#what-is-a-time-based-one-time-password-totp", permanent: true },
+  { source: "/glossary/limitations-of-knowledge-based-authentication", destination: "/glossary/#limitations-of-knowledge-based-authentication", permanent: true },
+  { source: "/glossary/what-is-modern-authentication", destination: "/glossary/#what-is-modern-authentication", permanent: true },
 
   /* Single sign-on and federation */
-  { source: "/glossary/what-is-web-sso", destination: "/zero-trust-features/single-sign-on/", permanent: true },
-  { source: "/glossary/what-is-federated-identity-and-how-does-it-work", destination: "/zero-trust-features/single-sign-on/", permanent: true },
-  { source: "/glossary/what-is-adfs", destination: "/zero-trust-features/single-sign-on/", permanent: true },
-  { source: "/glossary/what-is-an-identity-provider-idp", destination: "/zero-trust-features/single-sign-on/", permanent: true },
-  { source: "/glossary/what-is-web-access-management-wam", destination: "/zero-trust-features/single-sign-on/", permanent: true },
+  { source: "/glossary/what-is-web-sso", destination: "/glossary/#what-is-web-sso", permanent: true },
+  { source: "/glossary/what-is-federated-identity-and-how-does-it-work", destination: "/glossary/#what-is-federated-identity-and-how-does-it-work", permanent: true },
+  { source: "/glossary/what-is-adfs", destination: "/glossary/#what-is-adfs", permanent: true },
+  { source: "/glossary/what-is-an-identity-provider-idp", destination: "/glossary/#what-is-an-identity-provider-idp", permanent: true },
+  { source: "/glossary/what-is-web-access-management-wam", destination: "/glossary/#what-is-web-access-management-wam", permanent: true },
 
   /* Auth protocols and tokens */
-  { source: "/glossary/what-is-oauth-2-0", destination: "/solutions/idam-authentication-protocols/", permanent: true },
-  { source: "/glossary/what-is-jwt-and-how-does-it-works", destination: "/solutions/idam-authentication-protocols/", permanent: true },
-  { source: "/glossary/what-is-ldap-authentication-and-how-does-it-work", destination: "/solutions/idam-authentication-protocols/", permanent: true },
-  { source: "/glossary/what-is-api-authentication-and-authorisation", destination: "/solutions/idam-authentication-protocols/", permanent: true },
-  { source: "/glossary/what-is-authentication-authorisation-and-accounting-aaa", destination: "/solutions/idam-authentication-protocols/", permanent: true },
-  { source: "/glossary/what-is-an-api-key", destination: "/solutions/idam-authentication-protocols/", permanent: true },
-  { source: "/glossary/what-is-email-authentication", destination: "/solutions/idam-authentication-protocols/", permanent: true },
-  { source: "/glossary/how-to-authenticate-your-email-in-5-steps", destination: "/solutions/idam-authentication-protocols/", permanent: true },
+  { source: "/glossary/what-is-oauth-2-0", destination: "/glossary/#what-is-oauth-2-0", permanent: true },
+  { source: "/glossary/what-is-jwt-and-how-does-it-works", destination: "/glossary/#what-is-jwt-and-how-does-it-works", permanent: true },
+  { source: "/glossary/what-is-ldap-authentication-and-how-does-it-work", destination: "/glossary/#what-is-ldap-authentication-and-how-does-it-work", permanent: true },
+  { source: "/glossary/what-is-api-authentication-and-authorisation", destination: "/glossary/#what-is-api-authentication-and-authorisation", permanent: true },
+  { source: "/glossary/what-is-authentication-authorisation-and-accounting-aaa", destination: "/glossary/#what-is-authentication-authorisation-and-accounting-aaa", permanent: true },
+  { source: "/glossary/what-is-an-api-key", destination: "/glossary/#what-is-an-api-key", permanent: true },
+  { source: "/glossary/what-is-email-authentication", destination: "/glossary/#what-is-email-authentication", permanent: true },
+  { source: "/glossary/how-to-authenticate-your-email-in-5-steps", destination: "/glossary/#how-to-authenticate-your-email-in-5-steps", permanent: true },
 
   /* API-layer security */
-  { source: "/glossary/how-to-secure-apis-from-injection-attacks", destination: "/zero-trust-application-access/", permanent: true },
-  { source: "/glossary/what-is-the-owasp-api-security-top-10", destination: "/zero-trust-application-access/", permanent: true },
+  { source: "/glossary/how-to-secure-apis-from-injection-attacks", destination: "/glossary/#how-to-secure-apis-from-injection-attacks", permanent: true },
+  { source: "/glossary/what-is-the-owasp-api-security-top-10", destination: "/glossary/#what-is-the-owasp-api-security-top-10", permanent: true },
 
   /* Identity management, generally */
-  { source: "/glossary/what-is-identity-and-access-management-iam", destination: "/platform/iam/", permanent: true },
-  { source: "/glossary/what-is-ciam", destination: "/platform/iam/", permanent: true },
-  { source: "/glossary/what-is-identity-as-a-service", destination: "/platform/iam/", permanent: true },
+  { source: "/glossary/what-is-identity-and-access-management-iam", destination: "/glossary/#what-is-identity-and-access-management-iam", permanent: true },
+  { source: "/glossary/what-is-ciam", destination: "/glossary/#what-is-ciam", permanent: true },
+  { source: "/glossary/what-is-identity-as-a-service", destination: "/glossary/#what-is-identity-as-a-service", permanent: true },
 
   /* Directories */
-  { source: "/glossary/what-are-directory-services", destination: "/solutions/idam-directory-sync/", permanent: true },
-  { source: "/glossary/what-is-azure-active-directory", destination: "/solutions/idam-directory-sync/", permanent: true },
-  { source: "/glossary/a-complete-guide-on-active-directory-authentication", destination: "/solutions/idam-directory-sync/", permanent: true },
+  { source: "/glossary/what-are-directory-services", destination: "/glossary/#what-are-directory-services", permanent: true },
+  { source: "/glossary/what-is-azure-active-directory", destination: "/glossary/#what-is-azure-active-directory", permanent: true },
+  { source: "/glossary/a-complete-guide-on-active-directory-authentication", destination: "/glossary/#a-complete-guide-on-active-directory-authentication", permanent: true },
 
   /* Joiner-mover-leaver */
-  { source: "/glossary/what-is-automated-provisioning", destination: "/solutions/idam-lifecycle-management/", permanent: true },
-  { source: "/glossary/what-is-provisioning", destination: "/solutions/idam-lifecycle-management/", permanent: true },
-  { source: "/glossary/what-is-deprovisioning", destination: "/solutions/idam-lifecycle-management/", permanent: true },
-  { source: "/glossary/what-is-user-provisioning-and-deprovisioning", destination: "/solutions/idam-lifecycle-management/", permanent: true },
-  { source: "/glossary/what-is-just-in-time-provisioning", destination: "/solutions/idam-lifecycle-management/", permanent: true },
-  { source: "/glossary/what-is-user-lifecycle-management", destination: "/solutions/idam-lifecycle-management/", permanent: true },
+  { source: "/glossary/what-is-automated-provisioning", destination: "/glossary/#what-is-automated-provisioning", permanent: true },
+  { source: "/glossary/what-is-provisioning", destination: "/glossary/#what-is-provisioning", permanent: true },
+  { source: "/glossary/what-is-deprovisioning", destination: "/glossary/#what-is-deprovisioning", permanent: true },
+  { source: "/glossary/what-is-user-provisioning-and-deprovisioning", destination: "/glossary/#what-is-user-provisioning-and-deprovisioning", permanent: true },
+  { source: "/glossary/what-is-just-in-time-provisioning", destination: "/glossary/#what-is-just-in-time-provisioning", permanent: true },
+  { source: "/glossary/what-is-user-lifecycle-management", destination: "/glossary/#what-is-user-lifecycle-management", permanent: true },
 
   /* User administration */
-  { source: "/glossary/what-is-user-management", destination: "/solutions/idam-user-management/", permanent: true },
-  { source: "/glossary/what-is-self-service-password-reset", destination: "/solutions/idam-user-management/", permanent: true },
+  { source: "/glossary/what-is-user-management", destination: "/glossary/#what-is-user-management", permanent: true },
+  { source: "/glossary/what-is-self-service-password-reset", destination: "/glossary/#what-is-self-service-password-reset", permanent: true },
 
   /* Access control and authorisation */
-  { source: "/glossary/what-is-access-control-models", destination: "/solutions/idam-access-control/", permanent: true },
-  { source: "/glossary/what-is-role-based-access-control-rbac", destination: "/solutions/idam-access-control/", permanent: true },
-  { source: "/glossary/what-is-conditional-access", destination: "/solutions/idam-access-control/", permanent: true },
-  { source: "/glossary/what-is-geolocation-based-access", destination: "/solutions/idam-access-control/", permanent: true },
-  { source: "/glossary/what-is-broken-access-control-vulnerability-and-how-to-prevent-it", destination: "/solutions/idam-access-control/", permanent: true },
-  { source: "/glossary/authentication-vs-authorization", destination: "/solutions/idam-access-control/", permanent: true },
-  { source: "/glossary/what-is-broken-function-level-authorisation-bfla", destination: "/solutions/idam-access-control/", permanent: true },
-  { source: "/glossary/what-is-broken-object-level-authorisation-bola-and-how-to-fix-it", destination: "/solutions/idam-access-control/", permanent: true },
+  { source: "/glossary/what-is-access-control-models", destination: "/glossary/#what-is-access-control-models", permanent: true },
+  { source: "/glossary/what-is-role-based-access-control-rbac", destination: "/glossary/#what-is-role-based-access-control-rbac", permanent: true },
+  { source: "/glossary/what-is-conditional-access", destination: "/glossary/#what-is-conditional-access", permanent: true },
+  { source: "/glossary/what-is-geolocation-based-access", destination: "/glossary/#what-is-geolocation-based-access", permanent: true },
+  { source: "/glossary/what-is-broken-access-control-vulnerability-and-how-to-prevent-it", destination: "/glossary/#what-is-broken-access-control-vulnerability-and-how-to-prevent-it", permanent: true },
+  { source: "/glossary/authentication-vs-authorization", destination: "/glossary/#authentication-vs-authorization", permanent: true },
+  { source: "/glossary/what-is-broken-function-level-authorisation-bfla", destination: "/glossary/#what-is-broken-function-level-authorisation-bfla", permanent: true },
+  { source: "/glossary/what-is-broken-object-level-authorisation-bola-and-how-to-fix-it", destination: "/glossary/#what-is-broken-object-level-authorisation-bola-and-how-to-fix-it", permanent: true },
 
   /* Privilege */
-  { source: "/glossary/what-are-privileged-accounts", destination: "/solutions/privileged-access-management/", permanent: true },
-  { source: "/glossary/what-is-privileged-access-management-pam", destination: "/solutions/privileged-access-management/", permanent: true },
-  { source: "/glossary/what-is-privileged-identity-management-pim", destination: "/solutions/privileged-access-management/", permanent: true },
-  { source: "/glossary/privilege-elevation-and-delegation-management", destination: "/solutions/privileged-access-management/", permanent: true },
-  { source: "/glossary/what-is-least-privilege-access", destination: "/solutions/privileged-access-management/", permanent: true },
-  { source: "/glossary/what-is-privileged-remote-access", destination: "/solutions/privileged-access-management/", permanent: true },
+  { source: "/glossary/what-are-privileged-accounts", destination: "/glossary/#what-are-privileged-accounts", permanent: true },
+  { source: "/glossary/what-is-privileged-access-management-pam", destination: "/glossary/#what-is-privileged-access-management-pam", permanent: true },
+  { source: "/glossary/what-is-privileged-identity-management-pim", destination: "/glossary/#what-is-privileged-identity-management-pim", permanent: true },
+  { source: "/glossary/privilege-elevation-and-delegation-management", destination: "/glossary/#privilege-elevation-and-delegation-management", permanent: true },
+  { source: "/glossary/what-is-least-privilege-access", destination: "/glossary/#what-is-least-privilege-access", permanent: true },
+  { source: "/glossary/what-is-privileged-remote-access", destination: "/glossary/#what-is-privileged-remote-access", permanent: true },
 
   /* Privileged sessions */
-  { source: "/glossary/what-is-privileged-session-management", destination: "/solutions/pam-privilege-session-manager/", permanent: true },
+  { source: "/glossary/what-is-privileged-session-management", destination: "/glossary/#what-is-privileged-session-management", permanent: true },
 
   /* What a VPN is — answered by the page arguing against one */
-  { source: "/glossary/what-is-a-vpn", destination: "/vpn-alternative/", permanent: true },
-  { source: "/glossary/what-is-a-business-vpn", destination: "/vpn-alternative/", permanent: true },
-  { source: "/glossary/what-is-enterprise-vpn", destination: "/vpn-alternative/", permanent: true },
-  { source: "/glossary/what-is-site-to-site-vpn", destination: "/vpn-alternative/", permanent: true },
-  { source: "/glossary/what-is-a-vpn-passthrough", destination: "/vpn-alternative/", permanent: true },
+  { source: "/glossary/what-is-a-vpn", destination: "/glossary/#what-is-a-vpn", permanent: true },
+  { source: "/glossary/what-is-a-business-vpn", destination: "/glossary/#what-is-a-business-vpn", permanent: true },
+  { source: "/glossary/what-is-enterprise-vpn", destination: "/glossary/#what-is-enterprise-vpn", permanent: true },
+  { source: "/glossary/what-is-site-to-site-vpn", destination: "/glossary/#what-is-site-to-site-vpn", permanent: true },
+  { source: "/glossary/what-is-a-vpn-passthrough", destination: "/glossary/#what-is-a-vpn-passthrough", permanent: true },
 
   /* Remote access */
-  { source: "/glossary/what-is-remote-access-vpn", destination: "/secure-remote-access/", permanent: true },
+  { source: "/glossary/what-is-remote-access-vpn", destination: "/glossary/#what-is-remote-access-vpn", permanent: true },
 
   /* Always-on connectivity */
-  { source: "/glossary/what-is-always-on-vpn", destination: "/zero-trust-features/always-on/", permanent: true },
+  { source: "/glossary/what-is-always-on-vpn", destination: "/glossary/#what-is-always-on-vpn", permanent: true },
 
   /* The comparison itself */
-  { source: "/glossary/overview-of-ztna-vs-vpn", destination: "/zero-trust-vs-vpn/", permanent: true },
+  { source: "/glossary/overview-of-ztna-vs-vpn", destination: "/glossary/#overview-of-ztna-vs-vpn", permanent: true },
 
   /* The model */
-  { source: "/glossary/what-is-zero-trust", destination: "/what-is-zero-trust/", permanent: true },
+  { source: "/glossary/what-is-zero-trust", destination: "/glossary/#what-is-zero-trust", permanent: true },
 
   /* Network-layer zero trust */
-  { source: "/glossary/what-is-zero-trust-network-access-ztna", destination: "/zero-trust-network-access/", permanent: true },
-  { source: "/glossary/what-is-network-security", destination: "/zero-trust-network-access/", permanent: true },
-  { source: "/glossary/what-is-network-segmentation", destination: "/zero-trust-network-access/", permanent: true },
-  { source: "/glossary/what-is-an-it-infrastructure-security", destination: "/zero-trust-network-access/", permanent: true },
+  { source: "/glossary/what-is-zero-trust-network-access-ztna", destination: "/glossary/#what-is-zero-trust-network-access-ztna", permanent: true },
+  { source: "/glossary/what-is-network-security", destination: "/glossary/#what-is-network-security", permanent: true },
+  { source: "/glossary/what-is-network-segmentation", destination: "/glossary/#what-is-network-segmentation", permanent: true },
+  { source: "/glossary/what-is-an-it-infrastructure-security", destination: "/glossary/#what-is-an-it-infrastructure-security", permanent: true },
 
   /* Cloud */
-  { source: "/glossary/what-is-a-cloud-access-security-broker-casb", destination: "/secure-cloud-applications/", permanent: true },
-  { source: "/glossary/what-is-a-cloud-proxy", destination: "/secure-cloud-applications/", permanent: true },
-  { source: "/glossary/what-is-a-multi-tenant-cloud", destination: "/secure-cloud-applications/", permanent: true },
-  { source: "/glossary/what-is-cloud-network-security", destination: "/secure-cloud-applications/", permanent: true },
-  { source: "/glossary/what-is-cloud-workload-security", destination: "/secure-cloud-applications/", permanent: true },
-  { source: "/glossary/what-is-hybrid-cloud-security", destination: "/secure-cloud-applications/", permanent: true },
-  { source: "/glossary/what-is-the-shared-responsibility-model", destination: "/secure-cloud-applications/", permanent: true },
+  { source: "/glossary/what-is-a-cloud-access-security-broker-casb", destination: "/glossary/#what-is-a-cloud-access-security-broker-casb", permanent: true },
+  { source: "/glossary/what-is-a-cloud-proxy", destination: "/glossary/#what-is-a-cloud-proxy", permanent: true },
+  { source: "/glossary/what-is-a-multi-tenant-cloud", destination: "/glossary/#what-is-a-multi-tenant-cloud", permanent: true },
+  { source: "/glossary/what-is-cloud-network-security", destination: "/glossary/#what-is-cloud-network-security", permanent: true },
+  { source: "/glossary/what-is-cloud-workload-security", destination: "/glossary/#what-is-cloud-workload-security", permanent: true },
+  { source: "/glossary/what-is-hybrid-cloud-security", destination: "/glossary/#what-is-hybrid-cloud-security", permanent: true },
+  { source: "/glossary/what-is-the-shared-responsibility-model", destination: "/glossary/#what-is-the-shared-responsibility-model", permanent: true },
 
   /* Endpoints and the threats against them */
-  { source: "/glossary/what-is-endpoint-security", destination: "/platform/endpoint-controls/", permanent: true },
-  { source: "/glossary/what-is-advanced-endpoint-protection", destination: "/platform/endpoint-controls/", permanent: true },
-  { source: "/glossary/what-is-next-generation-endpoint-security", destination: "/platform/endpoint-controls/", permanent: true },
-  { source: "/glossary/what-is-endpoint-management", destination: "/platform/endpoint-controls/", permanent: true },
-  { source: "/glossary/why-is-endpoint-hardening-essential-for-cybersecurity", destination: "/platform/endpoint-controls/", permanent: true },
-  { source: "/glossary/what-is-advanced-threat-protection", destination: "/platform/endpoint-controls/", permanent: true },
-  { source: "/glossary/what-is-malware", destination: "/platform/endpoint-controls/", permanent: true },
-  { source: "/glossary/what-are-ransomware-attacks", destination: "/platform/endpoint-controls/", permanent: true },
+  { source: "/glossary/what-is-endpoint-security", destination: "/glossary/#what-is-endpoint-security", permanent: true },
+  { source: "/glossary/what-is-advanced-endpoint-protection", destination: "/glossary/#what-is-advanced-endpoint-protection", permanent: true },
+  { source: "/glossary/what-is-next-generation-endpoint-security", destination: "/glossary/#what-is-next-generation-endpoint-security", permanent: true },
+  { source: "/glossary/what-is-endpoint-management", destination: "/glossary/#what-is-endpoint-management", permanent: true },
+  { source: "/glossary/why-is-endpoint-hardening-essential-for-cybersecurity", destination: "/glossary/#why-is-endpoint-hardening-essential-for-cybersecurity", permanent: true },
+  { source: "/glossary/what-is-advanced-threat-protection", destination: "/glossary/#what-is-advanced-threat-protection", permanent: true },
+  { source: "/glossary/what-is-malware", destination: "/glossary/#what-is-malware", permanent: true },
+  { source: "/glossary/what-are-ransomware-attacks", destination: "/glossary/#what-are-ransomware-attacks", permanent: true },
 
   /* Data loss */
-  { source: "/glossary/what-is-data-loss-prevention", destination: "/solutions/data-loss-prevention/", permanent: true },
-  { source: "/glossary/how-to-implement-data-loss-prevention-strategy", destination: "/solutions/data-loss-prevention/", permanent: true },
-  { source: "/glossary/what-is-exact-data-match-edm", destination: "/solutions/data-loss-prevention/", permanent: true },
-  { source: "/glossary/what-is-a-data-breach", destination: "/solutions/data-loss-prevention/", permanent: true },
+  { source: "/glossary/what-is-data-loss-prevention", destination: "/glossary/#what-is-data-loss-prevention", permanent: true },
+  { source: "/glossary/how-to-implement-data-loss-prevention-strategy", destination: "/glossary/#how-to-implement-data-loss-prevention-strategy", permanent: true },
+  { source: "/glossary/what-is-exact-data-match-edm", destination: "/glossary/#what-is-exact-data-match-edm", permanent: true },
+  { source: "/glossary/what-is-a-data-breach", destination: "/glossary/#what-is-a-data-breach", permanent: true },
 
   /* Web and traffic filtering */
-  { source: "/glossary/what-is-url-filtering", destination: "/solutions/website-traffic-filtering/", permanent: true },
-  { source: "/glossary/what-is-web-content-filtering", destination: "/solutions/website-traffic-filtering/", permanent: true },
-  { source: "/glossary/what-is-web-filtering", destination: "/solutions/website-traffic-filtering/", permanent: true },
-  { source: "/glossary/what-is-greylisting", destination: "/solutions/website-traffic-filtering/", permanent: true },
+  { source: "/glossary/what-is-url-filtering", destination: "/glossary/#what-is-url-filtering", permanent: true },
+  { source: "/glossary/what-is-web-content-filtering", destination: "/glossary/#what-is-web-content-filtering", permanent: true },
+  { source: "/glossary/what-is-web-filtering", destination: "/glossary/#what-is-web-filtering", permanent: true },
+  { source: "/glossary/what-is-greylisting", destination: "/glossary/#what-is-greylisting", permanent: true },
 
   /* Virtual desktops */
-  { source: "/glossary/what-is-virtual-desktop-infrastructure", destination: "/solutions/vdi-desktop-and-application-virtualization/", permanent: true },
+  { source: "/glossary/what-is-virtual-desktop-infrastructure", destination: "/glossary/#what-is-virtual-desktop-infrastructure", permanent: true },
 
   /* DevOps */
-  { source: "/glossary/what-is-a-devsecops", destination: "/secure-devops-access/", permanent: true },
+  { source: "/glossary/what-is-a-devsecops", destination: "/glossary/#what-is-a-devsecops", permanent: true },
 
   /* Compliance posture */
-  { source: "/glossary/secure-by-design-for-regulatory-compliance", destination: "/security/", permanent: true },
+  { source: "/glossary/secure-by-design-for-regulatory-compliance", destination: "/glossary/#secure-by-design-for-regulatory-compliance", permanent: true },
 ];
 
 /** Paths that must never appear in the sitemap, because they redirect. */

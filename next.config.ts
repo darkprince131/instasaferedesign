@@ -57,6 +57,31 @@ const nextConfig: NextConfig = {
             },
           ];
         },
+        /* NOT FOR TAKING. The illustration files under these folders are
+           fetched by the page (Sec-Fetch-Dest: empty / image) and must never
+           be opened as a document — typing the URL, "open image in new tab",
+           "save as". A navigation to one is rewritten to the guard route,
+           which answers 403. This is a courtesy lock, not security: anyone
+           with devtools can still take the markup, and nothing can stop
+           that. Social crawlers fetch /og/* as documents, so /og is NOT on
+           this list. PREVIEW has no rewrites (static export). */
+        async rewrites() {
+          const guard = (source: string) => ({
+            source,
+            has: [{ type: "header" as const, key: "sec-fetch-dest", value: "document" }],
+            destination: "/asset-guard",
+          });
+          return [
+            guard("/lineart/:path*"),
+            guard("/industries/hero/:path*"),
+            guard("/solutions/hero/:path*"),
+            guard("/people/:path*"),
+            guard("/illustrations/:path*"),
+            guard("/case-studies/:key/:file.webp"),
+            guard("/case-studies/:key/:file.jpg"),
+            guard("/case-studies/:key/:file.png"),
+          ];
+        },
         async redirects() {
           /* Declared in lib/redirects.ts so app/sitemap.ts can exclude the
              same sources. Listing a redirect in the sitemap publishes a 308

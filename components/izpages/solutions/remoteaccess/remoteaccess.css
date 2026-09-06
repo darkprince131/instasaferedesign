@@ -1,0 +1,403 @@
+/* ============================================================
+   RaUseCases — the three secure-remote-access use cases, drawn.
+
+   The artwork is generated (RaSceneArt.tsx, from
+   prototypes/remote-access-ref/remote-access.html); everything
+   below is colour, layout, state and choreography.
+
+   COLOUR. The prototype's tonal remap gives every source colour in
+   the isometric artwork its own variable, `--c-<family>-<srchex>`,
+   with a dark value and a paper value. That is what keeps four and
+   five shading steps per object instead of flattening the whole set
+   onto one grey ramp. Literal hex is allowed inside those two
+   blocks and nowhere else: those definitions ARE the tokens. The
+   prototype's own semantic layer (--il-*) is renamed --ra-* here so
+   it cannot collide with the site-wide illustration tokens in
+   iz-system.css, and it is mapped onto site tokens wherever the
+   site has an opinion — muted ink, surface, line, orange.
+
+   ONE ORANGE PER SCENE, per the illustration catalogue: the app
+   links in scene one, the policy ring in scene two, the record
+   markers in scene three. Nothing else in the drawing is warm.
+
+   CHOREOGRAPHY. Each row carries `data-on`. It flips to "1" once
+   the row has been in view for a beat, and the toggle under the
+   copy lets a reader put it back. Transforms and opacity only.
+   ============================================================ */
+.izra {
+  padding-block: var(--sp-section);
+}
+
+/* ---------- section head ---------- */
+.izra-head {
+  max-width: 46ch;
+  margin-bottom: var(--sp-12);
+}
+.izra-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: var(--sp-4);
+}
+.izra-h2 {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  margin: 0;
+}
+.izra-h2 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* ---------- one use case ----------
+   The copy column is fixed and the drawing takes the rest, so the
+   three frames line up down the page and a reader's eye only has
+   to travel once. Under 900px the drawing goes first — the picture
+   is what distinguishes the three, and the copy reads underneath
+   it rather than pushing it below the fold. */
+.izra-row {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: var(--sp-10);
+  align-items: start;
+  padding-block: var(--sp-12);
+  border-top: 1px solid var(--line);
+}
+.izra-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+.izra-copy h3 {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h3);
+  margin: 0 0 var(--sp-3);
+}
+.izra-copy p {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  margin: 0 0 var(--sp-6);
+}
+
+/* ---------- the toggle ---------- */
+.izra-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.izra-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--tx-dim);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  padding: 9px 14px;
+  /* a label that wraps splits the pill in two — keep pairs short */
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.izra-toggle button:hover {
+  color: var(--tx);
+}
+.izra-toggle button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--btn-ink);
+}
+
+/* ---------- the frame ---------- */
+.izra-frame {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--bg-2);
+  padding: var(--sp-2);
+  overflow: hidden;
+  min-width: 0;
+
+  /* semantic layer — site tokens where the site has an opinion */
+  --ra-ink-soft: var(--tx-mute);
+  --ra-warn: var(--accent);
+  --ra-paper: var(--surface);
+  --ra-chip: var(--surface);
+  --ra-chip-line: var(--line-strong);
+  --ra-card: var(--bg-2);
+}
+.izra-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.izra-frame text {
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+@media (max-width: 900px) {
+  .izra-row {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+  .izra-frame {
+    order: -1;
+  }
+}
+
+/* ---- the drawing's own palette, dark --------------------------
+   The laptop shell, the plate rim and the paper stack are the only
+   parts still on the --ra-* ramp; everything in the desk set is on
+   the tonal --c-* vars. */
+.iz[data-theme="dark"] .izra-frame {
+  --ra-plate-3: #17171b;
+  --ra-device: #4b4b57;
+  --ra-device-2: #2a2a33;
+  --ra-device-3: #5c5c6a;
+
+  --c-brass-1d1944: #5C4A25; --c-brass-302665: #715A2D; --c-brass-3f65ae: #9C7D3E;
+  --c-brass-443d89: #896E39; --c-brass-5889d6: #BC9547; --c-brass-6db6f2: #C9A358;
+  --c-brass-7ddc5b: #BE974A; --c-brass-9fd8ff: #D6B572; --c-brass-b8dcf4: #D3B77E;
+  --c-brass-d4eff9: #D9BF8D; --c-brass-de7a00: #A27C2F; --c-brass-fd9f02: #B18834;
+  --c-brass-ff9d26: #C49639; --c-brass-ffc729: #C69739; --c-chair-302665: #323457;
+  --c-chair-3f65ae: #484A7D; --c-chair-443d89: #41426D; --c-cloth-b2323f: #554A72;
+  --c-cloth-d8483d: #615485; --c-cream-b2c1e0: #D8D5D0; --c-cream-bdc5ff: #E1DED9;
+  --c-cream-ccd3e0: #DDDAD6; --c-cream-d7ebff: #E6E3DF; --c-cream-def0f9: #E5E3DF;
+  --c-cream-e3f6fd: #E7E5E1; --c-cream-fbe8d3: #E4E2DD; --c-cream-fee3ff: #E8E6E2;
+  --c-cream-ffcbad: #DEDBD5; --c-cream-fffaf5: #EBE9E6; --c-cream-ffffff: #ECEBE9;
+  --c-desk-1d1944: #483424; --c-desk-302665: #5B422E; --c-desk-3f65ae: #845F42;
+  --c-desk-443d89: #72533B; --c-desk-5889d6: #A1724D; --c-desk-6db6f2: #B68057;
+  --c-desk-9fd8ff: #C4946F; --c-desk-b8dcf4: #C2997A; --c-desk-d4eff9: #C9A488;
+  --c-desk-de5d00: #865937; --c-desk-eab455: #AC764D; --c-desk-fe7b01: #94633D;
+  --c-desk-ff9801: #95633D; --c-desk-ffc801: #95633D; --c-hair-302665: #2C2119;
+  --c-indigo-122075: #2F3062; --c-indigo-263263: #323460; --c-indigo-313a84: #3C3D72;
+  --c-indigo-324099: #3F417C; --c-indigo-3856ff: #4C50B2; --c-indigo-404dad: #474A89;
+  --c-indigo-4860bf: #4D4F94; --c-indigo-4b43b4: #4A4C8D; --c-indigo-4e5cd1: #5052A0;
+  --c-indigo-657ac7: #5557A2; --c-indigo-6a67eb: #5C5FB3; --c-indigo-b2c5d8: #7B7DB7;
+  --c-indigo-d2d2d8: #8B8DBA; --c-indigo-ebebed: #9E9FC4; --c-indigo-ffc3ff: #888ACC;
+  --c-lamp-5889d6: #B4924E; --c-lamp-6db6f2: #C2A15F; --c-lamp-b8dcf4: #CEB685;
+  --c-laptop-e3f6fd: #A9ABB4; --c-laptop-ffffff: #B5B6BB; --c-paper-aae8e3: #DFDDDA;
+  --c-paper-bcbfc9: #DCDBD8; --c-paper-e2e3e8: #E9E8E7; --c-paper-ffffff: #F3F2F2;
+  --c-plant-2c869b: #48956E; --c-plant-32bab6: #50A67B; --c-plant-37b8bf: #53AB7F;
+  --c-plant-41d8d2: #61B58B; --c-plant-4aa82a: #4A9B72; --c-plant-53bd2f: #50A77B;
+  --c-plant-608f33: #49916D; --c-plant-7bb83f: #55AA7F; --c-plate-4b7abf: #2E313B;
+  --c-plate-5889d6: #323642; --c-plate-f3fbff: #495065; --c-pot-87444d: #855540;
+  --c-pot-bf2625: #97593E; --c-pot-fe3231: #BE6A46; --c-pot-ff8183: #CB876B;
+  --c-pot-ffa4a9: #D1947B; --c-shoe-5e99d0: #313239; --c-skin-ce5555: #CE9675;
+  --c-skin-fd958d: #E5B89E; --c-trouser-2b529e: #424660; --c-trouser-5889d6: #585E81;
+}
+
+/* ---- and paper ------------------------------------------------ */
+.iz[data-theme="paper"] .izra-frame {
+  --ra-plate-3: #a2abbf;
+  --ra-device: #5a5a66;
+  --ra-device-2: #3a3a44;
+  --ra-device-3: #73737f;
+
+  --c-brass-1d1944: #B8944D; --c-brass-302665: #BE9E5D; --c-brass-3f65ae: #CDB380;
+  --c-brass-443d89: #C5AA74; --c-brass-5889d6: #D8C295; --c-brass-6db6f2: #E2CDA4;
+  --c-brass-7ddc5b: #DAC498; --c-brass-9fd8ff: #EBDBBA; --c-brass-b8dcf4: #EADDC2;
+  --c-brass-d4eff9: #EFE4CE; --c-brass-de7a00: #D5B470; --c-brass-fd9f02: #D9BA7D;
+  --c-brass-ff9d26: #DDC28B; --c-brass-ffc729: #DEC38C; --c-chair-302665: #51528B;
+  --c-chair-3f65ae: #696BA8; --c-chair-443d89: #5E609E; --c-cloth-b2323f: #66598A;
+  --c-cloth-d8483d: #72639C; --c-cream-b2c1e0: #F2F1EF; --c-cream-bdc5ff: #F5F4F3;
+  --c-cream-ccd3e0: #F4F3F1; --c-cream-d7ebff: #F7F7F5; --c-cream-def0f9: #F7F7F5;
+  --c-cream-e3f6fd: #F8F7F6; --c-cream-fbe8d3: #F7F6F5; --c-cream-fee3ff: #F8F8F6;
+  --c-cream-ffcbad: #F4F3F1; --c-cream-fffaf5: #FAF9F8; --c-cream-ffffff: #FAFAFA;
+  --c-desk-1d1944: #A37552; --c-desk-302665: #AE8260; --c-desk-3f65ae: #C19E83;
+  --c-desk-443d89: #B89377; --c-desk-5889d6: #CFB099; --c-desk-6db6f2: #DABEA9;
+  --c-desk-9fd8ff: #E5D0C0; --c-desk-b8dcf4: #E6D5C7; --c-desk-d4eff9: #ECDED4;
+  --c-desk-de5d00: #C79975; --c-desk-eab455: #D4B59E; --c-desk-fe7b01: #CCA282;
+  --c-desk-ff9801: #CCA282; --c-desk-ffc801: #CCA282; --c-hair-302665: #32251D;
+  --c-indigo-122075: #4C4FA1; --c-indigo-263263: #52559C; --c-indigo-313a84: #5D5FAA;
+  --c-indigo-324099: #6466AF; --c-indigo-3856ff: #8486CA; --c-indigo-404dad: #7173B5;
+  --c-indigo-4860bf: #7A7CBA; --c-indigo-4b43b4: #7477B7; --c-indigo-4e5cd1: #8183C0;
+  --c-indigo-657ac7: #8789C1; --c-indigo-6a67eb: #9193CC; --c-indigo-b2c5d8: #ABACD1;
+  --c-indigo-d2d2d8: #B9BAD5; --c-indigo-ebebed: #C9C9DE; --c-indigo-ffc3ff: #B9BBE1;
+  --c-lamp-5889d6: #D1BC92; --c-lamp-6db6f2: #DBC8A0; --c-lamp-b8dcf4: #E5D8BD;
+  --c-laptop-e3f6fd: #CDCED4; --c-laptop-ffffff: #D7D8DA; --c-paper-aae8e3: #F7F7F6;
+  --c-paper-bcbfc9: #F6F6F5; --c-paper-e2e3e8: #FBFBFB; --c-paper-ffffff: #FFFFFF;
+  --c-plant-2c869b: #4FA379; --c-plant-32bab6: #5AAF85; --c-plant-37b8bf: #5FB188;
+  --c-plant-41d8d2: #6CBA93; --c-plant-4aa82a: #50A87C; --c-plant-53bd2f: #5AB085;
+  --c-plant-608f33: #509F77; --c-plant-7bb83f: #61B088; --c-plate-4b7abf: #D3D5DD;
+  --c-plate-5889d6: #D7D9E1; --c-plate-f3fbff: #F1F2F5; --c-pot-87444d: #AF7359;
+  --c-pot-bf2625: #BC785B; --c-pot-fe3231: #CD8E72; --c-pot-ff8183: #D9A893;
+  --c-pot-ffa4a9: #DEB4A1; --c-shoe-5e99d0: #35373F; --c-skin-ce5555: #DBB39B;
+  --c-skin-fd958d: #EED1C1; --c-trouser-2b529e: #3E425A; --c-trouser-5889d6: #505575;
+}
+
+/* ============================================================
+   CHOREOGRAPHY — carried over from the prototype unchanged, with
+   the selectors re-pointed at the per-scene ids the conversion
+   produced (ra1- / ra2- / ra3-).
+
+   The ghost figure belongs to the IAM stage's offboarding state,
+   not to this one; it ships inside the shared art and stays
+   hidden here.
+   ============================================================ */
+.izra [id$="-person-ghost"] {
+  display: none;
+}
+.izra .t {
+  transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---- scene 1: the apps unfold out of the laptop -------------- */
+.izra .app {
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) scale(0.15);
+  transition: opacity 0.5s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.izra-row[data-on="1"] .app {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+.izra-row[data-on="1"] #ra1-app-chart {
+  transition-delay: 0.1s;
+}
+.izra-row[data-on="1"] #ra1-app-folder {
+  transition-delay: 0.2s;
+}
+.izra-row[data-on="1"] #ra1-app-chat {
+  transition-delay: 0.3s;
+}
+.izra .link {
+  fill: none;
+  stroke: var(--ra-warn);
+  stroke-width: 2;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  opacity: 0.9;
+  transition: stroke-dashoffset 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.izra-row[data-on="1"] .link {
+  stroke-dashoffset: 0;
+}
+
+/* ---- scene 2: the office folds away, the home unfolds --------
+   The ring is the policy, and it is the one thing that does not
+   move between the two halves — which is the whole argument this
+   use case makes. */
+.izra #ra2-cabinet,
+.izra #ra2-lamp,
+.izra #ra2-drawer,
+.izra #ra2-chair {
+  transition: opacity 0.5s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.izra-row[data-on="1"] #ra2-cabinet,
+.izra-row[data-on="1"] #ra2-lamp,
+.izra-row[data-on="1"] #ra2-drawer,
+.izra-row[data-on="1"] #ra2-chair {
+  opacity: 0;
+  transform: translateY(40px) scaleY(0.2);
+}
+.izra #ra2-sofa {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+.izra-row[data-on="1"] #ra2-sofa {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.35s;
+}
+.izra #ra2-home {
+  opacity: 0;
+}
+.izra-row[data-on="1"] #ra2-home {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+.izra #ra2-ring {
+  animation: izra-ringspin 14s linear infinite;
+}
+@keyframes izra-ringspin {
+  to {
+    stroke-dashoffset: -130;
+  }
+}
+.izra #ra2-net text {
+  transition: opacity 0.5s;
+}
+.izra #ra2-net-b {
+  opacity: 0;
+}
+.izra-row[data-on="1"] #ra2-net-a {
+  opacity: 0;
+}
+.izra-row[data-on="1"] #ra2-net-b {
+  opacity: 1;
+}
+
+/* the desk turns from office walnut to kitchen brass — the tonal
+   swap keeps every shading step instead of flattening the object */
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-9fd8ff)"] { fill: var(--c-brass-9fd8ff); }
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-443d89)"] { fill: var(--c-brass-443d89); }
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-b8dcf4)"] { fill: var(--c-brass-b8dcf4); }
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-1d1944)"] { fill: var(--c-brass-1d1944); }
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-302665)"] { fill: var(--c-brass-302665); }
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-5889d6)"] { fill: var(--c-brass-5889d6); }
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-6db6f2)"] { fill: var(--c-brass-6db6f2); }
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-3f65ae)"] { fill: var(--c-brass-3f65ae); }
+.izra-row[data-on="1"] #ra2-desk [fill="var(--c-desk-d4eff9)"] { fill: var(--c-brass-d4eff9); }
+.izra [id$="-desk"] path,
+.izra [id$="-desk"] polygon {
+  transition: fill 0.8s;
+}
+
+/* ---- scene 3: each interaction files itself into the record -- */
+.izra .mk {
+  opacity: 0;
+  transform: translate(var(--sx), var(--sy)) scale(0.6);
+}
+.izra-row[data-on="1"] .mk {
+  animation: izra-file 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d);
+}
+@keyframes izra-file {
+  0% {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) scale(0.6);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(var(--sx), var(--sy)) scale(1.15);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(var(--sx), var(--sy)) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izra .t,
+  .izra .app,
+  .izra .link,
+  .izra .mk,
+  .izra #ra2-ring,
+  .izra [id$="-desk"] path,
+  .izra [id$="-desk"] polygon,
+  .izra-toggle button {
+    transition: none !important;
+    animation: none !important;
+  }
+  .izra-row[data-on="1"] .mk {
+    opacity: 1;
+    transform: none;
+  }
+}

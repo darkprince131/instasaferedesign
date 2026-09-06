@@ -31,6 +31,69 @@ export const SHIPPED: ReadonlySet<string> = new Set([
   "/integrations",
   "/zero-trust-features/single-sign-on/login-race",
   "/multifactor-authentication/windows-login",
+  /* Promoted 2026-09-01, when the eight bespoke industry heroes shipped.
+     Partial builds on purpose: each of these has a real, hand-built hero
+     — its own plate, headline and proof rail — but the body below it is
+     still the shared scaffold sections. That is enough to advertise and
+     enough to carry a nav slot; a visitor lands on something written for
+     their industry rather than a stub. The three industry pages with no
+     plate yet (/industries/banking, /industries/bpo,
+     /industries/healthcare-pharma) are deliberately NOT here and must
+     stay out of the nav and footer until they are built. */
+  "/industries/nbfc",
+  "/industries/fintech",
+  "/industries/insurance",
+  "/industries/it-ites",
+  "/industries/manufacturing",
+  "/industries/government-psu",
+  "/industries/education",
+  "/industries/energy-utilities",
+  /* Promoted 2026-09-01, second pass: bespoke bodies shipped for the
+     whole vertical set, so the three that had no plate art at the time
+     of the first pass join it. Banking and BPO now carry plate heroes
+     too; healthcare-pharma runs the same bespoke body under the
+     scaffold hero until its plate is extracted. */
+  "/industries/banking",
+  "/industries/bpo",
+  "/industries/healthcare-pharma",
+  /* Promoted 2026-09-05: five verticals rebuilt from the old Zoho
+     campaign landing pages, each with a full bespoke body — regulatory
+     strip, the sector's access problem, the lands ledger, spec
+     highlights, its own outcomes artifact, the proof wall, sector FAQs
+     and a related rail. They carry NO PLATE HERO yet: no plate art has
+     been extracted for them, so IndustryPage renders the scaffold hero
+     plus the static regulatory strip, exactly as healthcare-pharma
+     does. That is the same standard healthcare-pharma was promoted on
+     — a written page, not a stub — but it is the first thing to fix
+     when the next batch of plates is drawn. */
+  "/industries/logistics",
+  "/industries/real-estate",
+  "/industries/retail",
+  "/industries/saas",
+  "/industries/b2b-ecommerce",
+  /* Promoted 2026-09-03: all fourteen solution pages carry their own
+     hero and at least one built, interactive use-case scene, and they
+     now hold the Solutions menu, so the nav audit needs them here. */
+  "/solutions/byod",
+  "/solutions/compliance",
+  "/solutions/database-access",
+  "/solutions/devops-security",
+  "/solutions/hybrid-work",
+  "/solutions/legacy-apps",
+  "/solutions/mergers-acquisitions",
+  "/solutions/privileged-access",
+  "/solutions/secure-cloud-access",
+  "/solutions/secure-remote-access",
+  "/solutions/secure-voip",
+  "/solutions/third-party-access",
+  "/solutions/vdi-alternative",
+  "/solutions/vpn-alternative",
+  /* Promoted 2026-09-05 with the case-study photography pass. A brand-new
+     URL — not one of the inherited, capitalised case-study paths — built
+     from InstaSafe's own collateral with the full story body and its own
+     three photographs. Nothing links to it from the nav or the footer;
+     the hub and /industries/insurance do, which the link audit permits. */
+  "/case-studies/zero-trust-for-life-insurance",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

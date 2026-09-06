@@ -132,17 +132,22 @@ export function ZtnaPage() {
       <IzNav theme={theme} onThemeChange={onThemeChange} />
 
       {/* ---------------- HERO ---------------- */}
-      <header className="ztna-sec ztna-sec--tight">
+      {/* CENTRED, AND THE CONSOLE RIDES UP INTO IT. The window under this
+          hero is the page's whole argument, so it has to be visible
+          without scrolling: centring the lead narrows the copy column,
+          and `ztna-hero` trims the padding that used to push the console
+          under the fold. Same call as the secure enterprise browser. */}
+      <header className="ztna-sec ztna-sec--tight ztna-hero">
         <div className="iz-wrap">
           <span className="iz-ey">Zero Trust Network Access</span>
-          <h1 className="iz-h1" style={{ maxWidth: "18ch" }}>
+          <h1 className="iz-h1" style={{ maxWidth: "20ch" }}>
             Network access that assumes nothing and <em>verifies everything</em>.
           </h1>
           <p className="iz-lead">
             Connect users to IP-layer resources — thick clients, legacy systems, network protocols — without putting
             your network on the internet.
           </p>
-          <div className="iz-hero-cta" style={{ marginTop: "var(--sp-8)" }}>
+          <div className="iz-hero-cta" style={{ marginTop: "var(--sp-7)" }}>
             <Magnetic>
               <a href="/book-a-demo" className="iz-btn iz-btn-pri">
                 Book a demo
@@ -153,7 +158,7 @@ export function ZtnaPage() {
             </a>
           </div>
         </div>
-        <div className="iz-wrap" style={{ marginTop: "var(--sp-12)" }}>
+        <div className="iz-wrap ztna-hero-console">
           <HeroConsole />
         </div>
       </header>

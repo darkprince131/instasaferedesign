@@ -287,21 +287,136 @@
   padding: var(--sp-section) 0;
   background: var(--bg);
 }
+/* copy left, the dial right — the band used to be a left-aligned
+   column with the right half of the wrap empty */
 .izsc-closewrap {
+  display: grid;
+  grid-template-columns: minmax(0, 62ch) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-10) var(--sp-12);
+  min-width: 0;
+}
+.izsc-closecopy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 62ch;
   min-width: 0;
 }
-.izsc-closewrap .izsc-h2 {
+.izsc-closecopy .izsc-h2 {
   max-width: 20ch;
 }
-.izsc-closewrap .izsc-sub {
+.izsc-closecopy .izsc-sub {
   margin-top: var(--sp-4);
 }
-.izsc-closewrap .izsc-btn {
+.izsc-closecopy .izsc-btn {
   margin-top: clamp(var(--sp-6), 3vw, var(--sp-8));
+}
+.izsc-closeart {
+  display: grid;
+  justify-content: center;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .izsc-closewrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .izsc-closeart {
+    justify-content: start;
+  }
+}
+
+/* ---------- the thirty-minute dial (IzWalkthroughDial) ---------- */
+.izwd {
+  display: block;
+  width: clamp(200px, 22vw, 300px);
+  height: auto;
+  overflow: visible;
+}
+.izwd-ring {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+.izwd-ring--inner {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.izwd-tick {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.izwd-tick--major {
+  stroke: var(--tx);
+  stroke-width: 1.4;
+}
+/* the wedge is a pie: a stroke as wide as the inner radius, on a circle
+   of half that radius, dashed to a percentage of its own length */
+.izwd-wedge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 14%, transparent);
+  stroke-width: 86;
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray 1600ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
+}
+.izwd.in .izwd-wedge {
+  stroke-dasharray: 50 100;
+}
+.izwd-hand line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.izwd-hand circle {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.izwd-hand {
+  transform-box: view-box;
+  transform-origin: 130px 130px;
+  transform: rotate(0deg);
+  transition: transform 1600ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
+}
+.izwd.in .izwd-hand {
+  transform: rotate(180deg);
+}
+.izwd-pivot {
+  fill: var(--accent);
+}
+.izwd-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  fill: var(--tx-mute);
+}
+.izwd-read {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity 400ms ease 1500ms;
+}
+.izwd.in .izwd-read {
+  opacity: 1;
+}
+/* the static world: finished face, no sweep */
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .izwd-wedge,
+  .izwd.in .izwd-wedge {
+    stroke-dasharray: 50 100;
+    transition: none;
+  }
+  .izwd-hand,
+  .izwd.in .izwd-hand {
+    transform: rotate(180deg);
+    transition: none;
+  }
+  .izwd-read,
+  .izwd.in .izwd-read {
+    opacity: 1;
+    transition: none;
+  }
 }
 
 /* ============================================================
