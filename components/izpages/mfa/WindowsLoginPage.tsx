@@ -12,7 +12,7 @@ import {
 } from "@phosphor-icons/react";
 
 import { IzNav } from "@/components/home2/IzNav";
-import { IzFooter } from "@/components/home2/IzFooter";
+import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { WindowsLogin } from "./WindowsLogin";
 
 /* ============================================================
@@ -133,7 +133,7 @@ export function WindowsLoginPage() {
         </div>
       </section>
 
-      <IzFooter />
+      <IzFooterGrid />
     </div>
   );
 }

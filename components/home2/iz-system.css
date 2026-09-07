@@ -24,6 +24,16 @@
    1. TYPOGRAPHY — families, weights, type scale, tracking, leading
    ============================================================ */
 .iz {
+  /* CHROME ON ANDROID INFLATES TEXT BY ITSELF. Font boosting (text
+     autosizing) scales up type inside blocks it judges wide, regardless
+     of the viewport meta — and it does NOT run in desktop device
+     emulation, which is why a label can measure comfortably inside its
+     card in DevTools and still burst out of it on a real handset. That
+     is the shape of several findings in the 07 Sep 2026 mobile pass.
+     Opting out makes the phone render what the CSS actually says. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
   /* font wiring (next/font vars injected on the wrapper) */
   --disp: var(--font-disp), "Geist", sans-serif;
   --body: var(--font-body2), "Geist", sans-serif;
@@ -405,7 +415,15 @@
    this only has to give it room and keep it from touching the submit
    button. Absent NEXT_PUBLIC_TURNSTILE_SITE_KEY the element is never
    rendered and this rule matches nothing. */
+/* Cloudflare injects a fixed-width iframe here — see the size note in
+   HumanCheck.tsx. The container is measured before the widget renders, so it
+   must be full-width and empty at that moment; `max-width` on the iframe is
+   the belt-and-braces against a size Cloudflare changes under us. */
 :where(.iz) .iz-turnstile {
+  width: 100%;
   margin-block: var(--sp-4) var(--sp-2);
   min-height: 65px;
+}
+:where(.iz) .iz-turnstile iframe {
+  max-width: 100%;
 }

@@ -105,6 +105,16 @@
 .iz-h1 em,
 .iz-h2 em { font-style: normal; font-weight: inherit; color: var(--orange); } /* display scale: 3:1 rule, bright orange stays */
 
+/* A phrase a headline should not break mid-way — "Get everything", "No
+   network" — held together while there is room to hold it. It used to be
+   written as an inline `white-space: nowrap`, and inline cannot yield: on
+   a 375px phone the IAM headline's longest clause ran 32px off the screen
+   with no way for CSS to relax it. A class can. */
+.iz-keep { white-space: nowrap; }
+@media (max-width: 480px) {
+  .iz-keep { white-space: normal; }
+}
+
 .iz-lead {
   color: var(--tx-dim);
   font-size: var(--fs-lead);

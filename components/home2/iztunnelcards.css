@@ -225,6 +225,15 @@
    read are removed instead, which is the honest simplification.
    ============================================================ */
 @media (max-width: 620px) {
+  /* THE SCENE IS THE CONTENT. On a 375px phone the drawing was rendering
+     246px wide inside a 318px cell — 72px of it went to the stage's own
+     gutter plus the cell's, stacked. The label keeps the cell gutter; the
+     stage reclaims both and the diagram comes out 29% larger. */
+  .iztc .izug-stage {
+    padding-inline: 0;
+    margin-inline: calc(var(--sp-5) * -1);
+  }
+
   .iztc-cap { display: none; }
   .iztc-name { font-size: 13px; }
   .iztc-eng-tx { font-size: 9px; letter-spacing: 0.06em; }

@@ -377,6 +377,11 @@
   border: 1px solid transparent;
   border-radius: var(--r-lg);
   background: none;
+  /* It is a grid item, so `min-width: auto` was letting it size to its own
+     min-content — 360px, set by the nowrap log line — and hang 63px off the
+     right of a 375px phone. The ellipsis rule at the foot of this block only
+     gets a chance to work once the box is allowed to be narrow. */
+  min-width: 0;
 }
 .uc-nest[data-farm] {
   padding: var(--sp-3);
@@ -407,6 +412,7 @@
    be restated here because it is not inside .uc-console */
 .uc-nest-inner {
   font-size: 13px;
+  min-width: 0;
   color: var(--tx);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);

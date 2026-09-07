@@ -68,7 +68,18 @@ a.ga-card:hover .ga-card-t { color: var(--orange-text); }
   color: var(--tx-dim);
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.ga-toggle button.is-sel { background: var(--surface); color: var(--tx); box-shadow: var(--panel-sh); }
+/* THE THUMB NEEDS AN EDGE IN DARK. `--surface` over `--bg-2` is a clear
+   step on paper and almost none in dark (#121417 on #0a0b0d), so the
+   selected segment was only distinguishable by its label being white
+   rather than grey — the mobile pass read the two as the same button.
+   The accent ring is the site's existing "this one is chosen" signal
+   (see `.izst-chip[aria-pressed="true"]`); the label stays on `--tx`,
+   because accent text over its own tint measures under AA. */
+.ga-toggle button.is-sel {
+  background: color-mix(in srgb, var(--orange) 12%, var(--surface));
+  color: var(--tx);
+  box-shadow: var(--panel-sh), inset 0 0 0 1px var(--orange);
+}
 .ga-toggle button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 /* ---------- the stack ---------- */

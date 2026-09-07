@@ -149,7 +149,6 @@ export function Lgy02() {
           <UcStage
             cutout="cut-16"
             slots={{}}
-            screenMinWidth={420}
             screen={() => (
               <UcDeviceScreen>
                 <Green typed={typed} done={done} size="mini" />

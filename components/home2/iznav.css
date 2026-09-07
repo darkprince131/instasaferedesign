@@ -442,6 +442,9 @@
   color: var(--tx-dim);
 }
 .iz-sheet-links a svg { flex: none; }
+/* the tag sits at the end of the row rather than beside the label, so a
+   long name and a short tag do not fight over the middle */
+.iz-sheet-links a .izmm-tag { margin-left: auto; flex: none; }
 /* the hub row sits above the group's own links and reads as the
    destination the heading names, not as one more child */
 .iz-sheet-links .iz-sheet-hub {

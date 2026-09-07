@@ -31,7 +31,17 @@ import type { ArtifactProps } from "./types";
    MOBILE. Second tier carries `a-opt` and drops below 900px, leaving
    the five that matter: what the session is, that it is recording,
    what the timeline is, where the access runs through, and that the
-   result is recorded. */
+   result is recorded.
+
+   BUT THE TWO PANELS HOLD NOTHING ELSE. Every transcript line and every
+   timeline row is in that second tier, so dropping it left two empty
+   window frames on a phone — the QA pass read the artifact as broken
+   rather than as simplified. A 39-character shell line cannot be set
+   legibly here (the plane is 1010 units against a ~320px column, so
+   11px viewBox type lands near 3.5px, and type large enough to read
+   would be wider than the window). So each panel gets one `a-only`
+   line that STATES ITS CONTENTS instead: the frames still say what
+   they are, and nothing in them is unreadable. */
 
 const VB_W = 1010;
 const VB_H = 560;
@@ -177,6 +187,13 @@ export function PrivilegedSessionRecord({ highlightIndex }: ArtifactProps) {
         ))}
         {/* the cursor: the session is still open */}
         <rect x={WIN_IN} y={LINE_Y + TRANSCRIPT.length * LINE_STEP - 11} width={9} height={14} className="pa-caret" />
+        {/* phone: the transcript, summarised (see the note at the top) */}
+        <text x={WIN_IN} y={LINE_Y + 34} className="a-text pa-only a-mute a-only">
+          6 commands
+        </text>
+        <text x={WIN_IN} y={LINE_Y + 78} className="a-text pa-only a-accent a-only">
+          1 file read
+        </text>
 
         <rect x={TL_X} y={TL_Y} width={TL_W} height={TL_H} rx={10} className="a-plate" />
         <text x={TL_X + 20} y={92} className="a-text a-ink">
@@ -197,6 +214,14 @@ export function PrivilegedSessionRecord({ highlightIndex }: ArtifactProps) {
             </text>
           </g>
         ))}
+        {/* phone: the same seven events, counted rather than listed —
+            the dots beside this are still drawn, so the spine reads */}
+        <text x={TL_TIME} y={TL_ROW_Y[1]} className="a-text pa-only a-ink a-only">
+          7 events
+        </text>
+        <text x={TL_TIME} y={TL_ROW_Y[3]} className="a-text pa-only a-mute a-only">
+          28 minutes
+        </text>
       </g>
 
       {/* ---------- 1 · zero internet footprint ---------- */}

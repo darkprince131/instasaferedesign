@@ -158,3 +158,20 @@
   }
   .xl-static.mfa-wl-fig .xl { max-height: 240px; }
 }
+
+/* THE CROP HAS TO BE RE-AIMED ON A PHONE, NOT JUST SHRUNK. The desktop
+   figure sits in a ~550px column; the same `scale(2.2)` in a 270px one
+   left 158px of empty sheet on the left and cut 127px off the laptop's
+   right — the mobile pass caught it as "the laptop illustration is cut
+   off". Scale is fine, the drawing just needed pulling back into the
+   box: the translate is measured, and lands the laptop with even
+   margins on all four sides at phone widths. */
+@media (max-width: 640px) {
+  .xl-static.mfa-wl-fig .xl {
+    transform: scale(2.2) translate(-12%, 12.9%);
+    /* The drawing's rendered width follows max-height, not the box, so a
+       flat 240px still clipped it on a 320px phone. Tie the two together
+       and the crop holds from 320 up to the 640 breakpoint. */
+    max-height: min(240px, calc(72vw - 32px));
+  }
+}

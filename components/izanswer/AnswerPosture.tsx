@@ -153,8 +153,11 @@ export function AnswerPosture() {
         <rect x={F_X[0]} y={F_Y} width={F_W} height={150} rx={14} className="ap-out ap-out--ok" />
         <circle cx={F_X[0] + 46} cy={F_Y + 46} r={22} className="ap-ok" />
         <path d={`M${F_X[0] + 35} ${F_Y + 46} l8 8.4 l14 -16`} className="ap-ok-mark" />
-        <text x={F_X[0] + 80} y={F_Y + 52} className="a-text an-sm a-ink">
+        <text x={F_X[0] + 80} y={F_Y + 52} className="a-text an-sm a-ink an-opt">
           Access granted
+        </text>
+        <text x={F_X[0] + 80} y={F_Y + 52} className="a-text an-tight a-ink">
+          Granted
         </text>
         {/* the thing they actually reach */}
         {[0, 1, 2, 3].map((i) => (
@@ -174,6 +177,9 @@ export function AnswerPosture() {
         <text x={F_X[0] + 92} y={F_Y + 128} className="a-text an-xs a-mute an-opt">
           applications
         </text>
+        <text x={F_X[0] + 92} y={F_Y + 118} className="a-text an-tight a-mute">
+          Apps
+        </text>
       </g>
 
       {/* --- blocked --- */}
@@ -184,8 +190,11 @@ export function AnswerPosture() {
           d={`M${F_X[1] + 37} ${F_Y + 37} l18 18 M${F_X[1] + 55} ${F_Y + 37} l-18 18`}
           className="ap-no-mark"
         />
-        <text x={F_X[1] + 80} y={F_Y + 52} className="a-text an-sm a-ink">
+        <text x={F_X[1] + 80} y={F_Y + 52} className="a-text an-sm a-ink an-opt">
           Access blocked
+        </text>
+        <text x={F_X[1] + 80} y={F_Y + 52} className="a-text an-tight a-ink">
+          Blocked
         </text>
         <g className="ap-ink">
           <Glyph name="lock" cx={F_X[1] + 46} cy={F_Y + 112} size={30} />
@@ -196,16 +205,28 @@ export function AnswerPosture() {
         <text x={F_X[1] + 92} y={F_Y + 128} className="a-text an-xs a-mute an-opt">
           access until fixed
         </text>
+        <text x={F_X[1] + 92} y={F_Y + 118} className="a-text an-tight a-mute">
+          Held
+        </text>
       </g>
 
       {/* ================= the part people miss ================= */}
       <rect x={44} y={F_Y + 186} width={632} height={64} rx={12} className="ap-note" />
       <image href="/brand/instasafe-mark-color.svg" x={68} y={F_Y + 206} width={24} height={24} />
-      <text x={106} y={F_Y + 214} className="a-text an-sm a-ink">
+      <text x={106} y={F_Y + 214} className="a-text an-sm a-ink an-opt">
         Evaluated in real time, and again during the session.
       </text>
-      <text x={106} y={F_Y + 236} className="a-text an-xs a-mute">
+      <text x={106} y={F_Y + 214} className="a-text an-tight a-ink">
+        In real time, and again mid-session.
+      </text>
+      {/* The second line is the one the whole note exists for, and at
+          `an-xs` it rendered near 6px on a phone — present, unreadable.
+          The tight twin says the same thing at the legible floor. */}
+      <text x={106} y={F_Y + 236} className="a-text an-xs a-mute an-opt">
         A device that drifts out of policy loses the access it already had.
+      </text>
+      <text x={106} y={F_Y + 240} className="a-text an-tight a-mute">
+        Drift out of policy, lose access.
       </text>
     </svg>
   );

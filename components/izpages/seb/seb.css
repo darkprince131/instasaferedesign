@@ -506,17 +506,31 @@
 }
 .seb-r-box {
   flex: 1;
+  min-width: 0;
   max-width: 560px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   height: 40px;
   padding: 0 16px;
   border-radius: 20px;
   background: var(--sg-bg-2);
   color: var(--sg-tx);
   font-size: 14px;
+  overflow: hidden;
 }
+/* ONE LINE, LIKE THE REAL BAR. The query is arbitrary text in a pill of
+   fixed height: on a phone "instasafe secure enterprise browser" wrapped
+   to three lines and printed above and below the pill instead of inside
+   it. Google truncates; so does this. */
+.seb-r-box > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seb-r-box svg { flex: none; }
 .seb-r-box svg {
   color: #4285f4;
 }

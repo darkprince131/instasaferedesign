@@ -32,12 +32,18 @@ const IN_GAP = 24;
 const IN_LX = 98;
 const IN_RX = IN_LX + IN_W + IN_GAP;
 
-type Fact = { glyph: Parameters<typeof Glyph>[0]["name"]; k: string; v: string };
+/* `vTight` is the phone spelling of `v`. The four cards are 250 units
+   wide with the icon taking the first 66, which leaves room for about
+   eleven characters once answers.css raises `an-sm` to keep it legible
+   on a phone — so the full values ran out of their cards and off the
+   sheet. Same fact, fewer characters; the kicker beside it still says
+   which fact it is. */
+type Fact = { glyph: Parameters<typeof Glyph>[0]["name"]; k: string; v: string; vTight: string };
 const FACTS: Fact[] = [
-  { glyph: "person", k: "USER", v: "arjun@company.com" },
-  { glyph: "laptop", k: "DEVICE", v: "Corporate laptop" },
-  { glyph: "clock", k: "CONTEXT", v: "Office · 09:42 IST" },
-  { glyph: "tiles", k: "REQUEST", v: "SAP Finance Portal" },
+  { glyph: "person", k: "USER", v: "arjun@company.com", vTight: "arjun.m" },
+  { glyph: "laptop", k: "DEVICE", v: "Corporate laptop", vTight: "Corp laptop" },
+  { glyph: "clock", k: "CONTEXT", v: "Office · 09:42 IST", vTight: "Office 9:42" },
+  { glyph: "tiles", k: "REQUEST", v: "SAP Finance Portal", vTight: "SAP Finance" },
 ];
 
 /* ---------- the console ----------
@@ -93,11 +99,14 @@ const SAP_Y = T_MID_Y - SAP_H / 2;
 /* ---------- the dark estate ---------- */
 const G_Y = SAP_Y + SAP_H + 54;
 const G_H = 62;
-const GHOSTS: { glyph: Parameters<typeof Glyph>[0]["name"]; name: string }[] = [
-  { glyph: "gauge", name: "The network" },
-  { glyph: "terminal", name: "Other servers" },
-  { glyph: "database", name: "Databases" },
-  { glyph: "tiles", name: "Internal apps" },
+/* `tight` again: 161 units between the glyph and the cross chip, which
+   is eleven characters at the phone size. The two long names ran under
+   the chip. */
+const GHOSTS: { glyph: Parameters<typeof Glyph>[0]["name"]; name: string; tight: string }[] = [
+  { glyph: "gauge", name: "The network", tight: "Network" },
+  { glyph: "terminal", name: "Other servers", tight: "Servers" },
+  { glyph: "database", name: "Databases", tight: "Databases" },
+  { glyph: "tiles", name: "Internal apps", tight: "Apps" },
 ];
 
 export function AnswerPlatform() {
@@ -122,8 +131,11 @@ export function AnswerPlatform() {
             <text x={x + 66} y={y + 34} className="a-text an-xs a-mute">
               {f.k}
             </text>
-            <text x={x + 66} y={y + 56} className="a-text an-sm a-ink">
+            <text x={x + 66} y={y + 56} className="a-text an-sm a-ink an-opt">
               {f.v}
+            </text>
+            <text x={x + 66} y={y + 56} className="a-text an-tight a-ink">
+              {f.vTight}
             </text>
             {/* into the console */}
             <path
@@ -163,8 +175,11 @@ export function AnswerPlatform() {
       <text x={CARD_X} y={C_Y + BRAND_H + 26} className="a-text an-xs a-mute">
         ACCESS REQUEST
       </text>
-      <text x={CARD_X} y={C_Y + BRAND_H + 46} className="a-text an-sm a-ink">
+      <text x={CARD_X} y={C_Y + BRAND_H + 46} className="a-text an-sm a-ink an-opt">
         arjun@company.com <tspan className="a-accent">→</tspan> SAP (Finance Portal)
+      </text>
+      <text x={CARD_X} y={C_Y + BRAND_H + 46} className="a-text an-tight a-ink">
+        arjun.m <tspan className="a-accent">→</tspan> SAP Finance
       </text>
 
       {/* --- the checks, on their own ground --- */}
@@ -184,10 +199,12 @@ export function AnswerPlatform() {
               {c.q}
             </text>
 
-            {/* the verdict pill */}
-            <rect x={CARD_X + CARD_W - 126} y={y + 16} width={112} height={26} rx={13} className="ap-ok" />
-            <path d={`M${CARD_X + CARD_W - 114} ${y + 29} l4 4.5 7-8`} className="ap-ok-mark" fill="none" />
-            <text x={CARD_X + CARD_W - 96} y={y + 33} className="a-text an-xs a-allow">
+            {/* the verdict pill. 124 wide, not 112: "Authorized" is the
+                longest of the four verdicts and it was running 4 units
+                past the old pill at every width, phone or not. */}
+            <rect x={CARD_X + CARD_W - 138} y={y + 16} width={124} height={26} rx={13} className="ap-ok" />
+            <path d={`M${CARD_X + CARD_W - 126} ${y + 29} l4 4.5 7-8`} className="ap-ok-mark" fill="none" />
+            <text x={CARD_X + CARD_W - 108} y={y + 33} className="a-text an-xs a-allow">
               {c.verdict}
             </text>
 
@@ -245,8 +262,11 @@ export function AnswerPlatform() {
       {/* ================= the destination ================= */}
       <rect x={SAP_X} y={SAP_Y} width={SAP_W} height={SAP_H} rx={12} className="an-panel apf-dst" />
       <image href="/logos/integrations/sap.svg" x={SAP_X + 18} y={SAP_Y + 26} width={54} height={28} />
-      <text x={SAP_X + 80} y={SAP_Y + 40} className="a-text an-sm a-ink">
+      <text x={SAP_X + 80} y={SAP_Y + 40} className="a-text an-sm a-ink an-opt">
         Finance Portal
+      </text>
+      <text x={SAP_X + 80} y={SAP_Y + 40} className="a-text an-tight a-ink">
+        Finance
       </text>
       <circle cx={SAP_X + 92} cy={SAP_Y + 60} r={3.5} className="apf-live" />
       <text x={SAP_X + 102} y={SAP_Y + 64} className="a-text an-xs a-allow">
@@ -266,8 +286,11 @@ export function AnswerPlatform() {
             <g className="ap-ink">
               <Glyph name={g.glyph} cx={x + 30} cy={y + G_H / 2} size={20} tone="mute" />
             </g>
-            <text x={x + 52} y={y + G_H / 2 - 3} className="a-text an-sm a-mute">
+            <text x={x + 52} y={y + G_H / 2 - 3} className="a-text an-sm a-mute an-opt">
               {g.name}
+            </text>
+            <text x={x + 52} y={y + G_H / 2 - 3} className="a-text an-tight a-mute">
+              {g.tight}
             </text>
             <text x={x + 52} y={y + G_H / 2 + 16} className="a-text an-xs a-mute an-opt">
               not accessible

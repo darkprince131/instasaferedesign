@@ -13,8 +13,12 @@ import { FOOTER_LEGAL, FOOTER_TRACKS } from "./iz-footer-data";
    deflection field along its baseline: the page ends with the
    product doing its job.
 
-   Homepage only. `IzFooter` stays the footer for every other
-   migrated `.iz` page until this is signed off.
+   This is now the footer for every `.iz` page. `IzFooter` — the
+   older list footer with the extra first column — is retired; the
+   last three pages still on it (windows-login, single-sign-on and
+   its login-race) were switched over in the 07 Sep 2026 mobile
+   pass, where the mismatch showed up as "the footer is different".
+   Whatever renders this must also import `izfootergrid.css`.
    ============================================================ */
 
 /* Certifications and recognition, as the real marks rather than as

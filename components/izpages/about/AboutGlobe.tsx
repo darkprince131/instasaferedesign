@@ -21,11 +21,12 @@ import { AboutGlobeStill } from "./AboutGlobeStill";
      · a solid sphere painted in the page's own background token,
        so everything on the far side is occluded and the thing reads
        as a planet rather than a wire ball;
-     · 2,789 dots that ARE THE LAND — one per cell of
-       public/maps/world-dots.svg, reprojected from the map's
-       stretched-equirectangular grid onto the sphere (see the
-       LAND FIELD note in globe-data.ts). Africa, the Americas,
-       Eurasia and Australia are meant to be nameable at a glance;
+     · ~3,000 dots that ARE THE LAND — one per lattice point where
+       Natural Earth says there is land, tested at build time (see
+       the LAND FIELD note in globe-data.ts). Dots and markers go
+       through the same `latLonToVec3`, so a city cannot drift off
+       its coastline. Africa, the Americas, Eurasia and Australia
+       are meant to be nameable at a glance;
      · a 30° graticule, one hairline, barely there;
      · eleven named sites in three tiers that match the legend
        printed under the globe: HQ (largest + pulsing halo), the
@@ -129,8 +130,8 @@ function buildGlobe(c: Palette, reduced: boolean) {
   group.add(new THREE.LineSegments(gratGeo, gratMat));
 
   /* ---------- the land ----------
-     One disc per land cell of world-dots.svg, laid flat on the surface
-     as an InstancedMesh.
+     One disc per land cell of the baked field, laid flat on the
+     surface as an InstancedMesh.
 
      THREE.Points was the obvious choice and the wrong one: a point
      sprite is a screen-facing quad carrying ONE depth value, so near
@@ -363,6 +364,7 @@ export default function AboutGlobe({ theme }: { theme: "paper" | "dark" }) {
   const [palette, setPalette] = useState<Palette | null>(null);
   const [reduced, setReduced] = useState(false);
   const [live, setLive] = useState(false);
+  const [small, setSmall] = useState(false);
   const [hover, setHover] = useState<Hover | null>(null);
   const dragging = useRef(false);
 
@@ -387,6 +389,14 @@ export default function AboutGlobe({ theme }: { theme: "paper" | "dark" }) {
       accent: read("--orange", fb.accent),
     });
   }, [theme]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 720px)");
+    const on = () => setSmall(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -421,7 +431,10 @@ export default function AboutGlobe({ theme }: { theme: "paper" | "dark" }) {
 
       {palette ? (
         <Canvas
-          dpr={[1, 1.75]}
+          /* 1.5 rather than 1.75 on a small screen: phones report the
+             highest ratios and this is the one knob that changes how
+             many pixels the sphere costs per frame. */
+          dpr={[1, small ? 1.5 : 1.75]}
           /* asin(1/3.85) ≈ 15.1° against a 19° half-fov: the sphere
              fills ~79% of the frame. Closer than this and the globe is
              clipped square by the viewport (that is what it looked like

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { IzNav } from "@/components/home2/IzNav";
-import { IzFooter } from "@/components/home2/IzFooter";
+import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { ChatFaq, type QA } from "@/components/home2/ChatFaq";
 import { IZ_FX } from "@/components/iz-fx/fx.config";
 import { Magnetic } from "@/components/v2/Magnetic";
@@ -205,7 +205,7 @@ export function SsoOrange() {
                 broke as "Get / everything you're allowed." */}
             <h1 className="iz-h1">
               Log in once.{" "}
-              <span style={{ whiteSpace: "nowrap" }}>Get everything</span> you&apos;re <em>allowed</em>.
+              <span className="iz-keep">Get everything</span> you&apos;re <em>allowed</em>.
             </h1>
             <p className="iz-lead">
               One set of credentials, one dashboard, every provisioned application — with MFA and device checks built
@@ -634,7 +634,7 @@ export function SsoOrange() {
       />
 
       {/* ---------------- FOOTER ---------------- */}
-      <IzFooter />
+      <IzFooterGrid />
     </div>
   );
 }

@@ -75,13 +75,22 @@ export function AnswerAlwaysOn() {
       <g className="ap-ink">
         <Glyph name="lock" cx={L + 42} cy={160} size={26} tone="mute" />
       </g>
-      <text x={L + 74} y={155} className="a-text an-sm a-ink">
+      <text x={L + 74} y={155} className="a-text an-sm a-ink an-opt">
         The device boots, the tunnel opens
       </text>
-      <text x={L + 74} y={177} className="a-text an-xs a-mute">
+      <text x={L + 74} y={155} className="a-text an-tight a-ink">
+        Boots, tunnel opens
+      </text>
+      <text x={L + 74} y={177} className="a-text an-xs a-mute an-opt">
         09:12 · device certificate, before login
       </text>
-      <text x={L + W - 24} y={166} textAnchor="end" className="a-text an-xs a-mute">
+      <text x={L + 74} y={181} className="a-text an-tight a-mute">
+        09:12 · before login
+      </text>
+      <text x={L + W - 24} y={166} textAnchor="end" className="a-text an-xs a-mute an-opt">
+        AT BOOT
+      </text>
+      <text x={L + W - 24} y={168} textAnchor="end" className="a-text an-tight a-mute">
         AT BOOT
       </text>
 
@@ -147,8 +156,11 @@ export function AnswerAlwaysOn() {
       <g className="ap-ink">
         <Glyph name="check" cx={MID - 150} cy={LOOP_Y + 27} size={22} tone="accent" />
       </g>
-      <text x={MID - 126} y={LOOP_Y + 33} className="a-text an-xs a-ink">
+      <text x={MID - 126} y={LOOP_Y + 33} className="a-text an-xs a-ink an-opt">
         And again, on the very next request
+      </text>
+      <text x={MID - 126} y={LOOP_Y + 35} className="a-text an-tight a-ink">
+        On the next request
       </text>
 
       {/* ================= the two ways it ends ================= */}
@@ -169,13 +181,19 @@ export function AnswerAlwaysOn() {
       <text x={L + 24} y={F_Y + 88} className="a-text an-sm a-ink">
         Signals hold
       </text>
-      <text x={L + 24} y={F_Y + 116} className="a-text an-xs a-mute">
+      <text x={L + 24} y={F_Y + 118} className="a-text an-tight a-mute">
+        Resolves.
+      </text>
+      <text x={L + 24} y={F_Y + 146} className="a-text an-tight a-mute">
+        No prompt.
+      </text>
+      <text x={L + 24} y={F_Y + 116} className="a-text an-xs a-mute an-opt">
         The request resolves.
       </text>
-      <text x={L + 24} y={F_Y + 140} className="a-text an-xs a-mute">
+      <text x={L + 24} y={F_Y + 140} className="a-text an-xs a-mute an-opt">
         Nobody is re-prompted,
       </text>
-      <text x={L + 24} y={F_Y + 164} className="a-text an-xs a-mute">
+      <text x={L + 24} y={F_Y + 164} className="a-text an-xs a-mute an-opt">
         and nothing is noticed.
       </text>
 
@@ -188,13 +206,19 @@ export function AnswerAlwaysOn() {
       <text x={L + W - F_W + 24} y={F_Y + 88} className="a-text an-sm a-ink">
         Signals turn
       </text>
-      <text x={L + W - F_W + 24} y={F_Y + 116} className="a-text an-xs a-mute">
+      <text x={L + W - F_W + 24} y={F_Y + 118} className="a-text an-tight a-mute">
+        Refused.
+      </text>
+      <text x={L + W - F_W + 24} y={F_Y + 146} className="a-text an-tight a-mute">
+        Tunnel up.
+      </text>
+      <text x={L + W - F_W + 24} y={F_Y + 116} className="a-text an-xs a-mute an-opt">
         The request is refused,
       </text>
-      <text x={L + W - F_W + 24} y={F_Y + 140} className="a-text an-xs a-mute">
+      <text x={L + W - F_W + 24} y={F_Y + 140} className="a-text an-xs a-mute an-opt">
         the tunnel stays up, and
       </text>
-      <text x={L + W - F_W + 24} y={F_Y + 164} className="a-text an-xs a-mute">
+      <text x={L + W - F_W + 24} y={F_Y + 164} className="a-text an-xs a-mute an-opt">
         the signal is named.
       </text>
     </svg>

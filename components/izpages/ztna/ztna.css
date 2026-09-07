@@ -482,6 +482,22 @@
   .ztes.is-live .ztes-alert { animation: none; opacity: 1; transform: scale(1); }
   .ztes.is-live .ztes-core,
   .ztes.is-live .ztes-app { animation: none; }
+
+  /* THE TASKBAR IS THE POINT OF THIS PICTURE — the agent chip sitting in
+     the tray before anyone signed in. Four icons stacked in one column
+     came to 227px inside a 200px 16:10 screen, and `flex: 1` with the
+     default `min-height: auto` let the list push the taskbar 60px past
+     the clip. Two columns fit the same four icons in half the height,
+     and `min-height: 0` means the list can never win that fight again. */
+  .ztboot-icons {
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, 66px);
+    align-content: start;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

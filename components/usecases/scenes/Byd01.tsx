@@ -114,7 +114,7 @@ export function Byd01() {
         <div className="uc-scene-figure">
           <ul className="uc-orbit" role="tablist" aria-label="Verification methods">
             {METHODS.map((m, i) => (
-              <motion.li key={m.id} style={{ left: `${ORBIT[i].x}%`, top: `${ORBIT[i].y}%` }} {...chip(i)}>
+              <motion.li key={m.id} style={{ "--ox": `${ORBIT[i].x}%`, "--oy": `${ORBIT[i].y}%` } as React.CSSProperties} {...chip(i)}>
                 <button
                   type="button"
                   role="tab"

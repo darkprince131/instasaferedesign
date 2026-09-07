@@ -52,6 +52,7 @@ type TurnstileApi = {
     opts: {
       sitekey: string;
       theme?: "light" | "dark" | "auto";
+      size?: "normal" | "compact" | "flexible";
       callback: (token: string) => void;
       "expired-callback"?: () => void;
       "error-callback"?: () => void;
@@ -118,8 +119,20 @@ export function useHumanCheck(): [HumanCheckHandle, React.ReactNode] {
     loadTurnstile()
       .then(() => {
         if (cancelled || !boxRef.current || !window.turnstile) return;
+        /* Turnstile paints a fixed-width iframe: 300px for "normal" and
+           "flexible", 150px for "compact". The demo and partner forms sit
+           inside a railed wrap and then their own panel padding, which on a
+           393px phone leaves the field column around 225px — so "normal"
+           hung 75px past the panel and cut the Cloudflare wordmark off.
+
+           Scaling the widget down with a transform would fix the width and
+           break something worse: the checkbox would drop under the 24px
+           WCAG 2.2 AA target minimum. Switching size keeps the tap target
+           at full size, so that is what happens here. */
+        const avail = boxRef.current.getBoundingClientRect().width;
         widgetId.current = window.turnstile.render(boxRef.current, {
           sitekey: SITE_KEY,
+          size: avail >= 300 ? "flexible" : "compact",
           /* The site is light-first with a real dark theme, and the
              widget has to sit in either without being a bright plate. */
           theme: "auto",

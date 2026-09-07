@@ -150,7 +150,6 @@ export function Dba01() {
           <UcStage
             cutout="cut-15"
             slots={{}}
-            screenMinWidth={420}
             screens={[
               () => (
                 <UcDeviceScreen>

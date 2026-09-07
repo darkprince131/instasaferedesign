@@ -168,7 +168,6 @@ export function Prv03() {
           <UcStage
             cutout="cut-09"
             slots={{}}
-            screenMinWidth={420}
             screens={[
               () => (
                 <UcDeviceScreen>

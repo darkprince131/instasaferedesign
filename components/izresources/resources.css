@@ -698,6 +698,21 @@
   .izrc-tab,
   .izrc-chip { flex: 0 0 auto; }
 
+  /* THE POSTER BECOMES THE CARD'S TOP EDGE. At 375px the card is 271px
+     and `--pad-panel` was taking 40 of them off the thumbnail, so a
+     16:9 poster rendered 231px wide inside a rail-inset wrap inside a
+     gutter — three insets deep. YouTube's grammar is the right one
+     here: the image runs the full width of the card and only the copy
+     under it stays padded. */
+  .izrc-card--vid .izrc-shot {
+    width: calc(100% + var(--pad-panel) * 2);
+    margin-inline: calc(var(--pad-panel) * -1);
+    margin-top: calc(var(--pad-panel) * -1);
+    border-inline: 0;
+    border-top: 0;
+    border-radius: 0;
+  }
+
   .izrc-lb { padding: var(--sp-4); }
 
   /* The book is a fixed 290px; below that it has to shrink with the

@@ -1014,6 +1014,11 @@
 .iz-art--pam .pa-xs {
   font-size: 11px;
 }
+/* the phone-only summary lines: 34 units against a 1010 plane lands
+   near 11px on a 320px column, which is the readable floor here */
+.iz-art--pam .pa-only {
+  font-size: 34px;
+}
 
 .iz-art .pa-glyph {
   fill: none;
@@ -1625,6 +1630,27 @@
 @media (max-width: 900px) {
   .iz-art .a-opt {
     display: none;
+  }
+}
+
+/* THE COUNTERPART TO `a-opt`, AND THE REASON IT NEEDS ONE.
+   Dropping the optional tier is right when what is left still reads as
+   a panel. It is wrong when the whole of a panel's CONTENT was in that
+   tier: the privileged-session artifact kept its two window chromes and
+   lost every line inside them, so the phone rendered two empty frames —
+   logged in the 07 Sep 2026 pass as "3 outcome section is blank inside
+   console illustration".
+
+   An `a-only` label is the phone's replacement for a body of text that
+   cannot be set legibly in a 1010-unit plane at 320px: it says what the
+   panel holds instead of showing an unreadable version of it. Hidden
+   above the breakpoint, where the real content is doing the job. */
+.iz-art .a-only {
+  display: none;
+}
+@media (max-width: 900px) {
+  .iz-art .a-only {
+    display: block;
   }
 }
 

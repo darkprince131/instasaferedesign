@@ -137,7 +137,7 @@ export function Tpa02() {
         <div className="uc-scene-figure">
           <ul className="uc-orbit" role="tablist" aria-label="Records in scope">
             {READS.map((r, i) => (
-              <motion.li key={r.id} style={{ left: `${ORBIT[i].x}%`, top: `${ORBIT[i].y}%` }} {...chip(i)}>
+              <motion.li key={r.id} style={{ "--ox": `${ORBIT[i].x}%`, "--oy": `${ORBIT[i].y}%` } as React.CSSProperties} {...chip(i)}>
                 <button
                   type="button"
                   role="tab"

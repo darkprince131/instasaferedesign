@@ -35,10 +35,16 @@ import { CUTOUTS } from "./cutouts";
       the one-screen spelling of `screens[0]` so the scenes that only
       ever have one device do not have to say `[fn]`.
 
-   MOBILE DROPS REGISTRATION. Below the breakpoint the screen surface is
-   under 90px, which cannot hold anything readable; the stage stops
-   rendering the screen slot and the panels become the whole scene. That
-   is the static composed state, not a degraded one — all copy stays.
+   REGISTRATION RUNS AT EVERY WIDTH. It used to stop below 640px (some
+   scenes lowered that to 420px) on the argument that a sub-90px screen
+   holds nothing readable. On a real phone that left the person sitting
+   in front of blank grey rectangles and the scene read as a stock
+   photo — which the 07 Sep 2026 mobile pass caught on five pages. The
+   call is that a screen too small to read is still worth more than an
+   empty one: the reader sees the machine doing something. Legibility is
+   already handled, not ignored — `.uc-stage-screen` is a
+   `container-type: inline-size` with `cqw` type and `overflow: hidden`,
+   so the surface scales with the quad instead of spilling out of it.
    ============================================================ */
 
 export type StageSlot = "near" | "far" | "over";
@@ -51,19 +57,16 @@ type Props = {
   screen?: (reg: Registration) => ReactNode;
   /** rendered over each photographed screen; index = sidecar.screens[i] */
   screens?: ((reg: Registration) => ReactNode)[];
-  /** below this width the screen slot is dropped (see above) */
-  screenMinWidth?: number;
   className?: string;
 };
 
-export function UcStage({ cutout, slots, screen, screens, screenMinWidth = 640, className }: Props) {
+export function UcStage({ cutout, slots, screen, screens, className }: Props) {
   const def = CUTOUTS[cutout];
   if (!def) throw new Error(`UcStage: no cutout registered for "${cutout}"`);
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [regs, setRegs] = useState<(Registration | null)[]>([]);
-  const [wide, setWide] = useState(true);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -71,8 +74,6 @@ export function UcStage({ cutout, slots, screen, screens, screenMinWidth = 640, 
     if (!wrap || !img) return;
 
     const measure = () => {
-      const box = wrap.getBoundingClientRect();
-      setWide(box.width >= screenMinWidth);
       const side = def.sidecar as Sidecar;
       /* The photograph is object-fit: cover, and WHICH axis it fills and
          how much it trims depend on the box it was given - not on the
@@ -101,7 +102,7 @@ export function UcStage({ cutout, slots, screen, screens, screenMinWidth = 640, 
     ro.observe(wrap);
     ro.observe(img);
     return () => ro.disconnect();
-  }, [def, screenMinWidth]);
+  }, [def]);
 
   /* `screen` is `screens[0]`; a scene may spell it either way, never both */
   const painters = screens ?? (screen ? [screen] : []);
@@ -123,27 +124,25 @@ export function UcStage({ cutout, slots, screen, screens, screenMinWidth = 640, 
           style={{ objectPosition: def.crop, aspectRatio: `${def.aspect}` }}
           decoding="async"
         />
-        {wide
-          ? painters.map((paint, i) => {
-              const reg = regs[i];
-              if (!paint || !reg) return null;
-              return (
-                <div
-                  key={i}
-                  className="uc-stage-screen"
-                  style={{
-                    left: `${reg.left}px`,
-                    top: `${reg.top}px`,
-                    width: `${reg.width}px`,
-                    height: `${reg.height}px`,
-                    transform: reg.matrix,
-                  }}
-                >
-                  {paint(reg)}
-                </div>
-              );
-            })
-          : null}
+        {painters.map((paint, i) => {
+          const reg = regs[i];
+          if (!paint || !reg) return null;
+          return (
+            <div
+              key={i}
+              className="uc-stage-screen"
+              style={{
+                left: `${reg.left}px`,
+                top: `${reg.top}px`,
+                width: `${reg.width}px`,
+                height: `${reg.height}px`,
+                transform: reg.matrix,
+              }}
+            >
+              {paint(reg)}
+            </div>
+          );
+        })}
       </div>
 
       {slots.over ? <div className="uc-slot uc-slot--over">{slots.over}</div> : null}

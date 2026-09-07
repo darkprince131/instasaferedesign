@@ -140,7 +140,7 @@ export function ZtaaPage() {
                 Left to itself it split as "Every app. No / network". */}
             <h1 className="iz-h1">
               One portal. Every app.{" "}
-              <span style={{ whiteSpace: "nowrap" }}>
+              <span className="iz-keep">
                 No <em>network</em>
               </span>{" "}
               exposed.

@@ -456,8 +456,39 @@
   white-space: nowrap;
 }
 
+/* The headline is a list of three clauses and only reads as one if each
+   comma lands at a line end. `nowrap` bought that on desktop and cost it
+   on a phone: "the right resource," is 351px against a 319px column, and
+   an inline nowrap cannot give way, so it ran off the screen. As blocks
+   the clauses still own their own lines — the device survives — and only
+   the one clause that cannot fit wraps inside itself. */
+.iam-h1-line { white-space: nowrap; }
+@media (max-width: 480px) {
+  .iam-h1-line {
+    display: block;
+    white-space: normal;
+  }
+}
+
+/* THE DRAWING IS THE SECTION. "One person. Four contexts. Four answers."
+   only lands if the reader can see the person — and on a 375px phone the
+   scene was rendering 286px wide, because it sat inside the lab's padding
+   inside the wrap's 28px gutter. Both are given back: the panel goes
+   full-bleed with squared sides, the copy keeps a gutter of its own, and
+   the stage runs the whole width of the screen. 286px → 375px. */
 @media (max-width: 720px) {
-  .iam-lab { padding: var(--sp-4); }
+  .iam-lab {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding: var(--sp-5) var(--sp-6);
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .iam-stage {
+    margin-inline: calc(var(--sp-6) * -1);
+    border-inline: 0;
+    border-radius: 0;
+  }
   .iam-lab-pick button { padding: var(--sp-2) var(--sp-3); }
 }
 /* below ~560px a half-column is ~140px and the two longer scenario

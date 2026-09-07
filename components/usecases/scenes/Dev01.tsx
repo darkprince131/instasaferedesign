@@ -223,7 +223,7 @@ export function Dev01() {
         <div className="uc-scene-figure">
           <ul className="uc-orbit" role="tablist" aria-label="Servers">
             {SERVERS.map((s, i) => (
-              <motion.li key={s.id} style={{ left: `${ORBIT[i].x}%`, top: `${ORBIT[i].y}%` }} {...chip(i)}>
+              <motion.li key={s.id} style={{ "--ox": `${ORBIT[i].x}%`, "--oy": `${ORBIT[i].y}%` } as React.CSSProperties} {...chip(i)}>
                 <button
                   type="button"
                   role="tab"
@@ -247,7 +247,6 @@ export function Dev01() {
           <UcStage
             cutout="cut-09"
             slots={{}}
-            screenMinWidth={420}
             screens={[
               () => (
                 <UcDeviceScreen>

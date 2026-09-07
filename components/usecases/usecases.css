@@ -92,8 +92,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
-  padding: 9px 10px;
+  /* Registration now runs on phones too, where a quad can be under 100px
+     wide. Fixed 9/10px padding ate a fifth of that and left no room for
+     the content, so the inset scales with the screen like the type does
+     — clamped so a wide monitor does not get a gutter. */
+  gap: clamp(2px, 1.6cqw, 6px);
+  padding: clamp(3px, 2.4cqw, 9px) clamp(3px, 2.7cqw, 10px);
   background: #101114;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
   overflow: hidden;
@@ -470,7 +474,13 @@
    framer's y, which writes transform inline and would throw away a
    translate(-50%,-50%) written there. The independent property composes
    with it instead, so the entrance cannot move the ring. */
-.uc-orbit li { position: absolute; translate: -50% -50%; }
+/* The ring coordinates arrive as `--ox`/`--oy` rather than as inline
+   left/top. Inline offsets survived the phone collapse below — the row
+   went back to `position: relative` so the pip had a containing block,
+   and relative still honours left/top, so the tiles kept their ring
+   offsets and scattered off the right edge. A custom property is a
+   value the stylesheet can decline to use. */
+.uc-orbit li { position: absolute; left: var(--ox); top: var(--oy); translate: -50% -50%; }
 /* ICON ONLY. The name is the button's accessible name and its tooltip;
    on screen the chip is the pictogram in a square, so six of them can
    sit around a person without their labels colliding or reading as a
@@ -524,10 +534,12 @@
 /* the registered screen shows the mini console edge to edge */
 .uc-scene--orbit .uc-screen { padding: 0; }
 
-/* stacked: tiles become a row above the photograph, no mapping */
+/* stacked: the ring becomes a plain wrapped row above the photograph.
+   (The photographed screens ARE still mapped at this width — see the
+   registration note in UcStage.tsx.) */
 @container (max-width: 639px) {
   .uc-orbit { position: static; display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
-  .uc-orbit li { position: static; translate: none; }
+  .uc-orbit li { translate: none; }
 }
 
 .uc-orb .izav { flex: none; }
@@ -957,9 +969,10 @@
   pointer-events: none;
 }
 /* the ring is a flex row on a phone, so the li has to become the pip's
-   containing block again */
+   containing block again — `relative`, not `static`. The ring offsets are
+   dropped with it; see the `--ox`/`--oy` note above. */
 @container (max-width: 639px) {
-  .uc-orbit li { position: relative; }
+  .uc-orbit li { position: relative; left: auto; top: auto; }
   .uc-orb-pip { left: auto; right: 0; top: calc(100% + var(--sp-1)); transform: none; }
 }
 

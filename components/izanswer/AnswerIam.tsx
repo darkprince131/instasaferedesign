@@ -37,6 +37,7 @@ const PANELS = [
     id: "who",
     n: "1",
     title: "Identities",
+    titleTight: "Identity",
     sub: "users in a directory",
     glyph: "person" as GlyphName,
     rows: [
@@ -49,6 +50,7 @@ const PANELS = [
     id: "what",
     n: "2",
     title: "Access",
+    titleTight: "Access",
     sub: "roles and groups",
     glyph: "people" as GlyphName,
     rows: [
@@ -61,6 +63,8 @@ const PANELS = [
     id: "really",
     n: "3",
     title: "Authentication",
+    /* 192 units of panel is twelve characters at the phone size */
+    titleTight: "Auth",
     sub: "layered verification",
     glyph: "lock" as GlyphName,
     rows: [
@@ -112,8 +116,11 @@ export function AnswerIam() {
       {PANELS.map((p, i) => (
         <g key={p.id}>
           <rect x={PANEL_X[i]} y={PANEL_Y} width={PANEL_W} height={PANEL_H} rx={10} className="a-plate" />
-          <text x={PANEL_X[i] + 16} y={76} className="a-text an-sm a-ink">
+          <text x={PANEL_X[i] + 16} y={76} className="a-text an-sm a-ink an-opt">
             <tspan className="an-n">{p.n}</tspan> {p.title}
+          </text>
+          <text x={PANEL_X[i] + 16} y={76} className="a-text an-tight a-ink">
+            <tspan className="an-n">{p.n}</tspan> {p.titleTight}
           </text>
           <text x={PANEL_X[i] + 16} y={96} className="a-text an-xs a-mute an-opt">
             {p.sub}

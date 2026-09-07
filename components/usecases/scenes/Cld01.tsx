@@ -135,7 +135,6 @@ export function Cld01() {
           <UcStage
             cutout="cut-17"
             slots={{}}
-            screenMinWidth={420}
             screen={() => (
               <UcDeviceScreen>
                 <div className="uc-console uc-console--mini uc-cascade-mini">{tiles}</div>

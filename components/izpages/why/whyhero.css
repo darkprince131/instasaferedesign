@@ -265,6 +265,16 @@
   .why-marks-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
 }
 
+/* The mark is centred against the copy, which reads correctly while the
+   copy is two lines. On a phone it becomes five, and a 40px tile floating
+   at the midpoint no longer looks attached to the sentence it belongs to
+   — it looks dropped. Top-aligned, with a nudge that puts its centre on
+   the first line's cap height rather than on its box. */
+@media (max-width: 640px) {
+  .why-callout { align-items: start; }
+  .why-callout-ic { margin-top: -2px; }
+}
+
 /* ============================================================
    The numbers
    ============================================================ */

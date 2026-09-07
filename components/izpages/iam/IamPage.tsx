@@ -167,9 +167,9 @@ export function IamPage() {
                 Left to the column width it broke as "the right /
                 resource, the / right time." */}
             <h1 className="iz-h1">
-              <span style={{ whiteSpace: "nowrap" }}>The right user,</span>{" "}
-              <span style={{ whiteSpace: "nowrap" }}>the right resource,</span>{" "}
-              <span style={{ whiteSpace: "nowrap" }}>
+              <span className="iam-h1-line">The right user,</span>{" "}
+              <span className="iam-h1-line">the right resource,</span>{" "}
+              <span className="iam-h1-line">
                 the right <em>time</em>.
               </span>
             </h1>

@@ -169,7 +169,7 @@ export function Sra03() {
         <div className="uc-scene-figure">
           <ul className="uc-orbit" role="tablist" aria-label="Access paths">
             {PATHS.map((p, i) => (
-              <motion.li key={p.id} style={{ left: `${ORBIT[i].x}%`, top: `${ORBIT[i].y}%` }} {...chip(i)}>
+              <motion.li key={p.id} style={{ "--ox": `${ORBIT[i].x}%`, "--oy": `${ORBIT[i].y}%` } as React.CSSProperties} {...chip(i)}>
                 <button
                   type="button"
                   role="tab"
@@ -191,7 +191,6 @@ export function Sra03() {
           <UcStage
             cutout="cut-09"
             slots={{}}
-            screenMinWidth={420}
             screens={[
               () => (
                 <UcDeviceScreen>

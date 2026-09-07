@@ -10,6 +10,7 @@ import { WindowsLoginPage } from "@/components/izpages/mfa/WindowsLoginPage";
 import "@/components/home2/iz-system.css";
 import "@/components/home2/home2.css";
 import "@/components/home2/izgrid.css";
+import "@/components/home2/izfootergrid.css";
 import "@/components/iz-fx/explodedlaptop.css";
 import "@/components/home2/izminidesktop.css";
 import "@/components/izpages/mfa/windowslogin.css";

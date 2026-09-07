@@ -505,10 +505,18 @@ function PersonaStage({ active }: { active: number }) {
 /* ============================================================
    GlobeSlot — the lazy gate.
 
-   The canvas is not mounted until the section is one viewport away,
-   and never on a phone: a rotating WebGL sphere on a 390px screen
-   costs a GPU and buys a shape the drawn still already gives. Both
-   decisions live here so AboutGlobe itself stays a dumb renderer.
+   The canvas is not mounted until the section is one viewport away.
+
+   IT NOW MOUNTS ON PHONES TOO (asked for, 07 Sep 2026). It used to bail
+   below 720px on the grounds that a WebGL sphere costs a GPU and buys a
+   shape the drawn still already gives — but the still is not the point:
+   the globe is where the offices and the partner regions are NAMED, and
+   on a phone that was a picture you could not ask anything. The cost is
+   already bounded where it should be: the mount stays lazy, the canvas
+   runs `powerPreference: "low-power"` at a capped dpr, reduced-motion
+   renders a single frame, and `touch-action: pan-y` leaves vertical
+   scrolling to the page. This gate stays here so AboutGlobe itself
+   stays a dumb renderer.
    ============================================================ */
 function GlobeSlot({ theme }: { theme: Theme }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -517,7 +525,6 @@ function GlobeSlot({ theme }: { theme: Theme }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(max-width: 720px)").matches) return;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {

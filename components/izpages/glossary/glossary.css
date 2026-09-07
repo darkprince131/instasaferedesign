@@ -2,12 +2,19 @@
    glossary.css — the glossary list (GlossaryList). Tokens only.
    ============================================================ */
 
+/* Every grid here names `minmax(0, 1fr)` rather than letting the implicit
+   `auto` track size itself. An auto track takes the largest min-content
+   contribution of its items, and on a 375px phone that blew the single
+   column out to 356px inside a 271px wrap — the search bar, the category
+   chips and every term card were clipped at the right edge together. */
 .izgl {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-10);
 }
 .izgl-tools {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-4);
 }
 .izgl-search {
@@ -78,6 +85,7 @@
 }
 .izgl-group {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-5);
 }
 .izgl-h2 {

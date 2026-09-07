@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { IzNav } from "@/components/home2/IzNav";
-import { IzFooter } from "@/components/home2/IzFooter";
+import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { OneLoginRace } from "@/components/izpages/sso/OneLoginRace";
 import { useSectionReveals } from "@/components/home2/useIzMotion";
 
@@ -180,7 +180,7 @@ export function SsoRacePage() {
         </div>
       </section>
 
-      <IzFooter />
+      <IzFooterGrid />
     </div>
   );
 }

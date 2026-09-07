@@ -589,7 +589,14 @@
 .ab-globe-canvas canvas {
   position: relative;
   z-index: 1;
-  touch-action: pan-y;
+  /* `!important` because OrbitControls writes `touch-action` as an INLINE
+     style on the canvas it owns, and inline beats a stylesheet. It wrote
+     `auto`, which hands every touch gesture to the browser — harmless
+     while the globe was desktop-only, and the reason drag-to-rotate did
+     nothing once it started mounting on phones. `pan-y` is the split we
+     want: the page still scrolls vertically, a sideways drag turns the
+     globe. */
+  touch-action: pan-y !important;
   cursor: grab;
 }
 .ab-globe-canvas canvas:active { cursor: grabbing; }

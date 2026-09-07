@@ -85,8 +85,13 @@ export function AnswerMfa() {
         className="am-go-arrow"
       />
 
-      <text x={MID} y={W_Y + W_H + 34} textAnchor="middle" className="a-text an-sm a-mute">
+      <text x={MID} y={W_Y + W_H + 34} textAnchor="middle" className="a-text an-sm a-mute an-opt">
         the password gets them to the question, not past it
+      </text>
+      {/* centred, so it runs off BOTH edges once the phone size kicks in;
+          the picture above already says it was a password */}
+      <text x={MID} y={W_Y + W_H + 36} textAnchor="middle" className="a-text an-tight a-mute">
+        gets them to the question, not past it
       </text>
 
       <path

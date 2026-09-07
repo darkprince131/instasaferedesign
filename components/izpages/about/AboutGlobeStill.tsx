@@ -8,8 +8,8 @@
         nothing and costs a GPU;
      3. the fallback for anyone whose browser has no WebGL.
 
-   It shows the SAME land field as the canvas — the cells of
-   public/maps/world-dots.svg, baked into globe-data.ts — under a
+   It shows the SAME land field as the canvas — the cells baked into
+   globe-data.ts from Natural Earth — under a
    plain orthographic projection computed at module scope. No
    randomness, no hooks, identical on server and client, and the two
    globes cannot disagree about where the continents are.

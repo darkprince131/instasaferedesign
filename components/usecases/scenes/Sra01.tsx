@@ -75,7 +75,7 @@ export function Sra01() {
         <div className="uc-scene-figure">
           <ul className="uc-orbit" role="tablist" aria-label="Applications">
             {user.webApps.slice(0, 6).map((a, i) => (
-              <motion.li key={a.logo} style={{ left: `${ORBIT[i].x}%`, top: `${ORBIT[i].y}%` }} {...chip(i)}>
+              <motion.li key={a.logo} style={{ "--ox": `${ORBIT[i].x}%`, "--oy": `${ORBIT[i].y}%` } as React.CSSProperties} {...chip(i)}>
                 <button
                   type="button"
                   role="tab"
@@ -98,7 +98,6 @@ export function Sra01() {
           <UcStage
             cutout="cut-01"
             slots={{}}
-            screenMinWidth={420}
             screen={() => (
               <UcDeviceScreen>
                 <UcConsole app={app} user={who} size="mini" who={user} stamp={stamp} />

@@ -90,7 +90,7 @@ export function Tpa03() {
         <div className="uc-scene-figure">
           <ul className="uc-orbit" role="tablist" aria-label="Systems">
             {TARGETS.map((x, i) => (
-              <motion.li key={x.id} style={{ left: `${ORBIT[i].x}%`, top: `${ORBIT[i].y}%` }} {...chip(i)}>
+              <motion.li key={x.id} style={{ "--ox": `${ORBIT[i].x}%`, "--oy": `${ORBIT[i].y}%` } as React.CSSProperties} {...chip(i)}>
                 <button
                   type="button"
                   role="tab"
@@ -130,7 +130,6 @@ export function Tpa03() {
           <UcStage
             cutout="cut-14"
             slots={{}}
-            screenMinWidth={420}
             screen={() => (
               <UcDeviceScreen>
                 <UcSession

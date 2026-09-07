@@ -481,6 +481,11 @@ export function IzNav({
                       <a key={`${i}-${c.href}-${c.t}`} href={c.href} onClick={() => setOpen(false)} {...ext(c)}>
                         <c.Icon size={17} weight="regular" aria-hidden="true" />
                         {c.t}
+                        {/* the same tag the mega-menu cell carries. The
+                            sheet dropped it, so "We're hiring" was a
+                            desktop-only fact — which is backwards, since
+                            the sheet is where most people meet the nav. */}
+                        {c.tag && <span className="izmm-tag">{c.tag}</span>}
                       </a>
                     ))
                   : null

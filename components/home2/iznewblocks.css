@@ -453,6 +453,15 @@
   padding: var(--sp-5) 0;
   border-bottom: 1px solid var(--line);
 }
+/* The band variant renders title + body with NO leading check icon, so the
+   two-track `icon · content` grid above would split them into two columns:
+   the title takes the max-content track and the body is crushed to its own
+   longest word. That is the "column is drifted" break the QA pass logged
+   three separate times. Band stacks instead. */
+.izans-points--band li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
 .izans-check {
   display: block;
   line-height: 0;
@@ -953,9 +962,22 @@
   }
   .izst-vs-v--us::before { color: var(--orange-text); }
 
+  /* The tick column stays; the value drops under the key. `--static` has no
+     tick, so it must NOT inherit `grid-column: 2` — that pins the value to an
+     implicit max-content track, squeezes the key track to zero and prints the
+     two on top of each other. It did exactly that on all sixteen industry
+     pages. Both rows collapse to one column here, each in its own way. */
   .izst-row { grid-template-columns: var(--sp-5) minmax(0, 1fr); }
-  .izst-row .izst-v { grid-column: 2; text-align: left; }
-  .izst-row--static { grid-template-columns: minmax(0, 1fr); }
+  .izst-row:not(.izst-row--static) .izst-v { grid-column: 2; text-align: left; }
+  .izst-row--static {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2);
+  }
+  .izst-row--static .izst-k,
+  .izst-row--static .izst-v { grid-column: 1; text-align: left; }
+  /* the dotted leader only reads as a leader when there is a value to its
+     right — stacked, it is just a stray rule */
+  .izst-row--static .izst-k::after { display: none; }
 
   .izst-rail-row { grid-template-columns: 38px minmax(0, 1fr); row-gap: var(--sp-2); }
   .izst-rail-v { grid-column: 2; }
