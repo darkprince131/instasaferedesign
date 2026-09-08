@@ -64,6 +64,22 @@ const V = (o: Record<string, string | number>) => o as React.CSSProperties;
 const PLATE_TRAVEL = 52;
 const PLATE_BIAS = -10;
 
+/* THE PAN. Every plate is a long panorama and the hero only ever showed
+   one crop of it, so the ink box is `--izih-span` wider than the section
+   (see industry-hero.css) and this slides it sideways as the hero
+   leaves. Must match the CSS: the handler needs the overflow in pixels
+   and there is no way to read a custom property's used value cheaply.
+
+   PACING IS THE POINT. The travel is spread across the hero's whole
+   exit rather than a short burst, so it reads as the scene continuing
+   rather than as a jump — slow enough to notice, and slow enough that
+   scrolling back up is an obvious way to check what you just saw.
+
+   At rest the box is CENTRED on its overflow, which keeps each plate's
+   authored `--izih-focus` crop as the first thing on screen. Only
+   scrolling moves off it. */
+const PAN_SPAN = 0.32;
+
 export function IzIndustryHero({
   data,
   variant = "ember",
@@ -100,7 +116,14 @@ export function IzIndustryHero({
       if (r.bottom < -240 || r.top > vh + 240) return;
       // −0.5 entering from below → +0.5 fully past.
       const prog = (vh - r.top) / (vh + r.height) - 0.5;
-      plate.style.transform = `translateY(${(-prog * PLATE_TRAVEL + PLATE_BIAS).toFixed(1)}px)`;
+      const y = -prog * PLATE_TRAVEL + PLATE_BIAS;
+      /* The hero sits at the top of its page, so `prog` can never go
+         below 0 here: it starts centred and only travels as the hero
+         leaves. Clamped rather than assumed, because the same component
+         renders in the lab at /dev/industry-hero with content above it. */
+      const p = Math.min(Math.max(prog, 0), 0.5);
+      const x = -sec.offsetWidth * PAN_SPAN * (0.5 + p);
+      plate.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     };
 
     const onScroll = () => {

@@ -59,8 +59,15 @@ export function IzAwards() {
     <div className={`iz ${izFontVars}`} data-theme={theme} data-system="orange">
       <IzNav theme={theme} onThemeChange={onThemeChange} />
 
-      {/* ---------- hero ---------- */}
-      <section className="izrc-hero iz-railed">
+      {/* ---------- hero ----------
+          The one place this page leaves the newsroom's chassis. Same
+          furniture, centred, with the trophy standing on the section's
+          bottom edge: the forearms run off it, so the picture reads as
+          something being held UP into the page rather than as a
+          photograph that happens to stop. Everything the centring
+          changes is scoped under `.izaw-hero`, so the newsroom's own
+          left-aligned hero is untouched. */}
+      <section className="izrc-hero izaw-hero iz-railed">
         <div className="iz-wrap izrc-herowrap">
           <span className="izrc-eyebrow">
             <Trophy weight="regular" aria-hidden="true" />
@@ -70,15 +77,39 @@ export function IzAwards() {
             Judged by <em>people who do not work here</em>.
           </h1>
           <p className="izrc-sub">
-            {AWARDS.length} recognitions from {bodies.length} bodies — industry awards, growth
+            {AWARDS.length} recognitions from {bodies.length} bodies: industry awards, growth
             rankings and analyst placements. Every card opens the citation, or our announcement
             where the issuer publishes none.
           </p>
+          <div className="izaw-cta">
+            <a className="iz-btn iz-btn-pri" href="/book-a-demo">
+              Book a demo
+            </a>
+            <a className="iz-btn iz-btn-ghost" href="/why-instasafe-zero-trust">
+              Why InstaSafe
+            </a>
+          </div>
           <ul className="izns-wall" aria-label="Bodies that have recognised InstaSafe">
             {bodies.map((b) => (
               <li key={b}>{b}</li>
             ))}
           </ul>
+        </div>
+
+        {/* Decorative: the headline says who did the judging, so the
+            picture narrates nothing a screen reader needs. */}
+        <div className="izaw-herofig">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/awards/hero-trophy-1122.webp"
+            srcSet="/awards/hero-trophy-520.webp 520w, /awards/hero-trophy-800.webp 800w, /awards/hero-trophy-1122.webp 1122w"
+            sizes="(max-width: 720px) 70vw, 26rem"
+            width={1122}
+            height={1342}
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
       </section>
 

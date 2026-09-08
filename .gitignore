@@ -44,3 +44,6 @@ Thumbs.db
 
 # a static export parks app/api here (lib/scripts/build-static.mjs)
 .api-parked/
+
+# session scratch: throwaway render output, never shipped
+scratchpad/

@@ -89,10 +89,45 @@ export function CareersPage() {
     <div className={`iz ${izFontVars}`} data-theme={theme} data-system="orange">
       <IzNav theme={theme} onThemeChange={onThemeChange} />
 
-      {/* ---------------- HERO ---------------- */}
-      <header className="czr-hero iz-railed">
-        <span className="iz-cross iz-cross--bl" aria-hidden="true" />
-        <span className="iz-cross iz-cross--br" aria-hidden="true" />
+      {/* ---------------- HERO ----------------
+          The room itself, one screen tall, with the copy centred in the
+          top half where the photograph is only ceiling and glass. The
+          pair is the same desk at midday and at night, which is what
+          makes it a theme swap rather than two pictures: the page is
+          about working here, and the light in the room is the only
+          thing that changes.
+
+          BOTH images render and CSS hides the wrong one, the same
+          contract ThemedImage uses. Choosing in JS would render the day
+          shot on the server and swap it after hydration, which on a
+          full-viewport photograph is a flash nobody would forgive. */}
+      <header className="czr-hero czr-hero--shot iz-railed">
+        <div className="czr-shot" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="czr-shot-paper"
+            src="/careers/office-day-1672.webp"
+            srcSet="/careers/office-day-640.webp 640w, /careers/office-day-960.webp 960w, /careers/office-day-1280.webp 1280w, /careers/office-day-1672.webp 1672w"
+            sizes="100vw"
+            width={1672}
+            height={941}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="czr-shot-dark"
+            src="/careers/office-night-1672.webp"
+            srcSet="/careers/office-night-640.webp 640w, /careers/office-night-960.webp 960w, /careers/office-night-1280.webp 1280w, /careers/office-night-1672.webp 1672w"
+            sizes="100vw"
+            width={1672}
+            height={941}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
         <div className="iz-wrap">
           <div className="czr-hero-in">
             <span className="iz-ey">Careers</span>
@@ -104,15 +139,16 @@ export function CareersPage() {
               We build security products from Bengaluru, and we hire people who like hard problems. If that sounds like
               your kind of work, the open roles are below.
             </p>
+            {/* One CTA, and it is the only one that belongs here. A
+                candidate reading a careers page has no use for a product
+                demo, and offering it alongside the roles asks them to
+                pick between two unrelated jobs. */}
             <div className="czr-hero-cta">
               <Magnetic>
                 <a href="#openings" className="iz-btn iz-btn-pri">
                   See open roles
                 </a>
               </Magnetic>
-              <a href="/book-a-demo" className="iz-btn iz-btn-ghost">
-                Book a demo
-              </a>
             </div>
           </div>
         </div>

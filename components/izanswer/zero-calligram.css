@@ -1,0 +1,76 @@
+/* ============================================================
+   zero-calligram.css — the Zero Trust wordmark drawn as an object
+   (/what-is-zero-trust). See ZeroCalligram.tsx for the argument.
+
+   ▸ WHY THIS IS NOT IN answers.css ◂ that sheet is imported per route
+   by the bespoke pages, and /what-is-zero-trust is not one: it is a
+   data body rendered through the catch-all by SolutionPage, which
+   never imports it. The ring rendered at the wrong weight in plain
+   black and the orange never arrived. Importing this file from the
+   component means the illustration carries its own styling wherever
+   it is dropped.
+
+   ▸ ITS OWN NAMESPACE ◂ this illustration does NOT use the `.iz-art`
+   vocabulary, so none of illustrations.css's phase-1 hide rules apply
+   and none of the `.izans-art.in` restores are needed. Adding `.zcal`
+   to either list would be a mistake: the object must be readable the
+   instant it paints, because it is type rather than a diagram that
+   assembles.
+
+   ▸ THE COLOUR SPLIT ◂ orange is the PEDESTAL and the ring is
+   theme-neutral. Reasoning in the component: the zero is the subject
+   and the orange is what holds it up, so the accent belongs on the
+   thing doing the holding.
+   ============================================================ */
+.zcal {
+  margin: 0;
+  /* The hover is the whole interaction, so the target has to be the
+     figure and not the individual glyphs: a ring of separated words
+     would flicker on and off as the pointer crossed the gaps. */
+  display: block;
+  outline: none;
+}
+
+.zcal-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: default;
+}
+
+/* ---------- the zero ---------- */
+
+.zcal-w {
+  /* Geist Mono, the site's technical cut. Monospaced advance is what
+     keeps `textLength` from squeezing each slot by a different amount,
+     so the ring's colour stays even and the scramble does not change
+     the texture as characters swap. */
+  font-family: var(--mono);
+  font-weight: 600;
+  fill: var(--tx);
+  /* The scramble rewrites textContent up to twenty times a second.
+     Without this the browser tries to select the churn as the pointer
+     crosses it. */
+  user-select: none;
+}
+
+/* ---------- TRUST ---------- */
+
+.zcal-ped rect {
+  fill: var(--accent);
+}
+
+/* The pedestal reads as one mass from across the room and as separate
+   pixels up close, which is the whole point of drawing a word this
+   way. Nothing here is a hover target — the figure owns that. */
+.zcal-ped {
+  shape-rendering: crispEdges;
+}
+
+/* Keyboard reach: the figure is focusable so the run can be played
+   without a pointer, and the object itself is the focus indicator. */
+.zcal:focus-visible {
+  outline: var(--bw) solid var(--accent-text);
+  outline-offset: var(--sp-4);
+  border-radius: var(--r-md);
+}

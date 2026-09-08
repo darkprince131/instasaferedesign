@@ -57,7 +57,15 @@
    S1 · HERO
    ============================================================ */
 .ptr-hero {
-  padding: var(--sp-12) 0 var(--sp-section);
+  padding: var(--sp-12) 0 var(--sp-10);
+}
+
+/* Centred copy in the top half. The width is set here rather than on the
+   shared class because this is the only wrap on the page that centres. */
+.ptr-hero .ptr-herowrap {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .ptr-herowrap {
@@ -81,8 +89,8 @@
 }
 
 .ptr-herosub {
-  margin: var(--sp-6) 0 0;
-  max-width: 58ch;
+  margin: var(--sp-6) auto 0;
+  max-width: 56ch;
   font-size: var(--fs-lead);
   line-height: 1.55;
   color: var(--tx-dim);
@@ -91,6 +99,7 @@
 .ptr-herocta {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--sp-3);
   margin-block-start: var(--sp-8);
 }
@@ -128,11 +137,54 @@
 .ptr-stats {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--sp-3) var(--sp-6);
   margin: var(--sp-10) 0 0;
   padding: var(--sp-5) 0 0;
   border-block-start: var(--bw) solid var(--line);
   list-style: none;
+}
+
+/* ---------- the handshake, full bleed under the copy ----------
+   Plate is 1774x662 after the transparent margin is cropped off, and its
+   sleeves touch both source edges, so 100% width is the only width that
+   does not end them in mid-air.
+
+   `max-height` keeps the band from eating the fold on a tall monitor;
+   `object-position: bottom` decides WHERE that clamp cuts. The empty
+   sleeve taper is at the top of the plate and the fingers are at the
+   bottom, so the crop has to come off the top. */
+.ptr-heroshake {
+  margin-block-start: var(--sp-12);
+  line-height: 0;
+}
+
+.ptr-heroshake img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* A fixed crop of the plate rather than a viewport-relative height, so
+     the framing is the same on every screen. 1774/560 keeps the whole
+     clasp: the hands begin at y=185 of the 662-tall plate and this crop
+     starts at y=51. */
+  aspect-ratio: 1774 / 560;
+  max-height: 32rem;
+  object-fit: cover;
+  object-position: bottom center;
+
+  /* Two fades, intersected. The top one hides the straight line the crop
+     would otherwise cut across both sleeves; the side ones stop the
+     sleeves ending in a hard vertical at the viewport edge, which is the
+     thing that reads as amputation. Both fade zones sit in empty sleeve
+     taper, clear of the hands. Where mask-composite is unsupported the
+     layers add instead of intersecting and the plate simply renders
+     unmasked, which is the previous behaviour. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%),
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 15%),
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .ptr-stats li {
@@ -642,6 +694,12 @@
   padding: var(--sp-section) 0;
 }
 
+/* The hero artifact landed here when the hero became a photograph. */
+.ptr-joinslip {
+  max-width: 25rem;
+  margin: var(--sp-10) auto 0;
+}
+
 .ptr-joinsteps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1087,18 +1145,6 @@
    is budgeting against.
    ============================================================ */
 
-/* ---------- hero: copy left, the artifact right ---------- */
-.ptr-herogrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
-  gap: var(--sp-12);
-  align-items: center;
-}
-
-.ptr-herogrid .ptr-herowrap {
-  max-width: 40rem;
-}
-
 /* ---------- the registration slip ---------- */
 .ptr-slip {
   margin: 0;
@@ -1383,19 +1429,22 @@
 }
 
 @media (max-width: 1060px) {
-  .ptr-herogrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-10);
-  }
-  .ptr-herogrid .ptr-herowrap {
-    max-width: none;
-  }
   .ptr-slip {
     max-width: 26rem;
   }
 }
 
 @media (max-width: 720px) {
+  /* A 3.17:1 band is 123px tall on a 390px phone, which turns the
+     handshake into a sliver. Below 720px the box goes taller and
+     `cover` crops the sleeves inward instead, trading the edge-to-edge
+     reading for hands you can actually see. The side fades keep those
+     new vertical cuts from reading as a hard crop. */
+  .ptr-heroshake img {
+    aspect-ratio: 3 / 2;
+    max-height: 15rem;
+  }
+
   .ptr-railmarks {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-5);

@@ -719,6 +719,169 @@
   }
 }
 
+/* ---------- a DRAWN hero, rather than a rendered scene ----------
+   The raster stage exists to crop a scene on the hero's bottom edge:
+   that cut is the composition. A component-drawn hero is not cropped,
+   but this one still ENDS on that edge — its pedestal stands on it —
+   so it keeps `padding-bottom: 0` and keeps the dashed rule, which now
+   reads as the ground the object is standing on.
+   ============================================================ */
+.izso-hero-node {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(var(--sp-10), 5vw, 64px);
+}
+
+.izso-hero-node .zcal {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Stacked under the copy the artwork is width-led: the column is
+   narrower than any sensible height, so leading with height would
+   letterbox the box and leave dead space that swallows the pointer. */
+.izso-hero-node .zcal-svg {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+/* ---------- and, from the side breakpoint, EXACTLY ONE SCREEN ----------
+   The object is the wordmark and its pedestal stands on the section's
+   bottom edge, so the section has to be the height of the window: any
+   shorter and the reader has to scroll to see what the zero is standing
+   on; any taller and there is an unexplained band under it.
+
+   `svh` rather than `vh` because on mobile browsers `vh` is the height
+   with the address bar RETRACTED, which puts the pedestal under the
+   toolbar on first paint. The nav is in flow above the section, so its
+   height comes off the total. */
+/* The WIDE node hero: the component IS the ground.
+
+   It is a sibling of the wrap, not a child, so it can be pinned to the
+   section and run edge to edge — a backdrop inside `.iz-wrap` would be
+   inset by the gutter and capped at the copy's width. The copy then
+   sits on top of it, held in the UPPER half so the heading and buttons
+   stay clear while the scene behind them reaches the whole screen. */
+.izso-hero[data-art="node"][data-layout="wide"] .izso-hero-node {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  display: block;
+}
+
+/* ONE SCREEN AT EVERY WIDTH, not only from the side breakpoint. The
+   backdrop is absolutely positioned and so contributes no height; with
+   the viewport rule stuck behind a media query the section collapsed to
+   the height of its copy on anything narrower, and the scene came out
+   330px tall on an 880px window. */
+.izso-hero[data-art="node"][data-layout="wide"] {
+  display: flex;
+  height: calc(100svh - var(--nav-h, 66px));
+  min-height: 34rem;
+  padding-top: clamp(var(--sp-10), 9vh, 104px);
+  padding-bottom: 0;
+}
+
+.izso-hero[data-art="node"][data-layout="wide"] .izso-herowrap {
+  flex: 1;
+}
+
+/* THE WRAP MUST LET POINTERS THROUGH TOO, not just the copy inside it.
+   `.iz-wrap` is a full-height centred column ~1200px wide sitting over
+   the scene, so with only the copy made transparent the middle of the
+   hero still swallowed every stroke and drawing worked at the margins
+   only. Both layers pass pointers down; the controls take them back. */
+.izso-hero[data-art="node"][data-layout="wide"] .izso-herowrap {
+  position: relative;
+  z-index: 1;
+  /* the copy rides high; the lower half belongs to the scene */
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.izso-hero[data-art="node"][data-layout="wide"] .izso-hero-copy {
+  align-items: center;
+  text-align: center;
+  /* THE COPY MUST NOT EAT THE CANVAS. The scene is drawable across the
+     whole hero, including behind the headline, so the copy block lets
+     pointers through and only its own controls take them back. */
+  pointer-events: none;
+}
+
+.izso-hero[data-art="node"][data-layout="wide"] .izso-hero-copy a,
+.izso-hero[data-art="node"][data-layout="wide"] .izso-hero-copy button {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* MOBILE WANTS ROOM TO DRAW. On a phone the copy alone fills most of a
+   screen, which left a band too shallow to swing a loop in. The section
+   grows past the viewport instead, and the hold clamps scrolling to the
+   section's own bottom — so a thumb can travel down into the drawing
+   room but still cannot reach the next section. */
+@media (max-width: 899px) {
+  .izso-hero[data-art="node"][data-layout="wide"] {
+    height: auto;
+    min-height: calc(100svh - var(--nav-h, 66px));
+    padding-bottom: clamp(300px, 48svh, 440px);
+  }
+}
+
+@media (min-width: 900px) {
+  .izso-hero[data-art="node"] {
+    display: flex;
+    /* HEIGHT, not min-height. The artwork sizes itself from the row it
+       is given; with only a minimum the row has no definite height, the
+       SVG falls back to its intrinsic size, and the two feed each other
+       into a section taller than the screen. A definite height breaks
+       the loop. `min-height` then acts as the floor for a very short
+       window, where one screen would crush the copy. */
+    height: calc(100svh - var(--nav-h, 66px));
+    min-height: 40rem;
+    padding-top: clamp(var(--sp-10), 9vh, 104px);
+  }
+
+  .izso-hero[data-art="node"] .izso-herowrap {
+    flex: 1;
+  }
+
+  /* An explicit height, chained the whole way down. `align-self:
+     stretch` alone is not enough: it stretches an item to its row but
+     does not CAP it, so an SVG asking for its intrinsic height still
+     pushed the column past the screen and the pedestal fell off the
+     bottom. `height: 100%` resolves against the grid area, which is
+     definite because the section's is, and `min-height: 0` stops the
+     automatic minimum size from restoring the overflow. */
+  .izso-hero[data-layout="side"] .izso-hero-node {
+    margin-block-start: 0;
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* the wide node is pinned to the section and takes none of this */
+  .izso-hero[data-art="node"][data-layout="wide"] .izso-hero-node {
+    height: auto;
+  }
+
+  .izso-hero-node .zcal {
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* Height-led here, so the object fills the screen it was given and
+     the pedestal lands on the bottom edge. Width follows the ratio. */
+  .izso-hero-node .zcal-svg {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+  }
+}
+
 /* ---------- side layout, from 900px ----------
    Below this it is the wide layout's stack in DOM order — copy, then
    figure — which is also the reading order on a phone. */

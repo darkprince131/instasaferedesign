@@ -60,6 +60,14 @@ export function IzNewsroom() {
     } catch {}
   };
 
+  /* The clipping on the tablet: the first item in the corpus that has
+     artwork. `useMemo` because PRESS is a module constant and this walk
+     should not repeat on every filter keystroke. */
+  const latest = useMemo(() => {
+    const hit = PRESS.find((p) => PRESS_THUMBS[p.id]);
+    return hit ? { thumb: PRESS_THUMBS[hit.id], headline: hit.headline } : null;
+  }, []);
+
   const [kind, setKind] = useState<PressKind | null>(null);
   const [q, setQ] = useState("");
 
@@ -76,25 +84,59 @@ export function IzNewsroom() {
       <IzNav theme={theme} onThemeChange={onThemeChange} />
 
       {/* ---------- hero ---------- */}
-      <section className="izrc-hero iz-railed">
+      <section className="izrc-hero izns-hero iz-railed">
         <div className="iz-wrap izrc-herowrap">
-          <span className="izrc-eyebrow">
-            <Newspaper weight="regular" aria-hidden="true" />
-            Newsroom
-          </span>
-          <h1 className="izrc-h1">
-            InstaSafe, In <em>Other People&apos;s</em> Words.
-          </h1>
-          <p className="izrc-sub">
-            {PRESS.length} pieces across {PRESS_PUBLICATIONS.length} publications — bylines
-            our team wrote, interviews they gave, stories that quoted them, and the awards
-            and rankings along the way. Every card opens the original article.
-          </p>
-          <ul className="izns-wall" aria-label="Publications that have covered InstaSafe">
-            {PRESS_PUBLICATIONS.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
+          <div className="izns-hero-copy">
+            <span className="izrc-eyebrow">
+              <Newspaper weight="regular" aria-hidden="true" />
+              Newsroom
+            </span>
+            <h1 className="izrc-h1">
+              InstaSafe, In <em>Other People&apos;s</em> Words.
+            </h1>
+            <p className="izrc-sub">
+              {PRESS.length} pieces across {PRESS_PUBLICATIONS.length} publications: bylines
+              our team wrote, interviews they gave, stories that quoted them, and the awards
+              and rankings along the way. Every card opens the original article.
+            </p>
+            <ul className="izns-wall" aria-label="Publications that have covered InstaSafe">
+              {PRESS_PUBLICATIONS.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* The figure holds the newest clipping up to the reader. The
+              tablet screen is a flat grey rectangle in the plate and the
+              thumbnail is laid over it, clipped to the screen's own
+              corners and rotated onto its axis — measured off the
+              artwork rather than eyeballed, see `.izns-screen`.
+
+              "Newest" is FIRST IN THE LIST, not first by date: the press
+              corpus carries no dates at all (lib/newsroom.ts explains
+              why), so list order is the only ordering there is. And it
+              is the first item WITH artwork, so the screen is never
+              blank while a thumbnail-less item sits at the top. */}
+          <div className="izns-figure">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="izns-figure-plate"
+              src="/newsroom/press-figure-1086.webp"
+              srcSet="/newsroom/press-figure-560.webp 560w, /newsroom/press-figure-820.webp 820w, /newsroom/press-figure-1086.webp 1086w"
+              sizes="(max-width: 899px) 60vw, 26rem"
+              width={1086}
+              height={1448}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+            />
+            {latest && (
+              <span className="izns-screen">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={latest.thumb} alt="" decoding="async" />
+              </span>
+            )}
+          </div>
         </div>
       </section>
 

@@ -33,6 +33,8 @@ import {
   UsersThree,
   Warning,
 } from "@phosphor-icons/react";
+import { ZeroCalligram } from "@/components/izanswer/ZeroCalligram";
+import { ZeroDraw } from "@/components/izdraw/ZeroDraw";
 import type { SolutionBodies } from "./solutions-types";
 import { SebSimulator } from "@/components/izpages/seb/SebSimulator";
 import { LegalProse } from "@/components/izpages/legal/LegalProse";
@@ -88,7 +90,21 @@ export const BODIES_D: SolutionBodies = {
       h1: "Zero Trust access. Zero install.",
       highlight: "Zero install.",
       sub: "Web, RDP, SSH and VNC applications open straight from a browser tab, checked, scoped and recorded, with nothing to deploy on the device. Built for contractors, BYOD and the first day of a new joiner.",
-      secondary: { label: "How the portal works", href: `${DOCS}` },
+      /* The docs root 404s for this page's subject; the agentless
+         chapter is the page that actually documents the portal. */
+      secondary: { label: "How the portal works", href: `${DOCS}agentless/` },
+      /* `show` is higher than the 0.66 default because the figure sits
+         low in this plate: the desk edge is around three quarters down,
+         and the stage crops from the bottom. At 0.82 the browser card,
+         the person and the desk surface all survive and the cut lands
+         in the legs, which is where every other scene on these pages
+         is cut too. */
+      art: {
+        slug: "clientless-remote-access",
+        show: 0.82,
+        layout: "wide",
+        alt: "A man works at a laptop while a browser window beside him opens an application by URL with no agent installed, and a cloud gateway carries the session on to an office PC, a MacBook and a Linux server.",
+      },
     },
     sections: [
       {
@@ -359,6 +375,13 @@ export const BODIES_D: SolutionBodies = {
       highlight: "The complete guide.",
       sub: "Security used to be a castle with a moat: inside the wall, trusted. The wall is gone. Applications live everywhere and so do the people. Zero Trust is the model that replaced it: no implicit trust for anyone, continuous verification, and access to exactly what was asked for.",
       secondary: { label: "Craft a strategy", href: "/craft-a-zero-trust-strategy" },
+      /* The one hero on the site whose artwork is a component rather
+         than a rendered scene: a zero built out of the vocabulary,
+         which re-spells itself in InstaSafe's own terms on hover. It
+         belongs beside the question rather than further down the page,
+         because the question IS "what is zero trust" and the ring
+         answers it before the sub-headline does. */
+      art: { node: ZeroCalligram, layout: "side" },
     },
     sections: [
       {
@@ -487,6 +510,12 @@ export const BODIES_D: SolutionBodies = {
       highlight: "strategy.",
       sub: "A step-by-step path from an audit of what you have to a network nothing can find. It is mapped to how InstaSafe actually deploys, not to a slide.",
       secondary: { label: "What is Zero Trust?", href: "/what-is-zero-trust" },
+      /* The page is about starting a programme, so the first thing it
+         asks you to do is draw the zero. It is a flourish and nothing
+         more: the pad is an anchor to the first section, every section
+         is in the document already, and scrolling past it works. See
+         ZeroDraw.tsx for why it can never become a gate. */
+      art: { node: ZeroDraw, layout: "wide" },
     },
     sections: [
       {

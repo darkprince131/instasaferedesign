@@ -1,0 +1,376 @@
+/* ============================================================
+   zerodraw.css — "draw a zero to begin", the lower half of the
+   /craft-a-zero-trust-strategy hero. Argument in ZeroDraw.tsx.
+
+   Its own namespace and its own sheet, imported by the component, so
+   the pad carries its styling wherever it is dropped. A hero rendered
+   through the catch-all never loads a route's stylesheet, and that
+   has caught this codebase before.
+   ============================================================ */
+.zdr {
+  /* THE THREE INK KNOBS. `ink` is the halo, `core` the hot centre, and
+     `blend` decides whether the passes ADD light or paint over. On dark
+     `lighter` is what makes a glow read as a glow; on paper adding
+     light to cream bleaches straight to white within two passes, so
+     paper paints normally and gets its depth from a dark core instead
+     of a bright one. */
+  --zdr-ink: var(--accent);
+  --zdr-core: var(--accent-text);
+  --zdr-blend: source-over;
+  /* Smoke is passed to canvas as bare channels because the particles
+     need it inside rgba() at a per-puff alpha. On paper it is a warm
+     GREY, not orange: orange haze over cream reads as a stain, and the
+     room wants weather rather than tint. */
+  --zdr-smoke: 120, 108, 100;
+  --zdr-fog: color-mix(in srgb, var(--accent) 26%, transparent);
+  /* A standing haze on the floor, under the drifting blobs. The blobs
+     alone are too faint on cream to read as weather, and a wash that
+     is always there is what makes the bottom half a PLACE rather than
+     three shapes moving in the dark. */
+  --zdr-floor: color-mix(in srgb, var(--accent) 13%, transparent);
+
+  /* THE PAD IS THE WHOLE HERO. The scene runs edge to edge and the
+     stroke can be drawn anywhere on the screen, including across the
+     headline — the copy above lets pointers through and only its own
+     buttons take them back (see solutions.css). */
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* One row, parked at the bottom: the ring and its label live in the
+     lower half where the smoke is thickest, while the backdrop layers
+     below opt out of the grid entirely and cover everything. */
+  display: grid;
+  align-content: end;
+  /* CENTRE, not stretch. `justify-items` alone leaves `align-items` at
+     its default of `stretch`, so the label stretched to the ring's full
+     height and its text sat at the TOP of the ring instead of inside
+     it — which is what put "DRAW A ZERO" under the buttons. */
+  align-items: center;
+  justify-items: center;
+  padding-block-end: clamp(28px, 8vh, 84px);
+  cursor: none;
+  overflow: hidden;
+  /* NOT `touch-action: none` HERE. The pad is half the hero, and taking
+     touch away from all of it means a thumb swiping up to read the page
+     finds a dead zone instead of a scroll. The whole point of this
+     thing is that it never gets in the way, so only the ring itself
+     opts out of native scrolling — see `.zdr-zone`. On a mouse this
+     costs nothing: `touch-action` does not apply, so the whole pad
+     stays drawable. */
+  touch-action: auto;
+}
+
+/* The one place a touch is a stroke rather than a scroll. Sized around
+   the guide, because the guide is where the invitation points. */
+.zdr-zone {
+  width: min(19rem, 76%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: none;
+}
+
+/* The backdrop: pinned to the pad, outside the grid and outside its
+   padding, so the weather, the smoke and the ink all cover the full
+   hero rather than the band the ring sits in.
+
+   THE STACK IS WRITTEN DOWN because it cannot be left to source order
+   here: these three are POSITIONED and the ring group is not, and a
+   positioned element paints over a static one whatever the DOM says.
+   Without explicit indices the ink canvas covered the ring and its
+   label. Ground up: weather, smoke, ink, ring, touch zone, cursor,
+   label — and Skip on top of everything. */
+.zdr-fog,
+.zdr-scene,
+.zdr-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zdr-fog {
+  z-index: 0;
+}
+.zdr-scene {
+  z-index: 1;
+}
+.zdr-canvas {
+  z-index: 2;
+}
+
+/* The ring, its touch zone and its label share one cell so they stack
+   without any layout of their own. */
+.zdr-guide,
+.zdr-zone,
+.zdr-cue {
+  grid-area: 1 / 1;
+  position: relative;
+}
+
+.zdr-guide {
+  z-index: 3;
+}
+.zdr-zone {
+  z-index: 4;
+}
+.zdr-cue {
+  z-index: 6;
+}
+
+/* ---------- the guide ---------- */
+
+.zdr-guide {
+  width: min(15rem, 62%);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.zdr-ghost,
+.zdr-arc {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* The dashed ghost is the same vocabulary as the site's rails: it says
+   a shape belongs here without drawing it for you. */
+.zdr-ghost {
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 9;
+  opacity: 0.9;
+}
+
+/* The live read-out. Starts fully offset (invisible) and closes as the
+   stroke turns; -90deg so it fills from the top like a dial. */
+.zdr-arc {
+  stroke: var(--zdr-ink);
+  stroke-width: 3;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 90ms linear;
+  /* r=82, so the circumference is 515.2. Written down rather than left
+     to JS: without a dash here the arc paints as a complete solid ring
+     for the one frame before the component mounts, which is the exact
+     shape the reader is being asked to draw. */
+  stroke-dasharray: 515.2;
+  stroke-dashoffset: 515.2;
+}
+
+.iz[data-theme="dark"] .zdr {
+  --zdr-core: #fff5ee;
+  --zdr-blend: lighter;
+  --zdr-smoke: 255, 138, 84;
+  --zdr-fog: color-mix(in srgb, var(--accent) 30%, transparent);
+  --zdr-floor: color-mix(in srgb, var(--accent) 17%, transparent);
+}
+
+/* ---------- the weather ----------
+   Three blobs, no JavaScript. They are the reason the lower half is a
+   place rather than a blank panel: something is already moving down
+   there when the section paints, and the canvas smoke joins it rather
+   than starting from nothing. Long, mismatched loop lengths so the
+   three never resynchronise into an obvious pulse. */
+/* Position comes from the backdrop rule above; re-declaring it here
+   put the layer back in flow with no size and the weather vanished. */
+.zdr-fog {
+  display: block;
+  overflow: hidden;
+  background: linear-gradient(to top, var(--zdr-floor) 0%, transparent 58%);
+  /* Thick on the floor, thinning all the way up rather than stopping
+     at a line: the smoke is allowed past the headline, it just has
+     almost nothing left by the time it gets there. */
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 34%, transparent 94%);
+  mask-image: linear-gradient(to top, #000 0%, #000 34%, transparent 94%);
+}
+
+.zdr-fog i {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--zdr-fog) 0%, transparent 68%);
+  filter: blur(26px);
+  will-change: transform;
+}
+
+.zdr-fog i:nth-child(1) {
+  left: 4%;
+  bottom: -22%;
+  width: 46%;
+  aspect-ratio: 1;
+  animation: zdr-drift-a 31s ease-in-out infinite;
+}
+.zdr-fog i:nth-child(2) {
+  left: 34%;
+  bottom: -28%;
+  width: 56%;
+  aspect-ratio: 1;
+  opacity: 0.8;
+  animation: zdr-drift-b 43s ease-in-out infinite;
+}
+.zdr-fog i:nth-child(3) {
+  right: 2%;
+  bottom: -20%;
+  width: 42%;
+  aspect-ratio: 1;
+  opacity: 0.7;
+  animation: zdr-drift-c 37s ease-in-out infinite;
+}
+
+@keyframes zdr-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(7%, -9%, 0) scale(1.14); }
+}
+@keyframes zdr-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.06); }
+  50% { transform: translate3d(-9%, -13%, 0) scale(0.92); }
+}
+@keyframes zdr-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.96); }
+  50% { transform: translate3d(-6%, -7%, 0) scale(1.18); }
+}
+
+/* The smoke canvas sits under the ink and over the weather; both are
+   pinned by the backdrop rule above. */
+
+/* ---------- the cue ---------- */
+
+.zdr-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  text-align: center;
+  /* The label must never eat a stroke that starts on top of it. */
+  pointer-events: none;
+}
+
+.zdr-cue-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+}
+
+/* The way past. A real link, always clickable, and the only thing in
+   the pad that takes a pointer — so the cursor comes back over it and
+   a click on it is unambiguous. */
+/* The highest thing in the pad. Nothing may sit over the way out. */
+.iz a.zdr-skip {
+  position: relative;
+  z-index: 7;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: var(--sp-2) var(--sp-4);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs, var(--fs-mono));
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.iz a.zdr-skip:hover {
+  color: var(--tx);
+  border-color: var(--line-strong);
+}
+
+.iz a.zdr-skip:focus-visible {
+  outline: var(--bw) solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* ---------- the pointer ---------- */
+
+/* The reference for this uses an illustrated hand. This is the same
+   idea in the site's own language: a ring that says "you are the thing
+   that draws". Only rendered once the pointer is actually inside, so
+   it never sits parked in a corner. */
+.zdr-puck {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--zdr-ink);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 160ms ease, width 160ms ease, height 160ms ease;
+  pointer-events: none;
+}
+
+.zdr[data-live] .zdr-puck {
+  opacity: 1;
+}
+
+.zdr[data-drawing] .zdr-puck {
+  width: 22px;
+  height: 22px;
+  background: var(--zdr-ink);
+}
+
+.zdr[data-drawing] {
+  cursor: none;
+}
+
+/* The pointer is not a dot, it is a source. The halo breathes on its
+   own so the cursor looks like it is giving something off before you
+   have drawn anything, and it flares while a stroke is down. */
+.zdr-puck::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--zdr-ink) 0%, transparent 70%);
+  opacity: 0.5;
+  animation: zdr-breathe 2.6s ease-in-out infinite;
+}
+
+.zdr[data-drawing] .zdr-puck::after {
+  inset: -22px;
+  opacity: 0.85;
+  animation-duration: 1.1s;
+}
+
+@keyframes zdr-breathe {
+  0%, 100% { transform: scale(0.86); opacity: 0.34; }
+  50% { transform: scale(1.16); opacity: 0.62; }
+}
+
+/* Closed. The ring is complete and the invitation has been taken. */
+.zdr[data-done] .zdr-ghost {
+  opacity: 0;
+}
+.zdr[data-done] .zdr-cue-k {
+  color: var(--accent-text);
+}
+
+/* ---------- no pointer, and no motion ---------- */
+
+/* On touch the cursor ring is meaningless and `cursor: none` hides
+   nothing, but the drawing itself works: a swipe is a stroke. */
+@media (hover: none) {
+  .zdr {
+    cursor: auto;
+  }
+  .zdr-puck {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zdr-arc,
+  .zdr-puck {
+    transition: none;
+  }
+  /* The weather stops; the room stays. The smoke canvas is driven by
+     the pointer, so it only ever moves when the reader does. */
+  .zdr-fog i,
+  .zdr-puck::after {
+    animation: none;
+  }
+}

@@ -82,19 +82,27 @@ export function PartnersPage() {
     <div className={`iz ${izFontVars}`} data-theme={theme} data-system="orange">
       <IzNav theme={theme} onThemeChange={onThemeChange} />
 
-      {/* ---------- S1 · hero ---------- */}
+      {/* ---------- S1 · hero ----------
+          Centred copy over a full-bleed handshake. The photograph runs
+          edge to edge because its sleeves are cropped to x=0 and x=max in
+          the source: any narrower column ends them mid-page and they read
+          as amputated rather than as arms entering the frame.
+
+          `object-position: bottom` is load-bearing. The top of the plate
+          is empty sleeve taper, so a short viewport crops there; cropping
+          from the centre would cut the fingers off. */}
       <section className="ptr-hero iz-railed">
-        <div className="iz-wrap ptr-herogrid">
+        <div className="iz-wrap">
           <div className="ptr-herowrap">
             <p className="ptr-eyebrow">Partner program</p>
-          <h1 className="ptr-h1">
-            The access refresh is a channel cycle. <em>Take it.</em>
-          </h1>
-          <p className="ptr-herosub">
-            Every VPN in a regulated Indian account now sits against a compliance calendar that ends
-            13 May 2027. Four partner tracks, registered deals protected on your name, and a product
-            whose demo finishes the technical evaluation in the first call.
-          </p>
+            <h1 className="ptr-h1">
+              The access refresh is a channel cycle. <em>Take it.</em>
+            </h1>
+            <p className="ptr-herosub">
+              Every VPN in a regulated Indian account now sits against a compliance calendar that
+              ends 13 May 2027. Four partner tracks, registered deals protected on your name, and a
+              product whose demo finishes the technical evaluation in the first call.
+            </p>
             <div className="ptr-herocta">
               <a className="ptr-btn is-primary" href="#apply">
                 Apply to partner
@@ -109,8 +117,21 @@ export function PartnersPage() {
               ))}
             </ul>
           </div>
+        </div>
 
-          <RegistrationSlip />
+        {/* Decorative: the headline above carries the meaning, so the
+            photograph is alt="" rather than narrating a handshake. */}
+        <div className="ptr-heroshake">
+          <img
+            src="/partners/handshake-1774.webp"
+            srcSet="/partners/handshake-800.webp 800w, /partners/handshake-1200.webp 1200w, /partners/handshake-1774.webp 1774w"
+            sizes="100vw"
+            width={1774}
+            height={662}
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
       </section>
 
@@ -387,6 +408,12 @@ export function PartnersPage() {
               </li>
             ))}
           </ol>
+
+          {/* The slip used to sit in the hero. It reads better here: it is
+              what step four produces, not an illustration of the pitch. */}
+          <div className="ptr-joinslip">
+            <RegistrationSlip />
+          </div>
         </div>
       </section>
 

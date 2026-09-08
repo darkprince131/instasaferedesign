@@ -26,6 +26,129 @@
   position: relative;
   padding: var(--sp-12) 0 var(--sp-section);
 }
+
+/* ============================================================
+   HERO, PHOTOGRAPHIC VARIANT — the room, one screen tall
+
+   The picture is the same desk at midday and at night, so the theme
+   swap IS the subject rather than two unrelated crops. Both <img>
+   render and CSS hides the wrong one, the contract ThemedImage
+   already uses on this site: picking in JS renders the day shot on
+   the server and swaps it after hydration, and on a full-viewport
+   photograph that flash is the first thing a visitor sees.
+   ============================================================ */
+.czr-hero--shot {
+  display: flex;
+  align-items: flex-start;
+  /* one screen, less the nav that sits in flow above it. `svh` because
+     `vh` on mobile is the height with the toolbar retracted, which puts
+     the bottom of the room under the browser chrome on first paint. */
+  min-height: calc(100svh - var(--nav-h, 66px));
+  /* The copy sits HIGH, not centred: the top half of the frame is
+     ceiling and glass, and everything below it is desks, chairs and
+     people. Centring the block would drop it onto the busiest band in
+     the picture. */
+  padding-block: clamp(72px, 12vh, 152px) var(--sp-section);
+  overflow: hidden;
+}
+
+.czr-shot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.czr-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* the plate is 16:9 and the hero is whatever the window is, so the
+     frame is cropped rather than letterboxed; anchored just above
+     centre so the desk stays in shot on a tall viewport */
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+/* The scrim. One rule that works in both themes because it is built
+   from `--bg`: on paper it lays near-white over an already bright
+   ceiling and costs nothing; on dark it deepens an already dark one.
+   Either way the copy sits on the page's own background colour rather
+   than on whatever the photograph happens to be doing behind it, which
+   is what keeps the contrast ratio a known quantity.
+
+   The stops are MEASURED, not guessed. The copy block runs from about
+   a fifth to about half the hero's height, and the lead is the line
+   most at risk because it is `--tx-dim` rather than `--tx`. A gentler
+   ramp put it at 4.40:1 on paper, under the 4.5 AA floor for normal
+   text; holding 0.90 to 40% and 0.40 to 58% clears it in both themes.
+   Anything weaker fails paper, anything much stronger flattens the
+   photograph into a wash. Re-measure if these move. */
+.czr-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--bg) 90%, transparent) 40%,
+    color-mix(in srgb, var(--bg) 40%, transparent) 58%,
+    transparent 76%
+  );
+}
+
+/* The swap. Scoped to `.iz` so it can only ever fire inside the design
+   system's themed root. */
+.iz[data-theme="dark"] .czr-shot-paper,
+.iz[data-theme="paper"] .czr-shot-dark {
+  display: none;
+}
+
+.czr-hero--shot .iz-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Centred, and the shared 12ch headline measure comes off: it is set
+   for a left-aligned column and centred it stacks into a narrow tower. */
+.czr-hero--shot .czr-hero-in {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.czr-hero--shot .czr-hero-in .iz-h1 {
+  max-width: 100%;
+  text-wrap: balance;
+}
+.czr-hero--shot .czr-hero-in .iz-lead {
+  margin-inline: auto;
+}
+.czr-hero--shot .czr-rule {
+  margin-inline: auto;
+}
+.czr-hero--shot .czr-hero-cta {
+  justify-content: center;
+}
+
+/* On a narrow screen the same copy wraps to roughly twice the lines,
+   so the block reaches halfway down the frame instead of stopping at
+   its top third — and the desk band, where the picture is busiest, is
+   exactly where the lead ends up. Measured at 390px the lead fell to
+   3.39:1 against the desktop ramp. Holding the scrim further down
+   fixes it; the tighter phone crop is close to abstract anyway, so
+   there is less picture to lose. */
+@media (max-width: 720px) {
+  .czr-shot::after {
+    background: linear-gradient(
+      to bottom,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 54%,
+      color-mix(in srgb, var(--bg) 45%, transparent) 72%,
+      transparent 88%
+    );
+  }
+}
 .czr-hero-in {
   max-width: 44rem;
 }

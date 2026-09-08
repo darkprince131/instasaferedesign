@@ -1,0 +1,697 @@
+"use client";
+
+import { useCallback, useEffect, useRef } from "react";
+
+import "./zerodraw.css";
+
+/* Draw a zero to begin — the whole /craft-a-zero-trust-strategy hero.
+
+   The page is about starting a Zero Trust programme, and the first
+   instruction it gives you is to draw the zero yourself.
+
+   ▸ IT IS A ROOM, NOT A CONTROL ◂ four layers, back to front, and each
+   one is alive before you touch anything:
+
+     .zdr-fog     CSS only. A standing haze on the floor and three
+                  blurred blobs drifting on long mismatched loops. This
+                  is the weather, and it runs with no JavaScript at all.
+     .zdr-scene   canvas. Smoke. It rises from the floor on its own and
+                  the pointer pours more of it — harder while a stroke
+                  is down.
+     .zdr-guide   the dashed ghost of a zero and the live progress arc.
+     .zdr-canvas  canvas. The ink you draw.
+
+   Two canvases rather than one because the ink layer wipes a little of
+   itself every frame to make the trail dissolve, and that wipe would
+   eat the smoke with it.
+
+   THE PAD IS THE WHOLE SECTION, edge to edge, not the band under the
+   copy: it is rendered as a sibling of `.iz-wrap` and pinned to the
+   hero (see solutions.css). Smoke rises from the floor and is free to
+   drift up past the headline, and a stroke can be drawn anywhere on
+   the screen — the copy above passes pointers through and only its own
+   buttons take them back. The ring and its label stay low, where the
+   smoke is thickest.
+
+   ▸ THE SCROLL IS HELD ◂ at the user's instruction the page does not
+   move on until the zero is drawn or Skip is taken. That is a real trap
+   if it is done carelessly, so:
+
+     · Skip is always on screen, always clickable, and is a real
+       anchor — a crawler follows it and a keyboard tabs straight to it.
+     · Escape releases the hold. Always.
+     · The hold is JavaScript. Nothing is held before hydration, and
+       nothing is held for a reader with JavaScript off.
+     · It arms whenever this section is still at the top of the
+       reader's view, judged from the section's own box rather than
+       from `scrollY` or the URL hash. A deep link falls out of that
+       for free. Once released it stays released for that page view;
+       scrolling back up does not re-trap anyone.
+     · It is a CEILING, not a freeze: scrolling is clamped to this
+       section's own bottom. On a desktop the section is one screen so
+       that is a full stop; on a phone the section runs past the screen
+       and you can travel down into the drawing room, but no further.
+
+   ▸ THE DETECTION IS ANGULAR SWEEP, NOT SHAPE MATCHING ◂ each sample
+   contributes the angle it turned through around the stroke's centroid.
+   A loop of any size, either direction, starting anywhere, drawn as a
+   circle or a lumpy potato accumulates a full turn; a straight swipe
+   accumulates almost nothing. The threshold sits at 300 degrees because
+   nobody closes a freehand circle exactly.
+
+     · The sweep is RECOMPUTED from the settled centroid on every move.
+       Accumulating deltas as they arrive measures each angle against
+       wherever the centroid was at the time, and early in a stroke that
+       is still ON the line rather than inside the loop — measured that
+       way a clean full circle came out as 265 degrees.
+     · A ROUNDNESS floor rejects a straight swipe, whose centroid lies
+       on the line, so passing through it flips the angle by pi and
+       scored a false half turn.
+
+   ▸ THE INK ◂ a quadratic through the midpoints of the last three
+   samples, tapered by speed, drawn three times: a blurred halo, a
+   tighter halo, and a hot core. The halo is BLURRED rather than merely
+   widened, because stacking wide translucent strokes additively piles
+   energy up at every join and the line comes out quilted. */
+
+/** Degrees of turn that count as a zero. */
+const SWEEP_TARGET = 300;
+
+/** Minimum mean distance from the stroke's centre, in px. */
+const MIN_RADIUS = 26;
+
+/** How round the stroke has to be: nearest point over mean distance.
+    A line is ~0, a circle ~1, a 3:1 oval ~0.4. */
+const ROUNDNESS = 0.3;
+
+/** Nominal brush width in CSS px, before the speed taper. */
+const BRUSH = 13;
+
+/** How much width a fast stroke gives up. */
+const THIN = 0.55;
+
+/** Speed, in px per sample, at which the taper is fully applied. */
+const FAST = 26;
+
+/** Per-frame alpha wiped off the ink. Slow while a stroke is live so a
+    whole loop survives being drawn, fast once released. */
+const DECAY_LIVE = 0.012;
+const DECAY_REST = 0.055;
+
+/** Ceiling on live smoke. Past this the oldest puff goes, rather than
+    the frame budget. */
+const SMOKE_MAX = 110;
+
+/** Milliseconds between puffs off the floor when nobody is touching. */
+const AMBIENT_EVERY = 190;
+
+/** Keys that move a page. Refused while the hold is on, so the hold is
+    a hold rather than a pointer inconvenience. */
+const SCROLL_KEYS = new Set([
+  " ",
+  "Spacebar",
+  "PageDown",
+  "PageUp",
+  "End",
+  "Home",
+  "ArrowDown",
+  "ArrowUp",
+]);
+
+type Pt = { x: number; y: number };
+
+type Puff = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  grow: number;
+  age: number;
+  life: number;
+  peak: number;
+};
+
+export function ZeroDraw({ href = "#why" }: { href?: string }) {
+  const padRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const arcRef = useRef<SVGCircleElement>(null);
+  const puckRef = useRef<HTMLSpanElement>(null);
+
+  /* Stroke state is all refs: nothing here may cause a React render
+     while a finger is down. */
+  const pts = useRef<Pt[]>([]);
+  const drawing = useRef(false);
+  const sweep = useRef(0);
+  const moved = useRef(0);
+  const done = useRef(false);
+  const decay = useRef(DECAY_REST);
+
+  const puffs = useRef<Puff[]>([]);
+  const raf = useRef<number | null>(null);
+  const last = useRef(0);
+  const since = useRef(0);
+  const held = useRef(false);
+
+  const ink2d = useCallback(() => canvasRef.current?.getContext("2d") ?? null, []);
+  const scene2d = useCallback(() => sceneRef.current?.getContext("2d") ?? null, []);
+
+  /* Both canvases are backed at device resolution and drawn in CSS
+     pixels, so the context carries the scale. */
+  const size = useCallback(() => {
+    const pad = padRef.current;
+    if (!pad) return;
+    const r = pad.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [sceneRef.current, canvasRef.current]) {
+      if (!c) continue;
+      c.width = Math.round(r.width * dpr);
+      c.height = Math.round(r.height * dpr);
+      c.style.width = `${r.width}px`;
+      c.style.height = `${r.height}px`;
+      c.getContext("2d")?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }, []);
+
+  const setProgress = useCallback((v: number) => {
+    const arc = arcRef.current;
+    if (!arc) return;
+    const len = arc.getTotalLength();
+    arc.style.strokeDasharray = `${len}`;
+    arc.style.strokeDashoffset = `${len * (1 - Math.min(1, v))}`;
+  }, []);
+
+  /* ---------------- the hold ---------------- */
+
+  const release = useCallback(() => {
+    if (!held.current) return;
+    held.current = false;
+    padRef.current?.removeAttribute("data-held");
+  }, []);
+
+  /* ---------------- smoke ---------------- */
+
+  const emit = useCallback((x: number, y: number, n: number, force: number) => {
+    const list = puffs.current;
+    for (let i = 0; i < n; i += 1) {
+      list.push({
+        x: x + (Math.random() - 0.5) * 22,
+        y: y + (Math.random() - 0.5) * 14,
+        /* Up and outward. The horizontal component is signed noise so a
+           plume never marches off in one direction. */
+        vx: (Math.random() - 0.5) * 0.5 * force,
+        vy: -(0.16 + Math.random() * 0.34) * force,
+        r: 14 + Math.random() * 20,
+        grow: 0.14 + Math.random() * 0.2,
+        age: 0,
+        life: 2200 + Math.random() * 2600,
+        peak: 0.1 + Math.random() * 0.12,
+      });
+    }
+    if (list.length > SMOKE_MAX) list.splice(0, list.length - SMOKE_MAX);
+  }, []);
+
+  const frame = useCallback(
+    (t: number) => {
+      raf.current = requestAnimationFrame(frame);
+      const dt = last.current ? Math.min(48, t - last.current) : 16;
+      last.current = t;
+
+      /* ---- the ink dissolves ---- */
+      const gi = ink2d();
+      const ci = canvasRef.current;
+      if (gi && ci) {
+        gi.globalCompositeOperation = "destination-out";
+        gi.fillStyle = `rgba(0,0,0,${decay.current})`;
+        gi.fillRect(0, 0, ci.width, ci.height);
+        gi.globalCompositeOperation = "source-over";
+      }
+
+      /* ---- the room breathes ---- */
+      const g = scene2d();
+      const c = sceneRef.current;
+      const pad = padRef.current;
+      if (!g || !c || !pad) return;
+
+      since.current += dt;
+      if (since.current > AMBIENT_EVERY) {
+        since.current = 0;
+        emit(Math.random() * pad.clientWidth, pad.clientHeight + 12, 1, 0.7);
+      }
+
+      const cs = getComputedStyle(c);
+      const smoke = cs.getPropertyValue("--zdr-smoke").trim() || "255,106,44";
+      const blend = (cs.getPropertyValue("--zdr-blend").trim() ||
+        "source-over") as GlobalCompositeOperation;
+
+      g.clearRect(0, 0, c.width, c.height);
+      g.globalCompositeOperation = blend;
+
+      const list = puffs.current;
+      for (let i = list.length - 1; i >= 0; i -= 1) {
+        const p = list[i];
+        p.age += dt;
+        if (p.age >= p.life) {
+          list.splice(i, 1);
+          continue;
+        }
+        const k = p.age / p.life;
+        p.x += p.vx * (dt / 16);
+        p.y += p.vy * (dt / 16);
+        p.r += p.grow * (dt / 16);
+
+        /* In fast, out slow: a puff blooms, then lingers. */
+        const a = p.peak * (k < 0.18 ? k / 0.18 : 1 - (k - 0.18) / 0.82);
+        if (a <= 0) continue;
+
+        const rg = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        rg.addColorStop(0, `rgba(${smoke},${a.toFixed(3)})`);
+        rg.addColorStop(0.55, `rgba(${smoke},${(a * 0.42).toFixed(3)})`);
+        rg.addColorStop(1, `rgba(${smoke},0)`);
+        g.fillStyle = rg;
+        g.beginPath();
+        g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.globalCompositeOperation = "source-over";
+    },
+    [emit, ink2d, scene2d]
+  );
+
+  const start = useCallback(() => {
+    if (raf.current === null) {
+      last.current = 0;
+      raf.current = requestAnimationFrame(frame);
+    }
+  }, [frame]);
+
+  const stop = useCallback(() => {
+    if (raf.current !== null) cancelAnimationFrame(raf.current);
+    raf.current = null;
+  }, []);
+
+  /* ---------------- ink ---------------- */
+
+  const stroke = useCallback(() => {
+    const g = ink2d();
+    const c = canvasRef.current;
+    if (!g || !c) return;
+    const q = pts.current;
+    if (q.length < 3) return;
+
+    const cs = getComputedStyle(c);
+    const ink = cs.getPropertyValue("--zdr-ink").trim() || "#ff6a2c";
+    const core = cs.getPropertyValue("--zdr-core").trim() || "#fff";
+    const blend = (cs.getPropertyValue("--zdr-blend").trim() ||
+      "source-over") as GlobalCompositeOperation;
+
+    const a = q[q.length - 3];
+    const b = q[q.length - 2];
+    const d = q[q.length - 1];
+    const m1 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const m2 = { x: (b.x + d.x) / 2, y: (b.y + d.y) / 2 };
+
+    const sp = Math.min(1, Math.hypot(d.x - b.x, d.y - b.y) / FAST);
+    const w = BRUSH * (1 - THIN * sp);
+
+    g.globalCompositeOperation = blend;
+    g.lineCap = "round";
+    g.lineJoin = "round";
+
+    const pass = (mult: number, alpha: number, colour: string, blur: number) => {
+      g.filter = blur ? `blur(${blur}px)` : "none";
+      g.lineWidth = w * mult;
+      g.strokeStyle = colour;
+      g.globalAlpha = alpha;
+      g.beginPath();
+      g.moveTo(m1.x, m1.y);
+      g.quadraticCurveTo(b.x, b.y, m2.x, m2.y);
+      g.stroke();
+    };
+
+    pass(2.8, 0.16, ink, 9);
+    pass(1.5, 0.26, ink, 3);
+    pass(1.0, 0.88, core, 0);
+
+    g.filter = "none";
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = "source-over";
+  }, [ink2d]);
+
+  const reset = useCallback(() => {
+    pts.current = [];
+    sweep.current = 0;
+    moved.current = 0;
+    const g = ink2d();
+    const c = canvasRef.current;
+    if (g && c) g.clearRect(0, 0, c.width, c.height);
+    setProgress(0);
+  }, [ink2d, setProgress]);
+
+  /* Both exits land here. The hash is NOT used to navigate: an anchor
+     to `#why` does nothing when the URL is already `#why`, which is
+     exactly why Skip stopped working the second time it was pressed.
+     Scrolling explicitly always works, and leaving the URL alone means
+     a reload or a return visit is a clean first visit again rather than
+     a deep link that skips the hold. */
+  const leave = useCallback(() => {
+    const target = document.querySelector(href);
+    if (!target) return;
+    const reduced =
+      typeof matchMedia !== "undefined" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const from = window.scrollY;
+    const to = window.scrollY + target.getBoundingClientRect().top;
+    target.scrollIntoView({
+      behavior: reduced ? "auto" : "smooth",
+      block: "start",
+    });
+
+    /* A smooth scroll is a request, not a guarantee: it can be
+       interrupted, and it does nothing at all if something upstream
+       swallows it. This is the way OUT of a section that refuses to
+       scroll, so it does not get to fail quietly — if nothing has
+       moved shortly afterwards, jump. */
+    if (reduced) return;
+    window.setTimeout(() => {
+      if (Math.abs(window.scrollY - from) < 8) window.scrollTo(0, to);
+    }, 500);
+  }, [href]);
+
+  const succeed = useCallback(() => {
+    if (done.current) return;
+    done.current = true;
+    padRef.current?.setAttribute("data-done", "");
+    setProgress(1);
+    release();
+
+    const reduced =
+      typeof matchMedia !== "undefined" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* Let the ring finish closing before the page moves, or the reward
+       for drawing it is a screen that has already left. */
+    window.setTimeout(
+      () => {
+        leave();
+        window.setTimeout(() => {
+          done.current = false;
+          padRef.current?.removeAttribute("data-done");
+          reset();
+        }, 900);
+      },
+      reduced ? 0 : 460
+    );
+  }, [leave, release, reset, setProgress]);
+
+  /* ---------------- wiring ---------------- */
+
+  useEffect(() => {
+    size();
+    setProgress(0);
+    start();
+    const ro = new ResizeObserver(size);
+    if (padRef.current) ro.observe(padRef.current);
+    return () => {
+      ro.disconnect();
+      stop();
+    };
+  }, [setProgress, size, start, stop]);
+
+  useEffect(() => {
+    /* ARM FROM WHAT IS ACTUALLY ON SCREEN.
+
+       This used to test `scrollY` and `location.hash`, and both were
+       wrong. The hash sticks: one Skip put `#why` in the URL and from
+       then on every reload and every return to the page looked like a
+       deep link, so the hold silently never armed again. And `scrollY`
+       says nothing about where THIS section is once the page has been
+       navigated back to with a restored position.
+
+       The section's own top answers the real question — is the reader
+       at the start of this hero, or already past it? A deep link falls
+       out of that for free, because arriving at a section scrolls this
+       one off the top. */
+    const sec = padRef.current?.closest("section");
+    if (!sec || sec.getBoundingClientRect().top < -4) return;
+
+    held.current = true;
+    padRef.current?.setAttribute("data-held", "");
+
+    /* THE HOLD IS A CEILING, NOT A FREEZE.
+
+       Freezing the page outright was wrong on a phone: the section is
+       taller than the screen there so there is drawing room below the
+       copy, and a frozen page cannot reach it. Instead the scroll is
+       clamped to the SECTION'S OWN BOTTOM. On a desktop the section is
+       exactly one screen, so the ceiling is zero and it behaves like a
+       full stop; on a phone you can travel down into the drawing room
+       and no further.
+
+       Clamping in a scroll listener catches every input at once —
+       wheel, touch, keyboard, scrollbar, find-in-page — instead of
+       playing whack-a-mole with one gesture at a time. */
+    const section = () => padRef.current?.closest("section") ?? null;
+    const ceiling = () => {
+      const s = section();
+      if (!s) return 0;
+      return Math.max(0, s.offsetTop + s.offsetHeight - window.innerHeight);
+    };
+
+    const clamp = () => {
+      if (!held.current) return;
+      const max = ceiling();
+      if (window.scrollY > max) window.scrollTo(0, max);
+    };
+
+    /* Refusing the gesture AT the ceiling as well stops the rubber-band
+       fight where the browser scrolls and the clamp yanks it back. */
+    const eat = (e: WheelEvent) => {
+      if (held.current && e.deltaY > 0 && window.scrollY >= ceiling() - 1) {
+        e.preventDefault();
+      }
+    };
+
+    /* Tab to reach Skip, Enter to take it, Escape to give up: all
+       untouched. Only the keys that would jump past the ceiling are
+       refused, and never while someone is typing. */
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        release();
+        return;
+      }
+      if (!held.current) return;
+      const el = e.target as HTMLElement | null;
+      const typing =
+        el &&
+        (el.isContentEditable ||
+          el.tagName === "INPUT" ||
+          el.tagName === "TEXTAREA" ||
+          el.tagName === "SELECT");
+      if (typing) return;
+      if (SCROLL_KEYS.has(e.key) && window.scrollY >= ceiling() - 1) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener("scroll", clamp, { passive: true });
+    window.addEventListener("wheel", eat, { passive: false });
+    window.addEventListener("keydown", key, { passive: false });
+    window.addEventListener("resize", clamp, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", clamp);
+      window.removeEventListener("wheel", eat);
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("resize", clamp);
+    };
+  }, [release]);
+
+  useEffect(() => {
+    const pad = padRef.current;
+    if (!pad) return;
+
+    const local = (e: PointerEvent): Pt => {
+      const r = pad.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+
+    const movePuck = (p: Pt) => {
+      const k = puckRef.current;
+      if (k) k.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
+    };
+
+    const onEnter = (e: PointerEvent) => {
+      pad.setAttribute("data-live", "");
+      movePuck(local(e));
+    };
+    const onLeave = () => {
+      if (!drawing.current) pad.removeAttribute("data-live");
+    };
+
+    const onDown = (e: PointerEvent) => {
+      if (done.current) return;
+
+      /* HANDS OFF THE CONTROLS. A press that lands on Skip must stay
+         Skip's. Starting a stroke here calls `setPointerCapture` on the
+         pad, and capture RETARGETS everything that follows — the
+         pointerup and the click both arrive at the pad instead of the
+         link, so the link's own handler never runs and Skip does
+         nothing at all. The event log read:
+             skip:pointerdown, pad:pointerdown, pad:pointerup, pad:click
+         Hit-testing was never the problem, which is why checking
+         `elementFromPoint` said everything was fine. */
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button, [role='button']")) return;
+
+      drawing.current = true;
+      pad.setAttribute("data-drawing", "");
+      try {
+        pad.setPointerCapture(e.pointerId);
+      } catch {}
+      const p = local(e);
+      reset();
+      decay.current = DECAY_LIVE;
+      pts.current.push(p);
+      movePuck(p);
+      emit(p.x, p.y, 5, 1.5);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const p = local(e);
+      movePuck(p);
+
+      /* The pointer pours smoke wherever it goes, and pours harder
+         while a stroke is down. */
+      emit(p.x, p.y, drawing.current ? 2 : 1, drawing.current ? 1.5 : 0.8);
+      if (!drawing.current) return;
+
+      const prev = pts.current[pts.current.length - 1];
+      if (prev) {
+        const d = Math.hypot(p.x - prev.x, p.y - prev.y);
+        if (d < 2) return;
+        moved.current += d;
+      }
+      pts.current.push(p);
+      if (pts.current.length > 600) pts.current.shift();
+
+      const q = pts.current;
+      let cx = 0;
+      let cy = 0;
+      for (const s of q) {
+        cx += s.x;
+        cy += s.y;
+      }
+      cx /= q.length;
+      cy /= q.length;
+
+      let total = 0;
+      let prevA = Math.atan2(q[0].y - cy, q[0].x - cx);
+      let rad = Math.hypot(q[0].x - cx, q[0].y - cy);
+      let minRad = rad;
+      for (let i = 1; i < q.length; i += 1) {
+        const a = Math.atan2(q[i].y - cy, q[i].x - cx);
+        let d = a - prevA;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        total += d;
+        prevA = a;
+        const hyp = Math.hypot(q[i].x - cx, q[i].y - cy);
+        rad += hyp;
+        if (hyp < minRad) minRad = hyp;
+      }
+      sweep.current = total;
+      rad /= q.length;
+
+      stroke();
+      const turned = (Math.abs(sweep.current) * 180) / Math.PI;
+      const round = rad >= MIN_RADIUS && minRad >= rad * ROUNDNESS;
+      setProgress(round ? turned / SWEEP_TARGET : 0);
+      if (round && turned >= SWEEP_TARGET) {
+        drawing.current = false;
+        pad.removeAttribute("data-drawing");
+        emit(p.x, p.y, 16, 2.4);
+        succeed();
+      }
+    };
+
+    const onUp = (e: PointerEvent) => {
+      if (!drawing.current) return;
+      drawing.current = false;
+      pad.removeAttribute("data-drawing");
+      try {
+        pad.releasePointerCapture(e.pointerId);
+      } catch {}
+      /* Let the trail breathe out rather than wiping it; the points go
+         at once so a released stroke cannot keep accumulating sweep. */
+      decay.current = DECAY_REST;
+      pts.current = [];
+      sweep.current = 0;
+      moved.current = 0;
+      setProgress(0);
+    };
+
+    pad.addEventListener("pointerenter", onEnter);
+    pad.addEventListener("pointerleave", onLeave);
+    pad.addEventListener("pointerdown", onDown);
+    pad.addEventListener("pointermove", onMove);
+    pad.addEventListener("pointerup", onUp);
+    pad.addEventListener("pointercancel", onUp);
+    return () => {
+      pad.removeEventListener("pointerenter", onEnter);
+      pad.removeEventListener("pointerleave", onLeave);
+      pad.removeEventListener("pointerdown", onDown);
+      pad.removeEventListener("pointermove", onMove);
+      pad.removeEventListener("pointerup", onUp);
+      pad.removeEventListener("pointercancel", onUp);
+    };
+  }, [emit, reset, setProgress, stroke, succeed]);
+
+  return (
+    <div className="zdr" ref={padRef}>
+      {/* The weather. CSS only, so the room is alive before a single
+          frame of JavaScript has run. */}
+      <span className="zdr-fog" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+
+      <canvas className="zdr-scene" ref={sceneRef} aria-hidden="true" />
+      <canvas className="zdr-canvas" ref={canvasRef} aria-hidden="true" />
+
+      {/* The dashed ghost says a zero belongs here without drawing one
+          for you; the arc over it is the live read-out of the turn. */}
+      <svg className="zdr-guide" viewBox="0 0 240 240" aria-hidden="true">
+        <circle className="zdr-ghost" cx="120" cy="120" r="82" />
+        <circle className="zdr-arc" ref={arcRef} cx="120" cy="120" r="82" />
+      </svg>
+
+      {/* The one place a touch is a stroke rather than a scroll. */}
+      <span className="zdr-zone" aria-hidden="true" />
+
+      <span className="zdr-puck" ref={puckRef} aria-hidden="true" />
+
+      <div className="zdr-cue">
+        <span className="zdr-cue-k">Draw a zero</span>
+        {/* A real anchor for a crawler, a keyboard and a no-JS reader.
+            With JavaScript it handles its own navigation so that it
+            works on the second press as well as the first, and so the
+            URL never picks up a hash that would suppress the hold on
+            the way back. */}
+        <a
+          className="zdr-skip"
+          href={href}
+          onClick={(e) => {
+            e.preventDefault();
+            release();
+            leave();
+          }}
+        >
+          Skip
+        </a>
+      </div>
+    </div>
+  );
+}

@@ -66,3 +66,179 @@
   border-bottom: var(--bw) solid color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .izns-contact a.izns-mail:hover { border-bottom-color: var(--accent-text); }
+
+/* ============================================================
+   /awards ONLY — the centred hero with the trophy on the edge.
+
+   This sheet is shared with /instasafe-newsroom, which keeps the
+   left-aligned `izrc-hero`. Every rule below is scoped under
+   `.izaw-hero`, so nothing here can reach the newsroom.
+
+   The move is the one the partner hero makes: copy centred in the top
+   half, the photograph running off an edge in the bottom half. There
+   the edges were the sides, because the sleeves were cropped to them.
+   Here it is the BOTTOM edge, because the forearms are cropped to
+   that — the arms come up into the page from below the fold rather
+   than ending in mid-air.
+   ============================================================ */
+.izaw-hero {
+  /* the figure's bottom edge IS the section's, so the section gives up
+     its bottom padding the way an illustrated hero does. The top comes
+     in too: the shared hero's 156px crown is sized for a page whose
+     first fold is type, and here it pushes the trophy off the screen. */
+  padding-top: clamp(72px, 8vw, 112px);
+  padding-bottom: 0;
+}
+
+.izaw-hero .izrc-herowrap {
+  align-items: center;
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* The h1's 20ch measure is set for a left-aligned column; centred it
+   wraps to a narrow stack. */
+.izaw-hero .izrc-h1 {
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.izaw-hero .izrc-sub {
+  max-width: 58ch;
+}
+
+.izaw-hero .izns-wall {
+  justify-content: center;
+}
+
+.izaw-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-block-start: var(--sp-8);
+}
+
+.izaw-herofig {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(var(--sp-8), 3.5vw, 48px);
+  /* no descender gap under an inline image */
+  line-height: 0;
+}
+
+/* Height-led: the trophy is portrait, and at any sensible column width
+   a width-led figure would be taller than the fold. Width follows. */
+.izaw-herofig img {
+  display: block;
+  width: auto;
+  max-width: 70vw;
+  height: min(46vh, 30rem);
+  /* The forearms are cropped by the section edge, and against the same
+     background on the other side of it a hard cut reads as a chopped
+     photograph rather than as arms reaching up from below. Fading the
+     last few percent lets them leave the frame instead of stopping in
+     it. The zone is sleeve only, well clear of the hands. */
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 9%);
+  mask-image: linear-gradient(to top, transparent 0, #000 9%);
+}
+
+@media (max-width: 720px) {
+  .izaw-herofig img {
+    height: min(42vh, 22rem);
+  }
+}
+
+/* ============================================================
+   /instasafe-newsroom ONLY — the hero figure and its live screen.
+
+   Scoped under `.izns-hero`. This sheet is shared with /awards, which
+   has its own `.izaw-hero`; neither may reach the other.
+   ============================================================ */
+@media (min-width: 900px) {
+  .izns-hero .izrc-herowrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: clamp(var(--sp-10), 5vw, 72px);
+    align-items: center;
+  }
+}
+
+.izns-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.izns-figure {
+  position: relative;
+  /* the plate is a cut-out on transparent ground, so it needs no frame
+     and no plinth — it stands on the section's own paper */
+  justify-self: center;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.izns-figure-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- the screen ----------
+   The plate's tablet screen is a flat grey rectangle. Its four corners
+   were measured off the 1086x1448 artwork by flood-filling that grey
+   and taking the extreme points, so these percentages are the screen
+   itself rather than a guess at it:
+
+     top-left     524,364    48.25%  25.14%
+     top-right    735,330    67.68%  22.79%
+     bottom-right 755,464    69.52%  32.04%
+     bottom-left  545,499    50.18%  34.46%
+
+   The quad is very nearly a pure rotation: the top edge runs -9.15deg
+   and the left edge is 8.8deg off vertical, so a rotate lands the
+   thumbnail on the device's axis without needing a 3D transform.
+
+   TWO ELEMENTS, TWO JOBS. The span carries `clip-path`, which is what
+   guarantees nothing shows outside the glass. The image inside is
+   deliberately LARGER than the quad and rotated, so it still covers
+   every corner once turned; whatever spills is the span's problem.
+   Re-measure both if the plate is ever re-exported. */
+.izns-screen {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(48.25% 25.14%, 67.68% 22.79%, 69.52% 32.04%, 50.18% 34.46%);
+  pointer-events: none;
+}
+
+.izns-screen img {
+  position: absolute;
+  /* centred on the quad's centre (58.91%, 28.61%), sized 1.25x the
+     screen and at the screen's own 1.56 ratio so `cover` crops the
+     thumbnail the way the glass would */
+  left: 46.61%;
+  top: 22.71%;
+  width: 24.6%;
+  height: 11.8%;
+  object-fit: cover;
+  transform: rotate(-9.15deg);
+}
+
+/* A little glass. Without it the thumbnail reads as a sticker rather
+   than as something lit behind a screen. */
+.izns-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 42%);
+}
+
+@media (max-width: 899px) {
+  .izns-figure {
+    max-width: 20rem;
+    margin-block-start: var(--sp-10);
+  }
+}

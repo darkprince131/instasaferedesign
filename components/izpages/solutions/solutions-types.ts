@@ -1,9 +1,8 @@
-import type { ComponentType } from "react";
 import type { Icon } from "@phosphor-icons/react";
 import type { Slot } from "@/components/home2/IzAnswerStrip";
 import type { SpecRow } from "@/components/home2/IzSpecTable";
 import type { Outcome } from "@/components/izpages/pro/IzOutcomes";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { ArtifactSlug } from "@/components/izoutcomes/artifacts";
 
 /* ============================================================
@@ -40,7 +39,27 @@ export type CtaLink = { label: string; href: string };
    "side" because their scene is a single seated person the reader is
    meant to meet at eye level next to the claim; the other eleven read
    as a diagram and want the width. */
-export type SolutionHeroArt = {
+/** The hero illustration, in one of two forms.
+
+    `SolutionHeroRaster` is the fourteen rendered scenes: a webp pair on
+    disk, sized from HERO_ART_SIZE, cut off on the hero's bottom edge.
+
+    `SolutionHeroNode` is a React component drawn live, for artwork
+    that reacts to the pointer and therefore cannot be a picture: the
+    calligram on /what-is-zero-trust, the draw-a-zero pad on
+    /craft-a-zero-trust-strategy. */
+export type SolutionHeroArt = SolutionHeroRaster | SolutionHeroNode;
+
+export type SolutionHeroNode = {
+  node: ComponentType;
+  /** `side` puts the figure in its own column beside the copy. `wide`
+      centres the copy and gives the figure the whole lower half, which
+      is what an interactive wants: it needs the width, and it needs to
+      be somewhere a thumb can reach. */
+  layout: "side" | "wide";
+};
+
+export type SolutionHeroRaster = {
   slug: string;
   layout: "wide" | "side";
   alt: string;

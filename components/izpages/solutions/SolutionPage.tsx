@@ -133,6 +133,7 @@ function Headline({ text, highlight }: { text: string; highlight?: string }) {
    files and would cut through the laptop on most of them; every scene
    uses 87–100% of its own height. */
 const HERO_ART_SIZE: Record<string, { w: number; h: number }> = {
+  "clientless-remote-access": { w: 1536, h: 1024 },
   "vpn-alternative": { w: 1536, h: 1003 },
   "secure-remote-access": { w: 1536, h: 1024 },
   "third-party-access": { w: 1536, h: 1024 },
@@ -150,6 +151,20 @@ const HERO_ART_SIZE: Record<string, { w: number; h: number }> = {
 };
 
 function HeroArt({ art }: { art: SolutionHeroArt }) {
+  /* A drawn hero rather than a rendered one. It gets the same grid
+     column as a raster stage and none of the stage's machinery: no
+     intrinsic ratio to honour, no dashed field behind it, and no crop
+     on the hero's bottom edge, because the figure is complete rather
+     than a scene cut off by the section boundary. */
+  if ("node" in art) {
+    const Node = art.node;
+    return (
+      <div className="izso-hero-node">
+        <Node />
+      </div>
+    );
+  }
+
   const size = HERO_ART_SIZE[art.slug];
   if (!size) return null;
 
@@ -222,7 +237,12 @@ export function SolutionPage({ path, body }: { path: string; body: SolutionBody 
 
           Without `hero.art` this renders exactly what it rendered
           before: one left-aligned column, the scaffold's own padding. */}
-      <section className="izsc-hero izso-hero iz-railed" data-layout={hero.art?.layout} data-align={hero.align}>
+      <section
+        className="izsc-hero izso-hero iz-railed"
+        data-layout={hero.art?.layout}
+        data-art={hero.art && "node" in hero.art ? "node" : undefined}
+        data-align={hero.align}
+      >
         <div className="iz-wrap izsc-herowrap izso-herowrap">
           <div className="izso-hero-copy">
             <span className="izsc-eyebrow">{hero.eyebrow}</span>
@@ -249,9 +269,23 @@ export function SolutionPage({ path, body }: { path: string; body: SolutionBody 
               )}
             </div>
           </div>
-          {hero.art && <HeroArt art={hero.art} />}
+          {/* A `side` node, and every raster, is a column IN the wrap. */}
+          {hero.art && !(("node" in hero.art) && hero.art.layout === "wide") && (
+            <HeroArt art={hero.art} />
+          )}
         </div>
-        {/* the edge the artwork's cut lands on — see `.izso-hero-rule` */}
+
+        {/* A `wide` node is the hero's GROUND, not a column in it: it is
+            positioned over the whole section, edge to edge, and the copy
+            sits on top of it. Rendering it inside `.iz-wrap` would inset
+            it by the wrap's own gutter and cap it at the copy's width,
+            which is exactly what a backdrop must not be. */}
+        {hero.art && "node" in hero.art && hero.art.layout === "wide" && (
+          <HeroArt art={hero.art} />
+        )}
+        {/* The edge the artwork lands on — see `.izso-hero-rule`. For a
+            rendered scene that is the cut the artist made; for the drawn
+            hero it is the ground its pedestal stands on. Both want it. */}
         {hero.art && <span className="izso-hero-rule" aria-hidden="true" />}
       </section>
 

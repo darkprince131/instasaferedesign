@@ -268,9 +268,17 @@
 /* the ink: a gradient seen THROUGH the plate. Cover-fit, anchored
    bottom-centre (or the plate's own focus), so sky crops on desktop and
    the sides crop on a phone. */
+/* WIDER THAN THE HERO, ON PURPOSE. The plates are long panoramas and
+   the hero only ever showed one crop of them. The ink box is
+   `--izih-span` wider than the section so there is somewhere to pan TO,
+   and the scroll handler slides it. `mask-size: cover` scales the plate
+   to the box HEIGHT on every one of these plates, so widening the box
+   does not resize the artwork — it just stops cropping so much of it. */
 .izih-ink {
   position: absolute;
   inset: 0;
+  right: auto;
+  width: calc(100% + var(--izih-span, 32%));
   background: linear-gradient(
     to bottom,
     var(--izih-ink-a) 0%,
