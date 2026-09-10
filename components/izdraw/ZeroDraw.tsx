@@ -1,8 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef } from "react";
 
 import "./zerodraw.css";
+
+/* The land under the weather. Loaded on the client only and out of the
+   main bundle: it pulls three in with it, and nothing above the fold
+   may wait on that. Until it arrives the section is exactly what it was
+   before — weather, smoke, ink — so there is no hole to fill. */
+const HandRelief = dynamic(
+  () => import("./HandRelief").then((m) => m.HandRelief),
+  { ssr: false }
+);
 
 /* Draw a zero to begin — the whole /craft-a-zero-trust-strategy hero.
 
@@ -15,9 +25,16 @@ import "./zerodraw.css";
      .zdr-fog     CSS only. A standing haze on the floor and three
                   blurred blobs drifting on long mismatched loops. This
                   is the weather, and it runs with no JavaScript at all.
-     .zdr-scene   canvas. Smoke. It rises from the floor on its own and
-                  the pointer pours more of it — harder while a stroke
-                  is down.
+     .zdr-scene   canvas. The mist itself: a standing sheet plus smoke
+                  rising off the floor. THE POINTER TAKES MIST AWAY
+                  rather than adding it — every move punches a soft hole
+                  in the sheet, and the holes close again over a couple
+                  of seconds so the weather never stays wiped.
+     .zdr-relief  WebGL. THE CURSOR IS A HAND: a contour-lined pointing
+                  hand carried by the pointer with its FINGERTIP on the
+                  hotspot, so the finger is what wipes the mist and what
+                  draws the zero. It parks low and sunk in the fog until
+                  a pointer arrives. See HandRelief.tsx.
      .zdr-guide   the dashed ghost of a zero and the live progress arc.
      .zdr-canvas  canvas. The ink you draw.
 
@@ -105,6 +122,31 @@ const SMOKE_MAX = 110;
 /** Milliseconds between puffs off the floor when nobody is touching. */
 const AMBIENT_EVERY = 190;
 
+/** The standing mist sheet, top of the pad to the floor. It is what the
+    pointer wipes: without it a hole opens over empty smoke and nothing
+    reads as being cleared. */
+const MIST_TOP = 0;
+const MIST_MID = 0.22;
+const MIST_LOW = 0.46;
+
+/** A wipe: how wide the pointer clears, in CSS px, how long a hole
+    takes to close, and how much wider it is while a stroke is down —
+    drawing the zero should feel like sweeping an arm across a window. */
+const WIPE_R = 74;
+const WIPE_LIFE = 2100;
+const WIPE_DRAW = 1.45;
+
+/** Distance the pointer travels between wipes. Small enough that a fast
+    sweep still clears a continuous band, large enough that resting on
+    the pad does not stack a hundred holes in one spot. */
+const WIPE_EVERY = 9;
+
+/** Ceiling on live holes, oldest first. */
+const WIPE_MAX = 90;
+
+/** How long the weather takes to lift once the zero lands. */
+const LIFT_MS = 620;
+
 /** Keys that move a page. Refused while the hold is on, so the hold is
     a hold rather than a pointer inconvenience. */
 const SCROLL_KEYS = new Set([
@@ -132,6 +174,8 @@ type Puff = {
   peak: number;
 };
 
+type Hole = { x: number; y: number; r: number; age: number; life: number };
+
 export function ZeroDraw({ href = "#why" }: { href?: string }) {
   const padRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLCanvasElement>(null);
@@ -149,6 +193,9 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
   const decay = useRef(DECAY_REST);
 
   const puffs = useRef<Puff[]>([]);
+  const holes = useRef<Hole[]>([]);
+  const lift = useRef(0);
+  const liftTo = useRef(0);
   const raf = useRef<number | null>(null);
   const last = useRef(0);
   const since = useRef(0);
@@ -212,6 +259,20 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
     if (list.length > SMOKE_MAX) list.splice(0, list.length - SMOKE_MAX);
   }, []);
 
+  /** Clear a patch of weather. Wider while a stroke is down, because
+      drawing the zero is the moment the section is meant to open up. */
+  const wipe = useCallback((x: number, y: number, force: number) => {
+    const list = holes.current;
+    list.push({
+      x,
+      y,
+      r: WIPE_R * force * (0.86 + Math.random() * 0.28),
+      age: 0,
+      life: WIPE_LIFE * (0.8 + Math.random() * 0.4),
+    });
+    if (list.length > WIPE_MAX) list.splice(0, list.length - WIPE_MAX);
+  }, []);
+
   const frame = useCallback(
     (t: number) => {
       raf.current = requestAnimationFrame(frame);
@@ -234,6 +295,15 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
       const pad = padRef.current;
       if (!g || !c || !pad) return;
 
+      /* THE WEATHER LIFTS WHEN THE ZERO LANDS. The pad publishes the
+         value so the WebGL layer can raise its own mist line off the
+         same number — two layers, one weather. */
+      const wasLift = lift.current;
+      lift.current += (liftTo.current - lift.current) * Math.min(1, dt / LIFT_MS) * 2.2;
+      if (Math.abs(lift.current - wasLift) > 0.004 || lift.current === liftTo.current) {
+        pad.dataset.lift = lift.current.toFixed(3);
+      }
+
       since.current += dt;
       if (since.current > AMBIENT_EVERY) {
         since.current = 0;
@@ -246,6 +316,25 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
         "source-over") as GlobalCompositeOperation;
 
       g.clearRect(0, 0, c.width, c.height);
+
+      /* ---- the standing mist ---- thin at the headline, thick on the
+         floor, and thinning altogether once the zero has landed. */
+      const w = pad.clientWidth;
+      const h = pad.clientHeight;
+      const veil = 1 - lift.current;
+      if (veil > 0.001) {
+        /* The sheet has its OWN colour, not the smoke's. The puffs are a
+           warm grey that reads as smoke against paper; a full-height
+           wash of the same thing stained the whole hero brown. */
+        const haze = cs.getPropertyValue("--zdr-veil").trim() || smoke;
+        const sheet = g.createLinearGradient(0, 0, 0, h);
+        sheet.addColorStop(0, `rgba(${haze},${(MIST_TOP * veil).toFixed(3)})`);
+        sheet.addColorStop(0.5, `rgba(${haze},${(MIST_MID * veil).toFixed(3)})`);
+        sheet.addColorStop(1, `rgba(${haze},${(MIST_LOW * veil).toFixed(3)})`);
+        g.fillStyle = sheet;
+        g.fillRect(0, 0, w, h);
+      }
+
       g.globalCompositeOperation = blend;
 
       const list = puffs.current;
@@ -274,6 +363,39 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
         g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         g.fill();
       }
+
+      /* ---- and the pointer takes it away ----
+
+         `destination-out` on the mist canvas alone, which is the whole
+         reason the ink lives on a second canvas: a wipe here must eat
+         weather, never the line being drawn.
+
+         A hole opens fast, holds, then closes — so a stroke leaves a
+         cleared corridor behind it that the mist creeps back into
+         instead of a permanent scratch. */
+      g.globalCompositeOperation = "destination-out";
+      const wipes = holes.current;
+      for (let i = wipes.length - 1; i >= 0; i -= 1) {
+        const o = wipes[i];
+        o.age += dt;
+        if (o.age >= o.life) {
+          wipes.splice(i, 1);
+          continue;
+        }
+        const k = o.age / o.life;
+        /* open in the first sixth, close over the rest */
+        const a = k < 0.16 ? k / 0.16 : 1 - (k - 0.16) / 0.84;
+        const r = o.r * (0.75 + k * 0.45);
+        const rg = g.createRadialGradient(o.x, o.y, 0, o.x, o.y, r);
+        rg.addColorStop(0, `rgba(0,0,0,${(a * 0.95).toFixed(3)})`);
+        rg.addColorStop(0.5, `rgba(0,0,0,${(a * 0.55).toFixed(3)})`);
+        rg.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = rg;
+        g.beginPath();
+        g.arc(o.x, o.y, r, 0, Math.PI * 2);
+        g.fill();
+      }
+
       g.globalCompositeOperation = "source-over";
     },
     [emit, ink2d, scene2d]
@@ -340,6 +462,8 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
   }, [ink2d]);
 
   const reset = useCallback(() => {
+    liftTo.current = 0;
+    holes.current = [];
     pts.current = [];
     sweep.current = 0;
     moved.current = 0;
@@ -384,6 +508,7 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
     if (done.current) return;
     done.current = true;
     padRef.current?.setAttribute("data-done", "");
+    liftTo.current = 1;
     setProgress(1);
     release();
 
@@ -519,7 +644,7 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
 
     const movePuck = (p: Pt) => {
       const k = puckRef.current;
-      if (k) k.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
+      if (k) k.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
     };
 
     const onEnter = (e: PointerEvent) => {
@@ -555,16 +680,27 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
       decay.current = DECAY_LIVE;
       pts.current.push(p);
       movePuck(p);
-      emit(p.x, p.y, 5, 1.5);
+      wipe(p.x, p.y, WIPE_DRAW);
     };
+
+    /* Where the pointer last cleared, so wipes are spaced along the
+       path rather than fired per event: a trackpad delivers a hundred
+       moves across the same inch and a mouse delivers eight. */
+    let wipedAt: Pt | null = null;
 
     const onMove = (e: PointerEvent) => {
       const p = local(e);
       movePuck(p);
 
-      /* The pointer pours smoke wherever it goes, and pours harder
-         while a stroke is down. */
-      emit(p.x, p.y, drawing.current ? 2 : 1, drawing.current ? 1.5 : 0.8);
+      /* THE POINTER CLEARS, IT DOES NOT POUR. Moving over the pad wipes
+         mist off the land underneath; a stroke wipes a wider corridor.
+         The smoke keeps rising off the floor on its own either way, so
+         the room is still weather rather than a scratch card. */
+      const gap = wipedAt ? Math.hypot(p.x - wipedAt.x, p.y - wipedAt.y) : 1e9;
+      if (gap > WIPE_EVERY) {
+        wipedAt = p;
+        wipe(p.x, p.y, drawing.current ? WIPE_DRAW : 1);
+      }
       if (!drawing.current) return;
 
       const prev = pts.current[pts.current.length - 1];
@@ -646,7 +782,7 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
       pad.removeEventListener("pointerup", onUp);
       pad.removeEventListener("pointercancel", onUp);
     };
-  }, [emit, reset, setProgress, stroke, succeed]);
+  }, [reset, setProgress, stroke, succeed, wipe]);
 
   return (
     <div className="zdr" ref={padRef}>
@@ -659,6 +795,10 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
       </span>
 
       <canvas className="zdr-scene" ref={sceneRef} aria-hidden="true" />
+
+      {/* AFTER the mist, because the hand is the cursor: it is in the
+          room with the reader, not buried in the weather behind it. */}
+      <HandRelief />
       <canvas className="zdr-canvas" ref={canvasRef} aria-hidden="true" />
 
       {/* The dashed ghost says a zero belongs here without drawing one

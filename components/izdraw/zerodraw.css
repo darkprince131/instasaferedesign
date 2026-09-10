@@ -22,12 +22,30 @@
      GREY, not orange: orange haze over cream reads as a stain, and the
      room wants weather rather than tint. */
   --zdr-smoke: 120, 108, 100;
+  /* The standing mist sheet, as bare channels for the same reason. A
+     cool grey: paper is already near-white, so weather can only read
+     by being DARKER than the ground, and a warm one at this coverage
+     turns the lower hero to tea. */
+  --zdr-veil: 150, 156, 163;
   --zdr-fog: color-mix(in srgb, var(--accent) 26%, transparent);
   /* A standing haze on the floor, under the drifting blobs. The blobs
      alone are too faint on cream to read as weather, and a wash that
      is always there is what makes the bottom half a PLACE rather than
      three shapes moving in the dark. */
   --zdr-floor: color-mix(in srgb, var(--accent) 13%, transparent);
+
+  /* THE LAND'S COLOURS, and the one place in this sheet that spells
+     colours out in hex. HandRelief reads them through
+     `getComputedStyle` and hands them to a shader, and a custom
+     property holding `color-mix()` comes back unresolved — three has
+     nothing to parse. Paper first; the dark block below restates them.
+     They track the orange system rather than `--accent`, because a
+     shader uniform cannot follow a cascade. */
+  --zdr-relief-low: #b6ae9d;
+  --zdr-relief-high: #f2480a;
+  --zdr-relief-line: #665e52;
+  --zdr-relief-rim: #ffffff;
+  --zdr-relief-fog: #efeee9;
 
   /* THE PAD IS THE WHOLE HERO. The scene runs edge to edge and the
      stroke can be drawn anywhere on the screen, including across the
@@ -80,6 +98,7 @@
    label. Ground up: weather, smoke, ink, ring, touch zone, cursor,
    label — and Skip on top of everything. */
 .zdr-fog,
+.zdr-relief,
 .zdr-scene,
 .zdr-canvas {
   position: absolute;
@@ -89,6 +108,15 @@
 
 .zdr-fog {
   z-index: 0;
+}
+/* THE HAND IS IN FRONT OF THE WEATHER, and level with the ink, which
+   is drawn after it in the DOM and so paints over the fingertip — the
+   line wants to look like it is coming OUT of the finger, not passing
+   behind it. */
+.zdr-relief {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
 }
 .zdr-scene {
   z-index: 1;
@@ -296,10 +324,20 @@
   left: 0;
   width: 34px;
   height: 34px;
+  /* CENTRED ON THE POINT BY MARGIN, not by a translate inside the
+     transform: the puck's transform is written from JavaScript on every
+     pointer move, and the `scale` below is a separate property that
+     composes with it. A percentage translate inside that transform
+     would be measured in the SCALED box and the puck would drift a few
+     pixels sideways the moment a stroke started. */
+  margin: -17px 0 0 -17px;
   border: 2px solid var(--zdr-ink);
   border-radius: 50%;
   opacity: 0;
-  transition: opacity 160ms ease, width 160ms ease, height 160ms ease;
+  /* Shrinking is a `scale`, not a width and a height: this element is
+     moved on every pointer event, and a size transition on it lays the
+     page out again on each of its own frames. */
+  transition: opacity 160ms ease, scale 160ms ease;
   pointer-events: none;
 }
 
@@ -307,9 +345,15 @@
   opacity: 1;
 }
 
+/* THE RING STANDS DOWN ONCE THE HAND IS REAL. It is the cursor for
+   anyone whose browser gave us no WebGL, or before the model has
+   landed; two cursors on one pointer is one too many. */
+.zdr[data-hand] .zdr-puck {
+  opacity: 0;
+}
+
 .zdr[data-drawing] .zdr-puck {
-  width: 22px;
-  height: 22px;
+  scale: 0.65;
   background: var(--zdr-ink);
 }
 
@@ -373,4 +417,18 @@
   .zdr-puck::after {
     animation: none;
   }
+}
+
+/* ---------- the land, on dark ----------
+   Paper wants a pale hill with a warm ridge; dark wants the inverse —
+   a near-black mass with the orange only at the top of the climb, and
+   the rim doing most of the work of separating it from the murk. */
+.iz[data-theme="dark"] .zdr,
+.iz .iz-inverted .zdr {
+  --zdr-veil: 24, 28, 34;
+  --zdr-relief-low: #171a1f;
+  --zdr-relief-high: #ff6a2c;
+  --zdr-relief-line: #3c4149;
+  --zdr-relief-rim: #ffb489;
+  --zdr-relief-fog: #0d0f12;
 }

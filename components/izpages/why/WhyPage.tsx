@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import { ArrowsSplit, Bank, Certificate, ChartBar, Question, ShieldCheck } from "@phosphor-icons/react";
+import { ArrowsSplit, Bank, Certificate, ChartBar, Laptop, Question, ShieldCheck } from "@phosphor-icons/react";
+
+import { LaptopHero } from "@/components/iz-fx/LaptopHero";
 
 import { ChatFaq } from "@/components/home2/ChatFaq";
 import { IzFinalCta } from "@/components/home2/IzFinalCta";
@@ -26,6 +28,7 @@ const ANCHORS = [
   { id: "reason-frameworks", label: "India and global", icon: Bank },
   { id: "matrix", label: "Line by line", icon: ChartBar },
   { id: "signature", label: "The architecture", icon: ArrowsSplit },
+  { id: "converge", label: "One machine", icon: Laptop },
   { id: "compare", label: "VPN comparison", icon: ShieldCheck },
   { id: "faq", label: "FAQ", icon: Question },
 ];
@@ -131,6 +134,38 @@ export function WhyPage() {
 
       {/* ---------------- THE FOUR REASONS ---------------- */}
       <WhyReasons />
+
+      {/* ---------------- ONE GOVERNED MACHINE ----------------
+          <LaptopHero variant="bare" /> — the scroll-driven laptop with
+          seven cards of product material converging on it.
+
+          IT SITS AT FOLD 2+, NEVER IN THE HERO. The interaction-
+          placement rule keeps a heavy pinned interactive out of fold 1,
+          and this page's hero is already WhyCompare; nothing above is
+          touched.
+
+          IT CARRIES NO COPY OF ITS OWN — that is what `bare` means — so
+          it cannot satisfy the static-fallback rule alone. The heading
+          and the lead ABOVE it are the section; the machine only
+          illustrates them. A screen reader, a print stylesheet and a no-JS visitor
+          all get the two paragraphs, and the machine's own <section>
+          takes an aria-label naming what it depicts. */}
+      <section className="why-sec" id="converge">
+        <div className="iz-wrap">
+          <div className="iz-headblock">
+            <span className="iz-ey">One governed machine</span>
+            <h2 className="iz-h2">
+              Everything an access decision needs, <em>meeting in one place.</em>
+            </h2>
+            <p className="iz-lead">
+              Identity, device posture, policy, the apps a person may reach and the record of
+              what they did are not five products here. They are five inputs to the same
+              decision, taken again every time a session opens.
+            </p>
+          </div>
+        </div>
+        <LaptopHero variant="bare" />
+      </section>
 
       {/* ---------------- THE COMPARISON ----------------
           Storyboard row 10.0 puts 00ak IzVpnZtnaFlow directly after the

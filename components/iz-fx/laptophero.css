@@ -1,0 +1,1642 @@
+/* ============================================================
+   laptophero.css — <LaptopHero /> (see LaptopHero.tsx). Scoped .izlh-*.
+
+   ------------------------------------------------------------
+   ORIGIN OF THE MACHINE — READ BEFORE EDITING
+   ------------------------------------------------------------
+   The laptop geometry in section 2 below (`.izlh-front`, `-fold`,
+   `-lid`, `-shell`, `-cam`, `-glass`, `-hinge`, `-deckwrap`, `-deck`,
+   `-keys`, `-trackpad`, `-lip`) is a DELIBERATE COPY of the machine in
+   `components/izpages/mfa/windowslogin.css` (~lines 147-375), where it
+   is named `.wl-*`. Every constant in it was measured there:
+   perspective 1600px, perspective-origin 50% 46%, the reversed paint
+   order, -89.5deg, the 700/104 deck ratio, the 5px cross-deck strokes.
+   The comments explaining WHY each one is what it is are reproduced
+   here so this file is readable on its own.
+
+   THE TWO MUST NOT DRIFT. `windowslogin.css` is live on
+   /multifactor-authentication/windows-login and is NOT to be edited
+   from here. If a geometry constant changes in one, change it in the
+   other in the same commit. A shared extraction (one `.izmachine-*`
+   partial imported by both) is the right end state and is flagged as a
+   follow-up refactor — it was not done in this pass because touching
+   the live page's stylesheet was out of scope.
+
+   ------------------------------------------------------------
+   ONE INPUT
+   ------------------------------------------------------------
+   `--izlh-p` (0 -> 1) is written on `.izlh-pin` by a single GSAP
+   ScrollTrigger scrub (one tween, one quickSetter). NOTHING else is
+   animated by JavaScript. Every layer below derives its own local
+   progress from that one number in `calc`, which is the pattern
+   `explodedlaptop.css` and `windowslogin.css` already use.
+
+     phase 1  0.00-0.12  closed, outline, ON A DESK (--shut = 1)
+     phase 2  0.12-0.34  the lid folds up            --fe
+     phase 3a 0.27-0.55  seven cards arrive, staggered      --arr
+     phase 3b 0.55-0.60  ALL SEVEN HOLD IN ORBIT — the money frame
+     phase 3c 0.60-0.73  they are absorbed together         --ab
+     phase 4  0.58-0.92  outline -> lit machine, as they sink in
+                         deck 0.58-0.80 · lid 0.62-0.86 · ink 0.70-0.92
+     phase 5  0.20-1.00  wallpaper from the moment the lid is up, then
+                         the lock card asks (0.74-0.90), then the
+                         machine is SIGNED IN (0.93-1.00)
+                         --wall / --lock / --greet
+     phase 6  0.90-1.00  gloss, mark, CTA settle    --settle
+
+   Only transform, opacity, filter and colour animate. No layout
+   properties move.
+   ============================================================ */
+
+/* ============================================================
+   0 · the pin, the layout, the copy
+   ============================================================ */
+
+.izlh-sec {
+  position: relative;
+  /* the scroll run is (height - pin), i.e. ~2.2 viewports of scrub */
+  height: 320vh;
+}
+
+.izlh-pin {
+  --izlh-p: 0;
+
+  position: sticky;
+  top: var(--nav-h, 66px);
+  height: calc(100vh - var(--nav-h, 66px));
+  display: grid;
+  align-content: center;
+  padding: var(--sp-8) var(--wrap-gutter);
+  /* cards enter from beyond the frame; this is what makes "beyond the
+     frame" mean anything, and it is also what stops them from adding
+     horizontal scroll to the document */
+  overflow: hidden;
+  /* the wallpaper blooms inside the glass are written against
+     --orange, which home2.css aliases onto --accent. Aliased here too
+     so this component renders correctly without home2.css. */
+  --orange: var(--accent);
+}
+
+.izlh-wrap {
+  width: 100%;
+  max-width: var(--wrap-max, 1240px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-12);
+}
+
+/* ---------- the copy: the real content, and the LCP ----------
+   The laptop is decoration. The headline and sub are painted at full
+   strength from the first frame and never animate, because a hero
+   whose LCP element fades in on scroll has no LCP element. Only the
+   CTA's glow ring and the proof line resolve on --settle. */
+
+/* z-index 3: the cards cross this column on their way in, and a card
+   parked over the headline is worse than one that passes behind it.
+   The copy is the foreground of this composition, always. */
+.izlh-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 34em;
+}
+.izlh-eyebrow {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.izlh-h1 {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp, 600);
+  font-size: clamp(30px, 3.9vw, 52px);
+  line-height: var(--lh-h1, 1.08);
+  letter-spacing: var(--ls-h1, -0.02em);
+  color: var(--tx);
+}
+.izlh-h1 em {
+  font-style: normal;
+  color: var(--accent-text);
+}
+.izlh-lead {
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-lead, 17px);
+  line-height: 1.55;
+  color: var(--tx-mute);
+  max-width: 30em;
+}
+
+.izlh-actions {
+  margin: var(--sp-8) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+}
+
+/* `.iz a { color: inherit }` is (0,1,1). A bare `.izlh-cta` ties it and
+   loses on source order when home2.css is imported after this file, so
+   both link rules name the anchor AND an ancestor. */
+.izlh-actions a.izlh-cta,
+.izlh-actions a.izlh-alt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-6);
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-family: var(--body);
+  font-size: var(--fs-sm, 14px);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.28s ease;
+}
+.izlh-actions a.izlh-cta {
+  background: var(--accent);
+  color: var(--btn-ink);
+  /* the ring is the only thing about the CTA that phase 6 changes —
+     it is clickable and legible from the first frame */
+  box-shadow: 0 8px 26px -8px
+    color-mix(in srgb, var(--accent) calc(var(--settle) * 55%), transparent);
+}
+.izlh-actions a.izlh-alt {
+  color: var(--tx);
+  border-color: var(--line-strong);
+}
+.izlh-actions a.izlh-cta:hover,
+.izlh-actions a.izlh-alt:hover {
+  transform: translateY(-1px);
+}
+.izlh-actions a.izlh-alt:hover {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.izlh-proof {
+  margin: var(--sp-6) 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs, 11px);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  /* resolves last, with the gloss */
+  opacity: calc(0.25 + 0.75 * var(--settle));
+}
+
+/* ============================================================
+   1 · the derived progress variables
+   Everything downstream reads these and nothing else.
+   ============================================================ */
+
+/* Every derived variable lives on `.izlh-pin`, NOT on the stage: the
+   copy column is a SIBLING of the machine and phase 6 has to reach it,
+   and custom properties only travel down. `.izlh-pin` also carries
+   `xl-root`, which is where --xl-line / --xl-fill / --xl-fill2 come
+   from (explodedlaptop.css). */
+.izlh-pin {
+  /* ---- phase 2 · the fold ----
+     smoothstep, not ease-out. Under a scroll scrub an ease-out spends
+     the first tenth of the gesture doing four fifths of the fold and
+     the rest doing nothing, which reads as a broken control. This one
+     moves with the hand and still settles. (windowslogin.css:165) */
+  --fp: clamp(0, calc((var(--izlh-p) - 0.12) / 0.22), 1);
+  --fe: calc(var(--fp) * var(--fp) * (3 - 2 * var(--fp)));
+
+  /* ---- phase 1 · how SHUT the machine is ----
+     1 at the first frame, 0 once the lid is up. Everything that gives
+     the closed state presence hangs off this one number, so the
+     blueprint state at rest and the lit state at the end are still
+     driven by the same single input. */
+  --shut: calc(1 - var(--fe));
+
+  /* ---- phase 4 · material ----
+     --mat is the phase as a whole; the lighting layers ride it.
+
+     The PARTS DO NOT FILL TOGETHER, and that is the whole tuning
+     lesson of this component. Cross-fading every face and the stroke
+     on one ramp puts the midpoint of phase 4 in a place that is
+     neither a drawing nor a machine: every plane lands on the same
+     mid-grey and the ink has already gone, so it reads as a grey
+     plastic toy. Three staggered ramps instead —
+
+       deck fills first  (0.58 -> 0.80)  it is the thing in shade
+       lid follows       (0.62 -> 0.86)
+       the INK LAST      (0.70 -> 0.92)  it outlives both faces
+
+     — so the intermediate state is a coloured drawing with its
+     linework still on, which is a legitimate thing to look at, and
+     the object reads as filling up rather than as being tinted.
+
+     ALL THREE START LATE (0.58, not 0.46), and that is a CARD
+     decision rather than a material one. The constellation holds
+     across 0.55-0.60, and a machine that has already turned solid
+     while seven cards are still in orbit has answered the question
+     before it was asked. It stays a drawing while they hold, and
+     does its filling as they sink into it. */
+  --mat: clamp(0, calc((var(--izlh-p) - 0.58) / 0.32), 1);
+  --mate: calc(var(--mat) * var(--mat) * (3 - 2 * var(--mat)));
+
+  --matd: clamp(0, calc((var(--izlh-p) - 0.58) / 0.22), 1);
+  --matde: calc(var(--matd) * var(--matd) * (3 - 2 * var(--matd)));
+  --matl: clamp(0, calc((var(--izlh-p) - 0.62) / 0.24), 1);
+  --matle: calc(var(--matl) * var(--matl) * (3 - 2 * var(--matl)));
+  --mats: clamp(0, calc((var(--izlh-p) - 0.70) / 0.22), 1);
+  --matse: calc(var(--mats) * var(--mats) * (3 - 2 * var(--mats)));
+
+  /* ---- phase 5 · the screen ----
+     The wallpaper comes up WITH the fold, not after it: it starts at
+     0.20, while the lid is still on its way, and is fully lit at
+     0.50. The house rule is that the screen is NEVER blank once the
+     lid is open, and at 0.30 the lid is nine tenths up — a black
+     panel there is a dead machine for a fifth of the scroll. The
+     brightness filter on .izlh-glass (which rides --fe) is what keeps
+     it a glow rather than a picture until the lid actually is up.
+
+     It also has to be lit for the CONSTELLATION: the machine is still
+     a drawing across 0.55-0.60, and the one part of it that is
+     already a real screen is the thing seven cards are converging on.
+
+     THE LOCK SCREEN IS THE QUESTION, NOT THE ANSWER. It comes up once
+     the last card has been swallowed (0.74), is fully resolved by 0.90
+     and then HOLDS — a real beat where the machine is asking for the
+     second factor and nothing else is moving. From 0.93 it is answered:
+     the card fades and shrinks away and the greeting resolves on the
+     same wallpaper, so the scroll ends on the outcome rather than on
+     the prompt. The two ramps do not overlap.
+
+       --lock   0.74 -> 0.90   asking
+       --greet  0.93 -> 1.00   signed in */
+  --wall: clamp(0, calc((var(--izlh-p) - 0.2) / 0.3), 1);
+  --lock: clamp(0, calc((var(--izlh-p) - 0.74) / 0.16), 1);
+  --greet: clamp(0, calc((var(--izlh-p) - 0.93) / 0.07), 1);
+
+  /* A HAND-OFF, NOT A CROSS-DISSOLVE, and this is worth the two extra
+     variables. Fading the card out and the greeting in on the same
+     ramp puts both texts at half strength on top of each other for a
+     third of the swap — measured at p=0.97 the greeting's sub-line was
+     printing straight through the six method tiles, which reads as a
+     rendering fault rather than as a transition. Two sub-ramps carved
+     out of --greet instead, so the card is essentially gone before the
+     greeting is legible and they only share the thin middle:
+
+       --gout  0.93 -> 0.965   the card leaves
+       --gin   0.955 -> 1.00   the greeting arrives */
+  --gout: clamp(0, calc(var(--greet) / 0.5), 1);
+  --gin: clamp(0, calc((var(--greet) - 0.36) / 0.64), 1);
+
+  /* ---- phase 6 · settle ---- */
+  --settle: clamp(0, calc((var(--izlh-p) - 0.90) / 0.10), 1);
+
+  /* ---- the materials themselves ----
+     Named, so the tuning round has something to turn. The blueprint
+     end of every mix is a --xl-* token from explodedlaptop.css (the
+     stage carries .xl-root), so the outline state is drawn in exactly
+     the same hand as every other machine on the site. */
+  --izlh-alu: #cfd3d8; /* lid outside — anodised aluminium */
+  --izlh-bezel: #22252a; /* lid front — the frame around the glass */
+  --izlh-graphite: #2c2f34; /* the deck */
+  --izlh-key: #16181b; /* the keys */
+  --izlh-spec: rgba(255, 255, 255, 0.18); /* what the stroke BECOMES */
+
+  /* The stroke does not vanish. It cross-fades from drafting ink into
+     a specular edge, which is the single thing that stops the filled
+     state reading as flat vector clip-art. */
+  --izlh-line: color-mix(
+    in srgb,
+    var(--xl-line) calc((1 - var(--matse)) * 100%),
+    var(--izlh-spec)
+  );
+  /* 0.16, not 0.09: the keyboard is the only texture on the deck, and
+     the deck is a flat plane to a camera barely above it. Under 0.14
+     the key strokes vanish into the graphite and the machine ends on
+     a featureless slab where its keyboard should be. */
+  --izlh-line-dim: color-mix(
+    in srgb,
+    var(--xl-line-dim) calc((1 - var(--matse)) * 100%),
+    rgba(255, 255, 255, 0.16)
+  );
+  --izlh-lid-face: color-mix(
+    in srgb,
+    var(--xl-fill) calc((1 - var(--matle)) * 100%),
+    var(--izlh-bezel)
+  );
+  --izlh-shell-face: color-mix(
+    in srgb,
+    var(--xl-fill) calc((1 - var(--matle)) * 100%),
+    var(--izlh-alu)
+  );
+  --izlh-deck-face: color-mix(
+    in srgb,
+    var(--xl-fill) calc((1 - var(--matde)) * 100%),
+    var(--izlh-graphite)
+  );
+  --izlh-key-face: color-mix(
+    in srgb,
+    transparent calc((1 - var(--matde)) * 100%),
+    var(--izlh-key)
+  );
+
+  /* ---- the CLOSED first frame ----
+     At rest the machine is a lid lying flat, seen from a camera
+     barely above it, drawn in one hairline of blueprint ink on a
+     ground of almost exactly the same value. That is a legitimate
+     drawing and an illegible hero: a visitor who never scrolls sees
+     a faint scratch. The fix is not to darken the ink to black —
+     the ink is the whole idea — it is to give the object the two
+     things a shut laptop on a desk actually has: a HEAVIER OUTLINE,
+     because the outline is all there is, and a TOP SURFACE that is
+     not the page.
+
+     --izlh-shut-w  the stroke, ~1.8x while shut, back to the
+                    drawing's own 1.5px by the time the lid is up.
+                    This only buys the two SHORT edges — see below.
+     --izlh-shut-edge  the two LONG edges, and the reason this is a
+                    background band and not a border. The lid is
+                    rotated a whisker off 90deg, so its own plane is
+                    squashed about eleven to one on its way to the
+                    screen: a 2.7px top border lands at a quarter of a
+                    pixel and antialiases to nothing, which is why the
+                    first cut had a slab with no front edge at all.
+                    A band measured in PER CENT of the lid's own
+                    height is ~14px in plane and so ~1.3px on screen.
+                    (Same lesson as the 5px cross-deck strokes.)
+     --izlh-shut-a/b  a raking wash across the top face. Two stops of
+                    the same ink at different strengths, so the plane
+                    catches light unevenly the way a real anodised
+                    lid does. Its WEAK stop is still clearly above the
+                    page, or the front half of the slab dissolves back
+                    into the paper it is drawn on.
+
+     All of them go to `transparent` / 1.5px as --shut goes to 0 —
+     nothing of this survives into the open machine. */
+  --izlh-shut-w: calc(1.5px + 1.2px * var(--shut));
+  --izlh-shut-edge: color-mix(in srgb, var(--xl-line) calc(var(--shut) * 80%), transparent);
+  --izlh-shut-a: color-mix(in srgb, var(--xl-line) calc(var(--shut) * 19%), transparent);
+  --izlh-shut-b: color-mix(in srgb, var(--xl-line) calc(var(--shut) * 7%), transparent);
+}
+
+/* On the dark theme the risk inverts. The ink is BONE (#b9ae9c) on a
+   near-black ground, so the outline already reads and the same wash
+   that rescues the paper frame turns the lid into a lit slab in a
+   dark room, which is a light source the scene has not earned yet.
+   Roughly half the strength, and a hair less stroke. */
+.iz[data-theme="dark"] .izlh-pin {
+  --izlh-shut-w: calc(1.5px + 0.9px * var(--shut));
+  --izlh-shut-edge: color-mix(in srgb, var(--xl-line) calc(var(--shut) * 55%), transparent);
+  --izlh-shut-a: color-mix(in srgb, var(--xl-line) calc(var(--shut) * 10%), transparent);
+  --izlh-shut-b: color-mix(in srgb, var(--xl-line) calc(var(--shut) * 3%), transparent);
+}
+
+.izlh-stage {
+  position: relative;
+  /* The machine is sized by BOTH axes with a floor, so browser zoom
+     (a narrower viewport, not a smaller page) and a short window both
+     land somewhere workable. --mw and --lidh live HERE and not on the
+     pin, because the mobile block re-sizes the machine and --lidh has
+     to be recomputed from the new width. */
+  --mw: clamp(360px, min(38vw, 54vh), 620px);
+  /* The lid's own height, which the flat deck must match EXACTLY:
+     16/10 glass inside 12px side / 26px vertical padding. Copied
+     verbatim from windowslogin.css:128 and it is not a free constant —
+     a lid longer than the deck projects to a bigger trapezoid than the
+     deck does, and the shut machine grows two fins off its front
+     corners. That is exactly what happened when the chin was opened
+     from 12px to 18px to make room for the bezel mark; the mark is
+     sized to the 12px chin instead. */
+  --lidh: calc(var(--mw) * 0.625 + 11px);
+  width: var(--mw);
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* ============================================================
+   2 · THE MACHINE — copied from windowslogin.css. See the header.
+   ============================================================ */
+
+.izlh-front {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  /* THE ONE DELIBERATE DIVERGENCE from windowslogin.css, which pins
+     this at a flat 1600px. Perspective is a distance and the machine
+     is not a fixed size, so a constant one makes the ratio of camera
+     distance to object size drift with the viewport — and the deck is
+     a plane rotated a full 90 deg, i.e. the part of the object whose
+     entire projected length IS that ratio. At the mobile width the
+     ratio went from 3.3 to 4.5 and the deck flattened to a strip while
+     .izlh-deckwrap went on reserving 700/104 of the width for it, so
+     the front lip drew outside its own box. 3.29 is the ratio the
+     desktop machine already had (1600 / 486), so the desktop is
+     unchanged and every other width now matches it. */
+  perspective: calc(var(--mw) * 3.29);
+  /* the camera, a little above the deck: high enough that a lid lying
+     flat is a slab you look down on rather than an edge-on wire */
+  perspective-origin: 50% 46%;
+  /* a shut laptop is a slab at the bottom of its own bounding box; the
+     box rides up while it is shut so the first frame is composed like
+     the last one, and settles as the lid comes up */
+  transform: translateY(calc((1 - var(--fe)) * -36%));
+  pointer-events: none;
+  will-change: transform;
+  /* REVERSED, deliberately. The lid and the deck are two parallel
+     planes a few pixels apart, and a tie on depth is broken by paint
+     order — so the deck is written first and drawn first, and the shut
+     lid covers the keyboard instead of the keyboard showing through
+     the shut lid. */
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.izlh-fold {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  /* -89.5, not -88 and not a round -90. At -90 the lid and the deck are
+     parallel planes a few px apart — which is what makes the shut lid
+     project to exactly the deck's trapezoid instead of hanging two fins
+     off its corners — and half a degree off it keeps the face from
+     being culled outright at zero area. */
+  transform: rotateX(calc((1 - var(--fe)) * -89.5deg));
+  will-change: transform;
+}
+
+.izlh-lid {
+  position: relative;
+  padding: 14px 12px 12px;
+  border: 1.5px solid var(--izlh-line);
+  border-radius: 16px 16px 4px 4px;
+  background: var(--izlh-lid-face);
+  backface-visibility: hidden;
+}
+
+/* the outside of the lid, 1px behind the screen and facing the other
+   way — so what you look down on while the machine is shut is a lid,
+   not a mirrored lock screen */
+.izlh-shell {
+  position: absolute;
+  inset: 0;
+  /* heavier while shut — see --izlh-shut-w. This face IS the first
+     frame, and 1.5px of hairline foreshortened by the camera lands
+     at well under a pixel across the top edge. */
+  border: var(--izlh-shut-w) solid var(--izlh-line);
+  border-radius: 4px 4px 16px 16px;
+  /* opaque, then tinted: the shut lid has to hide the deck it is lying
+     on, and an outline alone would let the keyboard through. The
+     raking wash goes ON TOP of the flat --xl-fill2 tint and only
+     exists while --shut does. */
+  background-color: var(--izlh-shell-face);
+  background-image:
+    /* the back and front edges of the shut lid, in per cent */
+    linear-gradient(
+      to bottom,
+      var(--izlh-shut-edge) 0 4.4%,
+      transparent 4.4% 95.6%,
+      var(--izlh-shut-edge) 95.6% 100%
+    ),
+    linear-gradient(
+      168deg,
+      var(--izlh-shut-a) 0%,
+      var(--izlh-shut-b) 52%,
+      var(--izlh-shut-a) 100%
+    ),
+    linear-gradient(
+      var(--xl-fill2),
+      var(--xl-fill2)
+    );
+  backface-visibility: hidden;
+  transform: rotateX(180deg) translateZ(1px);
+  display: grid;
+  place-items: center;
+}
+
+.izlh-cam {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border: 1px solid var(--izlh-line);
+  border-radius: 50%;
+}
+
+.izlh-glass {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0f0b16;
+  isolation: isolate;
+  /* a screen waking as the lid comes up */
+  filter: brightness(calc(0.32 + 0.68 * var(--fe)));
+}
+
+/* the barrel. Full width, because at this camera the deck's back edge
+   and the lid's bottom edge are the same line and a 32% bar floating
+   between them reads as a stray box */
+.izlh-hinge {
+  width: 100%;
+  height: 5px;
+  border: 1.5px solid var(--izlh-line);
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: var(--izlh-deck-face);
+}
+
+/* The deck. EXACTLY as long as the lid and exactly as wide, lying flat
+   — which is the whole reason the shut lid sits on it instead of
+   hanging fins off its sides: two planes of the same size hinged at the
+   same line project to the same trapezoid.
+
+   The wrapper is the LAYOUT height. A flat plane 450px long reserves
+   450px of column while painting a hundred, and reserving it would push
+   the machine out of a short window. */
+.izlh-deckwrap {
+  position: relative;
+  /* what the plane actually projects to, measured, as a ratio of the
+     machine's width */
+  aspect-ratio: 700 / 104;
+  flex: none;
+  transform-style: preserve-3d;
+}
+.izlh-deck {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--lidh);
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  border: 1.5px solid var(--izlh-line);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: var(--izlh-deck-face);
+}
+
+/* Four rows and sixteen columns, in PER CENT so the key pitch tracks
+   the machine rather than the zoom level. What survives foreshortening
+   is the column strokes — the rows are there to say which way up the
+   object is. */
+.izlh-keys {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  height: 44%;
+  /* FIVE pixels, not one, on everything that runs across the deck. The
+     plane is flat to a camera barely above it, so a horizontal line is
+     compressed by roughly five to one on its way to the screen: drawn
+     at 1px it lands at a fifth of a pixel and antialiases away. The
+     strokes that run front-to-back keep their weight at 1px. */
+  border: 1px solid var(--izlh-line-dim);
+  border-block-width: 5px;
+  border-radius: 2px;
+  background-color: var(--izlh-key-face);
+  background-image:
+    repeating-linear-gradient(to bottom, var(--izlh-line-dim) 0 5px, transparent 5px 22%),
+    repeating-linear-gradient(to right, var(--izlh-line-dim) 0 1px, transparent 1px 6.25%);
+  opacity: 0.85;
+}
+.izlh-trackpad {
+  position: absolute;
+  left: 50%;
+  /* 20%+ back from the front edge, not 10: the shut lid stops a hair
+     short of the deck's near edge, and a trackpad parked in that strip
+     shows as a seam across a closed laptop */
+  bottom: 24%;
+  width: 26%;
+  height: 20%;
+  margin-left: -13%;
+  border: 1px solid var(--izlh-line-dim);
+  border-block-width: 5px;
+  border-radius: 3px;
+}
+/* the front lip, rotated back to vertical at the deck's near edge —
+   the millimetre of thickness that makes it an object */
+.izlh-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 15px;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  border: 1.5px solid var(--izlh-line);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  background-color: var(--izlh-deck-face);
+  /* while the machine is shut this strip is the whole BASE of the
+     object — the only part of it still standing up to the camera — and
+     left at the page's own value it reads as an empty tray under the
+     lid rather than as the body the lid is lying on. Same wash, same
+     --shut, gone by the time it becomes the front of an open deck. */
+  background-image: linear-gradient(var(--izlh-shut-b), var(--izlh-shut-a));
+}
+
+/* ============================================================
+   3 · the three lighting layers — all on --mate
+   ============================================================ */
+
+/* (a) SPECULAR SWEEP. An SVG linear gradient band translated across
+   the lid ONCE during phase 4, screen-blended. It sits at z-index 0
+   inside the lid, i.e. UNDER the glass — so it lights the bezel and
+   the chin, which is where a real machine catches a window, and never
+   washes across the depicted screen. */
+.izlh-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  /* on before the material arrives, off after it has: a highlight that
+     stays parked reads as a printing error */
+  opacity: calc(
+    clamp(0, calc(var(--mat) / 0.25), 1) * (1 - clamp(0, calc((var(--mat) - 0.75) / 0.25), 1))
+  );
+}
+.izlh-sweep svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.izlh-sweepband {
+  /* -60% to +160% of the lid's width, once, linearly across --mat */
+  transform: translateX(calc((-0.6 + 2.2 * var(--mat)) * 100%));
+}
+
+/* (b) SCREEN BLOOM. The machine lights the room once the wallpaper is
+   up. Behind the lid, blurred well past its edges so it reads as spill
+   rather than as a rectangle. */
+.izlh-bloom {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 4%;
+  width: 128%;
+  aspect-ratio: 16 / 9;
+  margin-left: -64%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in srgb, var(--accent) 34%, transparent),
+    transparent 66%
+  );
+  filter: blur(46px);
+  opacity: calc(var(--wall) * 0.5);
+}
+
+/* (c) CONTACT SHADOW. The cheapest single cue that the object has
+   weight. Under the deck's front lip, growing as the material fills —
+   but NON-ZERO FROM THE FIRST FRAME, because a shut laptop still sits
+   on a desk and still casts. Nothing else in the closed state says
+   "resting on something", and without it the outline floats.
+
+   TWO THINGS MOVE WITH --shut, not one. The shadow is a child of the
+   stage, and while the machine is shut `.izlh-front` rides 36% of its
+   own height UPWARDS (see its transform) — so a shadow parked at the
+   stage's bottom edge lands about 140px below a laptop that is not
+   there. It has to travel with the object: -0.285 of --mw is that
+   same 36%, expressed in the one length both elements can see. And it
+   tightens: a lid lying flat on a desk casts a narrower, sharper pool
+   than an open machine standing off it. */
+.izlh-shadow {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: -2%;
+  width: 92%;
+  height: 8%;
+  margin-left: -46%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.62), transparent 70%);
+  filter: blur(calc(11px + 5px * var(--fe)));
+  transform: translateY(calc(var(--shut) * var(--mw) * -0.285))
+    scaleX(calc(0.82 + 0.08 * var(--fe) + 0.1 * var(--mate)));
+  opacity: calc(0.17 + 0.4 * var(--mate));
+}
+/* on drafting paper the same ellipse at the same alpha reads as a
+   smudge rather than as shade */
+.iz[data-theme="paper"] .izlh-shadow {
+  opacity: calc(0.13 + 0.24 * var(--mate));
+}
+/* On the dark theme a black ellipse on a #0a0b0d ground is nothing at
+   all, and the machine reads as floating. What a dark room actually
+   shows under a lit laptop is the desk catching the screen, so the
+   contact cue inverts: a faint light pool instead of a shadow. Its
+   floor is much lower than paper's — a SHUT machine emits nothing, so
+   at p=0 this is only the ambient the desk would catch anyway, and
+   anything more is the object glowing before it is switched on. */
+.iz[data-theme="dark"] .izlh-shadow {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 255, 255, 0.09),
+    transparent 70%
+  );
+  opacity: calc(0.12 + 0.73 * var(--mate));
+}
+
+/* (d) the gloss that settles last — a single diagonal sheen over the
+   glass, phase 6 only */
+.izlh-gloss {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 26%,
+    transparent 52%
+  );
+  opacity: var(--settle);
+}
+
+/* The mark on the bezel chin, lit last. Sized to the 12px chin, not
+   the other way round — see --lidh. It is only legible once the bezel
+   has gone dark, which is exactly when phase 6 lights it. */
+.izlh-mark {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 32px;
+  height: 8px;
+  margin-left: -16px;
+  opacity: calc(0.1 + 0.9 * var(--settle));
+  filter: drop-shadow(
+    0 0 6px color-mix(in srgb, var(--accent) calc(var(--settle) * 60%), transparent)
+  );
+}
+.izlh-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ============================================================
+   4 · the depicted screen — literal colour in BOTH themes
+   A screen is a lit object. A paper-coloured lock screen would read
+   as a diagram of a computer rather than as a computer.
+   ============================================================ */
+
+.izlh-screen {
+  position: absolute;
+  inset: 0;
+  font-family: var(--body);
+  color: #f4f2f7;
+  /* one type scale for the whole screen, tracking both viewport axes
+     because the machine is sized by whichever runs out first */
+  font-size: clamp(7px, calc(0.62vh + 0.3vw), 11px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+}
+/* the wallpaper is izminidesktop.css's, unmodified — same machine,
+   same desk, one visual world */
+.izlh-screen .izmd-wall {
+  z-index: 0;
+  opacity: var(--wall);
+}
+
+.izlh-clock {
+  position: relative;
+  z-index: 1;
+  padding: 1.5em 0 0 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+  opacity: var(--wall);
+}
+.izlh-clock b {
+  font-size: 3em;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.izlh-clock span {
+  font-size: 1.05em;
+  color: rgba(244, 242, 247, 0.82);
+}
+
+/* the lock card resolves after the wallpaper, not with it */
+.izlh-lockcard {
+  position: relative;
+  z-index: 1;
+  place-self: center;
+  width: min(70%, 30em);
+  padding: 1.4em 1.6em 1.5em;
+  border-radius: 0.9em;
+  background: rgba(16, 12, 22, 0.72);
+  border: 1px solid rgba(243, 241, 239, 0.14);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  /* in on --lock, OUT on --gout: the card is answered, not covered */
+  opacity: calc(var(--lock) * (1 - var(--gout)));
+  transform: translateY(calc((1 - var(--lock)) * 12px))
+    scale(calc(0.97 + 0.03 * var(--lock) - 0.06 * var(--gout)));
+}
+.izlh-lockbrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--mono);
+  font-size: 0.95em;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: rgba(244, 242, 247, 0.74);
+}
+.izlh-lockbrand img {
+  width: 1.1em;
+  height: 1.1em;
+}
+.izlh-lockh {
+  margin: 0.7em 0 0.25em;
+  font-family: var(--disp);
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fbfaff;
+}
+.izlh-locks {
+  margin: 0;
+  font-size: 1em;
+  color: rgba(244, 242, 247, 0.68);
+}
+.izlh-factors {
+  margin: 1.1em 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.izlh-factor {
+  display: grid;
+  gap: 0.15em;
+  padding: 0.6em 0.4em;
+  border-radius: 0.5em;
+  background: rgba(243, 241, 239, 0.07);
+  border: 1px solid rgba(243, 241, 239, 0.11);
+  font-size: 0.92em;
+  line-height: 1.2;
+}
+.izlh-factor b {
+  font-weight: 600;
+  color: #f4f2f7;
+}
+.izlh-factor span {
+  color: rgba(244, 242, 247, 0.6);
+  font-size: 0.9em;
+}
+/* ICONS, and the SAME SIX the live Windows-login factor grid uses
+   (WindowsLogin.tsx METHODS: ChatCircleDots, EnvelopeSimple, Timer,
+   BellRinging, Key, Fingerprint, in that order). The pairing is the
+   contract — a visitor who learns the Timer means Authenticator here
+   reads the same tile on /multifactor-authentication/windows-login.
+
+   Sized in em off the tile's own font-size so they track the one type
+   scale the depicted screen has, and coloured in the SCREEN's palette
+   rather than in --tx-dim: this is a lit dark panel in both themes, so
+   a page token would go dark-on-dark on paper. */
+.izlh-factor {
+  justify-items: center;
+}
+.izlh-factor svg {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  color: rgba(244, 242, 247, 0.62);
+}
+/* the one that is about to be chosen */
+.izlh-factor.is-on {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, rgba(243, 241, 239, 0.07));
+}
+.izlh-factor.is-on svg {
+  color: var(--accent);
+}
+
+/* ---------- the machine ends SIGNED IN ----------
+   Same cell as the lock card (grid row 2, column 1), so the two are
+   concentric and the swap reads as one screen answering itself rather
+   than as two panels in different places. Only the card changes: the
+   wallpaper, the clock and the bloom carry straight through. */
+.izlh-lockcard,
+.izlh-greet {
+  grid-row: 2;
+  grid-column: 1;
+}
+.izlh-greet {
+  position: relative;
+  z-index: 1;
+  place-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.5em;
+  text-align: center;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+  opacity: var(--gin);
+  transform: translateY(calc((1 - var(--gin)) * 10px))
+    scale(calc(0.985 + 0.015 * var(--gin)));
+}
+.izlh-greeth {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: 3em;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fbfaff;
+}
+.izlh-greets {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.95em;
+  letter-spacing: var(--ls-mono);
+  color: rgba(244, 242, 247, 0.72);
+}
+
+/* ============================================================
+   5 · the seven cards — ARRIVE, HOLD, ABSORB TOGETHER
+   Each carries --i (stagger index), --x0/--y0 (where it comes from,
+   in px relative to the glass centre), --ox/--oy (its orbit seat, in
+   units of --mw), --os/--oop (seat scale and opacity), --rot and --cw.
+
+   THE ONE THING THIS SECTION HAS TO SAY is "everything converges on
+   one machine", and it can only say it if the seven things are on
+   screen AT THE SAME TIME. The first cut gave every card its own
+   0.17-wide window on a 0.045 stagger and absorbed each one as it
+   arrived, so card 0 was gone before card 6 had left the frame edge
+   and the count on screen never went above two. Three stages instead:
+
+     ARRIVE   [0.27 + i*0.03, +0.10]. Staggered, so they do not fly as
+              a flock, and short, so all seven are seated by 0.55.
+     HOLD     from wherever it seated until 0.60. THIS is the frame
+              the section exists for; the seats are a composed layout
+              (see CARDS in LaptopHero.tsx), not seven insets.
+     ABSORB   one shared ramp 0.60 -> 0.68, plus i*0.008 so they do
+              not land as a single blob. Every card walks in to the
+              screen plane, scales to 0.30, blooms, and goes.
+   ============================================================ */
+
+.izlh-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.izlh-card {
+  /* ---- stage 1 · arrive ---- */
+  --a: calc(0.27 + var(--i) * 0.03);
+  --arr: clamp(0, calc((var(--izlh-p) - var(--a)) / 0.1), 1);
+
+  /* THE CURVE. X eases out (smoothstep), Y eases in (squared). Two
+     different easings on the two axes is what bends a straight line
+     into an arc — the card slides in first and settles onto its seat
+     last, instead of travelling a diagonal. */
+  --ex: calc(var(--arr) * var(--arr) * (3 - 2 * var(--arr)));
+  --ey: calc(var(--arr) * var(--arr));
+
+  /* ---- stage 3 · absorb ---- */
+  --z: calc(0.6 + var(--i) * 0.008);
+  --ab: clamp(0, calc((var(--izlh-p) - var(--z)) / 0.08), 1);
+  --abe: calc(var(--ab) * var(--ab) * (3 - 2 * var(--ab)));
+
+  /* the orbit seat in px. In units of --mw so the constellation is
+     tied to the machine it orbits: a narrower window shrinks both,
+     and the seats never walk out of the frame or onto the copy. */
+  --tx: calc(var(--ox) * var(--mw));
+  --ty: calc(var(--oy) * var(--mw));
+
+  /* seat scale during the hold, 0.30 once absorbed */
+  --sc: calc(var(--os) + (0.3 - var(--os)) * var(--abe));
+
+  /* in fast, hold at the seat's own opacity, then dissolve into the
+     glass over the back half of the absorb */
+  --cop: calc(
+    min(calc(var(--arr) / 0.16), 1) * var(--oop) *
+      (1 - clamp(0, calc((var(--ab) - 0.45) / 0.55), 1))
+  );
+  /* the landing bloom: a triangular ramp peaking at ab = 0.7, i.e.
+     while the card still has enough opacity left to carry it */
+  --bli: clamp(0, calc((var(--ab) - 0.45) / 0.25), 1);
+  --blo: clamp(0, calc((var(--ab) - 0.7) / 0.3), 1);
+
+  position: absolute;
+  left: 50%;
+  /* the glass centre, measured against the stage box: the lid occupies
+     the upper part of the column and the deck the lower. Both the
+     seats and the absorb target are measured from here. */
+  top: 33%;
+  width: var(--cw, 200px);
+  padding: var(--sp-3);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.55);
+  /* ONE expression, three stages. --arr carries it from the frame edge
+     to its seat; --abe then walks the seat back to (0,0), which is the
+     screen plane. They never overlap — the last card seats at 0.55 and
+     the first absorb starts at 0.60 — so the two terms cannot fight. */
+  transform: translate(-50%, -50%)
+    translate(
+      calc((1 - var(--ex)) * var(--x0) + var(--ex) * var(--tx) * (1 - var(--abe))),
+      calc((1 - var(--ey)) * var(--y0) + var(--ey) * var(--ty) * (1 - var(--abe)))
+    )
+    rotate(calc((1 - var(--ex)) * var(--rot)))
+    scale(calc(1 - (1 - var(--sc)) * var(--ex)));
+  opacity: var(--cop);
+  will-change: transform, opacity;
+}
+/* dropped once the last card has landed — a composited layer per card
+   left standing costs memory for nothing */
+.izlh-pin.is-settled .izlh-card {
+  will-change: auto;
+}
+
+/* the accent bloom at the moment of absorption */
+.izlh-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  margin: -75% 0 0 -75%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    transparent 62%
+  );
+  opacity: calc(var(--bli) * (1 - var(--blo)) * 0.95);
+}
+
+.izlh-cardhead {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs, 11px);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+/* ---- 1 · integrations ---- */
+.izlh-discs {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  /* four 30px discs plus "+50" is wider than the card is in the mobile
+     two-column grid; without the wrap the "50" was squeezed out of the
+     row and the card said "+" */
+  flex-wrap: wrap;
+}
+.izlh-disc {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  flex: none;
+}
+.izlh-disc img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+.izlh-more {
+  flex: none;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx);
+}
+
+/* ---- 2 · who is asking ---- */
+.izlh-people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.izlh-person {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+  /* a grid item's default min-width is auto, so an unbreakable mono
+     label pushed its column wider than 1fr and the three names
+     collided; this is the minmax(0) trap the mobile pass logged */
+  min-width: 0;
+}
+.izlh-person img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.izlh-person span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--tx);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* ---- 3 · published apps (captured screen) ---- */
+.izlh-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+/* ---- 4 · the session check · 5 · activity log · 6 · posture ---- */
+.izlh-rows {
+  display: grid;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-mute);
+}
+.izlh-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-content: space-between;
+}
+.izlh-row b {
+  font-weight: 400;
+  color: var(--tx);
+  text-transform: uppercase;
+}
+.izlh-row i {
+  font-style: normal;
+}
+.izlh-row.is-on b,
+.izlh-row.is-on i {
+  color: var(--accent-text);
+}
+.izlh-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  margin-top: var(--sp-2);
+}
+.izlh-tick {
+  color: var(--accent-text);
+  font-size: 11px;
+}
+
+/* ---- 7 · second factor ---- */
+.izlh-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.izlh-method {
+  min-width: 0;
+  /* icon ABOVE the label, not beside it. Beside it costs horizontal
+     room the tile does not have — a third of a 220px card is 65px
+     against a 66px AUTHENTICATOR — and the whole reason the bare
+     variant re-flows this grid to two columns is that width. Stacked,
+     the icon costs a row and nothing else. */
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: var(--r-2xs);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--tx);
+  line-height: 1.2;
+  /* "AUTHENTICATOR" and "HARDWARE KEY" are wider than a third of the
+     card in the mobile grid, and without this they printed over their
+     neighbours */
+  overflow-wrap: anywhere;
+}
+/* The same Phosphor six the lock screen and WindowsLogin.tsx use, in
+   the same order. Sized to the type (1.55em of an 8.5px tile), --tx-dim
+   so the row of six reads as one grey texture, and accent ONLY on the
+   tile that is about to be chosen — the icons are a legend, not seven
+   competing highlights. */
+.izlh-method svg {
+  width: 1.55em;
+  height: 1.55em;
+  flex: none;
+  color: var(--tx-dim);
+}
+.izlh-method.is-on {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.izlh-method.is-on svg {
+  color: var(--accent-text);
+}
+
+/* ============================================================
+   6 · the BARE variant — the machine alone, twice the card size
+
+   `.izlh-bare` (LaptopHero.tsx, variant="bare"). NOTHING about the
+   mechanism changes: same one input, same six phases, same fold, same
+   material ramps, same wallpaper, lock screen and absorb. What changes
+   is the FRAME the mechanism plays inside.
+
+   The copy column is gone, so:
+
+     1 · the machine takes the whole wrap and grows ~1.4x. Its size is
+         now bounded by the CONSTELLATION, not by the viewport: the
+         cards do not shrink with --mw (their widths are px), so the
+         machine may only be as big as still leaves a band wide enough
+         for the widest card on each side and tall enough for the two
+         strip cards above and below. Both bounds are written out
+         below, and both were measured, not guessed.
+
+     2 · the cards sit at ~2x their hero seat SIZE in a full ring, and
+         they are DRAWN at that size rather than scaled up to it (the
+         long note by `.izlh-bare .izlh-card` below is the whole
+         reason) —
+         the hero keeps the left quadrants clear for the headline, and
+         that constraint is gone. Their seats are anchored to the
+         machine's edge rather than to a fraction of --mw; the long
+         comment above CARDS in LaptopHero.tsx says why.
+
+     3 · two cards change SHAPE, because the bands above and below the
+         machine are ~115px tall and nothing block-shaped fits them.
+
+   All of it is gated behind the same media query the ScrollTrigger
+   tests, so the static twin below is reached untouched: under 860px
+   or under reduced motion this whole section simply does not apply,
+   and `bare` falls back to the same docked composition as `hero`
+   minus the copy.
+   ============================================================ */
+
+@media (min-width: 860px) and (prefers-reduced-motion: no-preference) {
+  /* one column, no gap: the stage is the only child left */
+  .izlh-bare .izlh-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+    gap: 0;
+  }
+
+  .izlh-bare .izlh-stage {
+    /* THE TWO BOUNDS.
+
+       vw - 760px   the side bands. The widest card is the activity
+                    log at 226 x 1.44 = 325px, and it needs the wrap
+                    gutter (28) plus its own half-width plus the 30px
+                    it is held off the machine on each side. 760 is
+                    that doubled, with ~15px of slack for a scrollbar
+                    (100vw counts it; the pin does not).
+
+       (vh - 376px) / 0.7736
+                    the bands above and below. Stage height is
+                    0.7736*mw + 16px; the pin is vh - 66 (nav) and
+                    keeps 32px of padding, so the two bands together
+                    are vh - 146 - 0.7736*mw. The taller of the two
+                    strip cards is ~97px, and it wants ~16px of air
+                    each side of it: 230px of band, hence the 376.
+
+       At 1440x900 the vertical bound binds and --mw lands at 677px,
+       1.39x the hero's 486. At 1920x1080 the 780px cap binds. */
+    --mw: clamp(
+      420px,
+      min(calc(100vw - 760px), calc((100vh - 376px) / 0.7736)),
+      780px
+    );
+  }
+
+  /* ============================================================
+     THE BARE CARDS ARE DRAWN AT FINAL SIZE. This is the fix for the
+     one thing that was actually wrong with this variant.
+
+     A bare seat scale used to be 1.16-1.44 and it was applied as
+     `transform: scale()`. That is an UPSCALE: the browser rasterises
+     the card at its layout size — 214px of card, 11px of type, a 30px
+     disc — and then stretches that bitmap by up to 1.44. Every glyph,
+     every hairline border and every logo disc in the bare variant was
+     a magnified small picture, which is exactly what "blurry" was.
+     (The hero variant never had it: its seats are 0.58-0.72, i.e.
+     downscales, and downscaling a bitmap is free.)
+
+     So the seat scale is 1 here (LaptopHero.tsx writes `--os: 1`) and
+     the card is INTRINSICALLY the size it was being stretched to:
+
+       --cw   pre-multiplied in the component, cw * s, so the measured
+              widths are unchanged to the pixel (248 / 302 / 278 / 277
+              / 325 / 545 / 308 at 1440)
+       --bs   the same factor, so every length INSIDE the card steps up
+              with it — type, padding, gaps, discs, icons, radii
+
+     Both have to move together or the card is the right size with the
+     wrong content in it. Transform scale still runs for the ABSORB
+     (--sc walks to 0.30), because that one is a downscale and a card
+     in flight into a screen is not being read.
+
+     Every value below is the base value from section 5 multiplied by
+     --bs. Nothing new is invented here; it is the same card. */
+  .izlh-bare .izlh-card {
+    padding: calc(var(--sp-3) * var(--bs));
+    border-radius: calc(var(--r-card) * var(--bs));
+  }
+  .izlh-bare .izlh-cardhead {
+    margin-bottom: calc(var(--sp-2) * var(--bs));
+    font-size: calc(var(--fs-mono-xs, 11px) * var(--bs));
+  }
+
+  /* 1 · integrations */
+  .izlh-bare .izlh-discs {
+    gap: calc(var(--sp-2) * var(--bs));
+  }
+  .izlh-bare .izlh-disc {
+    width: calc(30px * var(--bs));
+    height: calc(30px * var(--bs));
+  }
+  .izlh-bare .izlh-disc img {
+    width: calc(17px * var(--bs));
+    height: calc(17px * var(--bs));
+  }
+  .izlh-bare .izlh-more {
+    font-size: calc(var(--fs-mono) * var(--bs));
+  }
+
+  /* 2 · who is asking — the busts are width:100% and follow --cw on
+     their own; only the gap and the mono label are absolute */
+  .izlh-bare .izlh-people {
+    gap: calc(var(--sp-2) * var(--bs));
+  }
+  .izlh-bare .izlh-person {
+    gap: calc(4px * var(--bs));
+  }
+  .izlh-bare .izlh-person span {
+    font-size: calc(9px * var(--bs));
+  }
+
+  /* 3 · published apps. The capture is 1520px wide on disk and the
+     card is 278, so it is still being DOWNSCALED by five and cannot be
+     the soft one — no swap to portal-tiles-tall.png needed. */
+  .izlh-bare .izlh-shot {
+    border-radius: calc(var(--r-xs) * var(--bs));
+  }
+
+  /* 4 · 5 · 6 — the row lists */
+  .izlh-bare .izlh-rows {
+    gap: calc(5px * var(--bs));
+    font-size: calc(10px * var(--bs));
+  }
+  .izlh-bare .izlh-row {
+    gap: calc(var(--sp-2) * var(--bs));
+  }
+  .izlh-bare .izlh-chip {
+    padding: calc(2px * var(--bs)) calc(7px * var(--bs));
+    font-size: calc(10px * var(--bs));
+    margin-top: calc(var(--sp-2) * var(--bs));
+  }
+  .izlh-bare .izlh-tick {
+    font-size: calc(11px * var(--bs));
+  }
+
+  /* 7 · second factor */
+  .izlh-bare .izlh-methods {
+    gap: calc(5px * var(--bs));
+  }
+  .izlh-bare .izlh-method {
+    gap: calc(3px * var(--bs));
+    border-radius: calc(var(--r-2xs) * var(--bs));
+    font-size: calc(8.5px * var(--bs));
+  }
+
+  /* ---- the two cards that change shape ----
+     Both sit in a ~115px band, so both are laid out as a STRIP: one
+     row across, not a block. This is the "content may need a step up
+     with the size" call — at 2x these are read, not glimpsed, and a
+     three-row list stacked under a heading simply does not fit the
+     band it has to live in. */
+  .izlh-bare .izlh-card[data-card="posture"] .izlh-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* 16, not 20, and the card is 470 wide rather than 420: a column
+       has to hold "DISK ENCRYPTION" (96px), the 8px row gap and the
+       tick, and at 120px it landed exactly on the total and broke the
+       label over two lines while its two neighbours stayed on one. */
+    gap: calc(var(--sp-4) * var(--bs));
+  }
+
+  /* Six methods in two columns rather than three. At the hero's 0.7
+     the tiles are shapes and `overflow-wrap: anywhere` breaking
+     AUTHENTICATOR mid-word costs nothing; at 1.4 they are text, and a
+     third of a 220px card is 65px against a 66px word — i.e. it WOULD
+     break, every time. Two columns give 95px and the wrap rule goes
+     back to normal so it can never happen. */
+  .izlh-bare .izlh-methods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .izlh-bare .izlh-method {
+    overflow-wrap: normal;
+    padding: calc(7px * var(--bs)) calc(6px * var(--bs));
+  }
+}
+
+/* ============================================================
+   7 · the static twin
+   Under 860px the scroll mechanism is REMOVED, not shrunk — the house
+   rule that UcStage and IzProStack follow. No pin, no scrub, no
+   sticky: the composed end state, with the cards docked in a two
+   column grid under the machine and every word of copy present.
+   `prefers-reduced-motion` gets the same treatment at any width.
+   ============================================================ */
+
+@media (max-width: 859.98px), (prefers-reduced-motion: reduce) {
+  .izlh-sec {
+    height: auto;
+  }
+  .izlh-pin {
+    /* the end state, frozen. Nothing writes this variable in static
+       mode — the component never creates a ScrollTrigger. */
+    --izlh-p: 1;
+    position: static;
+    height: auto;
+    padding-block: var(--sp-12);
+    overflow: visible;
+  }
+  .izlh-front {
+    will-change: auto;
+  }
+  .izlh-fold {
+    will-change: auto;
+  }
+  .izlh-card {
+    will-change: auto;
+  }
+
+  /* In the docked grid the cards are read rather than glimpsed, and
+     the columns are narrower than they are in flight. Two mono labels
+     ("CONTRACTOR", "AUTHENTICATOR") do not fit a third of a docked
+     card and broke mid-word, so those two grids re-flow instead. */
+  .izlh-people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2);
+  }
+  .izlh-person {
+    grid-template-columns: 26px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    gap: var(--sp-2);
+  }
+  /* seven cards in an even grid leave the last one alone on its row,
+     so the one with the longest labels takes the whole row */
+  .izlh-card.is-wide {
+    grid-column: 1 / -1;
+  }
+  /* THREE columns, not six, and the wrap rule back to normal.
+
+     Six was wrong on a phone and this is the fix. A full-bleed wide
+     card at 390 is 334px, less 24 of padding and 25 of gaps is 285 for
+     six tiles — 47px each, 39 inside the tile padding, against a
+     78px AUTHENTICATOR. `overflow-wrap: anywhere` then did what it was
+     asked and printed AUTHENTICATO / R and HARDWARE / KEY. Three
+     columns give 92px inside the tile, so both words fit whole on one
+     line — and with `normal` restored the card can no longer break a
+     word mid-way whatever the width does. Reduced motion at desktop
+     widths has room for all six and takes them back below. */
+  .izlh-card.is-wide .izlh-methods {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .izlh-method {
+    font-size: 9.5px;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+}
+
+@media (max-width: 859.98px) {
+  .izlh-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+  .izlh-copy {
+    max-width: none;
+  }
+  .izlh-stage {
+    width: 100%;
+    --mw: min(100%, 460px);
+  }
+  .izlh-cards {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+    margin-top: var(--sp-10);
+  }
+  .izlh-card {
+    position: static;
+    width: auto;
+    transform: none;
+    opacity: 1;
+  }
+  .izlh-card::after {
+    display: none;
+  }
+  /* the specular sweep is a one-shot scrubbed highlight; parked at
+     --mat 1 it is a stripe sitting off the right edge, so it goes */
+  .izlh-sweep {
+    display: none;
+  }
+}
+
+/* Reduced motion at desktop widths keeps the two-column composition —
+   only the movement goes. The cards stay where they landed, which
+   means absorbed; so they are docked below the machine instead. */
+@media (prefers-reduced-motion: reduce) and (min-width: 860px) {
+  .izlh-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+    max-width: 980px;
+  }
+  .izlh-cards {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-3);
+    margin-top: var(--sp-10);
+  }
+  .izlh-card {
+    position: static;
+    width: auto;
+    transform: none;
+    opacity: 1;
+  }
+  .izlh-card::after {
+    display: none;
+  }
+  .izlh-sweep {
+    display: none;
+  }
+
+  /* THE DOCKED GRID WAS BOXED INTO THE MACHINE'S OWN WIDTH.
+     `.izlh-cards` is a child of `.izlh-stage`, and the stage is
+     `width: var(--mw)` — so at a 1440 desktop under reduced motion the
+     four-up row of cards was laid out across 486px, not across the
+     980px wrap it sits in. That is 112px a card: CONTRACTOR and
+     AUTHENTICATOR both broke mid-word and the portal still had to fit
+     in it. Here the stage takes the wrap and the MACHINE keeps --mw,
+     which is the only element that has to be that size. The two
+     lighting layers are positioned against the stage, so their
+     percentages become the same fractions of --mw explicitly. */
+  .izlh-stage {
+    width: 100%;
+  }
+  .izlh-front {
+    width: var(--mw);
+    margin-inline: auto;
+  }
+  .izlh-shadow {
+    width: calc(var(--mw) * 0.92);
+    margin-left: calc(var(--mw) * -0.46);
+  }
+  .izlh-bloom {
+    width: calc(var(--mw) * 1.28);
+    margin-left: calc(var(--mw) * -0.64);
+  }
+
+  /* 956px of docked row is 155px a tile — all six fit across, which is
+     the shape the live factor grid actually has */
+  .izlh-card.is-wide .izlh-methods {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

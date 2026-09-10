@@ -24,6 +24,7 @@ import "@/components/izpages/why/whymatrix.css";
 import "@/components/izpages/why/whysplitplane.css";
 import "@/components/home2/izfootergrid.css";
 import "@/components/izpages/why/why.css";
+import "@/components/iz-fx/laptophero.css";
 
 /* SEO-locked: this URL is on the live sitemap. Title and description
    are carried over unchanged from the scaffold registry entry, which
