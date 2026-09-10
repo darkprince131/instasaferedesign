@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 
-import { getAttributionData } from "@/components/consent/attribution";
+import { getAttributionData, getGaClientId } from "@/components/consent/attribution";
 
 import { TRACKS } from "./partners-data";
 import { useHumanCheck } from "@/components/izdemo/HumanCheck";
+import { newLeadId } from "@/components/izdemo/zoho-lead";
 
 import { submitPartnerApplication } from "./partner-lead";
 
@@ -48,17 +49,24 @@ import { submitPartnerApplication } from "./partner-lead";
 
    No personal data goes into the dataLayer. Name, email and phone stay
    in the CRM POST; this carries only the marketing trail.
+
+   Same widened shape as announceLead: all fifteen attribution fields,
+   the `lead_id` join key, and the two reserved-name aliases GA4 requires
+   (`attr_gclid` for gclid, `lead_form_name` for form_name). See the
+   longer note in IzBookDemo.tsx for why the names are doubled.
    ============================================================ */
-function announcePartnerSignup() {
+function announcePartnerSignup(leadId: string) {
   try {
     const w = window as Window & { dataLayer?: unknown[] };
     w.dataLayer = w.dataLayer || [];
     const attr = getAttributionData();
     w.dataLayer.push({
       event: "partner_signup",
-      first_utm_source: attr.first_utm_source || "(none)",
-      last_utm_source: attr.last_utm_source || "(none)",
-      first_landing_page: attr.first_landing_page || "(none)",
+      lead_id: leadId,
+      form_name: "partner",
+      ...attr,
+      attr_gclid: attr.gclid, // gclid is a reserved GA4 parameter name
+      lead_form_name: "partner", // form_name is reserved too
     });
   } catch {
     // Analytics must never break the confirmation the applicant is owed.
@@ -123,11 +131,15 @@ export function PartnerForm() {
     }
 
     setSending(true);
-    const res = await submitPartnerApplication({ ...values, track }, check.proof());
+    const leadId = newLeadId();
+    const res = await submitPartnerApplication({ ...values, track }, check.proof(), {
+      leadId,
+      clientId: getGaClientId(),
+    });
     setSending(false);
     if (res.ok) {
       setSent(true);
-      announcePartnerSignup();
+      announcePartnerSignup(leadId);
     } else {
       check.reset();
       if (res.error === "free_mail" || res.error === "bad_email") {

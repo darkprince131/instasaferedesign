@@ -6,8 +6,8 @@ import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { izFontVars } from "@/lib/iz-fonts";
 import { IzDemoScene } from "./IzDemoScene";
 import { useHumanCheck } from "./HumanCheck";
-import { submitDemoLead } from "./zoho-lead";
-import { getAttributionData } from "@/components/consent/attribution";
+import { submitDemoLead, newLeadId } from "./zoho-lead";
+import { getAttributionData, getGaClientId } from "@/components/consent/attribution";
 
 /* ============================================================
    /book-a-demo — the access request.
@@ -112,17 +112,31 @@ function Tick() {
    in the CRM POST. This carries only the marketing trail, which the
    container can also read from window.InstaSafeAttribution, and which
    is empty by design for a visitor who refused marketing consent.
+
+   ALL FIFTEEN attribution fields ride along now, not three. GA4 has a
+   registered custom dimension for each, so the container maps them
+   straight through — a YouTube lead and a LinkedIn lead are no longer
+   indistinguishable the moment the lead is created. Two names are
+   deliberately doubled because GA4 reserves the obvious ones:
+   `gclid` is rejected as an event parameter, so it is also sent as
+   `attr_gclid`; `form_name` collides with GA4's enhanced-measurement
+   form events, so the value GA4 reads is `lead_form_name`. The plain
+   keys stay for anything else on the dataLayer that already reads them.
+   `lead_id` is the UUID also written to Zoho (LEADCF170), the key that
+   lets a GA4 row and a CRM row be reconciled. None of these are PII.
    ============================================================ */
-function announceLead() {
+function announceLead(leadId: string, formName: string) {
   try {
     const w = window as Window & { dataLayer?: unknown[] };
     w.dataLayer = w.dataLayer || [];
     const attr = getAttributionData();
     w.dataLayer.push({
       event: "demo_lead_submitted",
-      first_utm_source: attr.first_utm_source || "(none)",
-      last_utm_source: attr.last_utm_source || "(none)",
-      first_landing_page: attr.first_landing_page || "(none)",
+      lead_id: leadId,
+      form_name: formName,
+      ...attr,
+      attr_gclid: attr.gclid, // gclid is a reserved GA4 parameter name
+      lead_form_name: formName, // form_name is reserved too
     });
   } catch {
     // Analytics must never break the confirmation the visitor is owed.
@@ -239,11 +253,15 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
     }
 
     setSending(true);
-    const res = await submitDemoLead(values, check.proof());
+    const leadId = newLeadId();
+    const res = await submitDemoLead(values, check.proof(), {
+      leadId,
+      clientId: getGaClientId(),
+    });
     setSending(false);
     if (res.ok) {
       setSent(true);
-      announceLead();
+      announceLead(leadId, contact ? "contact" : "book_a_demo");
     } else {
       /* A rejected challenge or a stale form is worth a retry with a
          fresh token; anything else is the generic failure with the

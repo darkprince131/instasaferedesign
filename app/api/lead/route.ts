@@ -151,7 +151,14 @@ export async function POST(req: NextRequest) {
     notes: str(payload.notes, 2000),
   };
 
-  if (!lead.firstname || !lead.lastname || !lead.company || !lead.email || !lead.phone) {
+  /* PHONE IS OPTIONAL, and the UI has always said so — the field is
+     labelled "Phone (optional)" on both forms. This check used to also
+     require `lead.phone`, so every prospect who trusted that label got a
+     400 missing_fields and was told to email sales instead. On a B2B
+     demo form a phone number is a nice-to-have, not a gate; requiring it
+     silently cost real leads (audited 10 Sep 2026). Add it back here
+     only if the label changes to match. */
+  if (!lead.firstname || !lead.lastname || !lead.company || !lead.email) {
     return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
 

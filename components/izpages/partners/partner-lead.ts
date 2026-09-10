@@ -1,4 +1,4 @@
-import { submitLead, type HumanProof, type LeadResult } from "@/components/izdemo/zoho-lead";
+import { submitLead, type HumanProof, type LeadMeta, type LeadResult } from "@/components/izdemo/zoho-lead";
 
 /* ============================================================
    partner-lead — the partner application submission.
@@ -64,7 +64,8 @@ function composeNote(app: PartnerApplication) {
 
 export function submitPartnerApplication(
   app: PartnerApplication,
-  proof: HumanProof
+  proof: HumanProof,
+  meta?: LeadMeta
 ): Promise<LeadResult> {
   return submitLead("partner", {
     firstname: app.firstname,
@@ -73,5 +74,5 @@ export function submitPartnerApplication(
     email: app.email,
     phone: app.phone,
     notes: composeNote(app),
-  }, proof);
+  }, proof, meta);
 }

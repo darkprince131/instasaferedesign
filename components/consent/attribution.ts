@@ -253,6 +253,28 @@ export function captureAttribution(allowPersist: boolean) {
   write("pages", { n: (pages.n || 0) + 1 }, TWO_YEARS);
 }
 
+/**
+ * The GA4 client id, read out of the `_ga` cookie GA4/GTM writes.
+ *
+ * The cookie value is `GA<ver>.<domainDepth>.<clientId>.<firstSeen>`,
+ * e.g. `GA1.1.1234567890.1699999999`, and the client id GA4 keys a hit
+ * on is everything after the second dot: `1234567890.1699999999`. Storing
+ * it on the Zoho lead is what lets a later server-side Measurement
+ * Protocol hit (a lead reaching Qualified / Closed Won) attach to the
+ * same GA4 user the form submit belongs to — without it, step 4 of the
+ * attribution spec has no way to reach the right user.
+ *
+ * Empty when the cookie is absent, which is the honest answer when
+ * analytics_storage was denied and GA4 never set one.
+ */
+export function getGaClientId(): string {
+  if (typeof document === "undefined") return "";
+  const m = document.cookie.match(/(?:^|;\s*)_ga=([^;]*)/);
+  if (!m) return "";
+  const parts = decodeURIComponent(m[1]).split(".");
+  return parts.length >= 4 ? parts.slice(2).join(".") : "";
+}
+
 /** The flat, Zoho-shaped view. Also exposed as window.InstaSafeAttribution.getData(). */
 export function getAttributionData(): AttributionData {
   const f = typeof window === "undefined" ? null : read("first");
