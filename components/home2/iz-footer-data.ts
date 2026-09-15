@@ -217,11 +217,15 @@ export const FOOTER_TRACKS: FooterColumn[][] = (() => {
 })();
 
 /* ▸ THE LEGAL ROW ◂ rendered beside the copyright by both footers.
-   Every link is a live, indexed URL that has never had a chassis link;
-   privacy in particular is referenced by every form on the site. */
+   The internal links are live, indexed URLs that have never had a chassis
+   link; privacy in particular is referenced by every form on the site.
+   Status is the one external link here — the Site24x7 status page — and is
+   outside the sitemap gate by construction (audit-links.mjs judges only
+   hrefs starting with "/"); it renders as a plain anchor, same tab. */
 export const FOOTER_LEGAL: FooterLink[] = [
   { label: "Privacy", href: "/privacy-policy" },
   { label: "Terms", href: "/terms-and-conditions" },
   { label: "iOS terms", href: "/ios-app-terms-of-use" },
   { label: "Sitemap", href: "/sitemap" },
+  { label: "Status", href: "https://instatrust.site24x7statusiq.com/" },
 ];

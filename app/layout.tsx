@@ -42,6 +42,28 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   authors: [{ name: "InstaSafe Technologies" }],
+  /* SEARCH CONSOLE, APEX. Until this shipped, the only VERIFIED Search
+     Console property was https://www.instasafe.com/ — the host the site
+     does NOT serve. It reports 91 clicks in 90 days, all brand terms,
+     because apex is what Google actually indexes and apex was
+     unverified. Nobody could see organic performance at all.
+
+     GTM verification was tried first and FAILED: Google's verifier does
+     not execute JavaScript, and gtm.js is injected by next/script
+     afterInteractive, so there is no container ID in the served HTML
+     for it to find. The Google Analytics method fails for the same
+     reason. A server-rendered meta tag is the only method this app's
+     architecture supports — which is why this lives in metadata and not
+     in the GTM container.
+
+     public/google7fc3031f2f3de4e3.html carries the same verification by
+     the file method, as a second anchor: if one is ever dropped the
+     property stays verified on the other and the history survives.
+     Removing BOTH un-verifies the property and silently ends data
+     collection, so do not "tidy" them away. */
+  verification: {
+    google: "wqftNrtkhdTp24kUNlJMNjfhI8afbck2LLr0-HNJuPs",
+  },
   openGraph: {
     title: "InstaSafe ZTNA — Zero Trust Access in One Console",
     description:
