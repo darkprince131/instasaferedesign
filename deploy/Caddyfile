@@ -38,7 +38,7 @@ instasafe.com, www.instasafe.com {
 	# (/docs/*). Ghost's own pages pull jsdelivr, jQuery, Facebook and
 	# GTM, so an enforced CSP here would break an app this repo does not
 	# own. Report-Only collects the evidence without the risk.
-	@legacy path /blog/* /docs/*
+	@legacy path /blog/*
 	handle @legacy {
 		header X-Frame-Options SAMEORIGIN
 		header Content-Security-Policy-Report-Only "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; frame-ancestors 'self'"
@@ -49,6 +49,43 @@ instasafe.com, www.instasafe.com {
 				tls_server_name instasafe.com
 			}
 		}
+	}
+
+	# ---- /docs/: now served by this app, not the legacy box ----
+	# The 27 PDFs moved into public/docs/ on 17 Sep 2026 (SELF_HOSTED =
+	# true in lib/resource-center.ts). These 301s keep the old
+	# human-readable WordPress filenames working for anything indexed or
+	# linked externally. Caddy matches the DECODED path, so the spaces
+	# below are correct and must stay quoted.
+	handle /docs/* {
+		redir "/docs/Brochure - Zero Trust Access.pdf" "/docs/zero-trust-access-brochure.pdf" 301
+		redir "/docs/Datasheet - Zero Trust Access_v2.pdf" "/docs/zero-trust-access-datasheet.pdf" 301
+		redir "/docs/Introduction to InstaSafe Zero Trust.pdf" "/docs/introduction-to-instasafe-zero-trust.pdf" 301
+		redir "/docs/InstaSafe FAQs.pdf" "/docs/instasafe-zero-trust-faqs.pdf" 301
+		redir "/docs/Total Visibility with InstaSafe 2021.pdf" "/docs/total-visibility-with-instasafe.pdf" 301
+		redir "/docs/Comparison Sheet v3.6.pdf" "/docs/zero-trust-vs-legacy-vpn-comparison.pdf" 301
+		redir "/docs/InstaSafe Zero Trust VS VPNs V2.pdf" "/docs/instasafe-zero-trust-vs-vpns.pdf" 301
+		redir "/docs/InstaSafe_vs_Fortinet_VPN.pdf" "/docs/instasafe-vs-fortinet-vpn.pdf" 301
+		redir "/docs/InstaSafe vs Zscaler Private Access V2_Editable Verison.pdf" "/docs/instasafe-vs-zscaler-private-access.pdf" 301
+		redir "/docs/Instasafe_ZT_vs_Cisco_DUO.pdf" "/docs/instasafe-vs-cisco-duo.pdf" 301
+		redir "/docs/Instasafe_ZT_vs_iboss.pdf" "/docs/instasafe-vs-iboss.pdf" 301
+		redir "/docs/Instasafe_ZT_vs_Pulse_Secure_ZT.pdf" "/docs/instasafe-vs-pulse-secure.pdf" 301
+		redir "/docs/Instasafe ZT_vs_Akamai_EAA.pdf" "/docs/instasafe-vs-akamai-eaa.pdf" 301
+		redir "/docs/Instasafe ZT_vs_Cloudflare ZT.pdf" "/docs/instasafe-vs-cloudflare.pdf" 301
+		redir "/docs/Comparison - Advantages of Direct Routed vs Cloud Routed Zero Trust Architecture.pdf" "/docs/direct-routed-vs-cloud-routed-ztna.pdf" 301
+		redir "/docs/Brochure - RBI Guidelines for Cyber Security Framework.pdf" "/docs/rbi-cybersecurity-framework-guidelines.pdf" 301
+		redir "/docs/Whitepaper - How To Achieve Regulatory Compliance With InstaSafe.pdf" "/docs/regulatory-compliance-with-instasafe.pdf" 301
+		redir "/docs/Whitepaper - InstaSafe Multi Factor Authentication.pdf" "/docs/instasafe-multi-factor-authentication-whitepaper.pdf" 301
+		redir "/docs/Whitepaper - Zero Trust security for IoT.pdf" "/docs/zero-trust-security-for-iot-whitepaper.pdf" 301
+		redir "/docs/Whitepaper -  Windows Autopilot User-Driven Hybrid Azure AD Join using Always On VPN.pdf" "/docs/windows-autopilot-hybrid-azure-ad-join-whitepaper.pdf" 301
+		redir "/docs/Secure Single Sign-On (SSO) for SaaS Applications.pdf" "/docs/secure-sso-for-saas-applications.pdf" 301
+		redir "/docs/Partner Guide- Zero Trust Scenarios and Use Cases.pdf" "/docs/zero-trust-scenarios-and-use-cases.pdf" 301
+		redir "/docs/The Security Solution for the Hybrid Workforce v3.pdf" "/docs/security-solution-for-hybrid-workforce.pdf" 301
+		redir "/docs/Secure Access to O365 Applications.pdf" "/docs/secure-access-to-o365-applications.pdf" 301
+		redir "/docs/Securing Financial Institutions with Zero Trust Security.pdf" "/docs/securing-financial-institutions-zero-trust.pdf" 301
+		redir "/docs/ITES Case Study 2021.pdf" "/docs/remote-access-for-it-ites-sector.pdf" 301
+		redir "/docs/SAP Application Access with Instasafe Zero Trust.pdf" "/docs/sap-application-access-zero-trust.pdf" 301
+		reverse_proxy 127.0.0.1:3000
 	}
 
 	# The Next app. 'unsafe-inline' on script-src is required by the theme
@@ -87,7 +124,7 @@ instasafe.com, www.instasafe.com {
 	handle_errors {
 		@legacydown {
 			expression {err.status_code} in [502, 503, 504]
-			path /blog/* /docs/*
+			path /blog/*
 		}
 		header @legacydown Retry-After "1800"
 		header @legacydown X-Frame-Options SAMEORIGIN

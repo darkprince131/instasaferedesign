@@ -28,7 +28,16 @@
    turns into a 404 the moment you do.
    ============================================================ */
 
-export const SELF_HOSTED = false;
+/* TRUE since 17 Sep 2026. The 27 PDFs and 25 posters are in public/,
+   fetched by lib/scripts/fetch-resource-assets.mjs, and this app serves
+   them. The legacy box is no longer in the path for a single download.
+
+   That was the point: on 9 Sep 2026 that box went offline and took every
+   /docs/ PDF with it, which looks like a tracking fault in GA4 and is
+   not one. Caddy's @legacy matcher now covers /blog/* only, and the 27
+   old human-readable filenames 301 to these slugs so nothing indexed or
+   linked from the old site breaks. */
+export const SELF_HOSTED = true;
 
 /** Where the live site keeps the originals. Source of truth until the
     assets are copied into public/. */
