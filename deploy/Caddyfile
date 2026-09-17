@@ -20,7 +20,6 @@ instasafe.com, www.instasafe.com {
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
-		X-Frame-Options SAMEORIGIN
 		Referrer-Policy strict-origin-when-cross-origin
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 		-Server
@@ -31,6 +30,7 @@ instasafe.com, www.instasafe.com {
 	# before the legacy rule below, which would otherwise swallow it.
 	@blogindex path /blog /blog/
 	handle @blogindex {
+		header X-Frame-Options SAMEORIGIN
 		reverse_proxy 127.0.0.1:3000
 	}
 
@@ -40,6 +40,7 @@ instasafe.com, www.instasafe.com {
 	# own. Report-Only collects the evidence without the risk.
 	@legacy path /blog/* /docs/*
 	handle @legacy {
+		header X-Frame-Options SAMEORIGIN
 		header Content-Security-Policy-Report-Only "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; frame-ancestors 'self'"
 		reverse_proxy https://172.31.28.21 {
 			header_up Host instasafe.com
@@ -54,23 +55,59 @@ instasafe.com, www.instasafe.com {
 	# bootstrap and the JSON-LD block; nonces need per-request rendering
 	# and these pages are prerendered. The three script hosts are the
 	# consent-gated tags (GTM, Zoho PageSense, Clearbit) and load only
-	# after consent.
+	# after consent. crm.zoho.com is where the demo form posts.
 	#
-	# challenges.cloudflare.com is Cloudflare Turnstile on the two lead
-	# forms. It needs BOTH script-src (the api.js loader) and frame-src
-	# (the widget renders in an iframe). Without both the widget is
-	# blocked by this header and silently never appears - which looks
-	# exactly like "the keys are wrong". It is listed here even while
-	# Turnstile is switched off, so that setting the two env vars is the
-	# only step needed to turn it on.
-	#
-	# crm.zoho.com: the browser no longer posts there - /api/lead does,
-	# server side, where CSP does not apply. Both entries are kept for
-	# now because the OLD site is still live on the same policy and its
-	# forms do post from the browser. Once it is gone, crm.zoho.com can
-	# come out of connect-src and form-action entirely.
+	# connect-src (17 Sep 2026): GA4 now sends to analytics.google.com and
+	# www.google.com, which *.analytics.google.com does NOT match - those hits
+	# were being refused by this header since 17 Aug. doubleclick + google.co.in
+	# are Ads/Signals; pagesense-collect.zoho.com is where PageSense sends clicks.
+	# frame-ancestors: pagesense.zoho.com renders the heatmap overlay in an
+	# iframe. X-Frame-Options is NOT sent here (it would override that); the
+	# blog handles above keep it, so /blog and /docs are unchanged.
 	handle {
-		header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.zohocdn.com https://*.googletagmanager.com https://cdn.pagesense.io https://tag.clearbitscripts.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://static.zohocdn.com; img-src 'self' data: https:; font-src 'self' data: https://static.zohocdn.com; connect-src 'self' https://static.zohocdn.com https://instasafe.zohorecruit.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://crm.zoho.com https://cdn.pagesense.io https://tag.clearbitscripts.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; form-action 'self' https://crm.zoho.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+		header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.zohocdn.com https://*.googletagmanager.com https://cdn.pagesense.io https://tag.clearbitscripts.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://static.zohocdn.com; img-src 'self' data: https:; font-src 'self' data: https://static.zohocdn.com; connect-src 'self' https://static.zohocdn.com https://instasafe.zohorecruit.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://www.google.co.in https://*.g.doubleclick.net https://ad.doubleclick.net https://crm.zoho.com https://cdn.pagesense.io https://pagesense-collect.zoho.com https://tag.clearbitscripts.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; form-action 'self' https://crm.zoho.com; frame-ancestors 'self' https://pagesense.zoho.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
 		reverse_proxy 127.0.0.1:3000
+	}
+
+	# ---- legacy box unreachable: hold the URLs, do not lose them ----
+	# The box behind @legacy (Ghost, plus the /docs PDFs) can go away — on
+	# 9 Sep 2026 it did, and every one of ~330 indexed post URLs answered
+	# with a bare 502 and an empty body. That is the wrong signal twice
+	# over: a crawler reads 502 as "this server is broken", and a visitor
+	# gets a blank page.
+	#
+	# A 503 with Retry-After is the signal that actually matches the
+	# situation — "temporarily unavailable, keep these URLs, come back" —
+	# and it can carry a page a human can read. Deliberately NO noindex on
+	# that page: the 503 already tells crawlers to hold off, and a noindex
+	# served during an outage is how a corpus gets dropped from an index.
+	#
+	# Scoped to the legacy paths only. An outage of the Next app still
+	# surfaces as itself rather than borrowing the blog's wording.
+	handle_errors {
+		@legacydown {
+			expression {err.status_code} in [502, 503, 504]
+			path /blog/* /docs/*
+		}
+		header @legacydown Retry-After "1800"
+		header @legacydown X-Frame-Options SAMEORIGIN
+		header @legacydown Cache-Control "no-store"
+		header @legacydown Content-Type "text/html; charset=utf-8"
+		respond @legacydown `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temporarily unavailable | InstaSafe</title>
+</head>
+<body style="margin:0;background:#f9f9f7;color:#1b1a17;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px">
+<main style="max-width:34rem">
+<p style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f2480a;margin:0 0 16px">Temporarily unavailable</p>
+<h1 style="font-size:28px;line-height:1.2;margin:0 0 16px;font-weight:600">This page is being restored.</h1>
+<p style="font-size:16px;line-height:1.65;color:#5c594f;margin:0 0 24px">A server behind this part of instasafe.com is offline and we are bringing it back. Nothing has moved or been deleted &mdash; please try again shortly.</p>
+<p style="margin:0"><a href="/" style="color:#f2480a;font-weight:500">Return to instasafe.com</a></p>
+</main>
+</body>
+</html>` 503
 	}
 }
