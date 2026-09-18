@@ -492,7 +492,7 @@ export function Home2() {
               </tbody>
             </table>
             <div className="iz-hero-cta" style={{ marginTop: 24 }}>
-              <a href="/book-a-demo" className="iz-btn iz-btn-pri iz-btn-sm">
+              <a data-cta="home2" href="/book-a-demo" className="iz-btn iz-btn-pri iz-btn-sm">
                 Book a demo <Arrow />
               </a>
               <a href="/why-instasafe-zero-trust" className="iz-btn iz-btn-ghost iz-btn-sm">

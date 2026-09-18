@@ -149,7 +149,7 @@ export function ZtnaPage() {
           </p>
           <div className="iz-hero-cta" style={{ marginTop: "var(--sp-7)" }}>
             <Magnetic>
-              <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+              <a data-cta="ztna_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
                 Book a demo
               </a>
             </Magnetic>

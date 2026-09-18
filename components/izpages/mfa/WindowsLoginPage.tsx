@@ -120,7 +120,7 @@ export function WindowsLoginPage() {
           </div>
 
           <p className="wl-sum-cta">
-            <a className="iz-btn iz-btn-pri" href="/book-a-demo">
+            <a data-cta="windows_login_page" className="iz-btn iz-btn-pri" href="/book-a-demo">
               See it on your own machines
             </a>
             <a className="iz-btn iz-btn-ghost" href="/multifactor-authentication">

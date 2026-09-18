@@ -1110,7 +1110,7 @@ export function AboutPage() {
                   Open roles
                 </a>
               </Magnetic>
-              <a href="/book-a-demo" className="iz-btn iz-btn-ghost">
+              <a data-cta="about_page" href="/book-a-demo" className="iz-btn iz-btn-ghost">
                 Book a demo
               </a>
             </div>

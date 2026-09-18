@@ -1067,7 +1067,7 @@ export function EndpointHero() {
           </p>
           <div className="ep-cta">
             <Magnetic>
-              <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+              <a data-cta="endpoint_hero" href="/book-a-demo" className="iz-btn iz-btn-pri">
                 Book a Demo
               </a>
             </Magnetic>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useSimTelemetry } from "@/lib/analytics";
 import "./seb.css";
 
 /* ============================================================
@@ -152,6 +153,12 @@ export function SebSimulator() {
   const toastTimer = useRef<number | null>(null);
   const winRef = useRef<HTMLDivElement>(null);
 
+  /* MEASUREMENT. `start` comes free from the ref on the root below.
+     `complete` is called the first time the browser REFUSES something —
+     that refusal is the whole point of this simulator, and a visitor who
+     has seen it has understood the product. See lib/analytics.ts. */
+  const sim = useSimTelemetry<HTMLDivElement>("secure_enterprise_browser");
+
   /* What is typed is always the first row, the way the omnibox pins the
      query above its guesses — and it is the row that carries the
      "- Google Search" tail. The rest are prefix-then-substring matches,
@@ -167,6 +174,7 @@ export function SebSimulator() {
   }, [typed]);
 
   const say = (label: string, body: string, allowed: boolean) => {
+    if (!allowed) sim.complete("policy_block");
     setNote({ label, body, allowed });
     if (toastTimer.current) window.clearTimeout(toastTimer.current);
     toastTimer.current = window.setTimeout(() => setNote(null), 3200);
@@ -283,7 +291,7 @@ export function SebSimulator() {
   const offCount = (Object.keys(policy) as Control[]).filter((c) => !policy[c]).length;
 
   return (
-    <div className="seb">
+    <div className="seb" ref={sim.ref}>
       {/* NO SECOND HEADLINE. The console opens directly under the hero,
           and a full section heading between the two put the window below
           the fold and made the page argue with itself. The heading stays

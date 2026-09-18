@@ -5,6 +5,7 @@ import "@/components/help/help-widget.css";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import { CONSENT_MODE_DEFAULT_SNIPPET } from "@/components/consent/consent-mode";
 import { IzHelpWidget } from "@/components/help/IzHelpWidget";
+import { PageContext } from "@/components/analytics/PageContext";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -151,6 +152,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* PAGE TAXONOMY. Publishes page_type / page_topic for GA4 before
+            anything else in the tree renders. Outside ConsentProvider on
+            purpose — it writes no cookie and no identifier, only two
+            constants derived from the URL. See components/analytics/
+            PageContext.tsx. */}
+        <PageContext />
         <ConsentProvider>
           {/* SKIP LINK — WCAG 2.4.1. Every page opens with the same nav;
               without this a keyboard or screen-reader user tabs through

@@ -498,9 +498,24 @@ export function posterFallback(v: VideoItem): string {
     : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
 }
 
-/** Privacy-preserving embed, used inside the lightbox only. */
+/** Privacy-preserving embed, used inside the lightbox only.
+ *
+ *  `enablejsapi=1` IS LOAD-BEARING FOR MEASUREMENT. GA4 Enhanced
+ *  Measurement tracks video by injecting the YouTube IFrame API and
+ *  subscribing to the player — and a player that has not opted in with
+ *  `enablejsapi=1` cannot be subscribed to at all. Without it the site
+ *  reports zero video engagement no matter how much video is watched,
+ *  which is how it looked until 17 Sep 2026. It does not weaken the
+ *  nocookie host: the embed still goes to youtube-nocookie.com and still
+ *  sets nothing until playback starts.
+ *
+ *  No `origin` parameter on purpose. It is the documented hardening for
+ *  the JS API, but it has to match the serving origin exactly — apex vs
+ *  www, http vs https — and a mismatch does not degrade, it stops
+ *  playback. The embed is in a lightbox on our own page; the exposure is
+ *  not worth a silently broken player. */
 export function embedSrc(v: VideoItem): string {
-  return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1`;
+  return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`;
 }
 
 export function watchHref(v: VideoItem): string {

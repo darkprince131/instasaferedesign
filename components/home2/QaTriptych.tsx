@@ -267,7 +267,7 @@ export function QaTriptych({
               Ask <em>anything</em>.
             </h2>
           </div>
-          <a href="/book-a-demo" className="qa-demo">
+          <a href="/book-a-demo" data-cta="qa_triptych" className="qa-demo">
             Book a demo
           </a>
         </div>

@@ -486,7 +486,7 @@ export function CapabilitiesDeck() {
                   {feat.cta}
                   <ArrowRight weight="bold" />
                 </a>
-                <a href="/book-a-demo" className="iz-btn iz-btn-ghost iz-btn-sm">
+                <a href="/book-a-demo" data-cta="capabilities_deck" className="iz-btn iz-btn-ghost iz-btn-sm">
                   Book a demo
                 </a>
               </div>

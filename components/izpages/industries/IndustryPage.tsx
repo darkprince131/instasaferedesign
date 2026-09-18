@@ -103,7 +103,7 @@ export function IndustryPage({ path, body }: { path: string; body: IndustryBody 
               <h1 className="izsc-h1">{body.h1}</h1>
               <p className="izsc-sub">{body.sub}</p>
               <div className="izsc-cta">
-                <a className="izsc-btn izsc-btn--primary" href="/book-a-demo">
+                <a data-cta="industry_page" className="izsc-btn izsc-btn--primary" href="/book-a-demo">
                   Book a demo
                   <ArrowRight weight="bold" aria-hidden="true" />
                 </a>

@@ -213,7 +213,7 @@ export function SsoOrange() {
             </p>
             <div className="iz-hero-cta">
               <Magnetic>
-                <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="sso_orange" href="/book-a-demo" className="iz-btn iz-btn-pri">
                   Book a demo <Arrow />
                 </a>
               </Magnetic>

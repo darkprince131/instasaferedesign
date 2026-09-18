@@ -363,7 +363,7 @@ export function IzFindTheFlaw({ className }: { className?: string }) {
               <button type="button" className="izftf-btn izftf-btn--ghost" onClick={runBreach}>
                 Replay the breach
               </button>
-              <a className="izftf-btn izftf-btn--pri" href="/book-a-demo">
+              <a className="izftf-btn izftf-btn--pri" data-cta="find_the_flaw" href="/book-a-demo">
                 Book a demo
               </a>
             </>

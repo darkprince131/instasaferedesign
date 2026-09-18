@@ -960,7 +960,7 @@ function SignalConsole({
         </span>
 
         <span className="izsg-con-act">
-          <a className="izsg-cta" href={ctaHref}>
+          <a className="izsg-cta" data-cta="signal_grid" href={ctaHref}>
             {ctaLabel}
             <ArrowUpRight weight="bold" aria-hidden="true" />
           </a>

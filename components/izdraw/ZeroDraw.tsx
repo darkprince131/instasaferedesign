@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef } from "react";
+import { useSimTelemetry } from "@/lib/analytics";
 
 import "./zerodraw.css";
 
@@ -190,6 +191,11 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
   const sweep = useRef(0);
   const moved = useRef(0);
   const done = useRef(false);
+
+  /* MEASUREMENT. Closing the zero is a deliberate, physical act — nobody
+     does it by accident and nobody does it while skimming. It is the
+     clearest intent signal on this page. See lib/analytics.ts. */
+  const { ref: simRef, complete: simComplete } = useSimTelemetry<HTMLDivElement>("draw_a_zero");
   const decay = useRef(DECAY_REST);
 
   const puffs = useRef<Puff[]>([]);
@@ -507,6 +513,7 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
   const succeed = useCallback(() => {
     if (done.current) return;
     done.current = true;
+    simComplete("zero_closed");
     padRef.current?.setAttribute("data-done", "");
     liftTo.current = 1;
     setProgress(1);
@@ -529,7 +536,7 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
       },
       reduced ? 0 : 460
     );
-  }, [leave, release, reset, setProgress]);
+  }, [leave, release, reset, setProgress, simComplete]);
 
   /* ---------------- wiring ---------------- */
 
@@ -785,7 +792,13 @@ export function ZeroDraw({ href = "#why" }: { href?: string }) {
   }, [reset, setProgress, stroke, succeed, wipe]);
 
   return (
-    <div className="zdr" ref={padRef}>
+    <div
+      className="zdr"
+      ref={(el) => {
+        padRef.current = el;
+        simRef(el);
+      }}
+    >
       {/* The weather. CSS only, so the room is alive before a single
           frame of JavaScript has run. */}
       <span className="zdr-fog" aria-hidden="true">

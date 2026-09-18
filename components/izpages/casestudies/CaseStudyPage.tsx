@@ -141,7 +141,7 @@ export function CaseStudyPage({ story }: { story: Story }) {
             </h1>
             <p className="izcs-summary">{story.summary}</p>
             <div className="izcs-cta">
-              <a className="izsc-btn izsc-btn--primary" href="/book-a-demo">
+              <a data-cta="case_study_page" className="izsc-btn izsc-btn--primary" href="/book-a-demo">
                 Book a demo
                 <ArrowRight weight="bold" aria-hidden="true" />
               </a>

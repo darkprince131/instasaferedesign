@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSimTelemetry } from "@/lib/analytics";
 import {
   ArrowClockwise,
   ArrowRight,
@@ -126,6 +127,14 @@ function Mark() {
 export function WindowsLogin() {
   const secRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
+
+  /* MEASUREMENT. The ref composes with secRef on the <section> rather
+     than sitting on `.wl-pin`: the section is the whole simulator, so a
+     visitor who interacts anywhere in it counts as having started.
+     `complete` fires at the granted phase — the moment the second factor
+     actually lets them in, which is the thing this page is arguing for.
+     See lib/analytics.ts. */
+  const sim = useSimTelemetry<HTMLElement>("windows_login_mfa");
 
   /* `compact` collapses the whole scroll apparatus: phones and
      reduced-motion both get the laptop already open and every flow
@@ -369,6 +378,7 @@ export function WindowsLogin() {
 
   /* ---------- granted → the desktop ---------- */
   const grant = () => {
+    sim.complete("access_granted");
     setPhase("granted");
     after(() => {
       setPhase("desktop");
@@ -414,7 +424,10 @@ export function WindowsLogin() {
 
   return (
     <section
-      ref={secRef}
+      ref={(el) => {
+        secRef.current = el;
+        sim.ref(el);
+      }}
       className={`wl-stage${opened ? " is-open" : ""}${compact ? " is-compact" : ""}`}
       aria-label="Interactive Windows sign-in with multi-factor authentication"
     >

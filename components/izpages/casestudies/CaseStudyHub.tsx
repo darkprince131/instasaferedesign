@@ -225,7 +225,7 @@ export function CaseStudyHub({ h1, sub }: { h1: string; sub: string }) {
           {shown.length === 0 && (
             <p className="izcs-empty">
               Nothing published against that combination yet. That does not mean it has not been done.{" "}
-              <a href="/book-a-demo">Ask us about your own case.</a>
+              <a data-cta="case_study_hub" href="/book-a-demo">Ask us about your own case.</a>
             </p>
           )}
         </div>

@@ -93,7 +93,7 @@ export function MfaPage() {
             </p>
             <div className="mfa-hero-cta">
               <Magnetic>
-                <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="mfa_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>

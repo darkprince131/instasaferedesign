@@ -415,7 +415,7 @@ export function IzNav({
             </div>
           </span>
 
-          <a href="/book-a-demo" className="iz-btn iz-btn-pri iz-btn-sm iz-nav-cta">
+          <a href="/book-a-demo" data-cta="nav" className="iz-btn iz-btn-pri iz-btn-sm iz-nav-cta">
             Book a demo
           </a>
 
@@ -510,7 +510,7 @@ export function IzNav({
         <div className="iz-sheet-login">
           <LoginCard compact />
         </div>
-        <a href="/book-a-demo" className="iz-btn iz-btn-pri iz-sheet-cta" onClick={() => setOpen(false)}>
+        <a href="/book-a-demo" data-cta="mobile_menu" className="iz-btn iz-btn-pri iz-sheet-cta" onClick={() => setOpen(false)}>
           Book a demo
         </a>
       </div>

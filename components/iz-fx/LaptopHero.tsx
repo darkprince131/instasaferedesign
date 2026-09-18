@@ -541,7 +541,7 @@ export function LaptopHero({ variant = "hero" }: { variant?: LaptopHeroVariant }
               factor before the machine lets anyone in.
             </p>
             <div className="izlh-actions">
-              <a className="izlh-cta" href="/book-a-demo">
+              <a data-cta="laptop_hero" className="izlh-cta" href="/book-a-demo">
                 Book a demo
               </a>
               <a className="izlh-alt" href="/platform">

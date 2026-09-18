@@ -289,6 +289,19 @@ export function IzResourceCenter() {
                       variant="headline"
                       external
                       href={brochureHref(b)}
+                      /* MEASUREMENT. The 27 assets and their six topics
+                         already live as typed data in lib/resource-center.ts,
+                         so the topic is rendered from that rather than
+                         reconstructed in GTM from a filename. It cannot go
+                         stale: adding an asset means editing that file.
+                         The slug matters too — when the PDFs moved in-house
+                         on 17 Sep 2026 the file_name values in GA4 changed
+                         from human-readable names to these slugs. */
+                      dataAttrs={{
+                        "data-resource-id": b.id,
+                        "data-resource-topic": b.topic,
+                        "data-resource-format": "pdf",
+                      }}
                       chapter={b.topic}
                       title={b.title}
                       subLabel={b.pages ? `PDF · ~${b.pages} pp` : "PDF"}

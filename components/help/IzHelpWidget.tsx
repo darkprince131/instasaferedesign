@@ -186,7 +186,7 @@ export function IzHelpWidget() {
           ))}
         </ul>
 
-        <a href={PRIMARY.href} className="izhw-primary">
+        <a href={PRIMARY.href} data-cta="help_widget" className="izhw-primary">
           {PRIMARY.label}
         </a>
       </div>

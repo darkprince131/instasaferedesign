@@ -107,7 +107,7 @@ export function PartnersPage() {
               <a className="ptr-btn is-primary" href="#apply">
                 Apply to partner
               </a>
-              <a className="ptr-btn" href="/book-a-demo">
+              <a data-cta="partners_page" className="ptr-btn" href="/book-a-demo">
                 See the demo you would run
               </a>
             </div>
@@ -480,7 +480,7 @@ export function PartnersPage() {
             <a className="ptr-btn is-primary" href="#apply">
               Apply to partner
             </a>
-            <a className="ptr-btn" href="/book-a-demo">
+            <a data-cta="partners_page_final" className="ptr-btn" href="/book-a-demo">
               Book a demo
             </a>
           </div>

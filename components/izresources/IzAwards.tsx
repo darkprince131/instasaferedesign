@@ -82,7 +82,7 @@ export function IzAwards() {
             where the issuer publishes none.
           </p>
           <div className="izaw-cta">
-            <a className="iz-btn iz-btn-pri" href="/book-a-demo">
+            <a data-cta="awards" className="iz-btn iz-btn-pri" href="/book-a-demo">
               Book a demo
             </a>
             <a className="iz-btn iz-btn-ghost" href="/why-instasafe-zero-trust">

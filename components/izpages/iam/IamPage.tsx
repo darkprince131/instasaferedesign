@@ -179,7 +179,7 @@ export function IamPage() {
             </p>
             <div className="iam-hero-cta">
               <Magnetic>
-                <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="iam_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>

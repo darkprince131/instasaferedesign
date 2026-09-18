@@ -137,7 +137,7 @@ const HEAD = (
         See the platform
         <ArrowUpRight weight="bold" aria-hidden="true" />
       </a>
-      <a className="izts-btn" href="/book-a-demo">
+      <a data-cta="iam_platform" className="izts-btn" href="/book-a-demo">
         Book a demo
       </a>
     </span>

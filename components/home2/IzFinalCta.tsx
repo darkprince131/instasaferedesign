@@ -88,7 +88,7 @@ export function IzFinalCta({
 
           <div className="izcta-actions">
             <Magnetic>
-              <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+              <a href="/book-a-demo" data-cta="final_cta" className="iz-btn iz-btn-pri">
                 Book a demo <Arrow />
               </a>
             </Magnetic>

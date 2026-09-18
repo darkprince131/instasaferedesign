@@ -287,7 +287,7 @@ export function IzHeroPortal({ theme }: { theme: Theme }) {
               time. Each decision goes into a log your auditor can actually read.
             </p>
             <div className="ihp-ctas">
-              <a href="/book-a-demo" className="ihp-btn ihp-btn-pri">
+              <a href="/book-a-demo" data-cta="hero" className="ihp-btn ihp-btn-pri">
                 Book a demo
               </a>
               <a href="#how" className="ihp-btn ihp-btn-ghost">

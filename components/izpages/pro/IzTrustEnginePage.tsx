@@ -207,7 +207,7 @@ export function IzTrustEnginePage() {
             </p>
             <div className="te-hero-cta">
               <Magnetic>
-                <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="trust_engine_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSimTelemetry } from "@/lib/analytics";
 import {
   ArrowClockwise,
   ArrowLeft,
@@ -480,6 +481,12 @@ export function AlwaysOnDemo() {
   const logRef = useRef<HTMLDivElement>(null);
   const lapRef = useRef<HTMLDivElement>(null);
 
+  /* MEASUREMENT. `complete` fires on the first line written to the access
+     log — a resolved or refused app, which is the demo's whole argument
+     made visible. Opening the lid is not enough; the lid opens itself.
+     See lib/analytics.ts. */
+  const { ref: simRef, complete: simComplete } = useSimTelemetry<HTMLDivElement>("always_on_laptop");
+
   /* THE MACHINE STARTS SHUT AND DARK, AND TAKES ITS TIME.
 
      The lid used to spring up in 950ms straight onto a live desktop,
@@ -530,10 +537,14 @@ export function AlwaysOnDemo() {
     return () => t.forEach(window.clearTimeout);
   }, [lidUp]);
 
-  const write = useCallback((label: string, result: string, tone: LogTone) => {
-    clock.current += 6 + Math.floor(Math.random() * 15);
-    setLog((l) => [...l, { t: fmt(clock.current), label, result, tone }].slice(-9));
-  }, []);
+  const write = useCallback(
+    (label: string, result: string, tone: LogTone) => {
+      simComplete(tone === "ok" ? "access_resolved" : "access_refused");
+      clock.current += 6 + Math.floor(Math.random() * 15);
+      setLog((l) => [...l, { t: fmt(clock.current), label, result, tone }].slice(-9));
+    },
+    [simComplete],
+  );
 
   useEffect(() => {
     const el = logRef.current;
@@ -565,7 +576,7 @@ export function AlwaysOnDemo() {
     setWins((w) => w.map((x) => (x.id === id ? { ...x, dx, dy } : x)));
 
   return (
-    <div className="ao-demo">
+    <div className="ao-demo" ref={simRef}>
       <p className="ao-sr" aria-live="polite">
         {live}
       </p>

@@ -106,7 +106,7 @@ export function WhyPage() {
             </p>
             <div className="why-hero-cta">
               <Magnetic>
-                <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="why_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>

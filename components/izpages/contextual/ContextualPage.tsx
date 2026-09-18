@@ -139,7 +139,7 @@ export function ContextualPage() {
             </p>
             <div className="ctx-hero-cta">
               <Magnetic>
-                <a href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="contextual_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>

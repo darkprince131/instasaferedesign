@@ -38,6 +38,17 @@ export interface BookCardProps {
   variant?: "chapter" | "headline";
   /** Set on external destinations. Adds target + rel. */
   external?: boolean;
+  /**
+   * Extra `data-*` attributes spread onto the card's anchor.
+   *
+   * FOR MEASUREMENT, not for styling. GTM reads the clicked element's
+   * attributes, so a download card can declare what it IS
+   * (`data-resource-topic`, `data-resource-id`) and the GA4 event carries
+   * it without a lookup table of 27 filenames that goes stale the moment
+   * someone adds a PDF. Keys are passed through untouched, so they must
+   * already be valid attribute names.
+   */
+  dataAttrs?: Record<string, string>;
 }
 
 function titleWithEmphasis(title: string, word?: string): JSX.Element {
@@ -67,6 +78,7 @@ export function BookCard({
   href = "#",
   variant = "chapter",
   external = false,
+  dataAttrs,
 }: BookCardProps) {
   return (
     <figure className="bc-figure">
@@ -76,6 +88,7 @@ export function BookCard({
         draggable={false}
         aria-label={`${chapter}: ${title}`}
         {...(external ? { target: "_blank", rel: "noopener" } : null)}
+        {...dataAttrs}
       >
         <div className="bc-stage">
           <div className="bc-lift">

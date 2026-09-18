@@ -269,7 +269,7 @@ export function IzSolutionsHero() {
               not the local `.izsh-btn` this hero had, which is what made
               these the only square CTAs on the site. */}
           <div className="izsh-ctas">
-            <a className="iz-btn iz-btn-pri" href="/book-a-demo">
+            <a data-cta="solutions_hero" className="iz-btn iz-btn-pri" href="/book-a-demo">
               Book a demo
               <ArrowRight weight="bold" aria-hidden="true" />
             </a>

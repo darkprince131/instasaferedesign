@@ -321,7 +321,7 @@ export function NavV3() {
 
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <a
+            <a data-cta="nav_v3"
               href="/book-a-demo"
               className="hidden rounded-full bg-[var(--btn-bg)] px-5 py-2 text-sm font-semibold text-[var(--btn-fg)] transition-transform hover:scale-[1.03] sm:inline-flex"
             >
@@ -384,7 +384,7 @@ export function NavV3() {
               <MobileSection title="Industries" items={industries} />
               <MobileSection title="Resources" items={[...explore, ...companyLinks, ...updates]} />
               <MobileSection title="More" items={directLinks} />
-              <a
+              <a data-cta="nav_v3_mobile"
                 href="/book-a-demo"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center rounded-full bg-[var(--btn-bg)] px-5 py-3 text-sm font-semibold text-[var(--btn-fg)]"

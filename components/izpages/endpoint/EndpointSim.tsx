@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSimTelemetry } from "@/lib/analytics";
 import {
   ArrowClockwise,
   ArrowCounterClockwise,
@@ -255,6 +256,12 @@ const PASSIVE_HINTS: CtlId[] = ["watermark", "idle"];
 const PASSIVE_MS = 7000;
 
 export function EndpointSim() {
+  /* MEASUREMENT. `complete` fires on the first DENY toast — the moment a
+     control the visitor switched on actually refuses something. That is
+     what the desk exists to demonstrate; switching toggles without ever
+     tripping one is browsing, not understanding. See lib/analytics.ts. */
+  const { ref: simRef, complete: simComplete } = useSimTelemetry<HTMLDivElement>("endpoint_controls");
+
   const [on, setOn] = useState<Record<CtlId, boolean>>({
     clipboard: false,
     watermark: false,
@@ -304,11 +311,12 @@ export function EndpointSim() {
   }, []);
 
   const notify = useCallback((t: Omit<ToastData, "key">) => {
+    if (t.tone === "deny") simComplete("control_enforced");
     toastKey.current += 1;
     setToast({ ...t, key: toastKey.current });
     if (toastT.current) window.clearTimeout(toastT.current);
     toastT.current = window.setTimeout(() => setToast(null), 3200);
-  }, []);
+  }, [simComplete]);
 
   /* ---------------- the idle countdown ----------------
      THE ONLY TIMER IN THE COMPONENT that is not the hint expiry, and
@@ -481,7 +489,12 @@ export function EndpointSim() {
   const showDeny = denied && on.network;
 
   return (
-    <div className={`eps-shell${still ? " is-still" : ""}`} onPointerDownCapture={touched} onKeyDownCapture={touched}>
+    <div
+      ref={simRef}
+      className={`eps-shell${still ? " is-still" : ""}`}
+      onPointerDownCapture={touched}
+      onKeyDownCapture={touched}
+    >
       {/* ==================== the admin console ==================== */}
       <div className="eps-rail">
         <div className="eps-railhead">

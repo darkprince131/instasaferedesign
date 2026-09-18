@@ -161,7 +161,7 @@ export function PartnerForm() {
             sequence. If the fit is wrong we will tell you that too.
           </p>
           <p className="ptra-back">
-            <a href="/book-a-demo">See the demo you would be running</a>
+            <a data-cta="partner_form" href="/book-a-demo">See the demo you would be running</a>
           </p>
         </div>
       </div>
