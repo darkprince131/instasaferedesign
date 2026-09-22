@@ -55,6 +55,12 @@ import { submitPartnerApplication } from "./partner-lead";
    (`attr_gclid` for gclid, `lead_form_name` for form_name). See the
    longer note in IzBookDemo.tsx for why the names are doubled.
    ============================================================ */
+/* The form's stable name: GA4's lead_form_name, the form id/name Zoho
+   PageSense binds its Form Analytics tracker to, and the suffix of the
+   PageSense goal. One value so the three cannot drift. Changing it
+   un-binds the PageSense tracker; treat it as an interface. */
+const LEAD_FORM_NAME = "partner";
+
 function announcePartnerSignup(leadId: string) {
   try {
     const w = window as Window & { dataLayer?: unknown[] };
@@ -63,13 +69,26 @@ function announcePartnerSignup(leadId: string) {
     w.dataLayer.push({
       event: "partner_signup",
       lead_id: leadId,
-      form_name: "partner",
+      form_name: LEAD_FORM_NAME,
       ...attr,
       attr_gclid: attr.gclid, // gclid is a reserved GA4 parameter name
-      lead_form_name: "partner", // form_name is reserved too
+      lead_form_name: LEAD_FORM_NAME, // form_name is reserved too
     });
   } catch {
     // Analytics must never break the confirmation the applicant is owed.
+  }
+
+  /* Zoho PageSense goal — same pattern and same reasoning as announceLead
+     in IzBookDemo.tsx: this form never navigates, so a thank-you-page
+     conversion rule can never fire. `trackEvent` matches the PageSense
+     goal whose custom event name is form_submitted_partner (case-
+     insensitive). Its own try, so neither push can cost the other. */
+  try {
+    const w = window as Window & { pagesense?: unknown[] };
+    w.pagesense = w.pagesense || [];
+    w.pagesense.push(["trackEvent", `form_submitted_${LEAD_FORM_NAME}`]);
+  } catch {
+    // Same rule as above.
   }
 }
 
@@ -170,7 +189,13 @@ export function PartnerForm() {
 
   return (
     <div className="ptra-card">
-      <form className="ptra-form" onSubmit={onSubmit} noValidate>
+      <form
+        className="ptra-form"
+        id={`ptra-form-${LEAD_FORM_NAME}`}
+        name={`ptra-form-${LEAD_FORM_NAME}`}
+        onSubmit={onSubmit}
+        noValidate
+      >
         <fieldset className="ptra-tracks">
           <legend>Which track?</legend>
           <div className="ptra-trackrow">
