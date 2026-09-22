@@ -141,6 +141,30 @@ function announceLead(leadId: string, formName: string) {
   } catch {
     // Analytics must never break the confirmation the visitor is owed.
   }
+
+  /* ZOHO PAGESENSE GOAL. This form never navigates, so a PageSense
+     conversion rule waiting for a thank-you page can never fire — both
+     Form Analytics trackers recorded zero conversions for three years
+     because of it. The goal is pushed instead, from this same success
+     branch, so it cannot disagree with the GA4 event above.
+
+     The command is verified against PageSense's own dispatcher, not
+     guessed: `trackEvent` routes to custom-event goals (type 6) and
+     matches the name CASE-INSENSITIVELY against the goal's
+     `custom_event_name`. So the goal in the PageSense UI must be named
+     exactly form_submitted_book_a_demo / form_submitted_contact.
+
+     Safe before PageSense loads, and if it never loads: the queue is a
+     plain array that PageSense drains on arrival (after which it swaps in
+     its own push), and nobody drains it otherwise. Its own try, so a
+     PageSense failure cannot cost the GA4 event and vice versa. */
+  try {
+    const w = window as Window & { pagesense?: unknown[] };
+    w.pagesense = w.pagesense || [];
+    w.pagesense.push(["trackEvent", `form_submitted_${formName}`]);
+  } catch {
+    // Same rule as above.
+  }
 }
 
 /* ---------- the contact page's channels and offices ----------
@@ -206,6 +230,13 @@ function ContactAside() {
 
 export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" } = {}) {
   const contact = variant === "contact";
+  /* The variant's stable name. It is the `lead_form_name` GA4 reads, the
+     form's id/name that Zoho PageSense binds its Form Analytics tracker
+     to, and the suffix of the PageSense goal — one value, so the three can
+     never disagree. Both variants render identical field markup, so this
+     is the ONLY thing that tells the two trackers apart. Changing it
+     un-binds the PageSense trackers; treat it as an interface. */
+  const leadFormName = contact ? "contact" : "book_a_demo";
   const [theme, setTheme] = useState<Theme>("paper");
   useEffect(() => {
     try {
@@ -261,7 +292,7 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
     setSending(false);
     if (res.ok) {
       setSent(true);
-      announceLead(leadId, contact ? "contact" : "book_a_demo");
+      announceLead(leadId, leadFormName);
     } else {
       /* A rejected challenge or a stale form is worth a retry with a
          fresh token; anything else is the generic failure with the
@@ -347,7 +378,13 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
                   </p>
                 </div>
               ) : (
-                <form className="izdm-form" onSubmit={onSubmit} noValidate>
+                <form
+                  className="izdm-form"
+                  id={`izdm-form-${leadFormName}`}
+                  name={`izdm-form-${leadFormName}`}
+                  onSubmit={onSubmit}
+                  noValidate
+                >
                   <div className="izdm-row">
                     <div className={`izdm-field${invalid.firstname ? " is-invalid" : ""}`}>
                       <label htmlFor="izdm-firstname">First name</label>
