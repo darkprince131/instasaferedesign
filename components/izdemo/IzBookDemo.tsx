@@ -8,6 +8,7 @@ import { IzDemoScene } from "./IzDemoScene";
 import { useHumanCheck } from "./HumanCheck";
 import { submitDemoLead, newLeadId } from "./zoho-lead";
 import { getAttributionData, getGaClientId } from "@/components/consent/attribution";
+import { track } from "@/lib/analytics";
 
 /* ============================================================
    /book-a-demo — the access request.
@@ -71,6 +72,41 @@ const FACTS = ["Since 2012", "25 device checks", "7 application types", "7 SIEM 
 const EMPTY: Record<FieldName, string> = {
   firstname: "", lastname: "", company: "", email: "", phone: "", notes: "",
 };
+
+/* ============================================================
+   WHO IS ASKING.
+
+   A large share of what arrives through this form is not a buyer. It is
+   an employee of an existing customer whose ZTNA login stopped working,
+   who searched "InstaSafe login" and landed here. Those submissions went
+   into the sales CRM as leads, cost an SDR a call each, and still did
+   not help the person, because their credentials are issued by their
+   own company's IT helpdesk, not by us.
+
+   So the form asks first. The answer is required and nothing is
+   preselected, so the choice is a decision rather than a default left
+   alone. "Already use InstaSafe" swaps the fields for the helpdesk
+   notice and a ticket route to support@ — that path never calls
+   /api/lead, so it never reaches Zoho CRM at all.
+
+   The values are an analytics interface (`inquiry_type` on the
+   dataLayer); rename them and the GA4 dimension splits in two.
+   ============================================================ */
+type InquiryType = "new_visitor" | "existing_customer";
+
+const INQUIRY: { value: InquiryType; h: string; p: string; pContact?: string }[] = [
+  { value: "new_visitor", h: "New to InstaSafe", p: "Book a tailored demo", pContact: "Sales, media or partnerships" },
+  { value: "existing_customer", h: "Already a user", p: "Login or access help" },
+];
+
+const SUPPORT_EMAIL = "support@instasafe.com";
+/* A ticket template, so the ticket that lands in Zoho Desk carries what
+   the support engineer would otherwise have to ask for first. */
+const SUPPORT_MAILTO =
+  `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Support request: existing InstaSafe user")}` +
+  `&body=${encodeURIComponent(
+    "Company name:\nYour IT helpdesk contact (name / ticket number):\nWhat you were trying to do:\nWhat happened instead (error message or screenshot):\n"
+  )}`;
 
 function isBusinessEmail(v: string) {
   if (!EMAIL_RE.test(v)) return false;
@@ -251,6 +287,15 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
     } catch {}
   };
 
+  const [inquiry, setInquiry] = useState<InquiryType | null>(null);
+  const [inquiryMissing, setInquiryMissing] = useState(false);
+  const chooseInquiry = (v: InquiryType) => {
+    setInquiryMissing(false);
+    if (v === inquiry) return;
+    setInquiry(v);
+    track("inquiry_type_selected", { inquiry_type: v, lead_form_name: leadFormName });
+  };
+
   const [values, setValues] = useState(EMPTY);
   const [invalid, setInvalid] = useState<Partial<Record<FieldName, boolean>>>({});
   const [sending, setSending] = useState(false);
@@ -268,6 +313,14 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFailed(false);
+
+    /* The choice comes first. An existing user never gets here (their
+       branch has no submit), so this only catches "chose nothing". */
+    if (inquiry !== "new_visitor") {
+      setInquiryMissing(true);
+      document.getElementById("izdm-inq-new_visitor")?.focus();
+      return;
+    }
 
     const bad: Partial<Record<FieldName, boolean>> = {};
     if (values.firstname.trim() === "") bad.firstname = true;
@@ -377,7 +430,106 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
                       : "Your demo request is in. A solutions engineer will reach you within one working day."}
                   </p>
                 </div>
-              ) : (
+              ) : (<>
+                {/* Outside the <form> on purpose: PageSense Form
+                    Analytics binds to the form, and a support seeker
+                    choosing their branch is not a lead starting it. */}
+                <fieldset
+                  className={`izdm-inq${inquiryMissing ? " is-invalid" : ""}`}
+                  aria-describedby={inquiryMissing ? "izdm-inq-err" : undefined}
+                >
+                  <legend>Which describes you?</legend>
+                  <div className="izdm-inq-opts">
+                    {INQUIRY.map((o) => (
+                      <label key={o.value} className="izdm-inq-opt" htmlFor={`izdm-inq-${o.value}`}>
+                        <input
+                          id={`izdm-inq-${o.value}`}
+                          type="radio"
+                          name="inquiry_type"
+                          value={o.value}
+                          required
+                          checked={inquiry === o.value}
+                          onChange={() => chooseInquiry(o.value)}
+                        />
+                        <span className="izdm-inq-mark" aria-hidden="true" />
+                        <span className="izdm-inq-txt">
+                          <strong>{o.h}</strong>
+                          <span>{contact && o.pContact ? o.pContact : o.p}</span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                  {inquiryMissing && (
+                    <p id="izdm-inq-err" className="izdm-err is-shown" role="alert">
+                      Pick one so we can send you to the right team.
+                    </p>
+                  )}
+                </fieldset>
+
+                {inquiry === "existing_customer" ? (
+                  <div className="izdm-help" role="region" aria-live="polite" aria-label="Help for existing InstaSafe users">
+                    <p className="izdm-help-h">Your IT team holds the keys</p>
+                    <p>
+                      InstaSafe ZTNA credentials and access permissions are managed directly by your
+                      company&apos;s internal IT helpdesk. Please contact your organisation&apos;s IT
+                      department for password resets or login access.
+                    </p>
+                    <p className="izdm-help-sub">
+                      Spoken to IT and still stuck? Our support engineers will work it through
+                      with your IT team.
+                    </p>
+                    <a
+                      className="izdm-submit izdm-help-cta"
+                      href={SUPPORT_MAILTO}
+                      onClick={() => track("support_ticket_click", { support_channel: "email", lead_form_name: leadFormName })}
+                    >
+                      Raise a ticket
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path
+                          d="M2 8h11m0 0L9 4m4 4-4 4"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
+                    <p className="izdm-help-alt">
+                      Opens an email to{" "}
+                      <a className="izdm-link" href={SUPPORT_MAILTO}
+                        onClick={() => track("support_ticket_click", { support_channel: "email", lead_form_name: leadFormName })}
+                      >
+                        {SUPPORT_EMAIL}
+                      </a>
+                      . Prefer the web? Use the{" "}
+                      <a
+                        className="izdm-link"
+                        href="https://support.instasafe.com/"
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => track("support_ticket_click", { support_channel: "portal", lead_form_name: leadFormName })}
+                      >
+                        support portal
+                      </a>
+                      .
+                    </p>
+                    {/* The one existing-customer request that IS sales:
+                        an admin adding seats or modules. Pointed at
+                        sales@ rather than back into the lead form, so the
+                        form stays a new-business signal. */}
+                    <p className="izdm-help-alt izdm-help-admin">
+                      Run InstaSafe for your company and want more users or modules? Write to{" "}
+                      <a
+                        className="izdm-link"
+                        href="mailto:sales@instasafe.com?subject=Expanding%20our%20InstaSafe%20deployment"
+                        onClick={() => track("support_ticket_click", { support_channel: "sales_expansion", lead_form_name: leadFormName })}
+                      >
+                        sales@instasafe.com
+                      </a>
+                      .
+                    </p>
+                  </div>
+                ) : (
                 <form
                   className="izdm-form"
                   id={`izdm-form-${leadFormName}`}
@@ -520,7 +672,8 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
                     </p>
                   )}
                 </form>
-              )}
+                )}
+              </>)}
             </div>
 
             {/* ---------- what happens next ----------

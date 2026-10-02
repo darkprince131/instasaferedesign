@@ -355,6 +355,152 @@
   color: var(--izdm-err);
 }
 
+/* ---------- who is asking ----------
+   Two radio tiles above the fields. Real radios (visually hidden), so
+   arrow keys move between them and a screen reader hears a group. The
+   form below keeps its own top padding, which is the gap. */
+
+.izdm-inq {
+  margin: 0;
+  padding: var(--sp-5) var(--sp-6) 0;
+  border: 0;
+  min-width: 0;
+}
+.izdm-inq legend {
+  float: left; /* lets the legend sit inside the padding like a label */
+  width: 100%;
+  margin-bottom: var(--sp-2);
+  padding: 0;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--tx-dim);
+}
+.izdm-inq-opts {
+  clear: both;
+  display: grid;
+  /* Side by side while each tile still holds its heading on one line;
+     stacked below that. Keyed to the tile, not the viewport, because the
+     card's width depends on the stage layout, not the screen. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: var(--sp-3);
+}
+.izdm-inq-opt {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.izdm-inq-opt:hover { border-color: var(--tx-mute); }
+.izdm-inq-opt input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.izdm-inq-mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1.5px solid var(--tx-mute);
+  border-radius: 50%;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.izdm-inq-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.izdm-inq-txt strong {
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--tx);
+}
+.izdm-inq-txt span {
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  color: var(--tx-dim);
+}
+.izdm-inq-opt:has(input:checked) {
+  border-color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+}
+.izdm-inq-opt:has(input:checked) .izdm-inq-mark {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 3.5px var(--bg), inset 0 0 0 8px var(--accent);
+}
+.izdm-inq-opt:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.izdm-inq.is-invalid .izdm-inq-opt { border-color: var(--izdm-err); }
+.izdm-err.is-shown { display: block; margin: var(--sp-2) 0 0; }
+
+/* ---------- existing user: the helpdesk notice ---------- */
+
+.izdm-help {
+  margin: var(--sp-5) var(--sp-6) var(--sp-6);
+  padding: var(--sp-5);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.izdm-help p {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.izdm-help p.izdm-help-h {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+.izdm-help p.izdm-help-sub { margin: var(--sp-4) 0; color: var(--tx); }
+/* `.iz a` would otherwise win the colour; state it on the anchor. */
+.izdm-help a.izdm-help-cta {
+  color: var(--btn-ink, #0a0a0b);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.izdm-help p.izdm-help-alt { margin: var(--sp-3) 0 0; font-size: var(--fs-label); line-height: 1.55; }
+.izdm-help p.izdm-help-admin {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: var(--bw) solid var(--line);
+}
+.izdm-help-alt a.izdm-link {
+  color: var(--tx);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.izdm-help-alt a.izdm-link:hover { color: var(--accent-text); }
+
+/* On a phone the card is already the frame; a second inset box inside
+   it ate a third of the line length. Unboxed there, aligned to the
+   tiles above, with a rule to separate it from them. */
+@media (max-width: 640px) {
+  .izdm-help {
+    padding: var(--sp-5) 0 0;
+    border: 0;
+    border-top: var(--bw) solid var(--line);
+    border-radius: 0;
+    background: none;
+  }
+  .izdm-help a.izdm-help-cta { padding-inline: var(--sp-5); white-space: nowrap; }
+}
+
 /* ---------- granted ---------- */
 
 .izdm-granted {
