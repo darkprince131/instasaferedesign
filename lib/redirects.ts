@@ -135,6 +135,11 @@ export const REDIRECTS: Redirect[] = [
     destination: "/platform/contextual-access/#geofencing",
     permanent: true,
   },
+
+  /* RFC 9116 puts security.txt under /.well-known/ and allows the legacy
+     root path to redirect there. No trailing slash on this destination:
+     it is a file, and Next's trailing-slash rule skips /.well-known/. */
+  { source: "/security.txt", destination: "/.well-known/security.txt", permanent: true },
 ];
 
 

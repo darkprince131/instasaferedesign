@@ -1,0 +1,11 @@
+# InstaSafe security contact (RFC 9116).
+# The human-readable policy is the responsible-disclosure block on /security;
+# scope, eligibility and rewards live on the SafeHats program page it links.
+# Expires must be renewed before it passes, or scanners treat the file as stale.
+
+Contact: mailto:security-team@instasafe.com
+Contact: https://app.safehats.com/instasafe
+Expires: 2027-10-01T00:00:00.000Z
+Policy: https://instasafe.com/security/#disclosure
+Preferred-Languages: en
+Canonical: https://instasafe.com/.well-known/security.txt
