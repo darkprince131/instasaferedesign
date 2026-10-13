@@ -11,6 +11,7 @@ import {
   Browser,
   BuildingOffice,
   Buildings,
+  CalendarDots,
   ClipboardText,
   CloudCheck,
   Code,
@@ -401,6 +402,14 @@ export const PANES: Pane[] = [
           { t: "About Us", d: "Who we are, where we are, and what we have shipped since 2012", href: "/about-us", Icon: Buildings },
           { t: "Awards & Recognition", d: "What juries and analysts have said", href: "/awards", Icon: Trophy },
           { t: "Newsroom", d: "Press, coverage and announcements", href: "/instasafe-newsroom", Icon: Newspaper },
+          /* SECOND external cell in the nav, and the only one outside the
+             Learn column. The meetups site is a separate app on its own
+             subdomain, so it can never be in the sitemap gate — and until
+             now the single route to it from this site was one tile at the
+             bottom of /resource-center. It sits under Newsroom because
+             both answer "where has InstaSafe been lately": one is what was
+             written about us, the other is where we show up in person. */
+          { t: "Events & Meetups", d: "Meetups, roundtables and conference sessions, upcoming and past", href: "https://meetups.instasafe.com/events", Icon: CalendarDots, ext: true },
           { t: "Partner Program", d: "Resell, integrate or deliver InstaSafe with us", href: "/partners", Icon: Handshake },
           { t: "Careers", d: "Open roles, straight from our recruiting system", href: "/careers", Icon: Briefcase, tag: "Hiring" },
           { t: "Contact Us", d: "Sales, support, media, and the three offices", href: "/contact-us", Icon: Envelope },

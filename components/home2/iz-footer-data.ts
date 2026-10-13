@@ -164,13 +164,16 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
        both looking for the same URL, and until 2026-09-04 the only route
        to it from this site was a search engine.
 
-       ▸ THE ONE EXTERNAL LINK IN THE CHASSIS ◂ it leaves the site, so it
-       is outside the sitemap gate by construction: audit-links.mjs only
-       judges hrefs that start with "/". FooterLink carries no `ext`
-       flag and both footers render a plain anchor, so this opens in the
+       ▸ THE TWO EXTERNAL LINKS IN THE CHASSIS ◂ Documentation and Events
+       & Meetups both leave the site, so both are outside the sitemap gate
+       by construction: audit-links.mjs only judges hrefs that start with
+       "/". Events lives on the meetups subdomain, a separate app, and had
+       no chassis link at all until 2026-10-13 — one tile at the foot of
+       /resource-center was the whole route to it. FooterLink carries no `ext`
+       flag and both footers render a plain anchor, so both open in the
        same tab. That is the right default for a footer — a new tab from
        a footer link is a surprise — and adding a flag would mean
-       changing IzFooter and IzFooterGrid for one link. The solution
+       changing IzFooter and IzFooterGrid for two links. The solution
        pages' docs cards, which interrupt an evaluation mid-page, DO
        open a new tab; see components/izpages/solutions/SolutionPage.tsx. */
     links: [
@@ -182,6 +185,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Craft a Zero Trust strategy", href: "/craft-a-zero-trust-strategy" },
       { label: "Awards", href: "/awards" },
       { label: "Newsroom", href: "/instasafe-newsroom" },
+      { label: "Events & Meetups", href: "https://meetups.instasafe.com/events" },
     ],
   },
   {
