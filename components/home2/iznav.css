@@ -494,6 +494,26 @@
 }
 .iz-login-panel.is-open { opacity: 1; visibility: visible; transform: none; }
 
+/* ---- "not sure which one?" ----
+   Spans both portal cards in the dropdown and both in the mobile sheet,
+   so it reads as the row under them rather than a third card. `.iz a`
+   would otherwise set the colour. */
+.iz a.iz-login-find {
+  grid-column: 1 / -1;
+  padding: var(--sp-3);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--tx-dim);
+  text-decoration: none;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.iz a.iz-login-find b { color: var(--tx); font-weight: 600; }
+.iz a.iz-login-find:hover { border-color: var(--orange-text); color: var(--tx); }
+.iz a.iz-login-find:hover b { color: var(--orange-text); }
+
 /* ---- the card ---- */
 .iz-login-card {
   --lg-accent: var(--orange);

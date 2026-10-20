@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { IzNav } from "@/components/home2/IzNav";
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { izFontVars } from "@/lib/iz-fonts";
+import { IzLoginFinder } from "@/components/izlogin/IzLoginFinder";
+import { supportPortalUrl } from "@/lib/find-login/portals";
 import { IzDemoScene } from "./IzDemoScene";
 import { useHumanCheck } from "./HumanCheck";
 import { submitDemoLead, newLeadId } from "./zoho-lead";
@@ -439,6 +441,21 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
                   aria-describedby={inquiryMissing ? "izdm-inq-err" : undefined}
                 >
                   <legend>Which describes you?</legend>
+                  {/* THE SIGNPOST, above the choice rather than inside
+                      the second option. The people this is for arrived
+                      from a search for "InstaSafe login" and read the
+                      page looking for a login box, not for a radio
+                      group; one plain sentence in their own words is
+                      what gets them to notice the branch exists. A
+                      buyer skips a line of small type for free, which
+                      is why it is a line and not a banner. */}
+                  <p className="izdm-inq-note">
+                    Trying to sign in to your company&apos;s InstaSafe?{" "}
+                    <a className="izdm-link" href="/login">
+                      Find your login page
+                    </a>
+                    .
+                  </p>
                   <div className="izdm-inq-opts">
                     {INQUIRY.map((o) => (
                       <label key={o.value} className="izdm-inq-opt" htmlFor={`izdm-inq-${o.value}`}>
@@ -474,40 +491,41 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
                       company&apos;s internal IT helpdesk. Please contact your organisation&apos;s IT
                       department for password resets or login access.
                     </p>
-                    <p className="izdm-help-sub">
-                      Spoken to IT and still stuck? Our support engineers will work it through
-                      with your IT team.
-                    </p>
-                    <a
-                      className="izdm-submit izdm-help-cta"
-                      href={SUPPORT_MAILTO}
-                      onClick={() => track("support_ticket_click", { support_channel: "email", lead_form_name: leadFormName })}
-                    >
-                      Raise a ticket
-                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path
-                          d="M2 8h11m0 0L9 4m4 4-4 4"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </a>
+                    {/* THE LOOKUP, where the false lead was about to be
+                        filed. Telling someone "contact your IT team" is
+                        true and still leaves them where they started:
+                        they came here because they could not find their
+                        login page. So the branch now answers that first
+                        and keeps the ticket routes underneath it.
+
+                        One widget, shared with /login, so the copy and
+                        the GA4 events cannot drift between the two
+                        places this flow exists. Its own outcomes carry
+                        the support@ and portal links (tagged
+                        utm_medium=find_my_login), which is why the big
+                        "Raise a ticket" button that used to sit here is
+                        gone and only the small line below remains. */}
+                    <IzLoginFinder variant="inline" />
+                    {/* The route for someone who will not type anything.
+                        Small type on purpose: the lookup above is the
+                        better answer for almost everyone, and a ticket
+                        that says only "I cannot log in" costs the
+                        support engineer a round trip to find out which
+                        portal the person belongs to. */}
                     <p className="izdm-help-alt">
-                      Opens an email to{" "}
+                      Rather not type your email? Write to{" "}
                       <a className="izdm-link" href={SUPPORT_MAILTO}
-                        onClick={() => track("support_ticket_click", { support_channel: "email", lead_form_name: leadFormName })}
+                        onClick={() => track("support_ticket_click", { support_channel: "email", support_source: "demo_form", lead_form_name: leadFormName })}
                       >
                         {SUPPORT_EMAIL}
-                      </a>
-                      . Prefer the web? Use the{" "}
+                      </a>{" "}
+                      or open the{" "}
                       <a
                         className="izdm-link"
-                        href="https://support.instasafe.com/"
+                        href={supportPortalUrl("demo_form")}
                         target="_blank"
                         rel="noreferrer"
-                        onClick={() => track("support_ticket_click", { support_channel: "portal", lead_form_name: leadFormName })}
+                        onClick={() => track("support_ticket_click", { support_channel: "portal", support_source: "demo_form", lead_form_name: leadFormName })}
                       >
                         support portal
                       </a>

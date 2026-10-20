@@ -375,6 +375,23 @@
   font-weight: 500;
   color: var(--tx-dim);
 }
+/* The signpost between the legend and the tiles. `clear: both` as well
+   as on the tiles below: the legend floats, so without it this line sets
+   itself beside the legend instead of under it. */
+.izdm-inq-note {
+  clear: both;
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-label);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+.izdm-inq-note a.izdm-link {
+  color: var(--tx);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.izdm-inq-note a.izdm-link:hover { color: var(--accent-text); }
+
 .izdm-inq-opts {
   clear: both;
   display: grid;

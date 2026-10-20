@@ -69,6 +69,10 @@ const BESPOKE = [
   "/book-a-demo",
   "/why-instasafe-zero-trust",
   "/integrations",
+  /* Find My Login. Advertised deliberately: the whole point is to rank
+     for "InstaSafe login" ahead of the demo form, so that the end users
+     who search it stop arriving as false leads. */
+  "/login",
 ];
 
 const PRIORITY: Record<string, number> = {

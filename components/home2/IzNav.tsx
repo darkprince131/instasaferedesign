@@ -49,6 +49,12 @@ const ext = (c: Cell) => (c.ext ? { target: "_blank", rel: "noreferrer" } : {});
 function LoginCard({ compact = false }: { compact?: boolean }) {
   return (
     <>
+      {/* THE THIRD OPTION, under the two portals: "I do not know which".
+          The dropdown asks the visitor to pick between ZTA and i365, and
+          an end user of a customer has never been told which one their
+          company bought — that is the whole reason they end up on the
+          demo form. One line out to /login, which answers it from their
+          work email. */}
       {LOGIN_PORTALS.map((p) => (
         <a
           key={p.key}
@@ -61,6 +67,10 @@ function LoginCard({ compact = false }: { compact?: boolean }) {
           <span className="iz-login-go" aria-hidden="true">Log in →</span>
         </a>
       ))}
+      <a className="iz-login-find" href="/login">
+        Not sure which one your company uses?{" "}
+        <b>Find your login page</b>
+      </a>
     </>
   );
 }

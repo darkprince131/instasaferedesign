@@ -94,6 +94,14 @@ export const SHIPPED: ReadonlySet<string> = new Set([
      three photographs. Nothing links to it from the nav or the footer;
      the hub and /industries/insurance do, which the link audit permits. */
   "/case-studies/zero-trust-for-life-insurance",
+  /* Promoted 2026-10-16, the day it shipped. /login is the Find My Login
+     page: a brand-new URL built for a query the site has never answered
+     ("InstaSafe login"), which end users of customers type and then,
+     finding nothing, book a demo instead. It is in SHIPPED on day one
+     for two reasons the other new pages did not have: it is finished
+     rather than scaffolded, and the nav and the footer have to be
+     allowed to link it, which the link audit gates on this list. */
+  "/login",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */
