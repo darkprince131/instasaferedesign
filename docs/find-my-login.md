@@ -149,12 +149,18 @@ This route reads the **last** entry, which is the one Caddy itself wrote.
 > forged hop prepended each time still tripped the 429 on the sixth, and
 > a different real IP kept its own budget.
 >
-> The edge-side fix is still open and is not needed for either route:
-> setting `header_up X-Forwarded-For {remote_host}` on the
-> `127.0.0.1:3000` reverse_proxy blocks in `deploy/Caddyfile` would make
-> the header carry only Caddy's own reading of the peer, so the first
-> entry becomes trustworthy too. It needs an edge deploy, so it is the
-> user's call.
+> **The edge-side fix is in the repo but NOT on the box.** All three
+> `reverse_proxy 127.0.0.1:3000` blocks in `deploy/Caddyfile` now carry
+> `header_up X-Forwarded-For {remote_host}`, so the header will hold
+> only Caddy's own reading of the peer and the first entry becomes
+> trustworthy too. That file is applied by hand: until someone copies it
+> up and reloads Caddy, the live edge still appends, and the app-side
+> fix above is what is actually protecting both routes.
+>
+> The two are deliberate duplicates — either closes the hole alone, so a
+> mistake in one place is not a vulnerability. The exception is a CDN in
+> front of Caddy: then `{remote_host}` is the CDN edge, every visitor
+> shares one bucket, and `trusted_proxies` is the right answer instead.
 
 ### What none of this fixes
 
