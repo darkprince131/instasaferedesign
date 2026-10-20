@@ -31,7 +31,10 @@ instasafe.com, www.instasafe.com {
 	@blogindex path /blog /blog/
 	handle @blogindex {
 		header X-Frame-Options SAMEORIGIN
-		reverse_proxy 127.0.0.1:3000
+		# header_up: see the note on the catch-all handle below.
+		reverse_proxy 127.0.0.1:3000 {
+			header_up X-Forwarded-For {remote_host}
+		}
 	}
 
 	# The legacy box holds Ghost (/blog/*) and the resource-center PDFs
@@ -85,7 +88,10 @@ instasafe.com, www.instasafe.com {
 		redir "/docs/Securing Financial Institutions with Zero Trust Security.pdf" "/docs/securing-financial-institutions-zero-trust.pdf" 301
 		redir "/docs/ITES Case Study 2021.pdf" "/docs/remote-access-for-it-ites-sector.pdf" 301
 		redir "/docs/SAP Application Access with Instasafe Zero Trust.pdf" "/docs/sap-application-access-zero-trust.pdf" 301
-		reverse_proxy 127.0.0.1:3000
+		# header_up: see the note on the catch-all handle below.
+		reverse_proxy 127.0.0.1:3000 {
+			header_up X-Forwarded-For {remote_host}
+		}
 	}
 
 	# The Next app. 'unsafe-inline' on script-src is required by the theme
@@ -103,7 +109,24 @@ instasafe.com, www.instasafe.com {
 	# blog handles above keep it, so /blog and /docs are unchanged.
 	handle {
 		header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.zohocdn.com https://*.googletagmanager.com https://cdn.pagesense.io https://tag.clearbitscripts.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://static.zohocdn.com; img-src 'self' data: https:; font-src 'self' data: https://static.zohocdn.com; connect-src 'self' https://static.zohocdn.com https://instasafe.zohorecruit.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://www.google.co.in https://*.g.doubleclick.net https://ad.doubleclick.net https://crm.zoho.com https://cdn.pagesense.io https://pagesense-collect.zoho.com https://tag.clearbitscripts.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; form-action 'self' https://crm.zoho.com; frame-ancestors 'self' https://pagesense.zoho.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
-		reverse_proxy 127.0.0.1:3000
+		# OVERWRITE X-Forwarded-For RATHER THAN APPENDING TO IT.
+		# Caddy's default is to append the peer address to whatever header
+		# arrived, and no trusted_proxies is set here, so a caller who sends
+		# `X-Forwarded-For: 1.2.3.4` reached the app as "1.2.3.4, <their real
+		# IP>" and could put anything in the first entry. The per-IP rate
+		# limits behind this block (lib/lead/spam.ts, lib/find-login/abuse.ts)
+		# are only as good as the address they key on. {remote_host} is Caddy's
+		# own reading of the TCP peer and is the only value here a client
+		# cannot choose. Both routes also read the LAST entry, so either
+		# measure closes the hole on its own; this is the belt to that braces.
+		#
+		# PUT A CDN IN FRONT OF CADDY AND THIS LINE IS WRONG: {remote_host}
+		# becomes the CDN's edge, every visitor collapses into one bucket and
+		# the limits refuse the whole site. Set trusted_proxies then and drop
+		# this.
+		reverse_proxy 127.0.0.1:3000 {
+			header_up X-Forwarded-For {remote_host}
+		}
 	}
 
 	# ---- legacy box unreachable: hold the URLs, do not lose them ----
