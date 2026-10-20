@@ -77,14 +77,32 @@ function str(v: unknown, max = 255): string {
 }
 
 /**
- * The client's IP as Caddy reports it. Caddy sets X-Forwarded-For and is
- * the only thing in front of this app, so the FIRST entry is the real
- * client; taking the last would take Caddy's own address and rate-limit
- * the whole site as one visitor.
+ * The client's IP, read as the LAST entry of X-Forwarded-For.
+ *
+ * THIS USED TO TAKE THE FIRST ENTRY, and that made the rate limit in
+ * lib/lead/spam.ts free to bypass. Caddy's `reverse_proxy` APPENDS the
+ * peer address to whatever X-Forwarded-For arrived, and deploy/Caddyfile
+ * sets no `trusted_proxies` and does not overwrite the header. So a
+ * caller who sends `X-Forwarded-For: 1.2.3.4` reaches this app as
+ * "1.2.3.4, <their real IP>": the first entry is whatever the caller
+ * typed, and keying the limiter on it gave a spammer a fresh budget on
+ * every request by changing one header. The last entry is the one Caddy
+ * itself wrote, and it stays correct if Caddy is later configured to
+ * overwrite rather than append. Found in the review of the Find My Login
+ * lookup, 20 Oct 2026; app/api/find-login/route.ts reads it the same way.
+ *
+ * This holds only while Caddy is the ONLY proxy in front of the app. Put
+ * a CDN ahead of it and the last entry becomes Caddy's own address, at
+ * which point every visitor shares one bucket and the limit refuses the
+ * whole site after five leads — set `trusted_proxies` and revisit this
+ * then.
  */
 function clientIp(req: NextRequest): string {
   const xff = req.headers.get("x-forwarded-for");
-  if (xff) return xff.split(",")[0]!.trim();
+  if (xff) {
+    const hops = xff.split(",").map((h) => h.trim()).filter(Boolean);
+    if (hops.length > 0) return hops[hops.length - 1]!;
+  }
   return req.headers.get("x-real-ip")?.trim() || "unknown";
 }
 

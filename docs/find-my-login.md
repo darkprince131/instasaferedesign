@@ -142,12 +142,19 @@ and a limiter keyed on it hands a scanner a fresh budget per request.
 This route reads the **last** entry, which is the one Caddy itself wrote.
 *Verified:* prepending a fake hop did not reset the bucket.
 
-> **`app/api/lead/route.ts` still reads the FIRST entry**, so the lead
-> form's spam rate limit can be bypassed with one header. Not changed
-> here — it is a live anti-spam control on a different feature and
-> deserves its own change. Either fix it the same way, or set
-> `header_up X-Forwarded-For {remote_host}` on the `127.0.0.1:3000`
-> reverse_proxy blocks in `deploy/Caddyfile`, which fixes both at once.
+> **Fixed in `app/api/lead/route.ts` on 20 Oct 2026.** It read the first
+> entry, so the lead form's spam rate limit could be bypassed with one
+> header; its `clientIp()` now reads the last entry, the same way this
+> route does. *Verified:* six POSTs from one real IP with a different
+> forged hop prepended each time still tripped the 429 on the sixth, and
+> a different real IP kept its own budget.
+>
+> The edge-side fix is still open and is not needed for either route:
+> setting `header_up X-Forwarded-For {remote_host}` on the
+> `127.0.0.1:3000` reverse_proxy blocks in `deploy/Caddyfile` would make
+> the header carry only Caddy's own reading of the peer, so the first
+> entry becomes trustworthy too. It needs an edge deploy, so it is the
+> user's call.
 
 ### What none of this fixes
 
