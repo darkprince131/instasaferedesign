@@ -129,6 +129,46 @@ agrees with it. Nothing makes it binding.
 
 ---
 
+## 3b. What the Business Profile actually turned out to be (2026-10-21)
+
+Checked in the manager, signed in as marketing@instasafe.com.
+
+**There is only ONE profile, and it is Bengaluru, not Bhubaneswar.** It is
+verified, 4.7 from 14 reviews, 709 customer interactions, ~2,400 search
+impressions a month. The "InstaSafe Technologies Bhubaneswar" listing on
+the brand SERP, the one categorised *Association*, is **not in this
+account** and never was. Justdial lists the Bhubaneswar office under
+"Associations" too, which is almost certainly where that category came
+from. It has to be claimed separately before it can be corrected.
+
+**The primary category was "Corporate office."** That is what made the
+panel read "Corporate office in Bengaluru, Karnataka" — a description of a
+building, not of a company. Software company sat underneath it as a
+secondary, doing nothing.
+
+**"Computer security service" does not exist in Google's picker here.**
+Searching the category field for "security" returns only physical security
+(guard service, system supplier, system installation); "computer" returns
+only retail and repair. So the intended category is not available, and
+Software company is the closest one Google will accept.
+
+**The description field was keyword-stuffed.** An alphabetical list of
+about forty terms, with "Multi Factor Authentication", "Multi-Factor
+Authentication" and "Multifactor Authentication" as three separate
+entries. That is against Google's content policy, it can suppress a
+listing, and it spends the one free-text field that could hold the
+definitional sentence.
+
+**The address did not match the site.** The profile, ZaubaCorp and Tracxn
+all give 2nd Floor, 194, Akruti Chambers, Paramahansa Yoganand Road, Stage
+2, Hoysala Nagar, Indiranagar, Bengaluru 560038. The site and the schema
+said 62, 9th Main Road, Eshwara Layout. Same pincode, which is why it had
+gone unnoticed. Name, address and phone are what an entity resolver uses
+to decide two records describe the same company, so a wrong address is
+worse than a missing one. The site now carries the profile's version.
+
+---
+
 ## 4. Off-site, in priority order
 
 Everything here is someone's account, not a deploy.

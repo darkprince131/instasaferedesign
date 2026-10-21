@@ -159,7 +159,16 @@ const jsonLd = {
       image: `${SITE_URL}/brand/instasafe-logo-square.png`,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "62, 9th Main Road, 14th Cross Road, 2nd Stage, Eshwara Layout",
+        /* THE ADDRESS GOOGLE AND THE REGISTRARS BOTH HOLD. The earlier
+           string here was 62, 9th Main Road, Eshwara Layout, which matches
+           nothing: the verified Business Profile, ZaubaCorp and Tracxn all
+           give Akruti Chambers in Indiranagar instead. A postal address
+           that disagrees with the Business Profile is the one field that
+           actively costs an entity match, since the resolver uses name,
+           address and phone together to decide two records are the same
+           company. Same pincode, different street, so it had looked right.
+           Confirmed with the user 2026-10-21. */
+        streetAddress: "2nd Floor, 194, Akruti Chambers, Paramahansa Yoganand Road, Stage 2, Hoysala Nagar, Indiranagar",
         addressLocality: "Bengaluru",
         addressRegion: "Karnataka",
         postalCode: "560038",

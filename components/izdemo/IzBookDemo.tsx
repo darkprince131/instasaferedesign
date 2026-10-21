@@ -221,7 +221,11 @@ const CHANNELS = [
    the others carry what they are instead of an address invented to fill
    the line. */
 const OFFICES = [
-  { n: "IN", h: "Bengaluru", p: "Headquarters. InstaSafe Technologies, 62, 9th Main Road, 14th Cross Road, 2nd Stage, Eshwara Layout, Bengaluru, Karnataka 560038" },
+  /* Matches the verified Google Business Profile and the registrar
+     filings exactly, down to the floor. Changing it here without changing
+     app/layout.tsx and the Business Profile together reintroduces the
+     mismatch it was fixed for. */
+  { n: "IN", h: "Bengaluru", p: "Headquarters. InstaSafe Technologies, 2nd Floor, 194, Akruti Chambers, Paramahansa Yoganand Road, Stage 2, Hoysala Nagar, Indiranagar, Bengaluru, Karnataka 560038" },
   { n: "IN", h: "Bhubaneswar", p: "Second office, covering the eastern region." },
   { n: "IN", h: "Mumbai · Delhi", p: "Regional presence for the western and northern markets." },
   { n: "US", h: "Walnut, California", p: "InstaSafe Inc, 340 S Lemon Ave, #1364 Walnut, CA 91789, United States. +1 (408) 400-3673" },
