@@ -169,6 +169,66 @@ worse than a missing one. The site now carries the profile's version.
 
 ---
 
+## 3c. Why the sitelinks went away (checked 2026-10-21)
+
+The old site showed a block of menu-style links under the brand result,
+the way Accops and Zoho still do. It shows none now. Four things happened,
+and they are not equally to blame.
+
+**1. The site is not the top result for its own name.** Google attaches
+sitelinks to the dominant result for a navigational query, and
+`wns.app.instasafe.io` is sitting in that slot. This on its own is enough
+to explain their absence, and nothing on this list substitutes for fixing
+it. Section 2.
+
+**2. The pages that were probably the sitelinks no longer exist.** Twenty
+three previously indexed URLs became 308s on 2026-09-06, and seven
+WordPress pages answered 404 from 15 August until redirects were added —
+Search Console's "Not found" went from about 25 to 61 in that week. Among
+the retired set are `/instasafe-zero-trust-pricing` and the three
+comparison pages. A pricing page is the single most common sitelink a B2B
+brand has; the competitor screenshot that prompted this work shows "Zoho
+PageSense Pricing Plans" as a sitelink. Redirecting one to /contact-us
+passes its equity but does not hand the sitelink to the destination,
+because nobody navigates to a contact page by name. The replacements start
+from zero confidence and have had about six weeks.
+
+**3. The advertised corpus is smaller by design.** The build serves 135
+URLs and the sitemap advertises 94. That is the right call during a
+migration — see lib/indexable.ts — but fewer advertised URLs means fewer
+sitelink candidates, and it should be read as a cost that was accepted,
+not an accident.
+
+**4. Every internal link on the site is a redirect.** This one is new, and
+it is a defect rather than a trade-off. next.config.ts sets
+`trailingSlash: true`, so the canonical form of every page carries a
+trailing slash, and both the canonical tags and all 94 sitemap entries use
+it correctly. But every `href` in the source is unslashed — 82 distinct
+internal paths, not one of them slashed — so the homepage's 69 internal
+links all answer 308 before they answer 200:
+
+    /multifactor-authentication   308 -> /multifactor-authentication/   200
+
+For a retired page it is worse, because the slash hop lands in front of
+the content redirect and the chain is three long again, which is the exact
+shape lib/redirects.ts was written to remove from the destination side:
+
+    /instasafe-zero-trust-pricing -> /instasafe-zero-trust-pricing/ -> /contact-us/
+
+Google follows these and passes equity, so this is not why the sitelinks
+went; it is a steady tax on crawl budget and a weaker internal-link graph
+than the site actually has, at a moment when the link graph is what
+sitelinks are rebuilt from. The fix is to slash the hrefs in the data
+files where almost all of them live — the nav and footer registries and
+lib/site.ts — not to change `trailingSlash`, which would invalidate every
+canonical and every sitemap entry currently in the index.
+
+**Ruled out:** the navigation is server-rendered. A Googlebot fetch of the
+homepage returns all 69 internal links in the static HTML, so the mega
+menu being React is not costing anything.
+
+---
+
 ## 4. Off-site, in priority order
 
 Everything here is someone's account, not a deploy.
