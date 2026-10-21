@@ -152,6 +152,14 @@
   margin-top: clamp(40px, 5vw, 64px);
 }
 .ab-hero-copy .iz-lead { margin: 0; max-width: 48ch; color: var(--tx-dim); }
+/* The founding paragraph, demoted a step from the definitional sentence
+   above it so the two read as lead and follow-on rather than two equal
+   blocks. Same colour, same measure, body size. */
+.ab-hero-premise {
+  margin: var(--sp-4) 0 0;
+  max-width: 50ch;
+  color: var(--tx-dim);
+}
 .ab-hero-cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-8); }
 
 .ab-facts {

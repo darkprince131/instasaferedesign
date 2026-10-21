@@ -233,6 +233,23 @@ export function Home2() {
             <h2 className="iz-h2">
               Access built by hand, or <em>decided for you</em>.
             </h2>
+            {/* THE DEFINITIONAL SENTENCE, in plain words. Two rules collide
+                here and both win: the entity work wants the homepage to say
+                "InstaSafe is a ..." in the same shape as the Organization
+                description in app/layout.tsx, and the homepage rule says no
+                jargon. So the CLAIMS are identical to the schema sentence
+                (Zero Trust security company, Bengaluru, 2012, replaces the
+                VPN, one app at a time, identity and device checked) and only
+                the vocabulary differs: ZTNA, SSO, posture and privileged
+                session recording are named on the deeper pages instead. The
+                verbatim string lives on /about-us, which is allowed to be
+                technical. Corroboration is about agreeing claims, not a
+                matching string. See docs/brand-serp.md. */}
+            <p className="iz-lead iz-block-top">
+              InstaSafe is a Zero Trust security company, founded in Bengaluru in 2012. Our platform replaces the
+              company VPN. Instead of putting someone on the network and trusting them with all of it, it gives each
+              person the one app they need, after checking who they are and whether the device they are on is safe.
+            </p>
           </div>
           <div className="iz-reveal iz-block-top">
             <ProblemSolution />

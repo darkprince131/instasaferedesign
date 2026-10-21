@@ -616,10 +616,29 @@ export function AboutPage() {
 
           <div className="ab-hero-row">
             <div className="ab-hero-copy">
+              {/* THE DEFINITIONAL SENTENCE, verbatim. It is the same string as
+                  the Organization `description` in app/layout.tsx, and the same
+                  one the LinkedIn, Crunchbase and G2 profiles are meant to open
+                  with. Corroboration is the mechanism: several independent
+                  sources asserting the SAME claims is what teaches an entity
+                  resolver what this company is. Reword it here and it stops
+                  agreeing with the markup. If it has to change, change it in
+                  both files and on the profiles, together. See
+                  docs/brand-serp.md.
+
+                  It gets its OWN paragraph, twice over: at phone width it and
+                  the founding line below run together into a sixteen-line
+                  wall, and a sentence meant to be lifted whole reads better
+                  with nothing wrapped around it. */}
               <p className="iz-lead">
-                Founded in Bengaluru in 2012 on a premise the industry took another decade to accept: the perimeter was
-                already dead. We&apos;ve been building what replaced it ever since, and publishing the real numbers as we
-                go.
+                InstaSafe is an Indian Zero Trust security company whose platform replaces the corporate VPN with
+                per-application access, combining ZTNA, identity and single sign-on, multi-factor authentication, device
+                posture checks and privileged session recording in one console.
+              </p>
+              <p className="ab-hero-premise">
+                We were founded in Bengaluru in 2012, on a premise the industry took another decade to accept: the
+                perimeter was already dead. We&apos;ve been building what replaced it ever since, and publishing the
+                real numbers as we go.
               </p>
               <div className="ab-hero-cta">
                 <Magnetic>
