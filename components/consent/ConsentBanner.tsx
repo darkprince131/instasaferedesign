@@ -53,7 +53,7 @@ export function ConsentBanner() {
               Manage preferences
             </button>{" "}
             to turn any of them off, now or later. Read our{" "}
-            <a href="/privacy-policy" className="consent-banner__link">
+            <a href="/privacy-policy/" className="consent-banner__link">
               Privacy Policy
             </a>
             .
@@ -63,7 +63,7 @@ export function ConsentBanner() {
             We use cookies and similar technologies to run this site and, with your consent, to
             understand usage and improve it. You can accept, reject, or choose what&apos;s on. Read
             our{" "}
-            <a href="/privacy-policy" className="consent-banner__link">
+            <a href="/privacy-policy/" className="consent-banner__link">
               Privacy Policy
             </a>
             .

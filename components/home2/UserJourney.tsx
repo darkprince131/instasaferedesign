@@ -126,7 +126,7 @@ export function UserJourney() {
           <Card label="Last session" icon={VideoCamera}>
             <div className="uj-line">
               Recording{" "}
-              <LinkPreview href="/solutions/privileged-access" preview={recPreview}>
+              <LinkPreview href="/solutions/privileged-access/" preview={recPreview}>
                 session-2f9a
               </LinkPreview>
             </div>
@@ -186,13 +186,13 @@ export function UserJourney() {
         <div className="uj-col c4">
           <Card label="Access rules">
             <div className="uj-ruleset">
-              <LinkPreview href="/platform/iam" className="rule" preview={rulePreview("Infra-RW", "Read/write to infrastructure hosts for the IT-Operations group, business hours only.")}>
+              <LinkPreview href="/platform/iam/" className="rule" preview={rulePreview("Infra-RW", "Read/write to infrastructure hosts for the IT-Operations group, business hours only.")}>
                 <Key weight="fill" /> Infra-RW
               </LinkPreview>
-              <LinkPreview href="/platform/iam" className="rule" preview={rulePreview("No-RDP-offhours", "Blocks RDP protocol outside 09:00–18:00 Mon–Fri.")}>
+              <LinkPreview href="/platform/iam/" className="rule" preview={rulePreview("No-RDP-offhours", "Blocks RDP protocol outside 09:00–18:00 Mon–Fri.")}>
                 <Key weight="fill" /> No-RDP-offhours
               </LinkPreview>
-              <LinkPreview href="/platform/iam" className="rule" preview={rulePreview("Geo-IN-only", "Denies any connection originating outside India.")}>
+              <LinkPreview href="/platform/iam/" className="rule" preview={rulePreview("Geo-IN-only", "Denies any connection originating outside India.")}>
                 <Key weight="fill" /> Geo-IN-only
               </LinkPreview>
             </div>

@@ -151,7 +151,7 @@ export function ZtaaPage() {
             </p>
             <div className="ztaa-hero-cta">
               <Magnetic>
-                <a data-cta="ztaa_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="ztaa_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -207,8 +207,8 @@ export function ZtaaPage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "What is Zero Trust", href: "/what-is-zero-trust" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "What is Zero Trust", href: "/what-is-zero-trust/" },
             ]}
             long={[
               "For the person who has never heard any of these acronyms, the honest summary is this: your team gets one bookmark that safely contains their entire toolkit, and you get a log and a control point for every minute of use.",
@@ -439,7 +439,7 @@ export function ZtaaPage() {
         emphasis="carries"
         questionTail="those?"
         stub="ZTNA — the same platform, one layer down"
-        href="/zero-trust-network-access"
+        href="/zero-trust-network-access/"
       />
 
       {/* ---------------- RELATED ---------------- */}
@@ -448,10 +448,10 @@ export function ZtaaPage() {
           <IzRelatedRail
             variant="cards"
             links={[
-              { kind: "platform", title: "ZTNA", href: "/zero-trust-network-access", desc: "The network-layer sibling, for anything a browser cannot reach." },
-              { kind: "solution", title: "Third-Party Access", href: "/solutions/third-party-access", desc: "Clientless, time-boxed and recorded access for people you don't employ." },
-              { kind: "solution", title: "DevOps Access", href: "/solutions/devops-security", desc: "Governed SSH, RDP and repository paths without changing how developers work." },
-              { kind: "platform", title: "Secure Enterprise Browser", href: "/secure-enterprise-browser", desc: "Where the data controls live once the app is open." },
+              { kind: "platform", title: "ZTNA", href: "/zero-trust-network-access/", desc: "The network-layer sibling, for anything a browser cannot reach." },
+              { kind: "solution", title: "Third-Party Access", href: "/solutions/third-party-access/", desc: "Clientless, time-boxed and recorded access for people you don't employ." },
+              { kind: "solution", title: "DevOps Access", href: "/solutions/devops-security/", desc: "Governed SSH, RDP and repository paths without changing how developers work." },
+              { kind: "platform", title: "Secure Enterprise Browser", href: "/secure-enterprise-browser/", desc: "Where the data controls live once the app is open." },
             ]}
           />
         </div>

@@ -52,7 +52,7 @@ export function ReportDownload() {
           <a className="iz-btn iz-btn-pri" href={PDF} target="_blank" rel="noreferrer">
             Download the report ↗
           </a>
-          <a data-cta="report_download" className="iz-btn iz-btn-ghost" href="/book-a-demo">
+          <a data-cta="report_download" className="iz-btn iz-btn-ghost" href="/book-a-demo/">
             Talk it through
           </a>
         </div>

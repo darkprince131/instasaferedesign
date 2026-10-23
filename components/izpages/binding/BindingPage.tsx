@@ -94,7 +94,7 @@ export function BindingPage() {
             </p>
             <div className="dbg-hero-cta">
               <Magnetic>
-                <a data-cta="binding_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="binding_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -143,8 +143,8 @@ export function BindingPage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "Device posture", href: "/zero-trust-features/device-posture-check" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "Device posture", href: "/zero-trust-features/device-posture-check/" },
             ]}
             long={[
               "Phishing, credential stuffing and token replay all end the same way: somebody who is not your user holds something your system accepts. Every one of those attacks assumes the login can be completed from the attacker's own machine, because for most systems it can.",

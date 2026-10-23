@@ -10,62 +10,62 @@ const columns: { title: string; links: Link[] }[] = [
   {
     title: "Platform",
     links: [
-      { label: "Platform Overview", href: "/platform" },
-      { label: "ZTNA", href: "/zero-trust-network-access" },
-      { label: "Application Access", href: "/zero-trust-application-access" },
-      { label: "IAM", href: "/platform/iam" },
-      { label: "MFA", href: "/multifactor-authentication" },
-      { label: "Single Sign-On", href: "/zero-trust-features/single-sign-on" },
-      { label: "Secure Browser", href: "/secure-enterprise-browser" },
+      { label: "Platform Overview", href: "/platform/" },
+      { label: "ZTNA", href: "/zero-trust-network-access/" },
+      { label: "Application Access", href: "/zero-trust-application-access/" },
+      { label: "IAM", href: "/platform/iam/" },
+      { label: "MFA", href: "/multifactor-authentication/" },
+      { label: "Single Sign-On", href: "/zero-trust-features/single-sign-on/" },
+      { label: "Secure Browser", href: "/secure-enterprise-browser/" },
     ],
   },
   {
     title: "Solutions",
     links: [
-      { label: "VPN Alternative", href: "/vpn-alternative" },
-      { label: "Secure Remote Access", href: "/secure-remote-access" },
-      { label: "Cloud Applications", href: "/solutions/secure-cloud-access" },
-      { label: "DevOps Access", href: "/solutions/devops-security" },
-      { label: "Domain Joining", href: "/domain-joining" },
-      { label: "PAM", href: "/solutions/privileged-access" },
+      { label: "VPN Alternative", href: "/vpn-alternative/" },
+      { label: "Secure Remote Access", href: "/secure-remote-access/" },
+      { label: "Cloud Applications", href: "/solutions/secure-cloud-access/" },
+      { label: "DevOps Access", href: "/solutions/devops-security/" },
+      { label: "Domain Joining", href: "/domain-joining/" },
+      { label: "PAM", href: "/solutions/privileged-access/" },
     ],
   },
   {
     title: "Compare",
     links: [
-      { label: "What is Zero Trust", href: "/what-is-zero-trust" },
+      { label: "What is Zero Trust", href: "/what-is-zero-trust/" },
     ],
   },
   {
     title: "Verticals",
     links: [
-      { label: "Banking / BFSI", href: "/case-studies/Zero-trust-for-banking" },
-      { label: "IT / ITES", href: "/case-studies/Zero-trust-for-IT-sector" },
-      { label: "Logistics", href: "/case-studies/Zero-trust-for-logistics" },
-      { label: "Real Estate", href: "/case-studies/Zero-trust-for-real-estate" },
-      { label: "SAP Access", href: "/case-studies/Zero-trust-for-SAP-Access" },
+      { label: "Banking / BFSI", href: "/case-studies/Zero-trust-for-banking/" },
+      { label: "IT / ITES", href: "/case-studies/Zero-trust-for-IT-sector/" },
+      { label: "Logistics", href: "/case-studies/Zero-trust-for-logistics/" },
+      { label: "Real Estate", href: "/case-studies/Zero-trust-for-real-estate/" },
+      { label: "SAP Access", href: "/case-studies/Zero-trust-for-SAP-Access/" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "/about-us" },
-      { label: "Careers", href: "/careers" },
-      { label: "Partners", href: "/partners" },
-      { label: "Awards", href: "/awards" },
-      { label: "Newsroom", href: "/instasafe-newsroom" },
-      { label: "Contact", href: "/contact-us" },
+      { label: "About", href: "/about-us/" },
+      { label: "Careers", href: "/careers/" },
+      { label: "Partners", href: "/partners/" },
+      { label: "Awards", href: "/awards/" },
+      { label: "Newsroom", href: "/instasafe-newsroom/" },
+      { label: "Contact", href: "/contact-us/" },
     ],
   },
   {
     title: "Resources",
     links: [
-      { label: "Blog", href: "/blog" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Research Report", href: "/the-state-of-zero-trust-security-2023" },
-      { label: "Resource Center", href: "/resource-center" },
-      { label: "Glossary", href: "/glossary" },
-      { label: "What is Zero Trust", href: "/what-is-zero-trust" },
+      { label: "Blog", href: "/blog/" },
+      { label: "Case Studies", href: "/case-studies/" },
+      { label: "Research Report", href: "/the-state-of-zero-trust-security-2023/" },
+      { label: "Resource Center", href: "/resource-center/" },
+      { label: "Glossary", href: "/glossary/" },
+      { label: "What is Zero Trust", href: "/what-is-zero-trust/" },
     ],
   },
 ];
@@ -123,13 +123,13 @@ export function Footer() {
         <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center">
           <span>© 2025 InstaSafe Technologies Pvt. Ltd.</span>
           <div className="flex gap-4">
-            <a href="/privacy-policy" className="hover:text-[var(--text-secondary)]">
+            <a href="/privacy-policy/" className="hover:text-[var(--text-secondary)]">
               Privacy
             </a>
-            <a href="/terms-and-conditions" className="hover:text-[var(--text-secondary)]">
+            <a href="/terms-and-conditions/" className="hover:text-[var(--text-secondary)]">
               Terms
             </a>
-            <a href="/security" className="hover:text-[var(--text-secondary)]">
+            <a href="/security/" className="hover:text-[var(--text-secondary)]">
               Responsible Disclosure
             </a>
             <ConsentTrigger className="hover:text-[var(--text-secondary)]" />

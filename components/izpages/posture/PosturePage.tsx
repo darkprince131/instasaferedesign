@@ -89,7 +89,7 @@ export function PosturePage() {
             </p>
             <div className="pos-hero-cta">
               <Magnetic>
-                <a data-cta="posture_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="posture_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -144,8 +144,8 @@ export function PosturePage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "Device binding", href: "/zero-trust-features/device-binding" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "Device binding", href: "/zero-trust-features/device-binding/" },
             ]}
             long={[
               "The reason this matters is that a credential proves a secret was known, and nothing else. It says nothing about the machine the secret was typed on — whether its disk is encrypted, whether its antivirus was disabled last Tuesday, whether it is a personal laptop with a developer build of the OS on it.",

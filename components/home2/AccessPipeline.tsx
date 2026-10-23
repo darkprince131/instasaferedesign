@@ -107,7 +107,7 @@ export function AccessPipeline() {
           ))}
         </div>
 
-        <a className="ap-link" href="/zero-trust-network-access">
+        <a className="ap-link" href="/zero-trust-network-access/">
           How it works <ArrowRight weight="bold" />
         </a>
       </div>

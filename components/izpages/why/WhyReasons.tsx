@@ -137,7 +137,7 @@ function ReasonPath() {
           lead="Identity, device posture, location and risk are evaluated in one place, on every request. What comes out is a verdict — the session it authorises runs straight from your people to your applications."
           coreLabel="Control plane"
           outLabel="Your apps, direct"
-          cta={{ label: "Take the data path apart", href: "/why-instasafe/privacy-first" }}
+          cta={{ label: "Take the data path apart", href: "/why-instasafe/privacy-first/" }}
         />
       </div>
 
@@ -208,10 +208,10 @@ function ReasonNumbers() {
           }
           sub="Controls you can enumerate are only worth anything if you can pull the evidence yourself. Every decision the platform makes is logged as a typed event, exportable to the tooling you already run."
           links={[
-            { label: "The full spec sheet", href: "/platform", Icon: Books },
-            { label: "Device checks in detail", href: "/zero-trust-features/device-posture-check", Icon: Fingerprint },
-            { label: "Control mappings", href: "/why-instasafe-zero-trust", Icon: ShieldCheck },
-            { label: "Book a demo", href: "/book-a-demo", Icon: Presentation },
+            { label: "The full spec sheet", href: "/platform/", Icon: Books },
+            { label: "Device checks in detail", href: "/zero-trust-features/device-posture-check/", Icon: Fingerprint },
+            { label: "Control mappings", href: "/why-instasafe-zero-trust/", Icon: ShieldCheck },
+            { label: "Book a demo", href: "/book-a-demo/", Icon: Presentation },
           ]}
           stats={[
             { value: "7", label: "SIEM formats to export to" },
@@ -312,7 +312,7 @@ function ReasonRecord() {
           kicker="Recognition"
           title={["Judged by people", "who had no stake in it."]}
           sub="Analyst houses, industry bodies and the review sites where the scores come from customers rather than from us. Each one is an outside read of the same product this page describes."
-          cta={{ label: "See every award and recognition", href: "/awards" }}
+          cta={{ label: "See every award and recognition", href: "/awards/" }}
           dir="recognition"
           Icon={Trophy}
           logos={RECOGNITION_LOGOS}
@@ -378,7 +378,7 @@ function ReasonFrameworks() {
         <FrameworkList head="Global" sub="The standards your board cites" items={GLOBAL_FRAMEWORKS} />
       </div>
 
-      <a className="whyr-cta" href="/why-instasafe-zero-trust">
+      <a className="whyr-cta" href="/why-instasafe-zero-trust/">
         Control-by-control mappings in the Trust Center
         <ArrowRight size={15} weight="bold" />
       </a>

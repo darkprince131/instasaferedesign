@@ -139,7 +139,7 @@ export function ContextualPage() {
             </p>
             <div className="ctx-hero-cta">
               <Magnetic>
-                <a data-cta="contextual_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="contextual_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -224,8 +224,8 @@ export function ContextualPage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "The Trust Engine", href: "/platform/trust-engine" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "The Trust Engine", href: "/platform/trust-engine/" },
             ]}
             long={[
               "The distinction that matters is between permission and circumstance. RBAC answers a question about the org chart: this role may reach that application. It has no opinion about the request in front of it: the hour, the country, the machine, the network.",
@@ -377,7 +377,7 @@ export function ContextualPage() {
                 the next check.
               </p>
               <p className="ctx-links">
-                <a href="/platform/device-binding">Device binding →</a>
+                <a href="/platform/device-binding/">Device binding →</a>
               </p>
             </div>
 
@@ -408,8 +408,8 @@ export function ContextualPage() {
                 obligation, and nothing here should be read as saying it does.
               </p>
               <p className="ctx-links">
-                <a href="/solutions/compliance">Compliance →</a>
-                <a href="/trust-center">Trust Center →</a>
+                <a href="/solutions/compliance/">Compliance →</a>
+                <a href="/trust-center/">Trust Center →</a>
               </p>
             </div>
           </div>
@@ -608,8 +608,8 @@ export function ContextualPage() {
           </div>
           <AuditLog />
           <p className="ctx-links">
-            <a href="/solutions/compliance">Compliance →</a>
-            <a href="/trust-center">Trust Center →</a>
+            <a href="/solutions/compliance/">Compliance →</a>
+            <a href="/trust-center/">Trust Center →</a>
           </p>
         </div>
       </section>

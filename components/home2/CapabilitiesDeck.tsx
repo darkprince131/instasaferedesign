@@ -258,7 +258,7 @@ const FEATURES: Feature[] = [
       </>
     ),
     sub: "Your apps stay invisible to the internet. People reach only what they're allowed to — nothing else, ever.",
-    href: "/zero-trust-network-access",
+    href: "/zero-trust-network-access/",
     cta: "See it replace the VPN",
     Visual: VisualZTNA,
     bullets: [
@@ -280,7 +280,7 @@ const FEATURES: Feature[] = [
       </>
     ),
     sub: "Use the accounts your team already has, and let InstaSafe decide who's allowed where.",
-    href: "/platform/iam",
+    href: "/platform/iam/",
     cta: "Explore identity",
     Visual: VisualIAM,
     bullets: [
@@ -302,7 +302,7 @@ const FEATURES: Feature[] = [
       </>
     ),
     sub: "Sign in once in the morning. Every app your team is allowed to use simply opens.",
-    href: "/zero-trust-features/single-sign-on",
+    href: "/zero-trust-features/single-sign-on/",
     cta: "See one-login in action",
     Visual: VisualSSO,
     bullets: [
@@ -322,7 +322,7 @@ const FEATURES: Feature[] = [
       </>
     ),
     sub: "Add a quick second proof it's really them — so a stolen password can't get anyone in.",
-    href: "/multifactor-authentication",
+    href: "/multifactor-authentication/",
     cta: "Try the sign-in demo",
     Visual: VisualMFA,
     footChips: ["Apps for Windows, Mac and Linux", "Mobile app for Android and iOS"],
@@ -345,7 +345,7 @@ const FEATURES: Feature[] = [
       </>
     ),
     sub: "Allow or block based on the whole picture — not just who, but where, when and on what device.",
-    href: "/zero-trust-features/device-posture-check",
+    href: "/zero-trust-features/device-posture-check/",
     cta: "See the rules engine",
     Visual: VisualContext,
     bullets: [
@@ -367,7 +367,7 @@ const FEATURES: Feature[] = [
       </>
     ),
     sub: "Old apps, new apps, any operating system, in the cloud or your own server room — all covered.",
-    href: "/platform",
+    href: "/platform/",
     cta: "See the whole platform",
     Visual: VisualPlatform,
     bullets: [
@@ -486,7 +486,7 @@ export function CapabilitiesDeck() {
                   {feat.cta}
                   <ArrowRight weight="bold" />
                 </a>
-                <a href="/book-a-demo" data-cta="capabilities_deck" className="iz-btn iz-btn-ghost iz-btn-sm">
+                <a href="/book-a-demo/" data-cta="capabilities_deck" className="iz-btn iz-btn-ghost iz-btn-sm">
                   Book a demo
                 </a>
               </div>

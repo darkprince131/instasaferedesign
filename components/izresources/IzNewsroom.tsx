@@ -234,7 +234,7 @@ export function IzNewsroom() {
                 marketing@instasafe.com
               </a>
               . Datasheets, comparison sheets and the full whitepaper library are on the{" "}
-              <a className="izns-mail" href="/resource-center">
+              <a className="izns-mail" href="/resource-center/">
                 resource center
               </a>
               , no form required.

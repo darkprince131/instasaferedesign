@@ -207,7 +207,7 @@ export function IzTrustEnginePage() {
             </p>
             <div className="te-hero-cta">
               <Magnetic>
-                <a data-cta="trust_engine_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="trust_engine_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -301,8 +301,8 @@ export function IzTrustEnginePage() {
               "All of it is recorded. 202 event types cover logins, failures, posture results, policy decisions, session starts and ends, and in-session actions, and every verdict is written with the inputs that produced it. That is what makes an access decision auditable rather than merely enforced.",
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "Device posture check", href: "/zero-trust-features/device-posture-check" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "Device posture check", href: "/zero-trust-features/device-posture-check/" },
             ]}
           />
         </div>
@@ -525,7 +525,7 @@ export function IzTrustEnginePage() {
         emphasis="Which"
         questionTail="twenty-five?"
         stub="device posture, rule by rule"
-        href="/zero-trust-features/device-posture-check"
+        href="/zero-trust-features/device-posture-check/"
       />
 
       {/* ---------------- RELATED ---------------- */}
@@ -537,25 +537,25 @@ export function IzTrustEnginePage() {
               {
                 kind: "platform",
                 title: "The platform",
-                href: "/platform",
+                href: "/platform/",
                 desc: "Where the engine sits, and the four layers it decides across.",
               },
               {
                 kind: "platform",
                 title: "Device posture",
-                href: "/zero-trust-features/device-posture-check",
+                href: "/zero-trust-features/device-posture-check/",
                 desc: "The 25 checks and 144 rules behind the device reading.",
               },
               {
                 kind: "platform",
                 title: "Identity and access",
-                href: "/platform/iam",
+                href: "/platform/iam/",
                 desc: "The directory record the identity reading is taken from.",
               },
               {
                 kind: "platform",
                 title: "Multi-factor authentication",
-                href: "/multifactor-authentication",
+                href: "/multifactor-authentication/",
                 desc: "The six methods a step-up can demand, and who gets which.",
               },
             ]}

@@ -21,7 +21,7 @@ const COPY = {
   headline: (<>Your apps,<br />invisible to<br />the internet.</>),
   body:     "InstaSafe ZTNA replaces VPN with a software-defined perimeter. Users connect directly to applications — never to the network. No exposed ports. No lateral movement. No attack surface.",
   cta:      "Read the developer docs",
-  ctaHref:  "/zero-trust-network-access",
+  ctaHref:  "/zero-trust-network-access/",
 };
 
 /* ── EDIT: feature bullets ─────────────────────────────────── */

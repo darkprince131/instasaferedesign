@@ -138,7 +138,7 @@ export function PreferenceCenter() {
               hello@instasafe.com
             </a>
             . You may also complain to the Data Protection Board of India.{" "}
-            <a href="/privacy-policy" className="consent-dialog__link">
+            <a href="/privacy-policy/" className="consent-dialog__link">
               Read our Privacy Policy
             </a>
             .

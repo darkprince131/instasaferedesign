@@ -252,8 +252,8 @@ export function IzPlatformPage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "What is Zero Trust", href: "/what-is-zero-trust" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "What is Zero Trust", href: "/what-is-zero-trust/" },
             ]}
             long={[
               "The problem with single-question tools is that attackers only need one of those answers to be wrong. A stolen password beats the MFA question if the VPN never asked about the device; a compliant laptop is irrelevant if the network lets anyone who is on it wander.",
@@ -420,10 +420,10 @@ export function IzPlatformPage() {
           <IzRelatedRail
             variant="cards"
             links={[
-              { kind: "platform", title: "ZTNA", href: "/zero-trust-network-access", desc: "The network layer — blackened servers, per-session tunnels, no lateral surface." },
-              { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access", desc: "The application layer — seven app types through one portal, recorded." },
-              { kind: "platform", title: "Identity & Access", href: "/platform/iam", desc: "Directory sync, auth profiles and what each person is actually entitled to." },
-              { kind: "resource", title: "Why InstaSafe", href: "/why-instasafe-zero-trust", desc: "Split-plane architecture, and what we can and cannot see of your traffic." },
+              { kind: "platform", title: "ZTNA", href: "/zero-trust-network-access/", desc: "The network layer — blackened servers, per-session tunnels, no lateral surface." },
+              { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access/", desc: "The application layer — seven app types through one portal, recorded." },
+              { kind: "platform", title: "Identity & Access", href: "/platform/iam/", desc: "Directory sync, auth profiles and what each person is actually entitled to." },
+              { kind: "resource", title: "Why InstaSafe", href: "/why-instasafe-zero-trust/", desc: "Split-plane architecture, and what we can and cannot see of your traffic." },
             ]}
           />
         </div>

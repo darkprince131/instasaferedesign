@@ -59,7 +59,7 @@ const ASKS: Ask[] = [
     fact: "RBI, IRDAI, SEBI, DPDP, PCI DSS and ISO 27001 all ask the same access questions. The answer is an export, not a project.",
     /* Compliance & Regulatory is one of the five children shipping in
        v1, so this one is a real link. */
-    link: { title: "Compliance & Regulatory", href: "/solutions/compliance" },
+    link: { title: "Compliance & Regulatory", href: "/solutions/compliance/" },
   },
   {
     id: "acquirer",

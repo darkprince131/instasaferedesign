@@ -95,28 +95,28 @@ const ANONYMOUS: Brand[] = [
     sector: "Banking · BFSI",
     code: "BFSI",
     detail: "Over 250 branches across North, West and South India.",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
   {
     name: "A national air express and cargo operator",
     sector: "Logistics",
     code: "LOG",
     detail: "Operating across 500 districts.",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
   {
     name: "An Indian manufacturing group",
     sector: "Manufacturing",
     code: "MFG",
     detail: "Publicly listed, multi-plant operations.",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
   {
     name: "A central public sector undertaking",
     sector: "Power · PSU",
     code: "PSU",
     detail: "Government-majority, multi-state generation estate.",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
 ];
 
@@ -130,7 +130,7 @@ const NAMED: Brand[] = [
     sector: "Power · PSU",
     detail: "8,332.9 MW installed capacity; Government of India holds 70.95%.",
     source: "October 2025",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
   {
     name: "Haldiram's",
@@ -139,7 +139,7 @@ const NAMED: Brand[] = [
     sector: "FMCG",
     detail: "₹12,800 crore revenue. Founded 1937 in Bikaner.",
     source: "FY24",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
   {
     /* Do NOT reintroduce ECU Worldwide or "180 countries" copy: the
@@ -152,7 +152,7 @@ const NAMED: Brand[] = [
     sector: "Logistics",
     detail: "~₹16,000 crore revenue. Founded 1993, headquartered in Mumbai.",
     source: "FY2025",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
   {
     /* The only one of the set already publicly linked to InstaSafe by a
@@ -164,7 +164,7 @@ const NAMED: Brand[] = [
     sector: "Manufacturing",
     detail: "₹13,094 crore revenue. Maker of Fevicol, M-Seal and Dr. Fixit.",
     source: "FY2025",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
   {
     name: "Jana Small Finance Bank",
@@ -173,7 +173,7 @@ const NAMED: Brand[] = [
     sector: "Banking · BFSI",
     detail: "783 branches across 25 states and union territories.",
     source: "December 2025",
-    href: "/case-studies",
+    href: "/case-studies/",
   },
 ];
 

@@ -455,7 +455,7 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
                       is why it is a line and not a banner. */}
                   <p className="izdm-inq-note">
                     Trying to sign in to your company&apos;s InstaSafe?{" "}
-                    <a className="izdm-link" href="/login">
+                    <a className="izdm-link" href="/login/">
                       Find your login page
                     </a>
                     .
@@ -663,7 +663,7 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
 
                   <p className="izdm-consent">
                     By submitting, you agree to the processing of personal data per our{" "}
-                    <a className="izdm-link" href="/privacy-policy">
+                    <a className="izdm-link" href="/privacy-policy/">
                       Privacy Policy
                     </a>
                     .

@@ -179,7 +179,7 @@ export function IamPage() {
             </p>
             <div className="iam-hero-cta">
               <Magnetic>
-                <a data-cta="iam_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="iam_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -235,8 +235,8 @@ export function IamPage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "What is Zero Trust", href: "/what-is-zero-trust" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "What is Zero Trust", href: "/what-is-zero-trust/" },
             ]}
             long={[
               "Small companies do this informally: a shared spreadsheet, a manager's memory. It stops working at exactly the moment it starts mattering: the first audit, the first departure of a privileged employee, the first phishing wave.",
@@ -294,7 +294,7 @@ export function IamPage() {
           kicker="Directory services"
           title={["Bring the accounts", "you already have."]}
           sub="Sync users and groups from the directory you already run, or let InstaSafe be the directory if you have none. Three provider types can coexist, and group structure carries into policy, so the AD groups you already maintain become your access model."
-          cta={{ label: "How directory sync works", href: "/solutions/idam-directory-sync" }}
+          cta={{ label: "How directory sync works", href: "/solutions/idam-directory-sync/" }}
           logos={DIRECTORY_LOGOS}
           copy={{
             lead: "Or none of them:",
@@ -335,7 +335,7 @@ export function IamPage() {
             ["assigned by", "user group"],
           ]}
             ctaLabel="Every method in detail"
-            ctaHref="/multifactor-authentication"
+            ctaHref="/multifactor-authentication/"
           >
             {/* the MFA page's own console, not the generic dashboard:
                 a row about six factors should show the factors */}
@@ -356,7 +356,7 @@ export function IamPage() {
             ["ends", "everywhere at once"],
           ]}
             ctaLabel="See single sign-on"
-            ctaHref="/zero-trust-features/single-sign-on"
+            ctaHref="/zero-trust-features/single-sign-on/"
           >
             {/* the homepage's drifting application wall, on the left
                 because the row is reversed — one session unlocking a
@@ -496,7 +496,7 @@ export function IamPage() {
         emphasis="decides"
         questionTail="which?"
         stub="the auth profile does, per group not per user"
-        href="/multifactor-authentication"
+        href="/multifactor-authentication/"
       />
 
       {/* ---------------- RELATED ---------------- */}
@@ -505,10 +505,10 @@ export function IamPage() {
           <IzRelatedRail
             variant="cards"
             links={[
-              { kind: "platform", title: "Single Sign-On", href: "/zero-trust-features/single-sign-on", desc: "One authenticated session, every provisioned tile." },
-              { kind: "platform", title: "Multi-Factor Authentication", href: "/multifactor-authentication", desc: "The six methods, and which profile demands which." },
-              { kind: "platform", title: "Device Posture", href: "/zero-trust-features/device-posture-check", desc: "The other half of the decision: 25 checks before the door opens." },
-              { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access", desc: "Where an identity decision turns into a governed session." },
+              { kind: "platform", title: "Single Sign-On", href: "/zero-trust-features/single-sign-on/", desc: "One authenticated session, every provisioned tile." },
+              { kind: "platform", title: "Multi-Factor Authentication", href: "/multifactor-authentication/", desc: "The six methods, and which profile demands which." },
+              { kind: "platform", title: "Device Posture", href: "/zero-trust-features/device-posture-check/", desc: "The other half of the decision: 25 checks before the door opens." },
+              { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access/", desc: "Where an identity decision turns into a governed session." },
             ]}
           />
         </div>

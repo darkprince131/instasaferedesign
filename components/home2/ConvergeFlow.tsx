@@ -67,7 +67,7 @@ export function ConvergeFlow({
   lead = "People, devices, identities, apps, locations and networks all meet at InstaSafe — then flow out to one secured workspace.",
   coreLabel = "InstaSafe ZTNA",
   outLabel = "One secured workspace",
-  cta = { label: "Explore the platform", href: "/platform" },
+  cta = { label: "Explore the platform", href: "/platform/" },
 }: ConvergeFlowProps = {}) {
   return (
     <div className="cf">

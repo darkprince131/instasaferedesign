@@ -171,10 +171,10 @@ export function IzIndustryHero({
           <h1 className="izih-h1">{data.h1}</h1>
           <p className="izih-sub">{data.sub}</p>
           <div className="izih-ctas">
-            <a data-cta="industry_hero" className="izih-btn izih-btn--primary" href="/book-a-demo">
+            <a data-cta="industry_hero" className="izih-btn izih-btn--primary" href="/book-a-demo/">
               Book a demo
             </a>
-            <a className="izih-btn izih-btn--ghost" href="/platform">
+            <a className="izih-btn izih-btn--ghost" href="/platform/">
               Explore the platform
             </a>
           </div>

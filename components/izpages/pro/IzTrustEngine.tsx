@@ -79,7 +79,7 @@ export function IzTrustEngine() {
             ["202", "event types, every decision logged"],
           ]}
           ctaLabel="Explore the Trust Engine"
-          ctaHref="/platform/trust-engine"
+          ctaHref="/platform/trust-engine/"
         >
           <div className="izte">
             <span className="izte-kick">

@@ -53,7 +53,7 @@ export function TrustRecord() {
         ["7", "SIEM export formats"],
       ]}
       ctaLabel="See how ZTAA sessions are recorded"
-      ctaHref="/zero-trust-application-access"
+      ctaHref="/zero-trust-application-access/"
     >
       <div className="te-rec">
         <span className="te-rec-kick te-mono te-dim">

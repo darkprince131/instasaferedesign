@@ -85,8 +85,8 @@ export const SIGNALS: Signal[] = [
     name: "Device",
     body: "The deepest signal, because there is the most to check. Managed, BYOD and unknown are three trust classes, and each earns its own depth of access. Underneath sit 25 named posture checks: antivirus presence and definition age, firewall state, disk encryption, domain membership, OS and patch level, required and forbidden processes, registry and file presence, MDM enrolment.",
     links: [
-      { label: "Device posture check", href: "/platform/device-posture" },
-      { label: "Device binding", href: "/platform/device-binding" },
+      { label: "Device posture check", href: "/platform/device-posture/" },
+      { label: "Device binding", href: "/platform/device-binding/" },
     ],
   },
   {
@@ -139,15 +139,15 @@ export const OUTCOMES: {
     id: "stepup",
     name: "Step up",
     body: "Conditions partially met, or the request is unusual but plausible. The user clears one additional factor and carries on. The work still happens, with one more thing checked.",
-    links: [{ label: "Multi-factor authentication", href: "/platform/mfa" }],
+    links: [{ label: "Multi-factor authentication", href: "/platform/mfa/" }],
   },
   {
     id: "restrict",
     name: "Restrict",
     body: "Identity is trusted, the circumstances are not. Access continues at reduced depth: fewer applications reachable, clipboard and download controls applied, or a browser-only session with no local data. A personal device gets the email client, not the production database.",
     links: [
-      { label: "Endpoint controls", href: "/platform/endpoint-controls" },
-      { label: "Secure enterprise browser", href: "/platform/secure-browser" },
+      { label: "Endpoint controls", href: "/platform/endpoint-controls/" },
+      { label: "Secure enterprise browser", href: "/platform/secure-browser/" },
     ],
   },
   {
@@ -237,7 +237,7 @@ export const POLICIES = [
     chips: [{ k: "Role", v: "administrative" }, { k: "Target", v: "production" }, { k: "Time", v: "outside business hours" }],
     then: "Allowed, with step-up and session recording",
     body: "Administrative roles reaching production outside business hours: allowed, with step-up MFA and privileged session recording on. The work goes ahead, and it is witnessed.",
-    links: [{ label: "Privileged access", href: "/solutions/privileged-access" }],
+    links: [{ label: "Privileged access", href: "/solutions/privileged-access/" }],
   },
   {
     Icon: Detective,
@@ -245,7 +245,7 @@ export const POLICIES = [
     chips: [{ k: "Group", v: "vendor" }, { k: "Apps", v: "named only" }, { k: "Source", v: "declared IP range" }, { k: "Window", v: "maintenance only" }],
     then: "Application access, never network access",
     body: "Vendor group, restricted to named applications only, from a declared IP range, inside a stated maintenance window. The scope is application access, not network access. The vendor never sees anything they were not scoped to.",
-    links: [{ label: "Third-party and vendor access", href: "/solutions/third-party-access" }],
+    links: [{ label: "Third-party and vendor access", href: "/solutions/third-party-access/" }],
   },
   {
     Icon: ShieldWarning,
@@ -417,22 +417,22 @@ export const FAQ = [
 export const RELATED = [
   {
     label: "Device posture check",
-    href: "/platform/device-posture",
+    href: "/platform/device-posture/",
     desc: "The 25 health checks behind one of the five signals, and what each one reads.",
   },
   {
     label: "Device binding",
-    href: "/platform/device-binding",
+    href: "/platform/device-binding/",
     desc: "How a session gets tied to an approved, certificated machine in the first place.",
   },
   {
     label: "The Trust Engine",
-    href: "/platform/trust-engine",
+    href: "/platform/trust-engine/",
     desc: "The policy engine these conditions are written into, seen from the console side.",
   },
   {
     label: "Compliance and regulatory",
-    href: "/solutions/compliance",
+    href: "/solutions/compliance/",
     desc: "What an auditor asks for, and which of these decisions answer it.",
   },
 ];

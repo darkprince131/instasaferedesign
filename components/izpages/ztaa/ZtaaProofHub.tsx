@@ -51,19 +51,19 @@ const TABS: FeatureHubTab[] = [
     icon: ArrowSquareOut,
     title: "202 event log types",
     desc: "Logins, failures, posture results, policy decisions, session starts/ends, in-session actions.",
-    href: "/zero-trust-network-access",
+    href: "/zero-trust-network-access/",
   },
   {
     icon: ChartBar,
     title: "11 built-in report types",
     desc: "Access summaries, device reports, user activity, authentication summaries.",
-    href: "/platform",
+    href: "/platform/",
   },
   {
     icon: ShareNetwork,
     title: "7 SIEM export formats",
     desc: "Feed Splunk-class tooling in the shape it already reads.",
-    href: "/platform",
+    href: "/platform/",
   },
 ];
 

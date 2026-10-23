@@ -124,9 +124,9 @@ export const CASE_STUDY: StoryBodies = {
       geography: "North, west and south India",
       deployment: "on-premise",
       products: [
-        { label: "Device Posture Check", href: "/zero-trust-features/device-posture-check" },
-        { label: "Contextual Access", href: "/platform/contextual-access" },
-        { label: "Zero Trust Application Access", href: "/zero-trust-application-access" },
+        { label: "Device Posture Check", href: "/zero-trust-features/device-posture-check/" },
+        { label: "Contextual Access", href: "/platform/contextual-access/" },
+        { label: "Zero Trust Application Access", href: "/zero-trust-application-access/" },
       ],
     },
     situation: [
@@ -160,22 +160,22 @@ export const CASE_STUDY: StoryBodies = {
       {
         k: "Posture on mobile",
         text: "Device and system checks were switched on for Android and iOS, so a phone is judged before a session the same way a laptop is.",
-        href: "/zero-trust-features/device-posture-check",
+        href: "/zero-trust-features/device-posture-check/",
       },
       {
         k: "Authorised devices",
         text: "The mail server accepts sessions only from devices registered against a known user, so a working password on an unknown handset is not enough.",
-        href: "/zero-trust-features/device-binding",
+        href: "/zero-trust-features/device-binding/",
       },
       {
         k: "Need to know",
         text: "Third-party users are granted the one application they were brought in for; the rest of the estate is not on their list and not reachable.",
-        href: "/platform/contextual-access",
+        href: "/platform/contextual-access/",
       },
       {
         k: "Published, not routed",
         text: "Mail and remote-desktop access are published as applications over an encrypted session, instead of a tunnel that lands the user on the network.",
-        href: "/zero-trust-application-access",
+        href: "/zero-trust-application-access/",
       },
     ],
     outcomes: {
@@ -216,19 +216,19 @@ export const CASE_STUDY: StoryBodies = {
     related: [
       {
         title: "Banking & BFSI",
-        href: "/industries/banking",
+        href: "/industries/banking/",
         kind: "industry",
         desc: "RBI-aligned access for branch, vendor and core-banking systems.",
       },
       {
         title: "Third-party access",
-        href: "/solutions/third-party-access",
+        href: "/solutions/third-party-access/",
         kind: "solution",
         desc: "Contractors and support teams get one application, on a grant that expires.",
       },
       {
         title: "Legacy applications",
-        href: "/solutions/legacy-apps",
+        href: "/solutions/legacy-apps/",
         kind: "solution",
         desc: "Put identity and MFA in front of software that was never built for either.",
       },
@@ -238,7 +238,7 @@ export const CASE_STUDY: StoryBodies = {
          vendor — so it links back to both. */
       {
         title: "NBFC",
-        href: "/industries/nbfc",
+        href: "/industries/nbfc/",
         kind: "industry",
         desc: "Bank-grade access expectations, carried by a team that does not have a bank's headcount.",
       },
@@ -291,9 +291,9 @@ export const CASE_STUDY: StoryBodies = {
       geography: "Multiple geographies worldwide",
       deployment: "cloud",
       products: [
-        { label: "Clientless Remote Access", href: "/clientless-remote-access" },
-        { label: "Zero Trust Application Access", href: "/zero-trust-application-access" },
-        { label: "Device Posture Check", href: "/zero-trust-features/device-posture-check" },
+        { label: "Clientless Remote Access", href: "/clientless-remote-access/" },
+        { label: "Zero Trust Application Access", href: "/zero-trust-application-access/" },
+        { label: "Device Posture Check", href: "/zero-trust-features/device-posture-check/" },
       ],
     },
     situation: [
@@ -327,27 +327,27 @@ export const CASE_STUDY: StoryBodies = {
       {
         k: "Browser first",
         text: "Agents sign in from a browser, so a new site or a new cohort is onboarded without shipping software to every desk.",
-        href: "/clientless-remote-access",
+        href: "/clientless-remote-access/",
       },
       {
         k: "Voice published",
         text: "The voice application is published like any other, over an encrypted session that runs device to application rather than through a hub.",
-        href: "/zero-trust-application-access",
+        href: "/zero-trust-application-access/",
       },
       {
         k: "One console",
         text: "Voice, intranet, file sharing and SAP are granted from a single policy console, with an activity log covering all of them.",
-        href: "/zero-trust-network-access",
+        href: "/zero-trust-network-access/",
       },
       {
         k: "Posture checks",
         text: "A device is examined before it joins a session, so an agent's machine is assessed at login rather than after an incident.",
-        href: "/zero-trust-features/device-posture-check",
+        href: "/zero-trust-features/device-posture-check/",
       },
       {
         k: "Place and hour",
         text: "Remote logins are bound to a geography, a device and a window of the day, which is how a shift roster becomes an access policy.",
-        href: "/platform/contextual-access",
+        href: "/platform/contextual-access/",
       },
     ],
     outcomes: {
@@ -389,25 +389,25 @@ export const CASE_STUDY: StoryBodies = {
     related: [
       {
         title: "BPO & contact centres",
-        href: "/industries/bpo",
+        href: "/industries/bpo/",
         kind: "industry",
         desc: "Agent desktops, voice and client data under one access policy.",
       },
       {
         title: "IT & ITES",
-        href: "/industries/it-ites",
+        href: "/industries/it-ites/",
         kind: "industry",
         desc: "Delivery centres, client environments and a workforce that churns.",
       },
       {
         title: "Secure VoIP",
-        href: "/solutions/secure-voip",
+        href: "/solutions/secure-voip/",
         kind: "solution",
         desc: "Publish the call directly, and keep the latency budget you started with.",
       },
       {
         title: "Hybrid work",
-        href: "/solutions/hybrid-work",
+        href: "/solutions/hybrid-work/",
         kind: "solution",
         desc: "The same access whether the desk is in the office or at home.",
       },
@@ -460,9 +460,9 @@ export const CASE_STUDY: StoryBodies = {
       geography: "Distributed across India",
       deployment: "hybrid",
       products: [
-        { label: "Zero Trust Network Access", href: "/zero-trust-network-access" },
-        { label: "Zero Trust Application Access", href: "/zero-trust-application-access" },
-        { label: "Contextual Access", href: "/platform/contextual-access" },
+        { label: "Zero Trust Network Access", href: "/zero-trust-network-access/" },
+        { label: "Zero Trust Application Access", href: "/zero-trust-application-access/" },
+        { label: "Contextual Access", href: "/platform/contextual-access/" },
       ],
     },
     situation: [
@@ -491,17 +491,17 @@ export const CASE_STUDY: StoryBodies = {
       {
         k: "Server concealed",
         text: "The exposed Linux server stopped answering the public internet; it accepts a session only after the user, the device and the context have been checked.",
-        href: "/zero-trust-network-access",
+        href: "/zero-trust-network-access/",
       },
       {
         k: "One catalogue",
         text: "Applications in the data centre and applications in the cloud are published and granted from the same console.",
-        href: "/zero-trust-application-access",
+        href: "/zero-trust-application-access/",
       },
       {
         k: "Remote sessions visible",
         text: "Access by remote and off-premise users is recorded per session, so the warehouse network is legible from one place.",
-        href: "/platform/contextual-access",
+        href: "/platform/contextual-access/",
       },
     ],
     outcomes: {
@@ -542,19 +542,19 @@ export const CASE_STUDY: StoryBodies = {
     related: [
       {
         title: "VPN alternative",
-        href: "/solutions/vpn-alternative",
+        href: "/solutions/vpn-alternative/",
         kind: "solution",
         desc: "Retire the concentrator one application at a time, with the rollback intact.",
       },
       {
         title: "Secure cloud access",
-        href: "/solutions/secure-cloud-access",
+        href: "/solutions/secure-cloud-access/",
         kind: "solution",
         desc: "One access layer under every cloud the estate happens to use.",
       },
       {
         title: "Legacy applications",
-        href: "/solutions/legacy-apps",
+        href: "/solutions/legacy-apps/",
         kind: "solution",
         desc: "Thick clients and old servers, governed without being rewritten.",
       },
@@ -563,7 +563,7 @@ export const CASE_STUDY: StoryBodies = {
          and this story sends them back for the rest of the argument. */
       {
         title: "Logistics & supply chain",
-        href: "/industries/logistics",
+        href: "/industries/logistics/",
         kind: "industry",
         desc: "The sector view: warehouses, franchise sites and a Linux estate on one access path.",
       },
@@ -574,7 +574,7 @@ export const CASE_STUDY: StoryBodies = {
          door, and it belongs in the rail rather than in the band. */
       {
         title: "Retail",
-        href: "/industries/retail",
+        href: "/industries/retail/",
         kind: "industry",
         desc: "Stores, warehouses and hubs reaching business systems that are no longer individually exposed.",
       },
@@ -628,9 +628,9 @@ export const CASE_STUDY: StoryBodies = {
       geography: "South India, expanding nationally",
       deployment: "cloud",
       products: [
-        { label: "Always-On", href: "/zero-trust-features/always-on" },
-        { label: "Clientless Remote Access", href: "/clientless-remote-access" },
-        { label: "Zero Trust Application Access", href: "/zero-trust-application-access" },
+        { label: "Always-On", href: "/zero-trust-features/always-on/" },
+        { label: "Clientless Remote Access", href: "/clientless-remote-access/" },
+        { label: "Zero Trust Application Access", href: "/zero-trust-application-access/" },
       ],
     },
     situation: [
@@ -654,17 +654,17 @@ export const CASE_STUDY: StoryBodies = {
       {
         k: "Always-on session",
         text: "The connection is re-established in the background as the device moves, so the user is not asked to authenticate at every hand-off.",
-        href: "/zero-trust-features/always-on",
+        href: "/zero-trust-features/always-on/",
       },
       {
         k: "One click in",
         text: "Authorised applications are opened from a list, in the browser where the application allows it, rather than through a client the user configures.",
-        href: "/clientless-remote-access",
+        href: "/clientless-remote-access/",
       },
       {
         k: "Design app published",
         text: "The design package stays on its licensed workstation and is reached over a governed session, instead of being installed on every laptop that needs a look at a drawing.",
-        href: "/zero-trust-application-access",
+        href: "/zero-trust-application-access/",
       },
     ],
     outcomes: {
@@ -705,19 +705,19 @@ export const CASE_STUDY: StoryBodies = {
     related: [
       {
         title: "Hybrid work",
-        href: "/solutions/hybrid-work",
+        href: "/solutions/hybrid-work/",
         kind: "solution",
         desc: "The same access wherever the desk is that day, without a second login.",
       },
       {
         title: "Third-party access",
-        href: "/solutions/third-party-access",
+        href: "/solutions/third-party-access/",
         kind: "solution",
         desc: "Contractors get one application, for as long as the project lasts.",
       },
       {
         title: "VDI alternative",
-        href: "/solutions/vdi-alternative",
+        href: "/solutions/vdi-alternative/",
         kind: "solution",
         desc: "Reach the workstation that holds the application, without shipping the desktop.",
       },
@@ -725,7 +725,7 @@ export const CASE_STUDY: StoryBodies = {
          as the logistics story above. */
       {
         title: "Real estate & construction",
-        href: "/industries/real-estate",
+        href: "/industries/real-estate/",
         kind: "industry",
         desc: "The sector view: SAP and the design package from any site, contractors scoped to a project.",
       },
@@ -734,7 +734,7 @@ export const CASE_STUDY: StoryBodies = {
          this story opens inline on the energy page too. */
       {
         title: "Energy & utilities",
-        href: "/industries/energy-utilities",
+        href: "/industries/energy-utilities/",
         kind: "industry",
         desc: "Field and site teams keeping a session as they move between locations and networks.",
       },
@@ -787,9 +787,9 @@ export const CASE_STUDY: StoryBodies = {
       geography: "North, west, east and central India",
       deployment: "on-premise",
       products: [
-        { label: "Contextual Access", href: "/platform/contextual-access" },
-        { label: "Device Posture Check", href: "/zero-trust-features/device-posture-check" },
-        { label: "Zero Trust Network Access", href: "/zero-trust-network-access" },
+        { label: "Contextual Access", href: "/platform/contextual-access/" },
+        { label: "Device Posture Check", href: "/zero-trust-features/device-posture-check/" },
+        { label: "Zero Trust Network Access", href: "/zero-trust-network-access/" },
       ],
     },
     situation: [
@@ -823,27 +823,27 @@ export const CASE_STUDY: StoryBodies = {
       {
         k: "Need to know",
         text: "A distributor is granted the applications their role requires and nothing else; there is no directory of the estate to browse.",
-        href: "/platform/contextual-access",
+        href: "/platform/contextual-access/",
       },
       {
         k: "Server withdrawn",
         text: "The SAP server was taken off public access and made unreachable to anyone who has not already been authorised.",
-        href: "/zero-trust-network-access",
+        href: "/zero-trust-network-access/",
       },
       {
         k: "Device judged",
         text: "The type and posture of the asking device decide whether the session starts, which is how an unmanaged laptop becomes a governable one.",
-        href: "/zero-trust-features/device-posture-check",
+        href: "/zero-trust-features/device-posture-check/",
       },
       {
         k: "One device at a time",
         text: "A distributor's account is tied to the device it was registered on, so a shared credential does not become a shared entry point.",
-        href: "/zero-trust-features/device-binding",
+        href: "/zero-trust-features/device-binding/",
       },
       {
         k: "Encrypted end to end",
         text: "The session runs encrypted from the distributor's device to the SAP server, without a public hop in the middle.",
-        href: "/zero-trust-application-access",
+        href: "/zero-trust-application-access/",
       },
     ],
     outcomes: {
@@ -896,19 +896,19 @@ export const CASE_STUDY: StoryBodies = {
     related: [
       {
         title: "Manufacturing",
-        href: "/industries/manufacturing",
+        href: "/industries/manufacturing/",
         kind: "industry",
         desc: "Plants, partners and business systems under one access policy.",
       },
       {
         title: "Third-party access",
-        href: "/solutions/third-party-access",
+        href: "/solutions/third-party-access/",
         kind: "solution",
         desc: "Distributors and vendors get one application on a grant that ends.",
       },
       {
         title: "Secure cloud access",
-        href: "/solutions/secure-cloud-access",
+        href: "/solutions/secure-cloud-access/",
         kind: "solution",
         desc: "The same policy whether the workload sits in a data centre or a cloud.",
       },
@@ -916,7 +916,7 @@ export const CASE_STUDY: StoryBodies = {
          meets this story as a dealer network; a B2B commerce team meets
          the identical problem as the partner portal question. Two
          sectors, one customer. */
-      { title: "Fintech", href: "/industries/fintech", kind: "industry", desc: "Payment infrastructure and engineering access under NPCI and PCI DSS." },
+      { title: "Fintech", href: "/industries/fintech/", kind: "industry", desc: "Payment infrastructure and engineering access under NPCI and PCI DSS." },
     ],
     docs: [
       { label: "Device binding", url: `${B}devicebinding` },
@@ -966,9 +966,9 @@ export const CASE_STUDY: StoryBodies = {
       geography: "Tier 1 and tier 2 cities in India, exporting widely",
       deployment: "hybrid",
       products: [
-        { label: "Zero Trust Application Access", href: "/zero-trust-application-access" },
-        { label: "Device Binding", href: "/zero-trust-features/device-binding" },
-        { label: "Contextual Access", href: "/platform/contextual-access" },
+        { label: "Zero Trust Application Access", href: "/zero-trust-application-access/" },
+        { label: "Device Binding", href: "/zero-trust-features/device-binding/" },
+        { label: "Contextual Access", href: "/platform/contextual-access/" },
       ],
     },
     situation: [
@@ -1002,17 +1002,17 @@ export const CASE_STUDY: StoryBodies = {
       {
         k: "One console",
         text: "Cloud and on-premise applications are published and granted from the same place, so a workload that moves does not need its access rebuilt.",
-        href: "/zero-trust-application-access",
+        href: "/zero-trust-application-access/",
       },
       {
         k: "Device binding",
         text: "Accounts are tied to registered devices and checked against several system parameters before a session opens.",
-        href: "/zero-trust-features/device-binding",
+        href: "/zero-trust-features/device-binding/",
       },
       {
         k: "Roles across domains",
         text: "Policies are written per role for users spanning multiple domains and for third-party agents, rather than per network segment.",
-        href: "/platform/contextual-access",
+        href: "/platform/contextual-access/",
       },
     ],
     outcomes: {
@@ -1050,19 +1050,19 @@ export const CASE_STUDY: StoryBodies = {
     related: [
       {
         title: "Manufacturing",
-        href: "/industries/manufacturing",
+        href: "/industries/manufacturing/",
         kind: "industry",
         desc: "Plants, retail sites and business systems under one access policy.",
       },
       {
         title: "VPN alternative",
-        href: "/solutions/vpn-alternative",
+        href: "/solutions/vpn-alternative/",
         kind: "solution",
         desc: "Retire the concentrator application by application, rollback intact.",
       },
       {
         title: "Secure remote access",
-        href: "/solutions/secure-remote-access",
+        href: "/solutions/secure-remote-access/",
         kind: "solution",
         desc: "Employees, consultants and stores on one governed path.",
       },
@@ -1072,7 +1072,7 @@ export const CASE_STUDY: StoryBodies = {
          inline and it links back. */
       {
         title: "Retail",
-        href: "/industries/retail",
+        href: "/industries/retail/",
         kind: "industry",
         desc: "Chain stores reaching a cloud ERP, with the concentrator between them retired.",
       },
@@ -1154,9 +1154,9 @@ export const CASE_STUDY: StoryBodies = {
       geography: "Across India",
       deployment: "on-premise",
       products: [
-        { label: "Multi-Factor Authentication", href: "/multifactor-authentication" },
-        { label: "Contextual Access", href: "/platform/contextual-access" },
-        { label: "Endpoint Controls", href: "/platform/endpoint-controls" },
+        { label: "Multi-Factor Authentication", href: "/multifactor-authentication/" },
+        { label: "Contextual Access", href: "/platform/contextual-access/" },
+        { label: "Endpoint Controls", href: "/platform/endpoint-controls/" },
       ],
     },
     situation: [
@@ -1200,47 +1200,47 @@ export const CASE_STUDY: StoryBodies = {
       {
         k: "MFA inbuilt",
         text: "One-time and time-based codes, biometrics, hardware tokens and FIDO, speaking SAML, RADIUS and TACACS, applied to every user rather than to an administrative few.",
-        href: "/multifactor-authentication",
+        href: "/multifactor-authentication/",
       },
       {
         k: "Posture checked",
         text: "A session opens only after the device's antivirus state and operating-system version have been read against the policy.",
-        href: "/zero-trust-features/device-posture-check",
+        href: "/zero-trust-features/device-posture-check/",
       },
       {
         k: "Device bound",
         text: "Accounts are tied to registered hardware: one corporate laptop and one registered mobile per user, identified by machine and processor identifiers rather than by a name a user types.",
-        href: "/zero-trust-features/device-binding",
+        href: "/zero-trust-features/device-binding/",
       },
       {
         k: "Directory-backed",
         text: "Identities come from the organisation's own Active Directory, so joining, moving and leaving stay one process and the access layer keeps no second list of people.",
-        href: "/platform/iam",
+        href: "/platform/iam/",
       },
       {
         k: "Granular policy",
         text: "Access is granted per user, per group and per role, and a user is shown only the applications granted to them; the rest are neither listed nor reachable.",
-        href: "/platform/contextual-access",
+        href: "/platform/contextual-access/",
       },
       {
         k: "Inside the window",
         text: "Policies carry a time restriction as well as a role, so access to an application is open during the hours the business says it should be and closed outside them.",
-        href: "/platform/contextual-access",
+        href: "/platform/contextual-access/",
       },
       {
         k: "Controls in session",
         text: "Clipboard control, download control, application filtering and an identifying watermark over on-screen content apply inside the session, so a granted application is not automatically an exportable one.",
-        href: "/platform/endpoint-controls",
+        href: "/platform/endpoint-controls/",
       },
       {
         k: "Logged for audit",
         text: "Every decision is written as a typed event and exported to the SIEM the security team already runs, which is what turns real-time monitoring into an audit that can be answered later.",
-        href: "/platform/trust-engine",
+        href: "/platform/trust-engine/",
       },
       {
         k: "On their hardware",
         text: "Controller, gateway and the MFA service all run inside the customer's own data centre, with no dependency on ours. The same stack runs again on a configured disaster-recovery site, so a failover does not take access with it.",
-        href: "/zero-trust-network-access",
+        href: "/zero-trust-network-access/",
       },
     ],
     outcomes: {
@@ -1286,25 +1286,25 @@ export const CASE_STUDY: StoryBodies = {
     related: [
       {
         title: "Government & PSU",
-        href: "/industries/government-psu",
+        href: "/industries/government-psu/",
         kind: "industry",
         desc: "Sovereign deployments, audit trails and access that survives a review.",
       },
       {
         title: "Insurance",
-        href: "/industries/insurance",
+        href: "/industries/insurance/",
         kind: "industry",
         desc: "Agents, branches and policy systems under one access decision.",
       },
       {
         title: "Compliance & audit",
-        href: "/solutions/compliance",
+        href: "/solutions/compliance/",
         kind: "solution",
         desc: "What gets logged, and how it reaches the SIEM you already run.",
       },
       {
         title: "Privileged access",
-        href: "/solutions/privileged-access",
+        href: "/solutions/privileged-access/",
         kind: "solution",
         desc: "Phishing-resistant factors in front of the accounts that matter most.",
       },
@@ -1374,9 +1374,9 @@ export const CASE_STUDY: StoryBodies = {
       geography: "Across India",
       deployment: "on-premise",
       products: [
-        { label: "MFA for Windows Login", href: "/multifactor-authentication/windows-login" },
-        { label: "Multi-Factor Authentication", href: "/multifactor-authentication" },
-        { label: "Device Binding", href: "/zero-trust-features/device-binding" },
+        { label: "MFA for Windows Login", href: "/multifactor-authentication/windows-login/" },
+        { label: "Multi-Factor Authentication", href: "/multifactor-authentication/" },
+        { label: "Device Binding", href: "/zero-trust-features/device-binding/" },
       ],
     },
     situation: [
@@ -1410,37 +1410,37 @@ export const CASE_STUDY: StoryBodies = {
       {
         k: "MFA at the desktop",
         text: "The Windows sign-in asks for a second factor, so the check happens before the desktop opens rather than at the first application after it.",
-        href: "/multifactor-authentication/windows-login",
+        href: "/multifactor-authentication/windows-login/",
       },
       {
         k: "Factors across apps",
         text: "The same second factor covers the business applications behind the login, configured once rather than integration by integration.",
-        href: "/multifactor-authentication",
+        href: "/multifactor-authentication/",
       },
       {
         k: "Registered devices",
         text: "An account is tied to the hardware it was registered on, so a credential that leaves the person it belongs to does not arrive anywhere useful.",
-        href: "/zero-trust-features/device-binding",
+        href: "/zero-trust-features/device-binding/",
       },
       {
         k: "Posture read first",
         text: "Operating-system state and security compliance are read before a session opens, every time, not at enrolment only.",
-        href: "/zero-trust-features/device-posture-check",
+        href: "/zero-trust-features/device-posture-check/",
       },
       {
         k: "Application by application",
         text: "A user sees and opens the applications explicitly granted to them; the rest are not listed and not reachable.",
-        href: "/platform/contextual-access",
+        href: "/platform/contextual-access/",
       },
       {
         k: "The directory stays the source",
         text: "Identities come from the organisation's Active Directory, so joining, moving and leaving remain one process rather than two.",
-        href: "/platform/iam",
+        href: "/platform/iam/",
       },
       {
         k: "Two sites, one policy",
         text: "The deployment runs across the customer's data centre and its disaster-recovery site, so access does not depend on one room staying up.",
-        href: "/zero-trust-network-access",
+        href: "/zero-trust-network-access/",
       },
     ],
     outcomes: {
@@ -1480,25 +1480,25 @@ export const CASE_STUDY: StoryBodies = {
     related: [
       {
         title: "Insurance",
-        href: "/industries/insurance",
+        href: "/industries/insurance/",
         kind: "industry",
         desc: "Agents, branches and policy systems under one access decision.",
       },
       {
         title: "MFA for Windows Login",
-        href: "/multifactor-authentication/windows-login",
+        href: "/multifactor-authentication/windows-login/",
         kind: "platform",
         desc: "The second factor at the desktop sign-in, before the session exists.",
       },
       {
         title: "Compliance & audit",
-        href: "/solutions/compliance",
+        href: "/solutions/compliance/",
         kind: "solution",
         desc: "What gets logged, and how it reaches the SIEM you already run.",
       },
       {
         title: "Secure remote access",
-        href: "/solutions/secure-remote-access",
+        href: "/solutions/secure-remote-access/",
         kind: "solution",
         desc: "Branch, home and field on one governed path into the same applications.",
       },

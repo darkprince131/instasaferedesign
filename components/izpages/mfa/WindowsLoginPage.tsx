@@ -120,13 +120,13 @@ export function WindowsLoginPage() {
           </div>
 
           <p className="wl-sum-cta">
-            <a data-cta="windows_login_page" className="iz-btn iz-btn-pri" href="/book-a-demo">
+            <a data-cta="windows_login_page" className="iz-btn iz-btn-pri" href="/book-a-demo/">
               See it on your own machines
             </a>
-            <a className="iz-btn iz-btn-ghost" href="/multifactor-authentication">
+            <a className="iz-btn iz-btn-ghost" href="/multifactor-authentication/">
               Back to Multi-Factor Authentication
             </a>
-            <a className="iz-btn iz-btn-ghost" href="/zero-trust-features/always-on">
+            <a className="iz-btn iz-btn-ghost" href="/zero-trust-features/always-on/">
               How the pre-logon tunnel works
             </a>
           </p>

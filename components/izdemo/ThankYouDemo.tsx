@@ -65,10 +65,10 @@ export function ThankYouDemo() {
           </ol>
 
           <div className="ptr-herocta">
-            <a className="ptr-btn is-primary" href="/platform">
+            <a className="ptr-btn is-primary" href="/platform/">
               What the walkthrough covers
             </a>
-            <a className="ptr-btn" href="/resource-center">
+            <a className="ptr-btn" href="/resource-center/">
               Read while you wait
             </a>
           </div>

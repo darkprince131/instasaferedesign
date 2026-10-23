@@ -137,7 +137,7 @@ export function DomainJoinPage() {
             </p>
             <div className="dj-hero-cta">
               <Magnetic>
-                <a data-cta="domain_join_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="domain_join_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -198,8 +198,8 @@ export function DomainJoinPage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "Always-On connectivity", href: "/zero-trust-features/always-on" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "Always-On connectivity", href: "/zero-trust-features/always-on/" },
             ]}
             long={[
               "Domain joining is the act of registering a Windows device with an Active Directory domain, so the machine has its own identity in the directory and comes under central control: group policy, centrally managed credentials, enforced configuration, revocation from one place.",
@@ -314,7 +314,7 @@ export function DomainJoinPage() {
               <b>And the traffic does not come to us either.</b> The control plane makes the access decision; the
               data path runs device to gateway. Domain traffic does not transit InstaSafe infrastructure.
             </p>
-            <a href="/why-instasafe-zero-trust" className="dj-ilink">
+            <a href="/why-instasafe-zero-trust/" className="dj-ilink">
               How the split plane works
             </a>
           </div>
@@ -426,19 +426,19 @@ export function DomainJoinPage() {
               {
                 kind: "platform",
                 title: "Always-On connectivity",
-                href: "/zero-trust-features/always-on",
+                href: "/zero-trust-features/always-on/",
                 desc: "The tunnel that is up from boot, on the device certificate, before anyone signs in.",
               },
               {
                 kind: "platform",
                 title: "Device posture check",
-                href: "/zero-trust-features/device-posture-check",
+                href: "/zero-trust-features/device-posture-check/",
                 desc: "25 named checks the machine passes before the connection opens.",
               },
               {
                 kind: "platform",
                 title: "Identity & access management",
-                href: "/platform/iam",
+                href: "/platform/iam/",
                 desc: "The identity layer your directory feeds, and what it governs afterwards.",
               },
             ]}

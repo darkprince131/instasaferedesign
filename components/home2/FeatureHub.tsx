@@ -53,7 +53,12 @@ type Cell =
 const ghosts: Icon[] = [Circle, SquaresFour, DotsNine, Cube, Hash, Square];
 let gi = 0;
 const G = (): Cell => ({ k: "ghost", icon: ghosts[gi++ % ghosts.length] });
-const F = (label: string, icon: Icon, href: string): Cell => ({ k: "feat", label, icon, href });
+/* The slash is added HERE rather than on each of the fourteen cells
+   below, so a cell added later cannot reintroduce the redirect hop.
+   next.config.ts sets `trailingSlash: true`, so an unslashed href is a
+   308 before it is a page. */
+const F = (label: string, icon: Icon, href: string): Cell =>
+  ({ k: "feat", label, icon, href: href.endsWith("/") ? href : `${href}/` });
 
 const CELLS: Cell[] = [
   G(), G(), F("MFA", Fingerprint, "/multifactor-authentication"), F("Geo-fencing", MapPin, "/zero-trust-features/geo-binding"), G(), G(),
@@ -224,9 +229,9 @@ function AuditView() {
 export interface FeatureHubTab { icon: Icon; title: string; desc: string; href: string; }
 
 const TABS: FeatureHubTab[] = [
-  { icon: Fingerprint, title: "Identity & access",    desc: "SSO, MFA and risk-based conditional access on every request.",                          href: "/platform/iam" },
-  { icon: ShareNetwork, title: "Zero-trust controls", desc: "Dozens of access controls — device, geo, session and more — around every app.",          href: "/platform" },
-  { icon: FileText,    title: "Visibility & audit",   desc: "Every access event, allowed or denied, streamed live to your SIEM.",                     href: "/zero-trust-network-access" },
+  { icon: Fingerprint, title: "Identity & access",    desc: "SSO, MFA and risk-based conditional access on every request.",                          href: "/platform/iam/" },
+  { icon: ShareNetwork, title: "Zero-trust controls", desc: "Dozens of access controls — device, geo, session and more — around every app.",          href: "/platform/" },
+  { icon: FileText,    title: "Visibility & audit",   desc: "Every access event, allowed or denied, streamed live to your SIEM.",                     href: "/zero-trust-network-access/" },
 ];
 
 const N = TABS.length;

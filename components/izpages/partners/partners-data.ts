@@ -197,28 +197,28 @@ export const ARGUMENTS = [
     Icon: MonitorPlay,
     title: "The demo is the pitch.",
     body: "The console is the product, and it demonstrates in thirty minutes against the customer's own applications, whether cloud, on-premise or hybrid. Most access deals stall in a six-week technical evaluation. Ours tends to end in the first call, because there is nothing to take on faith.",
-    href: "/book-a-demo",
+    href: "/book-a-demo/",
     linkLabel: "See the demo they will see",
   },
   {
     Icon: ShieldCheck,
     title: "Their traffic never transits us.",
     body: "The architecture is split-plane: the control plane makes decisions, the data plane is theirs, and user traffic goes device to application without passing through our infrastructure. In a DPDP or RBI conversation this closes the data-residency objection outright. The global SASE platforms cannot give the same answer, because their architecture routes customer traffic through their own edge.",
-    href: "/why-instasafe/privacy-first",
+    href: "/why-instasafe/privacy-first/",
     linkLabel: "Take the data path apart",
   },
   {
     Icon: ListChecks,
     title: "The depth is published.",
     body: "8 authentication profiles. 6 MFA methods. 7 application types. 25 device posture checks, named. 144 rules. 202 event log types. 7 SIEM export formats. All of it public, all of it linkable. When the customer's security architect asks whether it does X, you send a URL instead of booking a discovery call.",
-    href: "/platform",
+    href: "/platform/",
     linkLabel: "The published depth",
   },
   {
     Icon: Stack,
     title: "One console, one line item.",
     body: "ZTNA, application access, identity, SSO, MFA, device posture, privileged session recording and database access run on the same policy engine. That is one renewal to defend instead of five, a shorter procurement cycle, and more attach per account than a point product gives you.",
-    href: "/zero-trust-network-access",
+    href: "/zero-trust-network-access/",
     linkLabel: "What runs on the one engine",
   },
 ];
@@ -250,7 +250,7 @@ export const OBJECTIONS: Objection[] = [
     chip: "Where does our data go?",
     response:
       "It does not go to the vendor. The control plane decides and the data plane is yours. Traffic goes device to application and never transits our infrastructure.",
-    href: "/why-instasafe/privacy-first",
+    href: "/why-instasafe/privacy-first/",
     linkLabel: "The split-plane architecture",
   },
   {
@@ -258,7 +258,7 @@ export const OBJECTIONS: Objection[] = [
     chip: "We already have a VPN, it works.",
     response:
       "It works until an audit asks who accessed what, from which device, in what posture. A VPN grants network access. This grants application access, and records it.",
-    href: "/what-is-zero-trust",
+    href: "/what-is-zero-trust/",
     linkLabel: "VPN against Zero Trust access",
   },
   {
@@ -266,7 +266,7 @@ export const OBJECTIONS: Objection[] = [
     chip: "We are a Zscaler / Netskope shop.",
     response:
       "Those route customer traffic through the vendor's own edge. If the account is DPDP- or RBI-sensitive, that is the conversation to have, and it is an architecture question rather than a feature question.",
-    href: "/why-instasafe-zero-trust",
+    href: "/why-instasafe-zero-trust/",
     linkLabel: "Where the two architectures differ",
   },
   {
@@ -274,7 +274,7 @@ export const OBJECTIONS: Objection[] = [
     chip: "Will it handle our device estate?",
     response:
       "25 named posture checks, re-evaluated during the session rather than only at login. A device that falls out of posture mid-session loses access mid-session.",
-    href: "/zero-trust-features/device-posture-check",
+    href: "/zero-trust-features/device-posture-check/",
     linkLabel: "The 25 checks, named",
   },
   {
@@ -282,7 +282,7 @@ export const OBJECTIONS: Objection[] = [
     chip: "How long is the deployment?",
     response:
       "The demo runs against their own stack in the first call. Pilot scope is set from what they saw, not from a discovery questionnaire.",
-    href: "/book-a-demo",
+    href: "/book-a-demo/",
     linkLabel: "Book the call with them",
   },
 ];

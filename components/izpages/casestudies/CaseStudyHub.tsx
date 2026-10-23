@@ -225,7 +225,7 @@ export function CaseStudyHub({ h1, sub }: { h1: string; sub: string }) {
           {shown.length === 0 && (
             <p className="izcs-empty">
               Nothing published against that combination yet. That does not mean it has not been done.{" "}
-              <a data-cta="case_study_hub" href="/book-a-demo">Ask us about your own case.</a>
+              <a data-cta="case_study_hub" href="/book-a-demo/">Ask us about your own case.</a>
             </p>
           )}
         </div>
@@ -245,22 +245,22 @@ export function CaseStudyHub({ h1, sub }: { h1: string; sub: string }) {
           </p>
           <ul className="izcs-bandrow">
             <li>
-              <a href="/industries/banking">Banking &amp; BFSI</a>
+              <a href="/industries/banking/">Banking &amp; BFSI</a>
             </li>
             <li>
-              <a href="/industries/insurance">Insurance</a>
+              <a href="/industries/insurance/">Insurance</a>
             </li>
             <li>
-              <a href="/industries/it-ites">IT &amp; ITES</a>
+              <a href="/industries/it-ites/">IT &amp; ITES</a>
             </li>
             <li>
-              <a href="/industries/bpo">BPO</a>
+              <a href="/industries/bpo/">BPO</a>
             </li>
             <li>
-              <a href="/industries/manufacturing">Manufacturing</a>
+              <a href="/industries/manufacturing/">Manufacturing</a>
             </li>
             <li>
-              <a href="/industries/government-psu">Government &amp; PSU</a>
+              <a href="/industries/government-psu/">Government &amp; PSU</a>
             </li>
           </ul>
         </div>

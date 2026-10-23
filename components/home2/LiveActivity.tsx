@@ -227,7 +227,7 @@ export function LiveActivity({ headless = false }: { headless?: boolean } = {}) 
           <li><span className="lf-dot warn" /> Anomaly detection on failed-login bursts</li>
           <li><span className="lf-dot pending" /> Device approvals and access requests in one queue</li>
         </ul>
-        <a className="lf-cta" href="/zero-trust-network-access">Explore the dashboard
+        <a className="lf-cta" href="/zero-trust-network-access/">Explore the dashboard
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
       </div>

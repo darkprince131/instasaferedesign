@@ -123,7 +123,7 @@ export function IzLogoGrid({
   kicker = "Integrations",
   title = ["Works with the tools", "you already run."] as string[],
   sub = "Identity, device posture, cloud and SaaS. InstaSafe sits in front of what you have rather than asking you to replace it — one place to decide access, no second source of truth.",
-  cta = { label: "See all integrations", href: "/solutions" },
+  cta = { label: "See all integrations", href: "/solutions/" },
   logos = LOGOS,
   copy = COPY,
   dir = "integrations",

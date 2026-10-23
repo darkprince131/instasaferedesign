@@ -120,7 +120,7 @@ export const SAMPLE_BODY: SolutionBody = {
       emphasis: "all of them.",
       rows: [
         { k: "Stand alongside", text: "Publish the first application through InstaSafe while the tunnel keeps serving everything else.", Icon: ArrowsLeftRight },
-        { k: "Move the load", text: "Move applications across in the order their owners are ready, not in the order the network diagram lists them.", Icon: Stack, href: "/zero-trust-network-access" },
+        { k: "Move the load", text: "Move applications across in the order their owners are ready, not in the order the network diagram lists them.", Icon: Stack, href: "/zero-trust-network-access/" },
         { k: "Switch it off", text: "When nothing is left behind the concentrator, the concentrator comes out of the rack.", Icon: Timer },
       ],
       footNote: "No stage requires a maintenance window, because no stage changes routing.",
@@ -132,7 +132,7 @@ export const SAMPLE_BODY: SolutionBody = {
       id: "honest-scope",
       label: "Honest scope",
       text: "This is per-application access, not a password vault and not a secrets manager. If the problem is where credentials live rather than who may reach an application, privileged access management is the neighbouring page.",
-      href: { label: "Privileged access", href: "/solutions/privileged-access" },
+      href: { label: "Privileged access", href: "/solutions/privileged-access/" },
     },
 
     /* keyed grid, tone retire */
@@ -251,10 +251,10 @@ export const SAMPLE_BODY: SolutionBody = {
     {
       kind: "related",
       links: [
-        { title: "Zero Trust Network Access", href: "/zero-trust-network-access", kind: "platform", desc: "The access layer this page is an application of." },
-        { title: "Secure Remote Access", href: "/solutions/secure-remote-access", kind: "solution", desc: "The same door for staff, wherever they open it." },
-        { title: "Third-party & vendor access", href: "/solutions/third-party-access", kind: "solution", desc: "Exactly the systems in scope, and nothing beside them." },
-        { title: "Why InstaSafe", href: "/why-instasafe-zero-trust", kind: "resource", desc: "Deployment options, including on-premise and air-gapped." },
+        { title: "Zero Trust Network Access", href: "/zero-trust-network-access/", kind: "platform", desc: "The access layer this page is an application of." },
+        { title: "Secure Remote Access", href: "/solutions/secure-remote-access/", kind: "solution", desc: "The same door for staff, wherever they open it." },
+        { title: "Third-party & vendor access", href: "/solutions/third-party-access/", kind: "solution", desc: "Exactly the systems in scope, and nothing beside them." },
+        { title: "Why InstaSafe", href: "/why-instasafe-zero-trust/", kind: "resource", desc: "Deployment options, including on-premise and air-gapped." },
       ],
     },
 

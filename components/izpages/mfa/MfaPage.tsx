@@ -93,7 +93,7 @@ export function MfaPage() {
             </p>
             <div className="mfa-hero-cta">
               <Magnetic>
-                <a data-cta="mfa_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="mfa_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -143,8 +143,8 @@ export function MfaPage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "Identity & Access", href: "/platform/iam" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "Identity & Access", href: "/platform/iam/" },
             ]}
             long={[
               "A password alone fails silently. Stolen credentials work exactly as well for the thief as for the owner, which is why credential theft is the single most common way an account is taken over. There is no second obstacle to hit.",
@@ -222,7 +222,7 @@ export function MfaPage() {
                 ["Coverage", "800+ business applications"],
               ]}
               ctaLabel="See the SSO layer"
-              ctaHref="/zero-trust-features/single-sign-on"
+              ctaHref="/zero-trust-features/single-sign-on/"
             >
               <MfaSaasConsole />
             </ConsoleRow>
@@ -245,7 +245,7 @@ export function MfaPage() {
                 ["Covers", "Windows domain and local logon"],
               ]}
               ctaLabel="How always-on works"
-              ctaHref="/zero-trust-features/always-on"
+              ctaHref="/zero-trust-features/always-on/"
             >
               <MfaDesktopLogin />
             </ConsoleRow>
@@ -272,7 +272,7 @@ export function MfaPage() {
                 ["Granularity", "Per-command authorisation on TACACS+"],
               ]}
               ctaLabel="Talk to us about your estate"
-              ctaHref="/book-a-demo"
+              ctaHref="/book-a-demo/"
             >
               <MfaNetworkHub />
             </ConsoleRow>
@@ -313,7 +313,7 @@ export function MfaPage() {
                 the password goes in, and then the OS asks for one of the six factors. Pick whichever you want to
                 watch. Nothing here talks to a live directory, and no account is needed.
               </p>
-              <a className="iz-btn iz-btn-pri" href="/multifactor-authentication/windows-login">
+              <a className="iz-btn iz-btn-pri" href="/multifactor-authentication/windows-login/">
                 Run the Windows login &rarr;
               </a>
             </div>

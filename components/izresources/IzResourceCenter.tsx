@@ -73,13 +73,13 @@ const ELSEWHERE = [
   {
     h: "Blog",
     p: "Zero trust, ZTNA, MFA and identity — product thinking, threat analysis and migration playbooks from the team.",
-    href: "/blog",
+    href: "/blog/",
     cta: "Read the blog",
   },
   {
     h: "Newsroom",
     p: "Bylines, interviews and the coverage InstaSafe has picked up across the Indian and global tech press.",
-    href: "/instasafe-newsroom",
+    href: "/instasafe-newsroom/",
     cta: "See the coverage",
   },
   {
@@ -91,7 +91,7 @@ const ELSEWHERE = [
   {
     h: "Case Studies",
     p: "How banks, ITES firms and manufacturers actually deployed InstaSafe — and what changed once they did.",
-    href: "/case-studies",
+    href: "/case-studies/",
     cta: "Read the case studies",
   },
 ];

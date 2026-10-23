@@ -185,7 +185,7 @@ export const BODIES_A: SolutionBodies = {
         id: "privacy",
         label: "PRIVACY FIRST",
         text: "Replacing a VPN with a cloud security vendor that inspects all your traffic swaps one trust problem for another: now the vendor is inside everything, and a vendor compromise is your compromise. InstaSafe's split-plane architecture refuses that trade. The control plane (ours) makes the decisions; the data plane (yours) carries traffic directly between your users and your applications.",
-        href: { label: "What we can and cannot see", href: "/why-instasafe-zero-trust" },
+        href: { label: "What we can and cannot see", href: "/why-instasafe-zero-trust/" },
       },
       {
         kind: "keyed",
@@ -308,31 +308,31 @@ export const BODIES_A: SolutionBodies = {
         links: [
           {
             title: "Zero Trust Network Access",
-            href: "/zero-trust-network-access",
+            href: "/zero-trust-network-access/",
             kind: "platform",
             desc: "Users reach the application, never the network behind it.",
           },
           {
             title: "Privacy First",
-            href: "/why-instasafe-zero-trust",
+            href: "/why-instasafe-zero-trust/",
             kind: "platform",
             desc: "Split plane: your traffic goes device to app and never transits us.",
           },
           {
             title: "Talk to sales",
-            href: "/contact-us",
+            href: "/contact-us/",
             kind: "resource",
             desc: "Sales, support and the offices. A quote against your own estate starts here.",
           },
           {
             title: "Secure Remote Access",
-            href: "/solutions/secure-remote-access",
+            href: "/solutions/secure-remote-access/",
             kind: "solution",
             desc: "One access model for employees, admins, vendors and field staff.",
           },
           {
             title: "What is Zero Trust",
-            href: "/what-is-zero-trust",
+            href: "/what-is-zero-trust/",
             kind: "resource",
             desc: "The model in plain words, and where NIST SP 800-207 fits.",
           },
@@ -500,22 +500,22 @@ export const BODIES_A: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "Warehouses on Linux, one access model", href: "/case-studies/Zero-trust-for-logistics", kind: "case study", thumb: "/case-studies/logistics/hero.webp", desc: "An exposed Linux server blackened; cloud and on-prem applications governed from one place." },
+          { title: "Warehouses on Linux, one access model", href: "/case-studies/Zero-trust-for-logistics/", kind: "case study", thumb: "/case-studies/logistics/hero.webp", desc: "An exposed Linux server blackened; cloud and on-prem applications governed from one place." },
           {
             title: "VPN Alternative",
-            href: "/solutions/vpn-alternative",
+            href: "/solutions/vpn-alternative/",
             kind: "solution",
             desc: "Why network membership is the wrong unit of access, in one table.",
           },
           {
             title: "Third-Party Access",
-            href: "/solutions/third-party-access",
+            href: "/solutions/third-party-access/",
             kind: "solution",
             desc: "Scoped, time-boxed, recorded access for everyone outside the payroll.",
           },
           {
             title: "BYOD",
-            href: "/solutions/byod",
+            href: "/solutions/byod/",
             kind: "solution",
             desc: "Containing the session on a device you will never manage.",
           },],
@@ -657,34 +657,34 @@ export const BODIES_A: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "SAP for a national distributor network, server off the internet", href: "/case-studies/Zero-trust-for-SAP-Access", kind: "case study", thumb: "/case-studies/sap-access/hero.webp", desc: "Unmanaged dealer devices admitted by device type and posture; the SAP host no longer answers the public internet." },
+          { title: "SAP for a national distributor network, server off the internet", href: "/case-studies/Zero-trust-for-SAP-Access/", kind: "case study", thumb: "/case-studies/sap-access/hero.webp", desc: "Unmanaged dealer devices admitted by device type and posture; the SAP host no longer answers the public internet." },
           {
             title: "Zero Trust Application Access",
-            href: "/zero-trust-application-access",
+            href: "/zero-trust-application-access/",
             kind: "platform",
             desc: "Web, RDP and SSH sessions brokered without a client on the endpoint.",
           },
           {
             title: "Clientless Access",
-            href: "/clientless-remote-access",
+            href: "/clientless-remote-access/",
             kind: "platform",
             desc: "Full access with nothing installed on the other company's device.",
           },
           {
             title: "Endpoint Controls",
-            href: "/platform/endpoint-controls",
+            href: "/platform/endpoint-controls/",
             kind: "platform",
             desc: "Watermark, clipboard, download and timeout inside the session.",
           },
           {
             title: "Banking & BFSI",
-            href: "/industries/banking",
+            href: "/industries/banking/",
             kind: "industry",
             desc: "Outsourcing oversight when the supervisor asks who touched the core.",
           },
           {
             title: "Manufacturing",
-            href: "/industries/manufacturing",
+            href: "/industries/manufacturing/",
             kind: "industry",
             desc: "OEM and AMC engineers reaching one line, for one ticket.",
           },
@@ -838,22 +838,22 @@ export const BODIES_A: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "A bank's mail server, reached only from checked devices", href: "/case-studies/Zero-trust-for-banking", kind: "case study", thumb: "/case-studies/banking/hero.webp", desc: "Third-party support staff on Android and iOS, admitted by posture and identity, nothing else." },
+          { title: "A bank's mail server, reached only from checked devices", href: "/case-studies/Zero-trust-for-banking/", kind: "case study", thumb: "/case-studies/banking/hero.webp", desc: "Third-party support staff on Android and iOS, admitted by posture and identity, nothing else." },
           {
             title: "Clientless Access",
-            href: "/clientless-remote-access",
+            href: "/clientless-remote-access/",
             kind: "platform",
             desc: "Full access with nothing installed on the endpoint.",
           },
           {
             title: "Secure Enterprise Browser",
-            href: "/secure-enterprise-browser",
+            href: "/secure-enterprise-browser/",
             kind: "platform",
             desc: "A work browser where the containment is part of the window.",
           },
           {
             title: "Endpoint Controls",
-            href: "/platform/endpoint-controls",
+            href: "/platform/endpoint-controls/",
             kind: "platform",
             desc: "Watermark, clipboard, download and timeout inside the session.",
           },],
@@ -994,22 +994,22 @@ export const BODIES_A: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "SAP on AWS and on-prem web apps under one policy", href: "/case-studies/Zero-trust-for-ERP-Access", kind: "case study", thumb: "/case-studies/erp-access/hero.webp", desc: "A snacks manufacturer retired OpenVPN and gave consultants role-scoped access from one dashboard." },
+          { title: "SAP on AWS and on-prem web apps under one policy", href: "/case-studies/Zero-trust-for-ERP-Access/", kind: "case study", thumb: "/case-studies/erp-access/hero.webp", desc: "A snacks manufacturer retired OpenVPN and gave consultants role-scoped access from one dashboard." },
           {
             title: "Zero Trust Application Access",
-            href: "/zero-trust-application-access",
+            href: "/zero-trust-application-access/",
             kind: "platform",
             desc: "Web, RDP, SSH and database sessions brokered through one portal.",
           },
           {
             title: "Single Sign-On",
-            href: "/zero-trust-features/single-sign-on",
+            href: "/zero-trust-features/single-sign-on/",
             kind: "platform",
             desc: "One credential in front of every application, SaaS included.",
           },
           {
             title: "Integrations",
-            href: "/integrations",
+            href: "/integrations/",
             kind: "platform",
             desc: "The directories, identity providers and SIEMs this plugs into.",
           },],

@@ -169,10 +169,10 @@ export function SsoRacePage() {
               the arithmetic of doing something once instead of six times, drawn out so it can be watched.
             </p>
             <p className="izrace-method-cta">
-              <a data-cta="sso_race_page" className="iz-btn iz-btn-pri" href="/book-a-demo">
+              <a data-cta="sso_race_page" className="iz-btn iz-btn-pri" href="/book-a-demo/">
                 See it on your own applications
               </a>
-              <a className="iz-btn" href="/zero-trust-features/single-sign-on">
+              <a className="iz-btn" href="/zero-trust-features/single-sign-on/">
                 Back to Single Sign-On
               </a>
             </p>

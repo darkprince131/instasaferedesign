@@ -41,62 +41,62 @@ type Item = { title: string; desc?: string; href: string; Icon?: Icon };
 
 /* ── PLATFORM (card grid) ── */
 const platformPillars: Item[] = [
-  { title: "ZTNA", desc: "Zero Trust network access — replace the VPN", href: "/zero-trust-network-access", Icon: Lock },
-  { title: "Application Access", desc: "7 app types, agentless RDP/SSH/DB", href: "/zero-trust-application-access", Icon: AppWindow },
-  { title: "Identity & Access (IAM)", desc: "8 auth profiles, directory sync, IdP", href: "/platform/iam", Icon: ShieldCheck },
-  { title: "Multi-Factor Auth", desc: "6 MFA methods, push & biometric", href: "/multifactor-authentication", Icon: Fingerprint },
-  { title: "Single Sign-On", desc: "One login across every app", href: "/zero-trust-features/single-sign-on", Icon: SignIn },
-  { title: "Secure Browser", desc: "Hardened Chromium with built-in DLP", href: "/secure-enterprise-browser", Icon: GlobeSimple },
+  { title: "ZTNA", desc: "Zero Trust network access — replace the VPN", href: "/zero-trust-network-access/", Icon: Lock },
+  { title: "Application Access", desc: "7 app types, agentless RDP/SSH/DB", href: "/zero-trust-application-access/", Icon: AppWindow },
+  { title: "Identity & Access (IAM)", desc: "8 auth profiles, directory sync, IdP", href: "/platform/iam/", Icon: ShieldCheck },
+  { title: "Multi-Factor Auth", desc: "6 MFA methods, push & biometric", href: "/multifactor-authentication/", Icon: Fingerprint },
+  { title: "Single Sign-On", desc: "One login across every app", href: "/zero-trust-features/single-sign-on/", Icon: SignIn },
+  { title: "Secure Browser", desc: "Hardened Chromium with built-in DLP", href: "/secure-enterprise-browser/", Icon: GlobeSimple },
 ];
 const platformWide: Item[] = [
-  { title: "Privileged Access (PAM)", desc: "Record & govern every session", href: "/solutions/privileged-access", Icon: Key },
-  { title: "Secure Web Gateway", desc: "Cloud web filtering, no appliance", href: "/secure-enterprise-browser", Icon: Funnel },
-  { title: "Data Loss Prevention", desc: "Stop data before it walks out", href: "/platform/endpoint-controls", Icon: Prohibit },
+  { title: "Privileged Access (PAM)", desc: "Record & govern every session", href: "/solutions/privileged-access/", Icon: Key },
+  { title: "Secure Web Gateway", desc: "Cloud web filtering, no appliance", href: "/secure-enterprise-browser/", Icon: Funnel },
+  { title: "Data Loss Prevention", desc: "Stop data before it walks out", href: "/platform/endpoint-controls/", Icon: Prohibit },
 ];
 
 /* ── SOLUTIONS (use-case cards + industry list) ── */
 const useCases: Item[] = [
-  { title: "VPN Alternative", desc: "Retire the VPN, app by app", href: "/vpn-alternative", Icon: ArrowsClockwise },
-  { title: "Secure Remote Access", desc: "Every worker, every device", href: "/secure-remote-access", Icon: Laptop },
-  { title: "DevOps Access", desc: "Governed SSH, RDP & web", href: "/solutions/devops-security", Icon: GitBranch },
-  { title: "Cloud Applications", desc: "Extend zero trust to SaaS", href: "/solutions/secure-cloud-access", Icon: Cloud },
+  { title: "VPN Alternative", desc: "Retire the VPN, app by app", href: "/vpn-alternative/", Icon: ArrowsClockwise },
+  { title: "Secure Remote Access", desc: "Every worker, every device", href: "/secure-remote-access/", Icon: Laptop },
+  { title: "DevOps Access", desc: "Governed SSH, RDP & web", href: "/solutions/devops-security/", Icon: GitBranch },
+  { title: "Cloud Applications", desc: "Extend zero trust to SaaS", href: "/solutions/secure-cloud-access/", Icon: Cloud },
 ];
 const moreSolutions: Item[] = [
-  { title: "Clientless / Agentless Access", href: "/clientless-remote-access" },
-  { title: "Secure VoIP Access", href: "/solutions/secure-voip" },
-  { title: "Domain Joining", href: "/domain-joining" },
-  { title: "VDI Alternative", href: "/solutions/vdi-alternative" },
+  { title: "Clientless / Agentless Access", href: "/clientless-remote-access/" },
+  { title: "Secure VoIP Access", href: "/solutions/secure-voip/" },
+  { title: "Domain Joining", href: "/domain-joining/" },
+  { title: "VDI Alternative", href: "/solutions/vdi-alternative/" },
 ];
 const industries: Item[] = [
-  { title: "Banking & BFSI", href: "/case-studies/Zero-trust-for-banking", Icon: Bank },
-  { title: "IT / ITES / BPM", href: "/case-studies/Zero-trust-for-IT-sector", Icon: Cpu },
-  { title: "Logistics", href: "/case-studies/Zero-trust-for-logistics", Icon: Truck },
-  { title: "Real Estate", href: "/case-studies/Zero-trust-for-real-estate", Icon: Bank },
-  { title: "SAP Access", href: "/case-studies/Zero-trust-for-SAP-Access", Icon: AppWindow },
-  { title: "ERP Access", href: "/case-studies/Zero-trust-for-ERP-Access", Icon: Cpu },
+  { title: "Banking & BFSI", href: "/case-studies/Zero-trust-for-banking/", Icon: Bank },
+  { title: "IT / ITES / BPM", href: "/case-studies/Zero-trust-for-IT-sector/", Icon: Cpu },
+  { title: "Logistics", href: "/case-studies/Zero-trust-for-logistics/", Icon: Truck },
+  { title: "Real Estate", href: "/case-studies/Zero-trust-for-real-estate/", Icon: Bank },
+  { title: "SAP Access", href: "/case-studies/Zero-trust-for-SAP-Access/", Icon: AppWindow },
+  { title: "ERP Access", href: "/case-studies/Zero-trust-for-ERP-Access/", Icon: Cpu },
 ];
 
 /* ── RESOURCES (explore cards + company + updates) ── */
 const explore: Item[] = [
-  { title: "What is Zero Trust?", desc: "The complete guide", href: "/what-is-zero-trust", Icon: Compass },
-  { title: "Resource Center", desc: "Brochures, webinars, datasheets", href: "/resource-center", Icon: BookOpen },
+  { title: "What is Zero Trust?", desc: "The complete guide", href: "/what-is-zero-trust/", Icon: Compass },
+  { title: "Resource Center", desc: "Brochures, webinars, datasheets", href: "/resource-center/", Icon: BookOpen },
 ];
 const companyLinks: Item[] = [
-  { title: "About", desc: "Company, values, and team", href: "/about-us", Icon: UsersThree },
-  { title: "Careers", desc: "Join our global team", href: "/careers", Icon: Briefcase },
-  { title: "Partners", desc: "Reseller, referral, MSSP", href: "/partners", Icon: Handshake },
-  { title: "Contact", desc: "Reach support or sales", href: "/contact-us", Icon: EnvelopeSimple },
+  { title: "About", desc: "Company, values, and team", href: "/about-us/", Icon: UsersThree },
+  { title: "Careers", desc: "Join our global team", href: "/careers/", Icon: Briefcase },
+  { title: "Partners", desc: "Reseller, referral, MSSP", href: "/partners/", Icon: Handshake },
+  { title: "Contact", desc: "Reach support or sales", href: "/contact-us/", Icon: EnvelopeSimple },
 ];
 const updates: Item[] = [
-  { title: "Blog", desc: "Insights and stories", href: "/blog", Icon: Article },
-  { title: "Newsroom", desc: "Press and coverage", href: "/instasafe-newsroom", Icon: Newspaper },
-  { title: "Awards", desc: "Recognition and timeline", href: "/awards", Icon: Trophy },
+  { title: "Blog", desc: "Insights and stories", href: "/blog/", Icon: Article },
+  { title: "Newsroom", desc: "Press and coverage", href: "/instasafe-newsroom/", Icon: Newspaper },
+  { title: "Awards", desc: "Recognition and timeline", href: "/awards/", Icon: Trophy },
 ];
 
 const directLinks: Item[] = [
-  { title: "Why InstaSafe", href: "/why-instasafe-zero-trust" },
-  { title: "Customers", href: "/case-studies" },
-  { title: "Pricing", href: "/contact-us" },
+  { title: "Why InstaSafe", href: "/why-instasafe-zero-trust/" },
+  { title: "Customers", href: "/case-studies/" },
+  { title: "Pricing", href: "/contact-us/" },
 ];
 
 type MenuKey = "Platform" | "Solutions" | "Resources";
@@ -322,7 +322,7 @@ export function NavV3() {
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <a data-cta="nav_v3"
-              href="/book-a-demo"
+              href="/book-a-demo/"
               className="hidden rounded-full bg-[var(--btn-bg)] px-5 py-2 text-sm font-semibold text-[var(--btn-fg)] transition-transform hover:scale-[1.03] sm:inline-flex"
             >
               Book a demo
@@ -385,7 +385,7 @@ export function NavV3() {
               <MobileSection title="Resources" items={[...explore, ...companyLinks, ...updates]} />
               <MobileSection title="More" items={directLinks} />
               <a data-cta="nav_v3_mobile"
-                href="/book-a-demo"
+                href="/book-a-demo/"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center rounded-full bg-[var(--btn-bg)] px-5 py-3 text-sm font-semibold text-[var(--btn-fg)]"
               >

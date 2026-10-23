@@ -249,7 +249,7 @@ export function MfaBadges() {
           </>
         }
         body="Not everything speaks SAML. Applications wired straight into Active Directory or an LDAP server get the second factor at the directory, without being modified to understand what a factor is."
-        href="/platform/iam"
+        href="/platform/iam/"
         /* rendered back → front so the front screen paints last and
            takes the highest z, exactly as 00r does */
         deck={[...PROTOCOLS].reverse().map((s, ri) => {

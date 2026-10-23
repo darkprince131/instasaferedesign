@@ -67,7 +67,7 @@ export function ChatFaq({
   eyebrow = "FAQ",
   heading = <>Frequently asked <em>questions</em>.</>,
   sub = "Tap a question — our assistant answers on the spot. Still curious? A real human is one click away.",
-  ctaHref = "/contact-us",
+  ctaHref = "/contact-us/",
   ctaLabel = "Talk to us",
 }: ChatFaqProps = {}) {
   const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

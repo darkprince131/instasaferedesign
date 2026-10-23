@@ -188,7 +188,7 @@ export const BODIES_D: SolutionBodies = {
         id: "scope",
         label: "Honest scope",
         text: "Clientless publishes what a browser can render. A desktop client that speaks its own protocol, a softphone, a machine that must be reachable before anyone logs in: those take the agent and Zero Trust Network Access. Same console, same policy, different path.",
-        href: { label: "Zero Trust Network Access", href: "/zero-trust-network-access" },
+        href: { label: "Zero Trust Network Access", href: "/zero-trust-network-access/" },
       },
       {
         kind: "outcomes",
@@ -222,10 +222,10 @@ export const BODIES_D: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "Zero Trust Application Access", href: "/zero-trust-application-access", kind: "platform", desc: "The portal, and the seven application types it publishes." },
-          { title: "Zero Trust Network Access", href: "/zero-trust-network-access", kind: "platform", desc: "The agent path for everything a browser cannot render." },
-          { title: "Third-Party & Vendor Access", href: "/solutions/third-party-access", kind: "solution", desc: "Scoped, time-boxed, recorded access for outside teams." },
-          { title: "BYOD Security", href: "/solutions/byod", kind: "solution", desc: "Personal devices contained, no MDM." },
+          { title: "Zero Trust Application Access", href: "/zero-trust-application-access/", kind: "platform", desc: "The portal, and the seven application types it publishes." },
+          { title: "Zero Trust Network Access", href: "/zero-trust-network-access/", kind: "platform", desc: "The agent path for everything a browser cannot render." },
+          { title: "Third-Party & Vendor Access", href: "/solutions/third-party-access/", kind: "solution", desc: "Scoped, time-boxed, recorded access for outside teams." },
+          { title: "BYOD Security", href: "/solutions/byod/", kind: "solution", desc: "Personal devices contained, no MDM." },
         ],
       },
       {
@@ -352,10 +352,10 @@ export const BODIES_D: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "Endpoint Controls", href: "/platform/endpoint-controls", kind: "platform", desc: "What the session allows after access is granted: the same rules, on the agent path." },
-          { title: "Zero Trust Application Access", href: "/zero-trust-application-access", kind: "platform", desc: "Web, SSH, RDP and thick clients under one policy." },
-          { title: "BYOD Security", href: "/solutions/byod", kind: "solution", desc: "Personal devices contained, no MDM." },
-          { title: "Clientless Remote Access", href: "/clientless-remote-access", kind: "solution", desc: "Applications in a tab, nothing installed." },
+          { title: "Endpoint Controls", href: "/platform/endpoint-controls/", kind: "platform", desc: "What the session allows after access is granted: the same rules, on the agent path." },
+          { title: "Zero Trust Application Access", href: "/zero-trust-application-access/", kind: "platform", desc: "Web, SSH, RDP and thick clients under one policy." },
+          { title: "BYOD Security", href: "/solutions/byod/", kind: "solution", desc: "Personal devices contained, no MDM." },
+          { title: "Clientless Remote Access", href: "/clientless-remote-access/", kind: "solution", desc: "Applications in a tab, nothing installed." },
         ],
       },
       {
@@ -374,7 +374,7 @@ export const BODIES_D: SolutionBodies = {
       h1: "What is Zero Trust? The complete guide.",
       highlight: "The complete guide.",
       sub: "Security used to be a castle with a moat: inside the wall, trusted. The wall is gone. Applications live everywhere and so do the people. Zero Trust is the model that replaced it: no implicit trust for anyone, continuous verification, and access to exactly what was asked for.",
-      secondary: { label: "Craft a strategy", href: "/craft-a-zero-trust-strategy" },
+      secondary: { label: "Craft a strategy", href: "/craft-a-zero-trust-strategy/" },
       /* The one hero on the site whose artwork is a component rather
          than a rendered scene: a zero built out of the vocabulary,
          which re-spells itself in InstaSafe's own terms on hover. It
@@ -410,10 +410,10 @@ export const BODIES_D: SolutionBodies = {
         emphasis: "every Zero Trust model has.",
         sub: "Zero Trust is a combination of capabilities rather than one control. These four are the skeleton; a platform is how they are made to agree with each other.",
         rows: [
-          { k: "IDENTITY & ACCESS", Icon: Fingerprint, text: "Authentication that considers the person and the device, with multi-factor authentication as the second layer on top of a password, or in place of it.", href: "/platform/iam" },
-          { k: "MICRO-SEGMENTATION", Icon: Path, text: "The estate divided into isolated segments, each with its own perimeter. A person reaches a segment by rule, so a breached device cannot move sideways.", href: "/zero-trust-network-access" },
-          { k: "POLICY ENGINE", Icon: ListChecks, text: "Every request evaluated against identity, device identity and posture, location and behaviour, and answered on a need-to-know basis.", href: "/platform/trust-engine" },
-          { k: "VISIBILITY", Icon: Eye, text: "Complete, real-time visibility of user and network activity. The posture of the whole estate is readable from one place.", href: "/platform/endpoint-controls" },
+          { k: "IDENTITY & ACCESS", Icon: Fingerprint, text: "Authentication that considers the person and the device, with multi-factor authentication as the second layer on top of a password, or in place of it.", href: "/platform/iam/" },
+          { k: "MICRO-SEGMENTATION", Icon: Path, text: "The estate divided into isolated segments, each with its own perimeter. A person reaches a segment by rule, so a breached device cannot move sideways.", href: "/zero-trust-network-access/" },
+          { k: "POLICY ENGINE", Icon: ListChecks, text: "Every request evaluated against identity, device identity and posture, location and behaviour, and answered on a need-to-know basis.", href: "/platform/trust-engine/" },
+          { k: "VISIBILITY", Icon: Eye, text: "Complete, real-time visibility of user and network activity. The posture of the whole estate is readable from one place.", href: "/platform/endpoint-controls/" },
         ],
       },
       {
@@ -487,10 +487,10 @@ export const BODIES_D: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "Craft a Zero Trust strategy", href: "/craft-a-zero-trust-strategy", kind: "resource", desc: "The five-step path, mapped to how InstaSafe actually deploys." },
-          { title: "Zero Trust Network Access", href: "/zero-trust-network-access", kind: "platform", desc: "Users reach the app, never the network behind it." },
-          { title: "The Trust Engine", href: "/platform/trust-engine", kind: "platform", desc: "Where the conditions are weighed and the answer comes back." },
-          { title: "Why InstaSafe", href: "/why-instasafe-zero-trust", kind: "resource", desc: "The premise, the architecture, and what it costs an attacker." },
+          { title: "Craft a Zero Trust strategy", href: "/craft-a-zero-trust-strategy/", kind: "resource", desc: "The five-step path, mapped to how InstaSafe actually deploys." },
+          { title: "Zero Trust Network Access", href: "/zero-trust-network-access/", kind: "platform", desc: "Users reach the app, never the network behind it." },
+          { title: "The Trust Engine", href: "/platform/trust-engine/", kind: "platform", desc: "Where the conditions are weighed and the answer comes back." },
+          { title: "Why InstaSafe", href: "/why-instasafe-zero-trust/", kind: "resource", desc: "The premise, the architecture, and what it costs an attacker." },
         ],
       },
       {
@@ -509,7 +509,7 @@ export const BODIES_D: SolutionBodies = {
       h1: "Craft a Zero Trust strategy.",
       highlight: "strategy.",
       sub: "A step-by-step path from an audit of what you have to a network nothing can find. It is mapped to how InstaSafe actually deploys, not to a slide.",
-      secondary: { label: "What is Zero Trust?", href: "/what-is-zero-trust" },
+      secondary: { label: "What is Zero Trust?", href: "/what-is-zero-trust/" },
       /* The page is about starting a programme, so the first thing it
          asks you to do is draw the zero. It is a flourish and nothing
          more: the pad is an anchor to the first section, every section
@@ -569,7 +569,7 @@ export const BODIES_D: SolutionBodies = {
         id: "scope",
         label: "Honest scope",
         text: "A strategy is not a purchase order. The five steps are sequence and discipline; a platform is how the design in step four gets enforced and the monitoring in step five gets a log. InstaSafe is the platform. The audit, the inventory and the catalogue are yours, and the walkthrough starts there.",
-        href: { label: "What is Zero Trust?", href: "/what-is-zero-trust" },
+        href: { label: "What is Zero Trust?", href: "/what-is-zero-trust/" },
       },
       {
         kind: "outcomes",
@@ -601,10 +601,10 @@ export const BODIES_D: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "What is Zero Trust?", href: "/what-is-zero-trust", kind: "resource", desc: "The model, the principles, and how the InstaSafe architecture enforces them." },
-          { title: "VPN Alternative", href: "/solutions/vpn-alternative", kind: "solution", desc: "The staged switch, app by app." },
-          { title: "Compliance & Regulatory", href: "/solutions/compliance", kind: "solution", desc: "The control is the evidence, ready to export." },
-          { title: "Why InstaSafe", href: "/why-instasafe-zero-trust", kind: "resource", desc: "The premise, the architecture, and what it costs an attacker." },
+          { title: "What is Zero Trust?", href: "/what-is-zero-trust/", kind: "resource", desc: "The model, the principles, and how the InstaSafe architecture enforces them." },
+          { title: "VPN Alternative", href: "/solutions/vpn-alternative/", kind: "solution", desc: "The staged switch, app by app." },
+          { title: "Compliance & Regulatory", href: "/solutions/compliance/", kind: "solution", desc: "The control is the evidence, ready to export." },
+          { title: "Why InstaSafe", href: "/why-instasafe-zero-trust/", kind: "resource", desc: "The premise, the architecture, and what it costs an attacker." },
         ],
       },
       {
@@ -692,10 +692,10 @@ export const BODIES_D: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "Government & PSU", href: "/industries/government-psu", kind: "industry", desc: "Institutional-scale access with sovereign deployment." },
-          { title: "Trust Center", href: "/security", kind: "resource", desc: "Certifications, architecture and the evidence behind the claims." },
-          { title: "Zero Trust Network Access", href: "/zero-trust-network-access", kind: "platform", desc: "The product on the WebVPN listing." },
-          { title: "Multi-Factor Authentication", href: "/multifactor-authentication", kind: "platform", desc: "The product on the MFA listing." },
+          { title: "Government & PSU", href: "/industries/government-psu/", kind: "industry", desc: "Institutional-scale access with sovereign deployment." },
+          { title: "Trust Center", href: "/security/", kind: "resource", desc: "Certifications, architecture and the evidence behind the claims." },
+          { title: "Zero Trust Network Access", href: "/zero-trust-network-access/", kind: "platform", desc: "The product on the WebVPN listing." },
+          { title: "Multi-Factor Authentication", href: "/multifactor-authentication/", kind: "platform", desc: "The product on the MFA listing." },
         ],
       },
       {
@@ -709,19 +709,19 @@ export const BODIES_D: SolutionBodies = {
 
   /* ═══════════════════════ LEGAL ═══════════════════════ */
   "/privacy-policy": {
-    hero: { eyebrow: "LEGAL", h1: "Privacy Policy.", highlight: "Policy.", sub: "How InstaSafe collects, uses and protects personal data across the website, the products and the services around them.", primary: { label: "Contact us", href: "/contact-us" } },
+    hero: { eyebrow: "LEGAL", h1: "Privacy Policy.", highlight: "Policy.", sub: "How InstaSafe collects, uses and protects personal data across the website, the products and the services around them.", primary: { label: "Contact us", href: "/contact-us/" } },
     sections: [{ kind: "node", id: "policy", node: <LegalProse doc="privacy-policy" /> }],
   },
   "/terms-and-conditions": {
-    hero: { eyebrow: "LEGAL", h1: "Terms & Conditions.", highlight: "Conditions.", sub: "The end-user agreement that governs the InstaSafe cloud security service and the use of this website.", primary: { label: "Contact us", href: "/contact-us" } },
+    hero: { eyebrow: "LEGAL", h1: "Terms & Conditions.", highlight: "Conditions.", sub: "The end-user agreement that governs the InstaSafe cloud security service and the use of this website.", primary: { label: "Contact us", href: "/contact-us/" } },
     sections: [{ kind: "node", id: "terms", node: <LegalProse doc="terms-and-conditions" /> }],
   },
   "/ios-app-terms-of-use": {
-    hero: { eyebrow: "LEGAL", h1: "iOS App Terms of Use.", highlight: "Use.", sub: "What the InstaSafe iOS agent collects, what it never does, and how to reach us about it.", primary: { label: "Contact us", href: "/contact-us" } },
+    hero: { eyebrow: "LEGAL", h1: "iOS App Terms of Use.", highlight: "Use.", sub: "What the InstaSafe iOS agent collects, what it never does, and how to reach us about it.", primary: { label: "Contact us", href: "/contact-us/" } },
     sections: [{ kind: "node", id: "terms", node: <LegalProse doc="ios-app-terms-of-use" /> }],
   },
   "/sitemap": {
-    hero: { eyebrow: "SITEMAP", h1: "Find your way around.", highlight: "your way", sub: "Every page on the InstaSafe site, in one place.", primary: { label: "Book a demo", href: "/book-a-demo" } },
+    hero: { eyebrow: "SITEMAP", h1: "Find your way around.", highlight: "your way", sub: "Every page on the InstaSafe site, in one place.", primary: { label: "Book a demo", href: "/book-a-demo/" } },
     sections: [{ kind: "node", id: "pages", node: <SitemapLinks /> }],
   },
 
@@ -791,12 +791,12 @@ export const BODIES_D: SolutionBodies = {
         emphasis: "removes.",
         sub: "Six design decisions, each one closing a class of risk rather than detecting it.",
         rows: [
-          { k: "SPLIT PLANE", Icon: Path, text: "Control plane and data plane are separate systems. Trust is established in one; data moves in the other, device to application, never through InstaSafe.", href: "/why-instasafe-zero-trust" },
-          { k: "DROP-ALL GATEWAY", Icon: Prohibit, text: "The gateway drops every packet it has not been told to expect. Nothing on the internet can learn the address exists, let alone fingerprint it.", href: "/zero-trust-network-access" },
+          { k: "SPLIT PLANE", Icon: Path, text: "Control plane and data plane are separate systems. Trust is established in one; data moves in the other, device to application, never through InstaSafe.", href: "/why-instasafe-zero-trust/" },
+          { k: "DROP-ALL GATEWAY", Icon: Prohibit, text: "The gateway drops every packet it has not been told to expect. Nothing on the internet can learn the address exists, let alone fingerprint it.", href: "/zero-trust-network-access/" },
           { k: "SINGLE-PACKET AUTHORISATION", Icon: Key, text: "One signed message tells the gateway to expect one authenticated device. The door opens for that device, for that session, and stays dark to everyone else." },
-          { k: "PER-APPLICATION SESSIONS", Icon: LockKey, text: "Access is to the one application requested, never to the segment it lives on. Lateral movement has no path to travel.", href: "/zero-trust-application-access" },
-          { k: "DEVICE TRUST", Icon: Fingerprint, text: "A device certificate binds the account to hardware you approved; posture checks decide whether that hardware is fit to open a session, and keep deciding during it.", href: "/zero-trust-features/device-posture-check" },
-          { k: "THE RECORD", Icon: FileText, text: "Every decision (grant, refusal, step-up, revocation) writes an event with the person, the device and the context. It exports to your SIEM in the formats you already ingest.", href: "/platform/endpoint-controls" },
+          { k: "PER-APPLICATION SESSIONS", Icon: LockKey, text: "Access is to the one application requested, never to the segment it lives on. Lateral movement has no path to travel.", href: "/zero-trust-application-access/" },
+          { k: "DEVICE TRUST", Icon: Fingerprint, text: "A device certificate binds the account to hardware you approved; posture checks decide whether that hardware is fit to open a session, and keep deciding during it.", href: "/zero-trust-features/device-posture-check/" },
+          { k: "THE RECORD", Icon: FileText, text: "Every decision (grant, refusal, step-up, revocation) writes an event with the person, the device and the context. It exports to your SIEM in the formats you already ingest.", href: "/platform/endpoint-controls/" },
         ],
       },
       {
@@ -825,10 +825,10 @@ export const BODIES_D: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "Compliance & Regulatory", href: "/solutions/compliance", kind: "solution", desc: "The control mappings, and the evidence each one exports." },
-          { title: "Why InstaSafe", href: "/why-instasafe-zero-trust", kind: "resource", desc: "The premise, the architecture, and what it costs an attacker." },
-          { title: "InstaSafe on GeM", href: "/instasafe-on-gem", kind: "resource", desc: "Procure through the Government e-Marketplace." },
-          { title: "About Us", href: "/about-us", kind: "resource", desc: "Who we are, where we are, and what we have shipped since 2012." },
+          { title: "Compliance & Regulatory", href: "/solutions/compliance/", kind: "solution", desc: "The control mappings, and the evidence each one exports." },
+          { title: "Why InstaSafe", href: "/why-instasafe-zero-trust/", kind: "resource", desc: "The premise, the architecture, and what it costs an attacker." },
+          { title: "InstaSafe on GeM", href: "/instasafe-on-gem/", kind: "resource", desc: "Procure through the Government e-Marketplace." },
+          { title: "About Us", href: "/about-us/", kind: "resource", desc: "Who we are, where we are, and what we have shipped since 2012." },
         ],
       },
       {
@@ -847,17 +847,17 @@ export const BODIES_D: SolutionBodies = {
       h1: "The Zero Trust glossary.",
       highlight: "glossary.",
       sub: "A hundred terms behind Zero Trust, ZTNA, identity and the access controls that make them work. Each is defined in one plain paragraph, and each leads to the part of the platform where it turns up.",
-      secondary: { label: "What is Zero Trust?", href: "/what-is-zero-trust" },
+      secondary: { label: "What is Zero Trust?", href: "/what-is-zero-trust/" },
     },
     sections: [
       { kind: "node", id: "terms", node: <GlossaryList /> },
       {
         kind: "related",
         links: [
-          { title: "What is Zero Trust?", href: "/what-is-zero-trust", kind: "resource", desc: "The model, the principles, and how the architecture enforces them." },
-          { title: "Craft a Zero Trust strategy", href: "/craft-a-zero-trust-strategy", kind: "resource", desc: "Five steps, in the order that works." },
-          { title: "Platform Overview", href: "/platform", kind: "platform", desc: "How the whole console fits together." },
-          { title: "Blog", href: "/blog", kind: "resource", desc: "Zero Trust, access and India compliance, written as it happens." },
+          { title: "What is Zero Trust?", href: "/what-is-zero-trust/", kind: "resource", desc: "The model, the principles, and how the architecture enforces them." },
+          { title: "Craft a Zero Trust strategy", href: "/craft-a-zero-trust-strategy/", kind: "resource", desc: "Five steps, in the order that works." },
+          { title: "Platform Overview", href: "/platform/", kind: "platform", desc: "How the whole console fits together." },
+          { title: "Blog", href: "/blog/", kind: "resource", desc: "Zero Trust, access and India compliance, written as it happens." },
         ],
       },
       {
@@ -877,7 +877,7 @@ export const BODIES_D: SolutionBodies = {
       highlight: "2023.",
       sub: "Where enterprises are on the road from perimeter to Zero Trust, what is pushing them, and what they are asking for first, from a survey of enterprise IT and security leaders.",
       primary: { label: "Download the report", href: "#download" },
-      secondary: { label: "What is Zero Trust?", href: "/what-is-zero-trust" },
+      secondary: { label: "What is Zero Trust?", href: "/what-is-zero-trust/" },
     },
     sections: [
       {
@@ -912,12 +912,12 @@ export const BODIES_D: SolutionBodies = {
         emphasis: "points to.",
         sub: "The survey asked what enterprises want. These are the parts of the platform that answer each one.",
         rows: [
-          { k: "THIRD-PARTY ACCESS", Icon: UsersThree, text: "Scoped, time-boxed, recorded access for outside teams: exactly the systems in scope, from devices you do not manage.", href: "/solutions/third-party-access" },
-          { k: "MFA", Icon: Fingerprint, text: "Six authentication methods, standing alone or inside every access decision.", href: "/multifactor-authentication" },
-          { k: "DEVICE BINDING", Icon: Laptop, text: "Every account tied to hardware you have approved, through a device certificate.", href: "/zero-trust-features/device-binding" },
-          { k: "VPN SECURITY", Icon: ShieldCheck, text: "A gateway that stays dark until an authenticated request arrives, and nothing that listens on the public internet.", href: "/solutions/vpn-alternative" },
-          { k: "VPN LATENCY", Icon: Timer, text: "Direct, per-application connections with no hairpin through a concentrator.", href: "/solutions/vpn-alternative" },
-          { k: "RUNNING BOTH", Icon: Path, text: "The staged migration: the VPN alongside, application by application, until there is nothing left on it.", href: "/craft-a-zero-trust-strategy" },
+          { k: "THIRD-PARTY ACCESS", Icon: UsersThree, text: "Scoped, time-boxed, recorded access for outside teams: exactly the systems in scope, from devices you do not manage.", href: "/solutions/third-party-access/" },
+          { k: "MFA", Icon: Fingerprint, text: "Six authentication methods, standing alone or inside every access decision.", href: "/multifactor-authentication/" },
+          { k: "DEVICE BINDING", Icon: Laptop, text: "Every account tied to hardware you have approved, through a device certificate.", href: "/zero-trust-features/device-binding/" },
+          { k: "VPN SECURITY", Icon: ShieldCheck, text: "A gateway that stays dark until an authenticated request arrives, and nothing that listens on the public internet.", href: "/solutions/vpn-alternative/" },
+          { k: "VPN LATENCY", Icon: Timer, text: "Direct, per-application connections with no hairpin through a concentrator.", href: "/solutions/vpn-alternative/" },
+          { k: "RUNNING BOTH", Icon: Path, text: "The staged migration: the VPN alongside, application by application, until there is nothing left on it.", href: "/craft-a-zero-trust-strategy/" },
         ],
       },
       {
@@ -933,10 +933,10 @@ export const BODIES_D: SolutionBodies = {
       {
         kind: "related",
         links: [
-          { title: "What is Zero Trust?", href: "/what-is-zero-trust", kind: "resource", desc: "The model, the principles, and how the architecture enforces them." },
-          { title: "VPN Alternative", href: "/solutions/vpn-alternative", kind: "solution", desc: "The staged switch, app by app." },
-          { title: "Third-Party & Vendor Access", href: "/solutions/third-party-access", kind: "solution", desc: "Scoped, time-boxed, recorded access for outside teams." },
-          { title: "Resource Center", href: "/resource-center", kind: "resource", desc: "Whitepapers, datasheets and webinars." },
+          { title: "What is Zero Trust?", href: "/what-is-zero-trust/", kind: "resource", desc: "The model, the principles, and how the architecture enforces them." },
+          { title: "VPN Alternative", href: "/solutions/vpn-alternative/", kind: "solution", desc: "The staged switch, app by app." },
+          { title: "Third-Party & Vendor Access", href: "/solutions/third-party-access/", kind: "solution", desc: "Scoped, time-boxed, recorded access for outside teams." },
+          { title: "Resource Center", href: "/resource-center/", kind: "resource", desc: "Whitepapers, datasheets and webinars." },
         ],
       },
       {

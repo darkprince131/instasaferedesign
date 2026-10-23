@@ -120,7 +120,7 @@ export function IzFindLogin() {
               who turns out not to be an end user at all. */}
           <p className="izfl-demo-out">
             Not an InstaSafe user yet, and here to evaluate it?{" "}
-            <a className="izfl-demo-link" href="/book-a-demo">
+            <a className="izfl-demo-link" href="/book-a-demo/">
               Book a demo instead
             </a>
             .

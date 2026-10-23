@@ -163,14 +163,14 @@ const PEOPLE = [
    Module names and one-liners are the preview's rotation copy; the
    hrefs are the live routes each module already owns. */
 const MODULES = [
-  { k: "ZTNA", d: "Network access rebuilt on verify-then-connect.", href: "/zero-trust-network-access" },
-  { k: "ZTAA", d: "Application access without network access.", href: "/zero-trust-application-access" },
-  { k: "IAM", d: "One identity source of truth for every request.", href: "/platform/iam" },
-  { k: "SSO", d: "Every application behind one front door.", href: "/zero-trust-features/single-sign-on" },
-  { k: "MFA", d: "Six methods, applied where risk demands it.", href: "/multifactor-authentication" },
-  { k: "Posture", d: "25 named device checks, re-run mid-session.", href: "/zero-trust-features/device-posture-check" },
-  { k: "Sessions", d: "Privileged sessions recorded, not remembered.", href: "/platform/endpoint-controls" },
-  { k: "Database", d: "Query-level access to the crown jewels.", href: "/solutions/database-access" },
+  { k: "ZTNA", d: "Network access rebuilt on verify-then-connect.", href: "/zero-trust-network-access/" },
+  { k: "ZTAA", d: "Application access without network access.", href: "/zero-trust-application-access/" },
+  { k: "IAM", d: "One identity source of truth for every request.", href: "/platform/iam/" },
+  { k: "SSO", d: "Every application behind one front door.", href: "/zero-trust-features/single-sign-on/" },
+  { k: "MFA", d: "Six methods, applied where risk demands it.", href: "/multifactor-authentication/" },
+  { k: "Posture", d: "25 named device checks, re-run mid-session.", href: "/zero-trust-features/device-posture-check/" },
+  { k: "Sessions", d: "Privileged sessions recorded, not remembered.", href: "/platform/endpoint-controls/" },
+  { k: "Database", d: "Query-level access to the crown jewels.", href: "/solutions/database-access/" },
 ];
 
 /* ---------- S6 · values ---------- */
@@ -642,11 +642,11 @@ export function AboutPage() {
               </p>
               <div className="ab-hero-cta">
                 <Magnetic>
-                  <a href="/careers" className="iz-btn iz-btn-pri">
+                  <a href="/careers/" className="iz-btn iz-btn-pri">
                     Join us
                   </a>
                 </Magnetic>
-                <a href="/why-instasafe-zero-trust" className="iz-btn iz-btn-ghost">
+                <a href="/why-instasafe-zero-trust/" className="iz-btn iz-btn-ghost">
                   Why InstaSafe
                 </a>
               </div>
@@ -888,7 +888,7 @@ export function AboutPage() {
                 through a distribution network that includes Ingram Micro globally. An InstaSafe rollout in Lagos,
                 Manila or São Paulo comes with local hands, local hours and local paper.
               </p>
-              <a className="ab-link" href="/partners">
+              <a className="ab-link" href="/partners/">
                 Meet the partner network <ArrowUpRight weight="bold" aria-hidden="true" />
               </a>
             </div>
@@ -1049,7 +1049,7 @@ export function AboutPage() {
                 </ul>
                 <p className="ab-wall-tail">
                   Users Love Us is awarded once a product passes G2&apos;s review threshold, and it does not expire.
-                  <a className="ab-link" href="/awards">
+                  <a className="ab-link" href="/awards/">
                     See every award and recognition <ArrowUpRight weight="bold" aria-hidden="true" />
                   </a>
                 </p>
@@ -1063,7 +1063,7 @@ export function AboutPage() {
       <section className="ab-sec ab-sec--slim" id="customers">
         <div className="iz-wrap ab-trusted">
           <h2 className="ab-trusted-h">150+ enterprises run access on InstaSafe.</h2>
-          <a className="ab-link" href="/case-studies">
+          <a className="ab-link" href="/case-studies/">
             See customer stories <ArrowUpRight weight="bold" aria-hidden="true" />
           </a>
         </div>
@@ -1097,14 +1097,14 @@ export function AboutPage() {
           </ul>
 
           <div className="ab-news-foot">
-            <a className="ab-link" href="/instasafe-newsroom">
+            <a className="ab-link" href="/instasafe-newsroom/">
               All news <ArrowUpRight weight="bold" aria-hidden="true" />
             </a>
             {/* The preview's second link was "Meet us in person →", for an
                 events page that does not exist on this site. Rather than
                 point a real CTA at a near-miss, it goes to the awards
                 index — the other place the press coverage leads. */}
-            <a className="ab-link" href="/awards">
+            <a className="ab-link" href="/awards/">
               Awards and recognition <ArrowUpRight weight="bold" aria-hidden="true" />
             </a>
           </div>
@@ -1125,11 +1125,11 @@ export function AboutPage() {
             </p>
             <div className="ab-hero-cta">
               <Magnetic>
-                <a href="/careers" className="iz-btn iz-btn-pri">
+                <a href="/careers/" className="iz-btn iz-btn-pri">
                   Open roles
                 </a>
               </Magnetic>
-              <a data-cta="about_page" href="/book-a-demo" className="iz-btn iz-btn-ghost">
+              <a data-cta="about_page" href="/book-a-demo/" className="iz-btn iz-btn-ghost">
                 Book a demo
               </a>
             </div>
@@ -1155,9 +1155,9 @@ export function AboutPage() {
         }
         sub="Bring us the estate you actually have: the VPN, the contractors, the unmanaged laptops. We will show you what verify-then-connect does to it."
         secondaryLabel="Meet the team"
-        secondaryHref="/careers"
+        secondaryHref="/careers/"
         tertiaryLabel="Regulated, air-gapped, or on-premise? See deployment options"
-        tertiaryHref="/why-instasafe-zero-trust"
+        tertiaryHref="/why-instasafe-zero-trust/"
       />
       <IzFooterGrid />
     </div>

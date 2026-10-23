@@ -537,7 +537,7 @@ export function IzAccessEngine({
                 </li>
               ))}
             </ul>
-            <a className="izae-cta" data-cta="access_engine" href="/book-a-demo">
+            <a className="izae-cta" data-cta="access_engine" href="/book-a-demo/">
               See it in action
               <ArrowRight weight="bold" aria-hidden="true" />
             </a>
@@ -565,7 +565,7 @@ export function IzAccessEngine({
                 </div>
               ))}
             </dl>
-            <a className="izae-proof-cta" href="/platform">
+            <a className="izae-proof-cta" href="/platform/">
               {active.proofCta}
               <ArrowRight weight="bold" aria-hidden="true" />
             </a>

@@ -257,11 +257,11 @@ export function ScaffoldPage({ page }: { page: PageDef }) {
               </h1>
               <p className="izsc-sub">{page.sub}</p>
               <div className="izsc-cta">
-                <a data-cta="scaffold_page_hero" className="izsc-btn izsc-btn--primary" href="/book-a-demo">
+                <a data-cta="scaffold_page_hero" className="izsc-btn izsc-btn--primary" href="/book-a-demo/">
                   Book a demo
                   <ArrowRight weight="bold" aria-hidden="true" />
                 </a>
-                <a className="izsc-btn" href="/platform">
+                <a className="izsc-btn" href="/platform/">
                   Explore the platform
                   <ArrowUpRight weight="bold" aria-hidden="true" />
                 </a>
@@ -359,7 +359,7 @@ export function ScaffoldPage({ page }: { page: PageDef }) {
             <p className="izsc-sub">
               A 30-minute walkthrough, tailored to your stack and deployment: cloud, on-premise or hybrid.
             </p>
-            <a data-cta="scaffold_page_final" className="izsc-btn izsc-btn--primary" href="/book-a-demo">
+            <a data-cta="scaffold_page_final" className="izsc-btn izsc-btn--primary" href="/book-a-demo/">
               Book a demo
               <ArrowRight weight="bold" aria-hidden="true" />
             </a>

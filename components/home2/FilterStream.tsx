@@ -111,7 +111,7 @@ const Arrow = (
 
 /* `embed` renders only the marquee animation (no card chrome / footer)
    so it can be dropped into another card's media slot. */
-export function FilterStream({ href = "/zero-trust-network-access", embed = false }: { href?: string; embed?: boolean }) {
+export function FilterStream({ href = "/zero-trust-network-access/", embed = false }: { href?: string; embed?: boolean }) {
   const stage = (
     <div className={`fs-stage${embed ? " embed" : ""}`} aria-hidden="true">
       {ROWS.map((row, ri) => (

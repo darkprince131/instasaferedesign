@@ -46,7 +46,7 @@ export default function SsoPageV2() {
               SSO with MFA and device trust layered in at the login. See it on your own apps in 30 minutes.
             </p>
             <div className="mt-9 flex justify-center">
-              <a href="/book-a-demo" className="group inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-8 py-4 text-base font-semibold text-[var(--btn-fg)] transition-transform hover:scale-[1.03]">
+              <a href="/book-a-demo/" className="group inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-8 py-4 text-base font-semibold text-[var(--btn-fg)] transition-transform hover:scale-[1.03]">
                 Book a demo
                 <ArrowRight weight="bold" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </a>

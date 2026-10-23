@@ -51,7 +51,7 @@ const LINKS = [
   },
 ];
 
-const PRIMARY = { label: "Book a demo", href: "/book-a-demo" };
+const PRIMARY = { label: "Book a demo", href: "/book-a-demo/" };
 
 /**
  * Resolves the theme the VISITOR is actually looking at.

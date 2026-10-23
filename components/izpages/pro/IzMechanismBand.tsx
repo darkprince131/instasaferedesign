@@ -43,7 +43,7 @@ export function IzMechanismBand({
     </>
   ),
   sub = "Identity, device, location, time and risk are one movement, evaluated together, on every request. The whole of it runs from one console.",
-  link = { label: "Inside the Trust Engine", href: "/platform/trust-engine" },
+  link = { label: "Inside the Trust Engine", href: "/platform/trust-engine/" },
 }: {
   title?: React.ReactNode;
   sub?: string;

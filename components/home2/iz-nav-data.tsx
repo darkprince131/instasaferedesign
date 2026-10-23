@@ -204,37 +204,37 @@ export const PANES: Pane[] = [
   {
     key: "platform",
     label: "Platform",
-    href: "/platform",
+    href: "/platform/",
     cols: [
       {
         kind: "cells",
         head: "Identity & device",
         items: [
-          { t: "Multi-Factor Authentication", d: "6 MFA methods including push, TOTP and biometric", href: "/multifactor-authentication", Icon: Fingerprint },
-          { t: "Single Sign-On", d: "One login across every app you run", href: "/zero-trust-features/single-sign-on", Icon: SignIn },
-          { t: "Device Binding", d: "Every account tied to hardware you have approved", href: "/zero-trust-features/device-binding", Icon: DeviceMobile },
-          { t: "Device Posture Check", d: "25 posture checks across 1,500+ OS and device combinations", href: "/zero-trust-features/device-posture-check", Icon: Devices },
-          { t: "Always-On Connectivity", d: "Tunnel up at boot, off the device certificate", href: "/zero-trust-features/always-on", Icon: PlugsConnected },
+          { t: "Multi-Factor Authentication", d: "6 MFA methods including push, TOTP and biometric", href: "/multifactor-authentication/", Icon: Fingerprint },
+          { t: "Single Sign-On", d: "One login across every app you run", href: "/zero-trust-features/single-sign-on/", Icon: SignIn },
+          { t: "Device Binding", d: "Every account tied to hardware you have approved", href: "/zero-trust-features/device-binding/", Icon: DeviceMobile },
+          { t: "Device Posture Check", d: "25 posture checks across 1,500+ OS and device combinations", href: "/zero-trust-features/device-posture-check/", Icon: Devices },
+          { t: "Always-On Connectivity", d: "Tunnel up at boot, off the device certificate", href: "/zero-trust-features/always-on/", Icon: PlugsConnected },
           /* Beside Always-On and Device Binding on purpose: the three are
              the infrastructure cluster — what the agent does to the
              machine itself, before anyone signs in. */
-          { t: "Domain Joining", d: "Remote machines join AD with the controller never exposed", href: "/domain-joining", Icon: HardDrives },
-          { t: "Identity & Access Management", d: "Directories, protocols and lifecycle in one console", href: "/platform/iam", Icon: IdentificationCard },
+          { t: "Domain Joining", d: "Remote machines join AD with the controller never exposed", href: "/domain-joining/", Icon: HardDrives },
+          { t: "Identity & Access Management", d: "Directories, protocols and lifecycle in one console", href: "/platform/iam/", Icon: IdentificationCard },
         ],
       },
       {
         kind: "cells",
         head: "Zero Trust access",
         items: [
-          { t: "Zero Trust Network Access", d: "Users reach the app, never the network behind it", href: "/zero-trust-network-access", Icon: Lock },
-          { t: "Zero Trust Application Access", d: "Web, SSH, RDP and thick clients under one policy", href: "/zero-trust-application-access", Icon: AppWindow },
-          { t: "Secure Enterprise Browser", d: "Chromium with the controls at the tab: DLP on any device", href: "/secure-enterprise-browser", Icon: Browser },
-          { t: "Endpoint Controls", d: "What the session allows after access is granted", href: "/platform/endpoint-controls", Icon: ClipboardText },
-          { t: "Contextual Access", d: "IP, location, time, device and role on every request", href: "/platform/contextual-access", Icon: SlidersHorizontal },
+          { t: "Zero Trust Network Access", d: "Users reach the app, never the network behind it", href: "/zero-trust-network-access/", Icon: Lock },
+          { t: "Zero Trust Application Access", d: "Web, SSH, RDP and thick clients under one policy", href: "/zero-trust-application-access/", Icon: AppWindow },
+          { t: "Secure Enterprise Browser", d: "Chromium with the controls at the tab: DLP on any device", href: "/secure-enterprise-browser/", Icon: Browser },
+          { t: "Endpoint Controls", d: "What the session allows after access is granted", href: "/platform/endpoint-controls/", Icon: ClipboardText },
+          { t: "Contextual Access", d: "IP, location, time, device and role on every request", href: "/platform/contextual-access/", Icon: SlidersHorizontal },
           /* directly under Contextual Access on purpose: that entry supplies
              the conditions, this one is what weighs them and answers. */
-          { t: "The Trust Engine", d: "Where the conditions are weighed and the answer comes back", href: "/platform/trust-engine", Icon: Scales },
-          { t: "Platform Overview", d: "How the whole console fits together", href: "/platform", Icon: Compass },
+          { t: "The Trust Engine", d: "Where the conditions are weighed and the answer comes back", href: "/platform/trust-engine/", Icon: Scales },
+          { t: "Platform Overview", d: "How the whole console fits together", href: "/platform/", Icon: Compass },
         ],
       },
       {
@@ -247,14 +247,14 @@ export const PANES: Pane[] = [
           { n: "1,500+", l: "OS / device combos" },
         ],
         note: "Every control is enumerable. Auditors ask for the list, and we publish it.",
-        cta: { label: "Platform overview →", href: "/platform" },
+        cta: { label: "Platform overview →", href: "/platform/" },
       },
     ],
     strip: {
       note: "InstaSafe ZTNA · one platform",
       links: [
-        { label: "Integrations →", href: "/integrations" },
-        { label: "Partner program →", href: "/partners" },
+        { label: "Integrations →", href: "/integrations/" },
+        { label: "Partner program →", href: "/partners/" },
       ],
     },
   },
@@ -283,56 +283,56 @@ export const PANES: Pane[] = [
   {
     key: "solutions",
     label: "Solutions",
-    href: "/solutions",
+    href: "/solutions/",
     cols: [
       {
         kind: "cells",
         head: "Replace & modernise",
         items: [
-          { t: "VPN Alternative", d: "Per-app access, no network membership", href: "/solutions/vpn-alternative", Icon: ArrowsLeftRight },
-          { t: "VDI Alternative", d: "The app, without hosting a desktop farm", href: "/solutions/vdi-alternative", Icon: Monitor },
-          { t: "Legacy Application Access", d: "Governed in front, untouched behind", href: "/solutions/legacy-apps", Icon: Archive },
-          { t: "Secure Cloud & Multi-Cloud Access", d: "SaaS and cloud-private apps, one login", href: "/solutions/secure-cloud-access", Icon: CloudCheck },
-          { t: "Secure VoIP Access", d: "Softphones routed direct, quality intact", href: "/solutions/secure-voip", Icon: Phone },
+          { t: "VPN Alternative", d: "Per-app access, no network membership", href: "/solutions/vpn-alternative/", Icon: ArrowsLeftRight },
+          { t: "VDI Alternative", d: "The app, without hosting a desktop farm", href: "/solutions/vdi-alternative/", Icon: Monitor },
+          { t: "Legacy Application Access", d: "Governed in front, untouched behind", href: "/solutions/legacy-apps/", Icon: Archive },
+          { t: "Secure Cloud & Multi-Cloud Access", d: "SaaS and cloud-private apps, one login", href: "/solutions/secure-cloud-access/", Icon: CloudCheck },
+          { t: "Secure VoIP Access", d: "Softphones routed direct, quality intact", href: "/solutions/secure-voip/", Icon: Phone },
         ],
       },
       {
         kind: "cells",
         head: "People & places",
         items: [
-          { t: "Secure Remote Access", d: "One portal, every tool, anywhere", href: "/solutions/secure-remote-access", Icon: Laptop },
-          { t: "Hybrid & Work-From-Home", d: "The same door at the office and at home", href: "/solutions/hybrid-work", Icon: HouseLine },
-          { t: "BYOD Security", d: "Personal devices contained, no MDM", href: "/solutions/byod", Icon: DeviceMobile },
-          { t: "Third-Party & Vendor Access", d: "Exactly the systems in scope, time-boxed", href: "/solutions/third-party-access", Icon: UsersThree },
-          { t: "M&A Access Integration", d: "Day-one access, networks kept separate", href: "/solutions/mergers-acquisitions", Icon: GitMerge },
+          { t: "Secure Remote Access", d: "One portal, every tool, anywhere", href: "/solutions/secure-remote-access/", Icon: Laptop },
+          { t: "Hybrid & Work-From-Home", d: "The same door at the office and at home", href: "/solutions/hybrid-work/", Icon: HouseLine },
+          { t: "BYOD Security", d: "Personal devices contained, no MDM", href: "/solutions/byod/", Icon: DeviceMobile },
+          { t: "Third-Party & Vendor Access", d: "Exactly the systems in scope, time-boxed", href: "/solutions/third-party-access/", Icon: UsersThree },
+          { t: "M&A Access Integration", d: "Day-one access, networks kept separate", href: "/solutions/mergers-acquisitions/", Icon: GitMerge },
         ],
       },
       {
         kind: "cells",
         head: "Privileged & regulated",
         items: [
-          { t: "Privileged Access", d: "Harder gates, narrow windows, recorded", href: "/solutions/privileged-access", Icon: Key },
-          { t: "DevOps Security", d: "SSH, RDP and the toolchain, no subnet", href: "/solutions/devops-security", Icon: Terminal },
-          { t: "Secure Database Access", d: "Named sessions replace the shared key", href: "/solutions/database-access", Icon: Database },
-          { t: "Compliance & Regulatory", d: "The control is the evidence, ready to export", href: "/solutions/compliance", Icon: SealCheck },
-          { t: "Clientless Remote Access", d: "Web, RDP, SSH and VNC in a tab, nothing installed", href: "/clientless-remote-access", Icon: Cursor },
+          { t: "Privileged Access", d: "Harder gates, narrow windows, recorded", href: "/solutions/privileged-access/", Icon: Key },
+          { t: "DevOps Security", d: "SSH, RDP and the toolchain, no subnet", href: "/solutions/devops-security/", Icon: Terminal },
+          { t: "Secure Database Access", d: "Named sessions replace the shared key", href: "/solutions/database-access/", Icon: Database },
+          { t: "Compliance & Regulatory", d: "The control is the evidence, ready to export", href: "/solutions/compliance/", Icon: SealCheck },
+          { t: "Clientless Remote Access", d: "Web, RDP, SSH and VNC in a tab, nothing installed", href: "/clientless-remote-access/", Icon: Cursor },
         ],
       },
       {
         kind: "rail",
         head: "By industry",
         items: [
-          { t: "Banking & Finance", href: "/industries/banking", Icon: Bank },
-          { t: "NBFC & Lending", href: "/industries/nbfc", Icon: Vault },
-          { t: "Fintech", href: "/industries/fintech", Icon: CreditCard },
-          { t: "Insurance", href: "/industries/insurance", Icon: Umbrella },
-          { t: "Manufacturing", href: "/industries/manufacturing", Icon: Factory },
-          { t: "Energy & Utilities", href: "/industries/energy-utilities", Icon: Lightning },
-          { t: "Government & PSU", href: "/industries/government-psu", Icon: BuildingOffice },
-          { t: "Education", href: "/industries/education", Icon: GraduationCap },
-          { t: "IT / ITES", href: "/industries/it-ites", Icon: Code },
-          { t: "BPO & Contact Centres", href: "/industries/bpo", Icon: Headset },
-          { t: "Healthcare & Pharma", href: "/industries/healthcare-pharma", Icon: FirstAid },
+          { t: "Banking & Finance", href: "/industries/banking/", Icon: Bank },
+          { t: "NBFC & Lending", href: "/industries/nbfc/", Icon: Vault },
+          { t: "Fintech", href: "/industries/fintech/", Icon: CreditCard },
+          { t: "Insurance", href: "/industries/insurance/", Icon: Umbrella },
+          { t: "Manufacturing", href: "/industries/manufacturing/", Icon: Factory },
+          { t: "Energy & Utilities", href: "/industries/energy-utilities/", Icon: Lightning },
+          { t: "Government & PSU", href: "/industries/government-psu/", Icon: BuildingOffice },
+          { t: "Education", href: "/industries/education/", Icon: GraduationCap },
+          { t: "IT / ITES", href: "/industries/it-ites/", Icon: Code },
+          { t: "BPO & Contact Centres", href: "/industries/bpo/", Icon: Headset },
+          { t: "Healthcare & Pharma", href: "/industries/healthcare-pharma/", Icon: FirstAid },
           /* Five added 2026-09-05, taking the rail from eleven to
              sixteen. Sixteen rows will not stack in a 237px column
              beside three columns of five link cells — the pane would
@@ -340,27 +340,27 @@ export const PANES: Pane[] = [
              a FULL-WIDTH BAND under the three columns, four across, in
              the same compact grammar. See the `data-pane="solutions"`
              block in iznav.css; nothing changes here but the rows. */
-          { t: "Logistics", href: "/industries/logistics", Icon: Truck },
-          { t: "Real Estate", href: "/industries/real-estate", Icon: Blueprint },
-          { t: "Retail", href: "/industries/retail", Icon: Storefront },
-          { t: "SaaS & Digital Native", href: "/industries/saas", Icon: Stack },
-          { t: "B2B E-commerce", href: "/industries/b2b-ecommerce", Icon: ShoppingCart },
+          { t: "Logistics", href: "/industries/logistics/", Icon: Truck },
+          { t: "Real Estate", href: "/industries/real-estate/", Icon: Blueprint },
+          { t: "Retail", href: "/industries/retail/", Icon: Storefront },
+          { t: "SaaS & Digital Native", href: "/industries/saas/", Icon: Stack },
+          { t: "B2B E-commerce", href: "/industries/b2b-ecommerce/", Icon: ShoppingCart },
         ],
       },
     ],
     strip: {
       note: "One policy engine, every situation",
-      links: [{ label: "All solutions →", href: "/solutions" }],
+      links: [{ label: "All solutions →", href: "/solutions/" }],
     },
   },
 
   /* plain link — no panel, no caret */
-  { key: "why", label: "Why InstaSafe", href: "/why-instasafe-zero-trust" },
+  { key: "why", label: "Why InstaSafe", href: "/why-instasafe-zero-trust/" },
 
   {
     key: "resources",
     label: "Resources",
-    href: "/resource-center",
+    href: "/resource-center/",
     cols: [
       {
         kind: "cells",
@@ -376,15 +376,15 @@ export const PANES: Pane[] = [
              Glossary's two rows below, and two near-identical books in
              one open panel reads as a duplicate row. */
           { t: "Documentation", d: "Admin guides, agents and API", href: "https://docs.instasafe.com/", Icon: BookOpen, ext: true },
-          { t: "Resource Center", d: "Whitepapers, datasheets and webinars", href: "/resource-center", Icon: ClipboardText },
-          { t: "Blog", d: "Zero Trust, access and India compliance", href: "/blog", Icon: Article },
+          { t: "Resource Center", d: "Whitepapers, datasheets and webinars", href: "/resource-center/", Icon: ClipboardText },
+          { t: "Blog", d: "Zero Trust, access and India compliance", href: "/blog/", Icon: Article },
           /* eight indexed stories and a hub with no chassis link until
              2026-09-06 — the one Resources destination a buyer asks for
              by name ("do you have a customer in my sector?") */
-          { t: "Case Studies", d: "Eight deployments, sector by sector", href: "/case-studies", Icon: Files },
-          { t: "Glossary", d: "The vocabulary of zero trust, defined without jargon", href: "/glossary", Icon: BookOpenText },
-          { t: "What is Zero Trust?", d: "The model, the principles, the architecture", href: "/what-is-zero-trust", Icon: ShieldCheck },
-          { t: "Craft a Zero Trust strategy", d: "Five steps, in the order that works", href: "/craft-a-zero-trust-strategy", Icon: MapTrifold },
+          { t: "Case Studies", d: "Eight deployments, sector by sector", href: "/case-studies/", Icon: Files },
+          { t: "Glossary", d: "The vocabulary of zero trust, defined without jargon", href: "/glossary/", Icon: BookOpenText },
+          { t: "What is Zero Trust?", d: "The model, the principles, the architecture", href: "/what-is-zero-trust/", Icon: ShieldCheck },
+          { t: "Craft a Zero Trust strategy", d: "Five steps, in the order that works", href: "/craft-a-zero-trust-strategy/", Icon: MapTrifold },
         ],
       },
       /* HEADED "Company", not "Company news". About Us and Partners are
@@ -399,9 +399,9 @@ export const PANES: Pane[] = [
         kind: "cells",
         head: "Company",
         items: [
-          { t: "About Us", d: "Who we are, where we are, and what we have shipped since 2012", href: "/about-us", Icon: Buildings },
-          { t: "Awards & Recognition", d: "What juries and analysts have said", href: "/awards", Icon: Trophy },
-          { t: "Newsroom", d: "Press, coverage and announcements", href: "/instasafe-newsroom", Icon: Newspaper },
+          { t: "About Us", d: "Who we are, where we are, and what we have shipped since 2012", href: "/about-us/", Icon: Buildings },
+          { t: "Awards & Recognition", d: "What juries and analysts have said", href: "/awards/", Icon: Trophy },
+          { t: "Newsroom", d: "Press, coverage and announcements", href: "/instasafe-newsroom/", Icon: Newspaper },
           /* SECOND external cell in the nav, and the only one outside the
              Learn column. The meetups site is a separate app on its own
              subdomain, so it can never be in the sitemap gate — and until
@@ -410,10 +410,10 @@ export const PANES: Pane[] = [
              both answer "where has InstaSafe been lately": one is what was
              written about us, the other is where we show up in person. */
           { t: "Events & Meetups", d: "Meetups, roundtables and conference sessions, upcoming and past", href: "https://meetups.instasafe.com/events", Icon: CalendarDots, ext: true },
-          { t: "Partner Program", d: "Resell, integrate or deliver InstaSafe with us", href: "/partners", Icon: Handshake },
-          { t: "Careers", d: "Open roles, straight from our recruiting system", href: "/careers", Icon: Briefcase, tag: "Hiring" },
-          { t: "Contact Us", d: "Sales, support, media, and the three offices", href: "/contact-us", Icon: Envelope },
-          { t: "InstaSafe on GeM", d: "Procure through the Government e-Marketplace", href: "/instasafe-on-gem", Icon: Bank },
+          { t: "Partner Program", d: "Resell, integrate or deliver InstaSafe with us", href: "/partners/", Icon: Handshake },
+          { t: "Careers", d: "Open roles, straight from our recruiting system", href: "/careers/", Icon: Briefcase, tag: "Hiring" },
+          { t: "Contact Us", d: "Sales, support, media, and the three offices", href: "/contact-us/", Icon: Envelope },
+          { t: "InstaSafe on GeM", d: "Procure through the Government e-Marketplace", href: "/instasafe-on-gem/", Icon: Bank },
         ],
       },
       /* ▸ THE THIRD COLUMN ◂ The pane grid has always reserved a 1fr
@@ -433,7 +433,7 @@ export const PANES: Pane[] = [
       {
         kind: "feature",
         head: "Featured",
-        href: "/case-studies/Zero-trust-for-logistics",
+        href: "/case-studies/Zero-trust-for-logistics/",
         title: "The exposed Linux server stopped being reachable.",
         desc: "An air-express and cargo operator put one access model in front of every application across its warehouse network.",
         cta: "Read the case study →",
@@ -444,7 +444,7 @@ export const PANES: Pane[] = [
     ],
     strip: {
       note: "Follow InstaSafe",
-      links: [{ label: "Browse all resources →", href: "/resource-center" }],
+      links: [{ label: "Browse all resources →", href: "/resource-center/" }],
       social: SOCIAL_LINKS,
     },
   },

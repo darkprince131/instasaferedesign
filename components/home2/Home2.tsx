@@ -280,7 +280,7 @@ export function Home2() {
           </div>
           <div className="iz-rows iz-reveal">
             {PILLARS.map((p, i) => (
-              <a key={p.name} href="/platform" className="iz-row">
+              <a key={p.name} href="/platform/" className="iz-row">
                 <span className="iz-row-i">{String(i + 1).padStart(2, "0")}</span>
                 <span className="iz-row-name">{p.name}</span>
                 <span className="iz-row-desc">{p.desc}</span>
@@ -354,7 +354,7 @@ export function Home2() {
                 ["Tunnel", "per session, per resource"],
               ]}
               ctaLabel="Explore ZTNA"
-              ctaHref="/zero-trust-network-access"
+              ctaHref="/zero-trust-network-access/"
             >
               <IzAppWindow compact />
             </ConsoleRow>
@@ -383,7 +383,7 @@ export function Home2() {
                 ["Reach", "only what is listed, nothing beside it"],
               ]}
               ctaLabel="Explore ZTAA"
-              ctaHref="/platform"
+              ctaHref="/platform/"
             >
               <IzUserPortal />
             </ConsoleRow>
@@ -509,10 +509,10 @@ export function Home2() {
               </tbody>
             </table>
             <div className="iz-hero-cta" style={{ marginTop: 24 }}>
-              <a data-cta="home2" href="/book-a-demo" className="iz-btn iz-btn-pri iz-btn-sm">
+              <a data-cta="home2" href="/book-a-demo/" className="iz-btn iz-btn-pri iz-btn-sm">
                 Book a demo <Arrow />
               </a>
-              <a href="/why-instasafe-zero-trust" className="iz-btn iz-btn-ghost iz-btn-sm">
+              <a href="/why-instasafe-zero-trust/" className="iz-btn iz-btn-ghost iz-btn-sm">
                 Why teams switch
               </a>
             </div>
@@ -546,10 +546,10 @@ export function Home2() {
         }
         sub="Who got in, from which device, to what, and when — recorded as it happens and exportable to whatever you already run. Nothing about an access decision is ours to keep."
         links={[
-          { label: "See the whole platform", href: "/platform", Icon: BookOpen },
-          { label: "How device checks work", href: "/zero-trust-features/device-posture-check", Icon: Certificate },
-          { label: "Guides and case studies", href: "/resource-center", Icon: Files },
-          { label: "Book a demo", href: "/book-a-demo", Icon: CalendarCheck },
+          { label: "See the whole platform", href: "/platform/", Icon: BookOpen },
+          { label: "How device checks work", href: "/zero-trust-features/device-posture-check/", Icon: Certificate },
+          { label: "Guides and case studies", href: "/resource-center/", Icon: Files },
+          { label: "Book a demo", href: "/book-a-demo/", Icon: CalendarCheck },
         ]}
         stats={[
           { value: "7", label: "ways to export your logs" },
@@ -569,7 +569,7 @@ export function Home2() {
               This is read right here in your own browser — the same kind of things InstaSafe checks about a device before
               it lets anyone in. Nothing here is sent anywhere.
             </p>
-            <a href="/zero-trust-features/device-posture-check" className="iz-btn iz-btn-ghost" style={{ marginTop: 24 }}>
+            <a href="/zero-trust-features/device-posture-check/" className="iz-btn iz-btn-ghost" style={{ marginTop: 24 }}>
               See device checks <Arrow />
             </a>
           </div>

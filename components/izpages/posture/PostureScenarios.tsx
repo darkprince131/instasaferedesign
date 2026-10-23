@@ -243,7 +243,7 @@ const TABS: IzTabSwitchTab[] = [
       kicker: "Finance:",
       title: "The strictest profile in the building — and it still passes",
       body: "The people who move money get every check turned on: encryption, antivirus, patch level, screen lock, and a device bound to a named person. On a company desktop that is twenty-five out of twenty-five, and nobody in the team notices it happening.",
-      href: "/solutions/privileged-access",
+      href: "/solutions/privileged-access/",
     },
     story: {
       tone: "b",
@@ -259,7 +259,7 @@ const TABS: IzTabSwitchTab[] = [
       kicker: "Contractors:",
       title: "A device you will never be allowed to inspect",
       body: "There is no agent on a contractor's laptop and there is not going to be one. So the browser reports what it can — version, certificate, network — and the access is sized to match: one application, read only, no download, and the session on record.",
-      href: "/solutions/secure-access-for-github",
+      href: "/solutions/secure-access-for-github/",
     },
     story: {
       tone: "a",
@@ -275,7 +275,7 @@ const TABS: IzTabSwitchTab[] = [
       kicker: "Developers:",
       title: "Where the policy has to bend, and where it must not",
       body: "Local admin fails every other profile and is an operational requirement here, so it is waived by name rather than quietly ignored. In exchange the checks that matter on a machine holding source get tighter — and production stays out of reach on the one rule that says so.",
-      href: "/solutions/devops-security",
+      href: "/solutions/devops-security/",
     },
     story: {
       tone: "c",

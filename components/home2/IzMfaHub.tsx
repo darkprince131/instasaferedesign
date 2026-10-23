@@ -272,7 +272,7 @@ export function IzMfaHub() {
                     <p key={j}>{p}</p>
                   ))}
                 </div>
-                <a href="/multifactor-authentication" className="learn">
+                <a href="/multifactor-authentication/" className="learn">
                   Explore MFA {Arrow}
                 </a>
               </article>
@@ -366,7 +366,7 @@ export function IzMfaHub() {
             <span className="gi"><t.icon weight={tab === i ? "fill" : "regular"} /></span>
             <h4>{t.title}</h4>
             <p>{t.desc}</p>
-            <a href="/multifactor-authentication" className="learn" onClick={(e) => e.stopPropagation()}>
+            <a href="/multifactor-authentication/" className="learn" onClick={(e) => e.stopPropagation()}>
               Explore MFA {Arrow}
             </a>
           </div>

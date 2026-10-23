@@ -73,7 +73,7 @@ const Arrow = (
 
 /* `embed` renders only the isometric deck (no card chrome / footer)
    so it can be dropped into another card's media slot. */
-export function AggregateStack({ href = "/zero-trust-network-access", embed = false }: { href?: string; embed?: boolean }) {
+export function AggregateStack({ href = "/zero-trust-network-access/", embed = false }: { href?: string; embed?: boolean }) {
   const stage = (
     <div className={`ag-stage${embed ? " embed" : ""}`} aria-hidden="true">
       <div className="ag-stack">

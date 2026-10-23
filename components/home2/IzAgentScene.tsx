@@ -170,7 +170,7 @@ export function IzAgentScene({
     </>
   ),
   sub = "Every request carries an identity, a device and a posture. InstaSafe reads all three before an app is reachable — and tells you which is which.",
-  cta = { label: "How it works", href: "/platform" },
+  cta = { label: "How it works", href: "/platform/" },
 }: {
   kicker?: string;
   title?: React.ReactNode;

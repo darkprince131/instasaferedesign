@@ -158,7 +158,7 @@ export function AlwaysOnPage() {
             </p>
             <div className="ao-hero-cta">
               <Magnetic>
-                <a data-cta="always_on_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="always_on_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo
                 </a>
               </Magnetic>
@@ -209,8 +209,8 @@ export function AlwaysOnPage() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "The Trust Engine", href: "/platform/trust-engine" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "The Trust Engine", href: "/platform/trust-engine/" },
             ]}
             long={[
               "Every connect-when-you-need-it tool depends on somebody remembering. A laptop wakes up in an airport lounge, mail starts syncing, a browser restores its tabs, and the tunnel comes up a few minutes later if it comes up at all. The gap is small, it repeats every day on every device, and it sits entirely outside IT's control.",
@@ -245,7 +245,7 @@ export function AlwaysOnPage() {
               laptop is unlocked, signed in and in the wrong hands, so double-click the apps: the agent opens and
               tells you it is watching, the codebase and the database refuse, and in the browser only what the policy
               allows ever resolves. Every one of those answers comes from the{" "}
-              <a href="/platform/trust-engine" className="ao-ilink">
+              <a href="/platform/trust-engine/" className="ao-ilink">
                 Trust Engine
               </a>
               , not from the tunnel.
@@ -338,25 +338,25 @@ export function AlwaysOnPage() {
               {
                 kind: "platform",
                 title: "The Trust Engine",
-                href: "/platform/trust-engine",
+                href: "/platform/trust-engine/",
                 desc: "What decides each request travelling inside the always-on tunnel.",
               },
               {
                 kind: "platform",
                 title: "Device binding",
-                href: "/zero-trust-features/device-binding",
+                href: "/zero-trust-features/device-binding/",
                 desc: "How the certificate that opens the tunnel at boot gets approved.",
               },
               {
                 kind: "platform",
                 title: "Device posture check",
-                href: "/zero-trust-features/device-posture-check",
+                href: "/zero-trust-features/device-posture-check/",
                 desc: "The 25 health checks the agent runs in the background.",
               },
               {
                 kind: "resource",
                 title: "What is Zero Trust",
-                href: "/what-is-zero-trust",
+                href: "/what-is-zero-trust/",
                 desc: "The model NIST SP 800-207 describes, plainly.",
               },
             ]}

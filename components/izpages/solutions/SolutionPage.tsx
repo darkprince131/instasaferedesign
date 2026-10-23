@@ -222,7 +222,7 @@ export function SolutionPage({ path, body }: { path: string; body: SolutionBody 
   const docs = DOCS_MAP[path] ?? [];
   const key = slug(hero.eyebrow);
 
-  const primary = hero.primary ?? { label: "Book a demo", href: "/book-a-demo" };
+  const primary = hero.primary ?? { label: "Book a demo", href: "/book-a-demo/" };
 
   return (
     <>
@@ -420,7 +420,7 @@ export function SolutionPage({ path, body }: { path: string; body: SolutionBody 
                     )
                   }
                   sub="Tap a question. If yours is not here, a specialist can answer it."
-                  ctaHref="/book-a-demo"
+                  ctaHref="/book-a-demo/"
                   ctaLabel="Talk to a specialist"
                 />
               </Railed>

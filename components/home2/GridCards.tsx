@@ -223,22 +223,22 @@ function SessionReplay() {
 /* Variants 3 & 4 — text on top, graphic below (+ inline link). 4-up grid. */
 const TEXT_GRID: GridCardProps[] = [
   { variant: "text-top", title: "Replace your VPN", desc: "Every request allowed or denied per app — exposed ports zero, lateral movement impossible.", media: { kind: "node", node: <AccessConsole /> } },
-  { variant: "text-top-link", title: "Verify every device", desc: "25 device checks clear before any connection, across every OS.", link: { label: "Device trust", href: "/zero-trust-features/device-posture-check" }, media: { kind: "node", node: <DevicePosture /> } },
+  { variant: "text-top-link", title: "Verify every device", desc: "25 device checks clear before any connection, across every OS.", link: { label: "Device trust", href: "/zero-trust-features/device-posture-check/" }, media: { kind: "node", node: <DevicePosture /> } },
   { variant: "text-top", title: "One login", desc: "SSO across every app — SAML, OAuth and OpenID, with directory sync.", media: { kind: "node", node: <AccessConsole /> } },
-  { variant: "text-top-link", title: "Smart rules", desc: "Conditional access from identity, device, geo, time and risk.", link: { label: "Policies", href: "/platform/iam" }, media: { kind: "node", node: <PolicyRule /> } },
+  { variant: "text-top-link", title: "Smart rules", desc: "Conditional access from identity, device, geo, time and risk.", link: { label: "Policies", href: "/platform/iam/" }, media: { kind: "node", node: <PolicyRule /> } },
 ];
 
 /* Variants 1 & 2 — graphic on top, text below (+ CTA button). 3-up grid. */
 const MEDIA_GRID: GridCardProps[] = [
-  { variant: "media-top", tag: "<AccessConsole/>", desc: "Every request allowed or denied per app — exposed ports zero.", href: "/zero-trust-network-access", media: { kind: "node", node: <AccessConsole /> } },
-  { variant: "media-top-cta", title: "Score risk live", desc: "Continuous risk scoring on every session — swap this animated SVG slot for your own.", cta: { label: "Book a demo", href: "/contact-us" }, media: { kind: "node", node: <ThreatPulse /> } },
-  { variant: "media-top", title: "Recorded sessions", desc: "Privileged sessions recorded and replayable — RDP, SSH, VNC, DB.", href: "/solutions/privileged-access", media: { kind: "node", node: <SessionReplay /> } },
+  { variant: "media-top", tag: "<AccessConsole/>", desc: "Every request allowed or denied per app — exposed ports zero.", href: "/zero-trust-network-access/", media: { kind: "node", node: <AccessConsole /> } },
+  { variant: "media-top-cta", title: "Score risk live", desc: "Continuous risk scoring on every session — swap this animated SVG slot for your own.", cta: { label: "Book a demo", href: "/contact-us/" }, media: { kind: "node", node: <ThreatPulse /> } },
+  { variant: "media-top", title: "Recorded sessions", desc: "Privileged sessions recorded and replayable — RDP, SSH, VNC, DB.", href: "/solutions/privileged-access/", media: { kind: "node", node: <SessionReplay /> } },
 ];
 
 /* Grid of 2 — the wide animated graphics (isometric deck + detailed-filters marquee). */
 const BIG_2: GridCardProps[] = [
-  { variant: "media-top", tag: "<DetailedFilters/>", desc: "Combine identity, device, location and risk into one precise rule — 21 combinations.", href: "/zero-trust-network-access", media: { kind: "node", node: <FilterStream embed /> } },
-  { variant: "media-top", tag: "<AggregateData/>", desc: "Top apps, devices, users and locations rolled up from every access event.", href: "/zero-trust-network-access", media: { kind: "node", node: <AggregateStack embed /> } },
+  { variant: "media-top", tag: "<DetailedFilters/>", desc: "Combine identity, device, location and risk into one precise rule — 21 combinations.", href: "/zero-trust-network-access/", media: { kind: "node", node: <FilterStream embed /> } },
+  { variant: "media-top", tag: "<AggregateData/>", desc: "Top apps, devices, users and locations rolled up from every access event.", href: "/zero-trust-network-access/", media: { kind: "node", node: <AggregateStack embed /> } },
 ];
 
 export function GridCardsDemo() {

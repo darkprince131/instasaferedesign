@@ -119,7 +119,7 @@ export function ImpactGraph() {
         <span className="ig-cap r">DAYS AFTER ROLLOUT</span>
       </div>
 
-      <a className="ig-learn" href="/why-instasafe-zero-trust">
+      <a className="ig-learn" href="/why-instasafe-zero-trust/">
         Learn more {Arrow}
       </a>
     </div>

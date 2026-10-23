@@ -141,8 +141,8 @@ export function VpnPage() {
               { title: "Hardware economics", body: "Capacity is bought in boxes, sized for peaks, refreshed on cycles. The workforce doubles and it becomes a procurement project." },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "What is Zero Trust", href: "/what-is-zero-trust" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "What is Zero Trust", href: "/what-is-zero-trust/" },
             ]}
             long={[
               "The design assumed three things that are no longer true: applications live in the office (now they are cloud and SaaS everywhere), remote access is the exception (now it is the norm), and being on the network is roughly equivalent to being trustworthy (now the single most exploited assumption in security).",
@@ -377,10 +377,10 @@ export function VpnPage() {
           <IzRelatedRail
             variant="cards"
             links={[
-              { kind: "platform", title: "ZTNA", href: "/zero-trust-network-access", desc: "The architecture underneath this page, in full detail." },
-              { kind: "solution", title: "Secure Remote Access", href: "/secure-remote-access", desc: "The same platform, framed around the remote workforce." },
-              { kind: "resource", title: "What is Zero Trust", href: "/what-is-zero-trust", desc: "The model NIST SP 800-207 describes, plainly." },
-              { kind: "platform", title: "Multi-Factor Authentication", href: "/multifactor-authentication", desc: "Six methods — and it hardens the VPN you have not replaced yet." },
+              { kind: "platform", title: "ZTNA", href: "/zero-trust-network-access/", desc: "The architecture underneath this page, in full detail." },
+              { kind: "solution", title: "Secure Remote Access", href: "/secure-remote-access/", desc: "The same platform, framed around the remote workforce." },
+              { kind: "resource", title: "What is Zero Trust", href: "/what-is-zero-trust/", desc: "The model NIST SP 800-207 describes, plainly." },
+              { kind: "platform", title: "Multi-Factor Authentication", href: "/multifactor-authentication/", desc: "Six methods — and it hardens the VPN you have not replaced yet." },
             ]}
           />
         </div>

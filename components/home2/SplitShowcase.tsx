@@ -200,8 +200,8 @@ export function SplitShowcase() {
             <h3 className="spl-hl">One secure front door to <em>every app</em>.</h3>
             <p className="spl-sub">Give the right people fast access — and keep everything else invisible to the internet.</p>
             <div className="spl-cta-row">
-              <a className="spl-btn primary" href="/contact-us">Book a demo</a>
-              <a className="spl-btn ghost" href="/zero-trust-network-access">See how it works <ArrowRight weight="bold" /></a>
+              <a className="spl-btn primary" href="/contact-us/">Book a demo</a>
+              <a className="spl-btn ghost" href="/zero-trust-network-access/">See how it works <ArrowRight weight="bold" /></a>
             </div>
             <div className="spl-trust">
               <span className="spl-trust-lbl">Trusted across BFSI, government and IT</span>

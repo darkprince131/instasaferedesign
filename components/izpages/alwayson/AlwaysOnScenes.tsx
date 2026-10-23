@@ -198,7 +198,7 @@ export function AlwaysOnSignals() {
               Always-On guarantees the connection is up from boot. What travels through it is decided separately:
               every application request is scored on these five, and when the picture stops adding up the request is
               refused while the tunnel stays exactly where it is.{" "}
-              <a href="/platform/trust-engine" className="ao-ilink">
+              <a href="/platform/trust-engine/" className="ao-ilink">
                 How the Trust Engine decides
               </a>
             </p>

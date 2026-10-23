@@ -103,11 +103,11 @@ export function IndustryPage({ path, body }: { path: string; body: IndustryBody 
               <h1 className="izsc-h1">{body.h1}</h1>
               <p className="izsc-sub">{body.sub}</p>
               <div className="izsc-cta">
-                <a data-cta="industry_page" className="izsc-btn izsc-btn--primary" href="/book-a-demo">
+                <a data-cta="industry_page" className="izsc-btn izsc-btn--primary" href="/book-a-demo/">
                   Book a demo
                   <ArrowRight weight="bold" aria-hidden="true" />
                 </a>
-                <a className="izsc-btn" href="/platform">
+                <a className="izsc-btn" href="/platform/">
                   Explore the platform
                   <ArrowUpRight weight="bold" aria-hidden="true" />
                 </a>
@@ -352,7 +352,7 @@ export function IndustryPage({ path, body }: { path: string; body: IndustryBody 
               </>
             }
             sub="Tap a question. If yours is not here, a specialist for this sector can answer it."
-            ctaHref="/book-a-demo"
+            ctaHref="/book-a-demo/"
             ctaLabel="Talk to a specialist"
           />
         </div>

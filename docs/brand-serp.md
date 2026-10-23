@@ -218,10 +218,25 @@ shape lib/redirects.ts was written to remove from the destination side:
 Google follows these and passes equity, so this is not why the sitelinks
 went; it is a steady tax on crawl budget and a weaker internal-link graph
 than the site actually has, at a moment when the link graph is what
-sitelinks are rebuilt from. The fix is to slash the hrefs in the data
-files where almost all of them live — the nav and footer registries and
-lib/site.ts — not to change `trailingSlash`, which would invalidate every
-canonical and every sitemap entry currently in the index.
+sitelinks are rebuilt from.
+
+**Fixed 2026-10-23.** 838 link literals across 115 files now carry the
+slash, and the nine page URLs in the JSON-LD graph with them. The
+rendered HTML of the homepage, MFA, About, Solutions and Platform pages
+contains no unslashed internal page link at all. `trailingSlash` itself
+was deliberately NOT touched: flipping it would invalidate every
+canonical tag and all 94 sitemap entries currently in the index, which is
+a far larger event than the hop it would save.
+
+Three things were left alone on purpose. The `path:` keys in lib/site.ts
+and the BESPOKE list in app/sitemap.ts are registry keys, not links —
+`loc()` appends the slash when it builds the sitemap, and slashing the
+keys would double it. The `alternates: { canonical }` values in each
+page's metadata are normalised by Next itself, which is why the live
+canonicals were already slashed while the links were not. And asset paths
+are untouched: a trailing slash on /brand/instasafe-logo-square.png or
+/docs/*.pdf breaks the file. The codemod skipped any path whose last
+segment contains a dot, and the diff was checked for exactly that.
 
 **Ruled out:** the navigation is server-rendered. A Googlebot fetch of the
 homepage returns all 69 internal links in the static HTML, so the mega

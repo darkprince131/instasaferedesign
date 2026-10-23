@@ -40,21 +40,21 @@ export const CLUSTERS: StatCluster[] = [
     head: "Device posture",
     lead: { n: "25", label: "health-check types" },
     subs: [{ n: "1,500+", label: "OS and device combinations" }],
-    href: "/zero-trust-features/device-posture-check",
+    href: "/zero-trust-features/device-posture-check/",
     cta: "See every check",
   },
   {
     head: "Policy",
     lead: { n: "144", label: "named rules" },
     subs: [{ n: "21", label: "context combinations" }],
-    href: "/zero-trust-network-access",
+    href: "/zero-trust-network-access/",
     cta: "See how policy resolves",
   },
   {
     head: "Risk response",
     lead: { n: "12", label: "risk triggers" },
     subs: [{ n: "4", label: "automatic actions" }],
-    href: "/platform/iam",
+    href: "/platform/iam/",
     cta: "See risk-based access",
   },
   {
@@ -64,7 +64,7 @@ export const CLUSTERS: StatCluster[] = [
       { n: "11", label: "built-in reports" },
       { n: "7", label: "SIEM export formats" },
     ],
-    href: "/platform",
+    href: "/platform/",
     cta: "See the audit trail",
   },
 ];

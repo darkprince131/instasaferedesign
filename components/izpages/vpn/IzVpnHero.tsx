@@ -40,7 +40,7 @@ export function IzVpnHero() {
           </h1>
 
           <div className="izvh-ctas">
-            <a data-cta="vpn_hero" className="izvh-btn izvh-btn-pri" href="/book-a-demo">
+            <a data-cta="vpn_hero" className="izvh-btn izvh-btn-pri" href="/book-a-demo/">
               Book a demo
               <ArrowRight weight="bold" aria-hidden="true" />
             </a>

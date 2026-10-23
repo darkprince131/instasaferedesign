@@ -171,7 +171,7 @@ export function IzIntegrationGrid({
             <b>8</b> <span>auth profiles, assigned per user group</span>
           </li>
         </ul>
-        <a href="/solutions/idam-single-sign-on" className="izig-cta">
+        <a href="/solutions/idam-single-sign-on/" className="izig-cta">
           Explore SSO {Arrow}
         </a>
         </>

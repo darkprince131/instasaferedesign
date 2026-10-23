@@ -195,7 +195,7 @@ export function IzScoreProcess({
       One score, <mark>trained on</mark> your own access history.
     </>
   ),
-  cta = { label: "Learn more", href: "/platform" },
+  cta = { label: "Learn more", href: "/platform/" },
 }: {
   kicker?: string;
   title?: React.ReactNode;

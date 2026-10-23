@@ -61,10 +61,10 @@ export function ThankYouPartner() {
           </ol>
 
           <div className="ptr-herocta">
-            <a data-cta="thank_you_partner" className="ptr-btn is-primary" href="/book-a-demo">
+            <a data-cta="thank_you_partner" className="ptr-btn is-primary" href="/book-a-demo/">
               See the demo you would be running
             </a>
-            <a className="ptr-btn" href="/partners">
+            <a className="ptr-btn" href="/partners/">
               Back to the partner program
             </a>
           </div>

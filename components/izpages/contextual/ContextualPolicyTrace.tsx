@@ -503,7 +503,7 @@ export function ContextualPolicyTrace() {
                   log with the condition that produced it. That is the difference between a rule you
                   can tighten and a rule you end up loosening.
                 </p>
-                <a data-cta="contextual_policy_trace" className="iz-btn iz-btn-pri" href="/book-a-demo">
+                <a data-cta="contextual_policy_trace" className="iz-btn iz-btn-pri" href="/book-a-demo/">
                   See it against your own environment
                 </a>
               </div>

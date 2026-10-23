@@ -1024,9 +1024,9 @@ export function IzSignalGrid({
     </>
   ),
   sub = "Twenty-four enforcement controls, one policy engine, one decision per request. Pick any control to see what InstaSafe returns.",
-  ctaHref = "/book-a-demo",
+  ctaHref = "/book-a-demo/",
   ctaLabel = "Book a demo",
-  learnHref = "/platform",
+  learnHref = "/platform/",
   autoplay = true,
 }: {
   kicker?: string;

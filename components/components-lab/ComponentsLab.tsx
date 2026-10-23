@@ -1055,7 +1055,7 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                   },
                 ]}
                 ctas={[
-                  { label: "Book a demo", href: "/book-a-demo", primary: true },
+                  { label: "Book a demo", href: "/book-a-demo/", primary: true },
                   { label: "See the specs", href: "#spectable" },
                 ]}
                 long={[
@@ -1205,10 +1205,10 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
               <IzRelatedRail
                 variant="cards"
                 links={[
-                  { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access", desc: "The application-layer sibling. For anything a browser can reach." },
-                  { kind: "solution", title: "VPN Alternative", href: "/vpn-alternative", desc: "What changes in week 1, week 4, week 12." },
-                  { kind: "resource", title: "What is Zero Trust", href: "/what-is-zero-trust", desc: "The architecture NIST SP 800-207 describes, plainly." },
-                  { kind: "industry", title: "Banking & BFSI", href: "/industries/banking", desc: "What an RBI examiner asks for, and where the log comes from." },
+                  { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access/", desc: "The application-layer sibling. For anything a browser can reach." },
+                  { kind: "solution", title: "VPN Alternative", href: "/vpn-alternative/", desc: "What changes in week 1, week 4, week 12." },
+                  { kind: "resource", title: "What is Zero Trust", href: "/what-is-zero-trust/", desc: "The architecture NIST SP 800-207 describes, plainly." },
+                  { kind: "industry", title: "Banking & BFSI", href: "/industries/banking/", desc: "What an RBI examiner asks for, and where the log comes from." },
                 ]}
               />
             </Spec>
@@ -1233,25 +1233,25 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                   {
                     label: "platform",
                     links: [
-                      { title: "Privileged Access", href: "/solutions/privileged-access" },
-                      { title: "Device Binding", href: "/zero-trust-features/device-binding" },
-                      { title: "Multi-Factor Auth", href: "/multifactor-authentication" },
+                      { title: "Privileged Access", href: "/solutions/privileged-access/" },
+                      { title: "Device Binding", href: "/zero-trust-features/device-binding/" },
+                      { title: "Multi-Factor Auth", href: "/multifactor-authentication/" },
                     ],
                   },
                   {
                     label: "solutions",
                     links: [
-                      { title: "Secure Remote Access", href: "/secure-remote-access" },
-                      { title: "Clientless Access", href: "/clientless-remote-access" },
-                      { title: "DevOps Access", href: "/solutions/devops-security" },
+                      { title: "Secure Remote Access", href: "/secure-remote-access/" },
+                      { title: "Clientless Access", href: "/clientless-remote-access/" },
+                      { title: "DevOps Access", href: "/solutions/devops-security/" },
                     ],
                   },
                   {
                     label: "trust",
                     links: [
-                      { title: "Why InstaSafe", href: "/why-instasafe-zero-trust" },
-                      { title: "Case Studies", href: "/case-studies" },
-                      { title: "Pricing", href: "/contact-us" },
+                      { title: "Why InstaSafe", href: "/why-instasafe-zero-trust/" },
+                      { title: "Case Studies", href: "/case-studies/" },
+                      { title: "Pricing", href: "/contact-us/" },
                     ],
                   },
                 ]}
@@ -1413,8 +1413,8 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                   </>
                 }
                 sub="Every request is checked against identity, device and policy before an app is ever reachable. No open network, no standing access."
-                primary={{ label: "Book a demo", href: "/book-a-demo" }}
-                secondary={{ label: "See the platform", href: "/platform" }}
+                primary={{ label: "Book a demo", href: "/book-a-demo/" }}
+                secondary={{ label: "See the platform", href: "/platform/" }}
                 note="SOC 2 · ISO 27001 · DPDP-ready"
                 visual={illustrationSample}
               />
@@ -1429,7 +1429,7 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                   </>
                 }
                 sub="Access is pinned to enrolled hardware and re-checked on every request, so stolen credentials stop at the door."
-                primary={{ label: "Talk to sales", href: "/contact-us" }}
+                primary={{ label: "Talk to sales", href: "/contact-us/" }}
                 visual={illustrationCity}
               />
             </Spec>
@@ -1443,8 +1443,8 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                   </>
                 }
                 sub="Office, home, contractor laptop, unmanaged phone. Same rules, same audit trail, one place to change them."
-                primary={{ label: "Start free trial", href: "/book-a-demo" }}
-                secondary={{ label: "Read the docs", href: "/resource-center" }}
+                primary={{ label: "Start free trial", href: "/book-a-demo/" }}
+                secondary={{ label: "Read the docs", href: "/resource-center/" }}
               />
             </Spec>
 
@@ -1453,7 +1453,7 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                 kicker="Access console"
                 title="Watch every decision as it happens."
                 sub="Allow, deny, step-up — each one logged, each one explainable."
-                primary={{ label: "Book a demo", href: "/book-a-demo" }}
+                primary={{ label: "Book a demo", href: "/book-a-demo/" }}
                 console={<IzConsole view="dashboard" />}
                 caption="Live view · sample data"
               />
@@ -1468,8 +1468,8 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                   </>
                 }
                 sub="One verified path from your people to your apps — and no path at all for everything else."
-                primary={{ label: "Book a demo", href: "/book-a-demo" }}
-                secondary={{ label: "How it works", href: "/platform" }}
+                primary={{ label: "Book a demo", href: "/book-a-demo/" }}
+                secondary={{ label: "How it works", href: "/platform/" }}
                 near={illustrationCity}
               />
             </Spec>
@@ -1580,7 +1580,7 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                 }
                 body="Gateways, sessions and access activity in one console — every login allowed or denied, live, with the full trail exportable to your SIEM."
                 ctaLabel="See how access works"
-                ctaHref="/zero-trust-network-access"
+                ctaHref="/zero-trust-network-access/"
               >
                 <IzConsole view="dashboard" />
               </ConsoleRow>
@@ -1596,7 +1596,7 @@ export function ComponentsLab({ illustrationSample, illustrationCity }: { illust
                 }
                 body="Each device is registered, posture-checked and approved before it can reach a thing — 25 check types across Windows, macOS, Linux, iOS and Android."
                 ctaLabel="Explore device trust"
-                ctaHref="/zero-trust-features/device-posture-check"
+                ctaHref="/zero-trust-features/device-posture-check/"
               >
                 <IzConsole view="devices" />
               </ConsoleRow>

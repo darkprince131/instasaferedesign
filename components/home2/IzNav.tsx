@@ -67,7 +67,7 @@ function LoginCard({ compact = false }: { compact?: boolean }) {
           <span className="iz-login-go" aria-hidden="true">Log in →</span>
         </a>
       ))}
-      <a className="iz-login-find" href="/login">
+      <a className="iz-login-find" href="/login/">
         Not sure which one your company uses?{" "}
         <b>Find your login page</b>
       </a>
@@ -425,7 +425,7 @@ export function IzNav({
             </div>
           </span>
 
-          <a href="/book-a-demo" data-cta="nav" className="iz-btn iz-btn-pri iz-btn-sm iz-nav-cta">
+          <a href="/book-a-demo/" data-cta="nav" className="iz-btn iz-btn-pri iz-btn-sm iz-nav-cta">
             Book a demo
           </a>
 
@@ -520,7 +520,7 @@ export function IzNav({
         <div className="iz-sheet-login">
           <LoginCard compact />
         </div>
-        <a href="/book-a-demo" data-cta="mobile_menu" className="iz-btn iz-btn-pri iz-sheet-cta" onClick={() => setOpen(false)}>
+        <a href="/book-a-demo/" data-cta="mobile_menu" className="iz-btn iz-btn-pri iz-sheet-cta" onClick={() => setOpen(false)}>
           Book a demo
         </a>
       </div>

@@ -213,7 +213,7 @@ export function SsoOrange() {
             </p>
             <div className="iz-hero-cta">
               <Magnetic>
-                <a data-cta="sso_orange" href="/book-a-demo" className="iz-btn iz-btn-pri">
+                <a data-cta="sso_orange" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                   Book a demo <Arrow />
                 </a>
               </Magnetic>
@@ -263,8 +263,8 @@ export function SsoOrange() {
               },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "Identity & Access", href: "/platform/iam" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "Identity & Access", href: "/platform/iam/" },
             ]}
             long={[
               "Single Sign-On means one login session, honoured by many applications. The user signs in to the identity provider; every application afterwards asks the provider whether this person is who they claim to be, and trusts the answer rather than asking for a password of its own.",
@@ -458,7 +458,7 @@ export function SsoOrange() {
                 <li>Which applications a person actually opened last quarter</li>
               </ul>
             </div>
-            <AggregateStack href="/solutions/idam-reporting-and-analytics" />
+            <AggregateStack href="/solutions/idam-reporting-and-analytics/" />
           </div>
         </div>
       </section>
@@ -532,7 +532,7 @@ export function SsoOrange() {
                       <b>1</b> <span>login in front of every one</span>
                     </li>
                   </ul>
-                  <a href="/solutions/idam-authentication-protocols" className="izig-cta">
+                  <a href="/solutions/idam-authentication-protocols/" className="izig-cta">
                     Every supported application <Arrow />
                   </a>
                 </>
@@ -607,7 +607,7 @@ export function SsoOrange() {
               </>
             }
             sub="Tap a question — our assistant answers on the spot. Still curious? A real human is one click away."
-            ctaHref="/contact-us"
+            ctaHref="/contact-us/"
             ctaLabel="Talk to us"
           />
         </div>
@@ -628,9 +628,9 @@ export function SsoOrange() {
         }
         sub="SSO with MFA and device trust layered into the login itself. See it running on your own applications in 30 minutes."
         secondaryLabel="Identity & Access"
-        secondaryHref="/platform/iam"
+        secondaryHref="/platform/iam/"
         tertiaryLabel="Already have an IdP? InstaSafe runs as SP behind it"
-        tertiaryHref="/why-instasafe-zero-trust"
+        tertiaryHref="/why-instasafe-zero-trust/"
       />
 
       {/* ---------------- FOOTER ---------------- */}

@@ -133,11 +133,11 @@ const HEAD = (
       kind of answer back.
     </p>
     <span className="izts-ctas">
-      <a className="izts-btn izts-btn--primary" href="/platform">
+      <a className="izts-btn izts-btn--primary" href="/platform/">
         See the platform
         <ArrowUpRight weight="bold" aria-hidden="true" />
       </a>
-      <a data-cta="iam_platform" className="izts-btn" href="/book-a-demo">
+      <a data-cta="iam_platform" className="izts-btn" href="/book-a-demo/">
         Book a demo
       </a>
     </span>

@@ -105,8 +105,8 @@ export function EndpointPage() {
               },
             ]}
             ctas={[
-              { label: "Book a Demo", href: "/book-a-demo", primary: true },
-              { label: "What is Zero Trust", href: "/what-is-zero-trust" },
+              { label: "Book a Demo", href: "/book-a-demo/", primary: true },
+              { label: "What is Zero Trust", href: "/what-is-zero-trust/" },
             ]}
             long={[
               "Traditional security ends at the login: once in, the user's actions are their own. Endpoint controls extend policy into the live session — because most data loss isn't a hack, it's an allowed user doing an unallowed thing: pasting a customer table into personal email, downloading the price list before resigning, screensharing a console with credentials visible.",
@@ -214,7 +214,7 @@ export function EndpointPage() {
               {
                 kind: "platform",
                 title: "Secure Browser",
-                href: "/platform/secure-browser",
+                href: "/platform/secure-browser/",
                 desc: "Where watermarking and download control are enforced by the browser itself.",
               },
               {
@@ -226,19 +226,19 @@ export function EndpointPage() {
                    linking between them. */
                 kind: "platform",
                 title: "ZTAA session controls",
-                href: "/zero-trust-application-access",
+                href: "/zero-trust-application-access/",
                 desc: "RDP, SSH and database sessions under the same session-layer policy.",
               },
               {
                 kind: "solution",
                 title: "BYOD",
-                href: "/solutions/byod",
+                href: "/solutions/byod/",
                 desc: "Corporate data on a personal laptop, without taking the laptop over.",
               },
               {
                 kind: "solution",
                 title: "Third-Party Access",
-                href: "/solutions/third-party-access",
+                href: "/solutions/third-party-access/",
                 desc: "Vendors reach exactly what is in scope — and leave with nothing else.",
               },
             ]}

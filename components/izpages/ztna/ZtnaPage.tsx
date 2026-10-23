@@ -149,7 +149,7 @@ export function ZtnaPage() {
           </p>
           <div className="iz-hero-cta" style={{ marginTop: "var(--sp-7)" }}>
             <Magnetic>
-              <a data-cta="ztna_page" href="/book-a-demo" className="iz-btn iz-btn-pri">
+              <a data-cta="ztna_page" href="/book-a-demo/" className="iz-btn iz-btn-pri">
                 Book a demo
               </a>
             </Magnetic>
@@ -194,8 +194,8 @@ export function ZtnaPage() {
               { title: "Built for what a browser cannot reach", body: "Thick-client ERP front-ends, legacy client-server systems, custom TCP/UDP protocols, engineering tools. ZTAA is the application-layer sibling." },
             ]}
             ctas={[
-              { label: "Book a demo", href: "/book-a-demo", primary: true },
-              { label: "What is Zero Trust", href: "/what-is-zero-trust" },
+              { label: "Book a demo", href: "/book-a-demo/", primary: true },
+              { label: "What is Zero Trust", href: "/what-is-zero-trust/" },
             ]}
             long={[
               "A VPN extends the network out to the user. Once connected, the user's device is effectively on the corporate network, able to see and probe far more than the one application they needed. That's why a single stolen VPN credential so often becomes a full network breach: the attacker inherits the network, then moves laterally.",
@@ -298,7 +298,7 @@ export function ZtnaPage() {
           title={<>Credentials say who. <em>Binding says from what.</em></>}
           body="Sessions are tied to an approved device certificate. A valid password on an unapproved laptop fails at the device gate. Administrators review and approve devices before first use, and can revoke instantly."
           ctaLabel="Device Binding"
-          ctaHref="/zero-trust-features/device-binding"
+          ctaHref="/zero-trust-features/device-binding/"
         >
           <DeviceBindingDemo consoleOnly />
         </ConsoleRow>
@@ -312,7 +312,7 @@ export function ZtnaPage() {
           title={<>The user checked out. <em>Is the laptop lying?</em></>}
           body="25 check types — OS version and patch level, antivirus presence and state, firewall status, disk encryption and more — evaluated against 144 named rules covering 1,500+ OS and device combinations. Posture drift mid-session can trigger risk actions."
           ctaLabel="Device Posture"
-          ctaHref="/zero-trust-features/device-posture-check"
+          ctaHref="/zero-trust-features/device-posture-check/"
         >
           <DeviceCheckBuilder />
         </ConsoleRow>
@@ -325,7 +325,7 @@ export function ZtnaPage() {
           title={<>Protected from the moment it <em>boots</em>.</>}
           body="The tunnel establishes at device boot, silently, via certificate. Users never forget to connect; security teams never depend on user behaviour."
           ctaLabel="Always-On"
-          ctaHref="/zero-trust-features/always-on"
+          ctaHref="/zero-trust-features/always-on/"
         >
           <AlwaysOnBoot />
         </ConsoleRow>
@@ -452,7 +452,7 @@ export function ZtnaPage() {
         emphasis="stops"
         questionTail="working?"
         stub="nothing — it runs alongside yours through the migration"
-        href="/vpn-alternative"
+        href="/vpn-alternative/"
       />
 
       {/* ---------------- RELATED ---------------- */}
@@ -461,10 +461,10 @@ export function ZtnaPage() {
           <IzRelatedRail
             variant="cards"
             links={[
-              { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access", desc: "The application-layer sibling. For anything a browser can reach." },
-              { kind: "platform", title: "Device Posture", href: "/zero-trust-features/device-posture-check", desc: "The 25 checks and 144 rules, in full detail." },
-              { kind: "solution", title: "VPN Alternative", href: "/vpn-alternative", desc: "What changes in week 1, week 4, week 12." },
-              { kind: "resource", title: "What is Zero Trust", href: "/what-is-zero-trust", desc: "The architecture NIST SP 800-207 describes, plainly." },
+              { kind: "platform", title: "ZTAA", href: "/zero-trust-application-access/", desc: "The application-layer sibling. For anything a browser can reach." },
+              { kind: "platform", title: "Device Posture", href: "/zero-trust-features/device-posture-check/", desc: "The 25 checks and 144 rules, in full detail." },
+              { kind: "solution", title: "VPN Alternative", href: "/vpn-alternative/", desc: "What changes in week 1, week 4, week 12." },
+              { kind: "resource", title: "What is Zero Trust", href: "/what-is-zero-trust/", desc: "The architecture NIST SP 800-207 describes, plainly." },
             ]}
           />
         </div>

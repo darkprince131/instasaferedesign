@@ -338,7 +338,7 @@ export function WithWithout() {
             ))}
           </ul>
 
-          <a href="/vpn-alternative" className="iz-btn iz-btn-ghost iz-btn-sm ww-foot">
+          <a href="/vpn-alternative/" className="iz-btn iz-btn-ghost iz-btn-sm ww-foot">
             See the VPN-to-Zero-Trust switch
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />

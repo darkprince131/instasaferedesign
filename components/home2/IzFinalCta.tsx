@@ -49,9 +49,9 @@ export function IzFinalCta({
   /* was "See pricing" → the pricing page; retired 2026-09-06 with the
      comparison pages. The second button is the conversation now. */
   secondaryLabel = "Talk to sales",
-  secondaryHref = "/contact-us",
+  secondaryHref = "/contact-us/",
   tertiaryLabel = "Regulated, air-gapped, or on-premise? See deployment options",
-  tertiaryHref = "/why-instasafe-zero-trust",
+  tertiaryHref = "/why-instasafe-zero-trust/",
 }: {
   reveal?: boolean;
   eyebrow?: string;
@@ -88,7 +88,7 @@ export function IzFinalCta({
 
           <div className="izcta-actions">
             <Magnetic>
-              <a href="/book-a-demo" data-cta="final_cta" className="iz-btn iz-btn-pri">
+              <a href="/book-a-demo/" data-cta="final_cta" className="iz-btn iz-btn-pri">
                 Book a demo <Arrow />
               </a>
             </Magnetic>

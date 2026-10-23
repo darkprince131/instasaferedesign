@@ -305,33 +305,33 @@ const DEPLOYMENT_ANSWER =
 export type RelatedDef = { title: string; href: string; kind: string; desc: string; thumb?: string };
 
 const RELATED: Record<string, RelatedDef> = {
-  thirdParty: { title: "Third-Party Access", href: "/solutions/third-party-access", kind: "solution", desc: "Scoped, time-boxed, recorded access for everyone outside the payroll." },
-  privileged: { title: "Privileged Access", href: "/solutions/privileged-access", kind: "solution", desc: "What an admin session is allowed to do, and what it leaves behind." },
-  compliance: { title: "Compliance", href: "/solutions/compliance", kind: "solution", desc: "The control mappings, and the evidence each one produces." },
-  privacy: { title: "Privacy First", href: "/why-instasafe/privacy-first", kind: "platform", desc: "Split plane: your traffic goes device to app and never transits us." },
-  byod: { title: "BYOD", href: "/solutions/byod", kind: "solution", desc: "Containing the session on a device you will never manage." },
-  pricing: { title: "Talk to sales", href: "/contact-us", kind: "resource", desc: "A quote against your own estate starts with a conversation." },
-  devops: { title: "DevOps Security", href: "/solutions/devops-security", kind: "solution", desc: "SSH, Git and CI/CD governed without changing the workflow." },
-  database: { title: "Database Access", href: "/solutions/database-access", kind: "solution", desc: "Identity-bound sessions across eight database drivers." },
-  clientless: { title: "Clientless Access", href: "/clientless-remote-access", kind: "platform", desc: "Full access with nothing installed on the endpoint." },
-  endpoint: { title: "Endpoint Controls", href: "/platform/endpoint-controls", kind: "platform", desc: "Watermark, clipboard, download and timeout inside the session." },
-  hybrid: { title: "Hybrid Work", href: "/solutions/hybrid-work", kind: "solution", desc: "One stack for the desk, the home and everywhere between." },
-  voip: { title: "Secure VoIP", href: "/solutions/secure-voip", kind: "platform", desc: "Voice on a direct path, so security costs nothing on the call." },
-  legacy: { title: "Legacy Applications", href: "/solutions/legacy-apps", kind: "solution", desc: "Modern gates in front of applications that cannot be changed." },
-  ztna: { title: "Zero Trust Network Access", href: "/zero-trust-network-access", kind: "platform", desc: "Users reach the app, never the network behind it." },
-  binding: { title: "Device Binding", href: "/zero-trust-features/device-binding", kind: "platform", desc: "Every account tied to hardware you have approved." },
-  cloud: { title: "Secure Cloud Access", href: "/solutions/secure-cloud-access", kind: "solution", desc: "SaaS and cloud workloads under one contextual policy." },
-  itites: { title: "IT / ITES", href: "/industries/it-ites", kind: "industry", desc: "Project-scoped access and clean client separation." },
-  manufacturing: { title: "Manufacturing", href: "/industries/manufacturing", kind: "industry", desc: "OEM access without the standing open door." },
-  government: { title: "Government & PSU", href: "/industries/government-psu", kind: "industry", desc: "Institutional-scale access with sovereign deployment." },
+  thirdParty: { title: "Third-Party Access", href: "/solutions/third-party-access/", kind: "solution", desc: "Scoped, time-boxed, recorded access for everyone outside the payroll." },
+  privileged: { title: "Privileged Access", href: "/solutions/privileged-access/", kind: "solution", desc: "What an admin session is allowed to do, and what it leaves behind." },
+  compliance: { title: "Compliance", href: "/solutions/compliance/", kind: "solution", desc: "The control mappings, and the evidence each one produces." },
+  privacy: { title: "Privacy First", href: "/why-instasafe/privacy-first/", kind: "platform", desc: "Split plane: your traffic goes device to app and never transits us." },
+  byod: { title: "BYOD", href: "/solutions/byod/", kind: "solution", desc: "Containing the session on a device you will never manage." },
+  pricing: { title: "Talk to sales", href: "/contact-us/", kind: "resource", desc: "A quote against your own estate starts with a conversation." },
+  devops: { title: "DevOps Security", href: "/solutions/devops-security/", kind: "solution", desc: "SSH, Git and CI/CD governed without changing the workflow." },
+  database: { title: "Database Access", href: "/solutions/database-access/", kind: "solution", desc: "Identity-bound sessions across eight database drivers." },
+  clientless: { title: "Clientless Access", href: "/clientless-remote-access/", kind: "platform", desc: "Full access with nothing installed on the endpoint." },
+  endpoint: { title: "Endpoint Controls", href: "/platform/endpoint-controls/", kind: "platform", desc: "Watermark, clipboard, download and timeout inside the session." },
+  hybrid: { title: "Hybrid Work", href: "/solutions/hybrid-work/", kind: "solution", desc: "One stack for the desk, the home and everywhere between." },
+  voip: { title: "Secure VoIP", href: "/solutions/secure-voip/", kind: "platform", desc: "Voice on a direct path, so security costs nothing on the call." },
+  legacy: { title: "Legacy Applications", href: "/solutions/legacy-apps/", kind: "solution", desc: "Modern gates in front of applications that cannot be changed." },
+  ztna: { title: "Zero Trust Network Access", href: "/zero-trust-network-access/", kind: "platform", desc: "Users reach the app, never the network behind it." },
+  binding: { title: "Device Binding", href: "/zero-trust-features/device-binding/", kind: "platform", desc: "Every account tied to hardware you have approved." },
+  cloud: { title: "Secure Cloud Access", href: "/solutions/secure-cloud-access/", kind: "solution", desc: "SaaS and cloud workloads under one contextual policy." },
+  itites: { title: "IT / ITES", href: "/industries/it-ites/", kind: "industry", desc: "Project-scoped access and clean client separation." },
+  manufacturing: { title: "Manufacturing", href: "/industries/manufacturing/", kind: "industry", desc: "OEM access without the standing open door." },
+  government: { title: "Government & PSU", href: "/industries/government-psu/", kind: "industry", desc: "Institutional-scale access with sovereign deployment." },
   /* Added 2026-09-05 with the five new verticals. Same rule as above:
      the INDEXED route wins, and every one of these is already carried
      somewhere in the chassis or in the case-study bodies, so none of
      them is a new URL invented for a related rail. */
-  alwaysOn: { title: "Always-On Connectivity", href: "/zero-trust-features/always-on", kind: "platform", desc: "The session re-establishes itself as the device changes network." },
-  posture: { title: "Device Posture Check", href: "/zero-trust-features/device-posture-check", kind: "platform", desc: "25 check types decide whether a device gets a session at all." },
-  vpnAlt: { title: "VPN Alternative", href: "/solutions/vpn-alternative", kind: "solution", desc: "Per-application access, staged alongside the concentrator you still run." },
-  remote: { title: "Secure Remote Access", href: "/solutions/secure-remote-access", kind: "solution", desc: "One portal to every tool, from wherever the work happens." },
+  alwaysOn: { title: "Always-On Connectivity", href: "/zero-trust-features/always-on/", kind: "platform", desc: "The session re-establishes itself as the device changes network." },
+  posture: { title: "Device Posture Check", href: "/zero-trust-features/device-posture-check/", kind: "platform", desc: "25 check types decide whether a device gets a session at all." },
+  vpnAlt: { title: "VPN Alternative", href: "/solutions/vpn-alternative/", kind: "solution", desc: "Per-application access, staged alongside the concentrator you still run." },
+  remote: { title: "Secure Remote Access", href: "/solutions/secure-remote-access/", kind: "solution", desc: "One portal to every tool, from wherever the work happens." },
 };
 
 export const INDUSTRY_BODY: Record<string, IndustryBody> = {
@@ -442,7 +442,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        CONTAINMENT — the outside crew kept the job and lost the network
        behind it, which is the RBI outsourcing question in one line. */
     story: {
-      href: "/case-studies/Zero-trust-for-banking",
+      href: "/case-studies/Zero-trust-for-banking/",
       sector: "Private sector banking",
       headline: "Outside support reached one mail server, and nothing behind it.",
       sub:
@@ -472,7 +472,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
       },
     ],
     related: [
-      { title: "A bank's mail server, reached only from checked devices", href: "/case-studies/Zero-trust-for-banking", kind: "case study", thumb: "/case-studies/banking/hero.webp", desc: "Third-party support staff on Android and iOS, admitted by posture and identity, nothing else." },
+      { title: "A bank's mail server, reached only from checked devices", href: "/case-studies/Zero-trust-for-banking/", kind: "case study", thumb: "/case-studies/banking/hero.webp", desc: "Third-party support staff on Android and iOS, admitted by posture and identity, nothing else." },
       RELATED.thirdParty, RELATED.privileged, RELATED.compliance],
   },
 
@@ -574,7 +574,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        lean team, so the headline is the vendor and the sub is the
        staffing. Nothing here repeats a sentence from the banking band. */
     story: {
-      href: "/case-studies/Zero-trust-for-banking",
+      href: "/case-studies/Zero-trust-for-banking/",
       sector: "Private sector banking",
       headline: "The outsourced IT crew got one application, not the estate.",
       sub:
@@ -821,7 +821,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        IRDAI. The government story stays on /industries/government-psu,
        where the deployment model IS the argument. */
     story: {
-      href: "/case-studies/zero-trust-for-life-insurance",
+      href: "/case-studies/zero-trust-for-life-insurance/",
       sector: "Private life insurance",
       headline: "The check moved to the login, before the applications.",
       sub:
@@ -947,7 +947,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        sits inside somebody else's environment, so the argument is that
        nothing had to be installed on a desk the customer owns. */
     story: {
-      href: "/case-studies/Zero-trust-for-IT-sector",
+      href: "/case-studies/Zero-trust-for-IT-sector/",
       sector: "Business process management and IT services",
       headline: "A client-side workforce got its tools with nothing to install.",
       sub:
@@ -973,7 +973,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
       },
     ],
     related: [
-      { title: "Remote voice and apps for a global BPM workforce", href: "/case-studies/Zero-trust-for-IT-sector", kind: "case study", thumb: "/case-studies/it-sector/hero.webp", desc: "Softphones, file share and intranet through one portal, clientless where staff sit on client sites." },
+      { title: "Remote voice and apps for a global BPM workforce", href: "/case-studies/Zero-trust-for-IT-sector/", kind: "case study", thumb: "/case-studies/it-sector/hero.webp", desc: "Softphones, file share and intranet through one portal, clientless where staff sit on client sites." },
       RELATED.endpoint, RELATED.thirdParty, RELATED.hybrid],
   },
 
@@ -1080,7 +1080,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        wants to know first is what the security layer costs the call. So
        this door is LATENCY, and the IT/ITES door is deployment. */
     story: {
-      href: "/case-studies/Zero-trust-for-IT-sector",
+      href: "/case-studies/Zero-trust-for-IT-sector/",
       sector: "Business process management and IT services",
       headline: "The seat went home and the voice quality came with it.",
       sub:
@@ -1106,7 +1106,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
       },
     ],
     related: [
-      { title: "Remote voice and apps for a global BPM workforce", href: "/case-studies/Zero-trust-for-IT-sector", kind: "case study", thumb: "/case-studies/it-sector/hero.webp", desc: "Softphones, file share and intranet through one portal, clientless where staff sit on client sites." },
+      { title: "Remote voice and apps for a global BPM workforce", href: "/case-studies/Zero-trust-for-IT-sector/", kind: "case study", thumb: "/case-studies/it-sector/hero.webp", desc: "Softphones, file share and intranet through one portal, clientless where staff sit on client sites." },
       RELATED.voip, RELATED.byod, RELATED.endpoint],
   },
 
@@ -1327,7 +1327,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        hardware it will never manage, which is the dealer-network problem
        stated exactly. */
     story: {
-      href: "/case-studies/Zero-trust-for-SAP-Access",
+      href: "/case-studies/Zero-trust-for-SAP-Access/",
       sector: "Chemical fertilisers",
       headline: "A dealer network reached SAP on devices nobody manages.",
       sub:
@@ -1353,7 +1353,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
       },
     ],
     related: [
-      { title: "SAP for a national distributor network, server off the internet", href: "/case-studies/Zero-trust-for-SAP-Access", kind: "case study", thumb: "/case-studies/sap-access/hero.webp", desc: "Unmanaged dealer devices admitted by device type and posture; the SAP host no longer answers the public internet." },
+      { title: "SAP for a national distributor network, server off the internet", href: "/case-studies/Zero-trust-for-SAP-Access/", kind: "case study", thumb: "/case-studies/sap-access/hero.webp", desc: "Unmanaged dealer devices admitted by device type and posture; the SAP host no longer answers the public internet." },
       RELATED.thirdParty, RELATED.legacy, RELATED.ztna],
   },
 
@@ -1460,7 +1460,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        hardware. That is the institutional buyer's first question and the
        insurance page never asks it. */
     story: {
-      href: "/case-studies/Zero-trust-On-Premise-for-Government-enterprises",
+      href: "/case-studies/Zero-trust-On-Premise-for-Government-enterprises/",
       sector: "Public-sector insurance",
       headline: "The whole stack ran inside their own data centre.",
       sub:
@@ -1704,7 +1704,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        every location, a login prompt at each one — so the door is the
        field crew, not the sales floor. */
     story: {
-      href: "/case-studies/Zero-trust-for-real-estate",
+      href: "/case-studies/Zero-trust-for-real-estate/",
       sector: "Residential real estate development",
       headline: "A field crew keeps its session as the network changes.",
       sub:
@@ -1834,7 +1834,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        is REACHABILITY rather than identity: a thing on the internet
        stopped being on the internet. */
     story: {
-      href: "/case-studies/Zero-trust-for-logistics",
+      href: "/case-studies/Zero-trust-for-logistics/",
       sector: "Air express, cargo and logistics",
       headline: "The exposed server stopped answering the internet.",
       sub:
@@ -1868,7 +1868,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
       },
     ],
     related: [
-      { title: "An exposed Linux server, taken off the internet", href: "/case-studies/Zero-trust-for-logistics", kind: "case study", thumb: "/case-studies/logistics/hero.webp", desc: "One access model in front of every application across a warehouse and franchise network, on every operating system in it." },
+      { title: "An exposed Linux server, taken off the internet", href: "/case-studies/Zero-trust-for-logistics/", kind: "case study", thumb: "/case-studies/logistics/hero.webp", desc: "One access model in front of every application across a warehouse and franchise network, on every operating system in it." },
       RELATED.ztna, RELATED.legacy, RELATED.cloud],
   },
 
@@ -1972,7 +1972,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
     /* The real-estate story, and the only one in the set where the win
        is FRICTION: the session survives the walk between buildings. */
     story: {
-      href: "/case-studies/Zero-trust-for-real-estate",
+      href: "/case-studies/Zero-trust-for-real-estate/",
       sector: "Residential real estate development",
       headline: "Staff and contractors stayed connected between sites.",
       sub:
@@ -2002,7 +2002,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
       },
     ],
     related: [
-      { title: "SAP and a design package, without logging in again", href: "/case-studies/Zero-trust-for-real-estate", kind: "case study", thumb: "/case-studies/real-estate/hero.webp", desc: "A residential developer's sales staff and contractors stayed connected as they moved between sites, on authorised connections only." },
+      { title: "SAP and a design package, without logging in again", href: "/case-studies/Zero-trust-for-real-estate/", kind: "case study", thumb: "/case-studies/real-estate/hero.webp", desc: "A residential developer's sales staff and contractors stayed connected as they moved between sites, on authorised connections only." },
       RELATED.alwaysOn, RELATED.thirdParty, RELATED.hybrid],
   },
 
@@ -2109,7 +2109,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        manufacturer with its own retail chain, so the sector descriptor
        says both — a retail reader needs to see the chain in it. */
     story: {
-      href: "/case-studies/Zero-trust-for-ERP-Access",
+      href: "/case-studies/Zero-trust-for-ERP-Access/",
       sector: "Snacks manufacturing and its own retail chain",
       headline: "Chain stores reached a cloud ERP, and the VPN was retired.",
       sub:
@@ -2143,7 +2143,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
       },
     ],
     related: [
-      { title: "Retail chain stores reaching a cloud ERP", href: "/case-studies/Zero-trust-for-ERP-Access", kind: "case study", thumb: "/case-studies/erp-access/hero.webp", desc: "An OpenVPN retired: cloud-hosted ERP and two on-premise web applications granted to stores and consultants from one console." },
+      { title: "Retail chain stores reaching a cloud ERP", href: "/case-studies/Zero-trust-for-ERP-Access/", kind: "case study", thumb: "/case-studies/erp-access/hero.webp", desc: "An OpenVPN retired: cloud-hosted ERP and two on-premise web applications granted to stores and consultants from one console." },
       RELATED.cloud, RELATED.remote, RELATED.thirdParty],
   },
 
@@ -2381,7 +2381,7 @@ export const INDUSTRY_BODY: Record<string, IndustryBody> = {
        reader meets it as the portal question — how you let somebody
        else's employee in without enrolling their laptop. */
     story: {
-      href: "/case-studies/Zero-trust-for-SAP-Access",
+      href: "/case-studies/Zero-trust-for-SAP-Access/",
       sector: "Chemical fertilisers",
       headline: "Partner accounts, on hardware you will never manage.",
       sub:

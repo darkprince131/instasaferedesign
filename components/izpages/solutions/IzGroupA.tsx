@@ -47,7 +47,7 @@ const CARDS: Card[] = [
   {
     title: "VPN Alternative",
     body: "Retire the concentrator without a flag day. InstaSafe runs alongside the VPN through migration, one application group at a time.",
-    href: "/vpn-alternative",
+    href: "/vpn-alternative/",
   },
   {
     title: "VDI Alternative",
