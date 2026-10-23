@@ -31,7 +31,7 @@ import "@/components/izpages/pro/quickscan.css";
 /* SEO-locked: this URL carries the equity of the live page. Metadata
    is unchanged from the v3 build this replaced. */
 export const metadata: Metadata = {
-  title: "Multi-Factor Authentication (MFA) — InstaSafe",
+  title: "Multi-Factor Authentication (MFA)",
   description:
     "Adaptive multi-factor authentication from InstaSafe: SMS, email, TOTP, push approval, biometrics and FIDO2 hardware keys. Try the interactive login demo — no account needed.",
   alternates: { canonical: "/multifactor-authentication" },

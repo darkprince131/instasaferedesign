@@ -244,6 +244,64 @@ menu being React is not costing anything.
 
 ---
 
+## 3d. Getting the menu-style sitelinks back (2026-10-23)
+
+The target is the Accops result: five labelled links with a line of
+description each — Career, About Us, HySecure, Digital Workspace, Contact
+Us.
+
+**There is no feature to switch on.** Not in Search Console, not in the
+Business Profile, not in markup. Google generates sitelinks and has
+offered no way to request them since the demotion tool was withdrawn in
+2021. Anyone selling "sitelink submission" is selling nothing. What can
+be done is to make the choice easy and obvious, and then wait.
+
+**What Accops has that this site does not:**
+
+1. **They are the top result for their own name.** Sitelinks attach to a
+   dominant result. Section 2 again, and it is still the whole game.
+2. **Their navigation is about six top-level items.** Every one of their
+   sitelinks is one of them. This site's mega menu carries roughly eighty
+   links across Platform, Solutions, Industries and Resources, so from
+   outside there is no small stable set of "the main pages" to choose
+   from — there are eighty candidates of equal weight. A flatter top level
+   would be the single biggest structural change available, and it is a
+   navigation decision, not an SEO one.
+3. **Their sitelink pages are the generic ones.** Career, About Us,
+   Contact Us are the pages every visitor looks for by name, which is
+   what gives Google the click evidence it picks on. This site has all
+   three; they are simply buried deeper in the menu.
+
+**Fixed today, because the audit turned them up:**
+
+Four pages carried the brand twice in the title, because the page set
+`title: "X — InstaSafe"` while the layout template appends " | InstaSafe":
+
+    Multi-Factor Authentication (MFA) — InstaSafe | InstaSafe
+    Zero Trust Network Access (ZTNA) — InstaSafe | InstaSafe
+    Awards & Recognition — InstaSafe | InstaSafe
+
+The careers page spelled the brand "Instasafe", lower-case s, twice in one
+title — on the page most likely of all of them to be picked as a sitelink,
+since "Career" is the first one Accops gets. Its keyword shape is kept;
+only the capital letter changed.
+
+**Left alone, with reasons.** The /platform title is 81 characters and
+will be truncated in the SERP, and the /platform and /contact-us meta
+descriptions run past 160; both are cosmetic and neither page is a strong
+ranker, so they are not worth the risk of editing live metadata. The
+"Book a demo" button that points at /contact-us rather than /book-a-demo
+is in SplitShowcase, which is only ever rendered in the noindexed
+component lab, so it reaches no crawler. Anchor text on the real pages is
+already consistent: the nav, the footer and the body all call
+/multifactor-authentication "Multi-Factor Authentication".
+
+**Expect months, not weeks.** Sitelinks come back when Google has rebuilt
+confidence in the structure, and the clock does not start until the site
+is the top result for its own name.
+
+---
+
 ## 4. Off-site, in priority order
 
 Everything here is someone's account, not a deploy.

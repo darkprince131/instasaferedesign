@@ -23,7 +23,13 @@ import "@/components/izpages/careers/careers.css";
    this route landed; leaving it would have put /careers in
    generateStaticParams AND in the static route and collided. */
 export const metadata: Metadata = {
-  title: { absolute: "Instasafe Careers | Instasafe Jobs" },
+  /* `absolute` on purpose: the layout template appends " | InstaSafe",
+     and this title already names the brand twice. Kept in the shape it
+     had, which targets "instasafe jobs" as well as "instasafe careers" —
+     only the capital S is new. The brand is InstaSafe everywhere else on
+     the site, and a careers page is one of the likeliest pages Google
+     picks as a sitelink, so the misspelling would have been on display. */
+  title: { absolute: "InstaSafe Careers | InstaSafe Jobs" },
   description:
     "Open roles at InstaSafe. We build zero trust access for banks, PSUs and regulated industries, from Bengaluru. Engineering, sales and support.",
   alternates: { canonical: "/careers" },

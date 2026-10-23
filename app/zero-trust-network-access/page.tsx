@@ -33,7 +33,7 @@ import "@/components/izpages/ztna/contextscreens.css";
    page. Title/description/canonical are byte-identical to the v3
    original; only the rendering below changed. */
 export const metadata: Metadata = {
-  title: "Zero Trust Network Access (ZTNA) — InstaSafe",
+  title: "Zero Trust Network Access (ZTNA)",
   description:
     "InstaSafe ZTNA replaces the VPN at the network layer: zero inbound ports, app-level access, no lateral movement. Simulate a breach on VPN vs ZTNA and see the difference.",
   alternates: { canonical: "/zero-trust-network-access" },

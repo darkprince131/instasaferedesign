@@ -14,7 +14,7 @@ import "@/components/izresources/newsroom.css";
 import "@/components/home2/izfootergrid.css";
 
 export const metadata: Metadata = {
-  title: "Awards & Recognition — InstaSafe",
+  title: "Awards & Recognition",
   description:
     "InstaSafe's awards and analyst recognition: DSCI Security Product Company of the Year, Deloitte Technology Fast 500 APAC and Fast 50 India, Gartner ZTNA Representative Vendor, G2 High Performer and more.",
   alternates: { canonical: "/awards" },
