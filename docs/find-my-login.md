@@ -262,7 +262,7 @@ domain needs listing.
 - Emailing the login link instead of displaying it (the real fix for the
   disclosure limit above).
 - The authenticated admin screen (FR-09). Today the table is a code change
-  and a deploy, which is fine for 13 tenants and will not be for 130.
+  and a deploy, which is fine for 14 tenants and will not be for 140.
 - Turnstile on the finder. The lead form's `useHumanCheck` is available,
   but `TURNSTILE_SECRET_KEY` is unset in production, so adding it today
   would be a no-op gate. Worth doing when the key is configured.

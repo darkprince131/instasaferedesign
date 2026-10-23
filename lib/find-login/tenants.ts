@@ -151,6 +151,18 @@ const TENANTS: Tenant[] = [
     loginUrl: "https://ssfl.app.instasafe.io/",
     status: "active",
   },
+  {
+    /* Added 2026-10-23. The <tenant>.app.instasafe.io hostname is what
+       makes this ZTA rather than ZTNA, the same read as Spandana above.
+       Only wns.com is mapped: a company this size often has regional or
+       acquired domains, and each one its staff actually sign in with
+       needs adding here or those people land on the no-match screen. */
+    company: "WNS",
+    domains: ["wns.com"],
+    product: "zta",
+    loginUrl: "https://wns.app.instasafe.io/",
+    status: "active",
+  },
 ];
 
 /** domain → every active tenant on it. One domain may hold two products. */
