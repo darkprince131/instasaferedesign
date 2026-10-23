@@ -267,6 +267,13 @@ be done is to make the choice easy and obvious, and then wait.
    from — there are eighty candidates of equal weight. A flatter top level
    would be the single biggest structural change available, and it is a
    navigation decision, not an SEO one.
+
+   **Asked and declined, 2026-10-23: the menu stays as it is.** Recorded
+   here so it is not proposed again as though it were an oversight. The
+   mega menu is doing a job the sitelinks are not — it carries fourteen
+   solutions, sixteen industries and the whole platform surface to people
+   who are already on the site, and no sitelink block would replace that.
+   What this costs is listed above; it is a known price, not a defect.
 3. **Their sitelink pages are the generic ones.** Career, About Us,
    Contact Us are the pages every visitor looks for by name, which is
    what gives Google the click evidence it picks on. This site has all
