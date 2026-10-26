@@ -231,5 +231,9 @@ export const FOOTER_LEGAL: FooterLink[] = [
   { label: "Terms", href: "/terms-and-conditions/" },
   { label: "iOS terms", href: "/ios-app-terms-of-use/" },
   { label: "Sitemap", href: "/sitemap/" },
-  { label: "Status", href: "https://instatrust.site24x7statusiq.com/" },
+  /* Moved 2026-10-27 from instatrust.site24x7statusiq.com. The hash is
+     part of the address, not decoration: StatusIQ serves the page from a
+     client-side router and the bare host does not render the status
+     board on its own. */
+  { label: "Status", href: "https://instasafe.site24x7statusiq.com/#/" },
 ];
