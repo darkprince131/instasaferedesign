@@ -309,6 +309,154 @@ is the top result for its own name.
 
 ---
 
+## 3e. What sitelinks are actually made of (measured 2026-10-30)
+
+Section 3d guessed that sitelinks come from the top-level navigation. That
+was wrong, and the way it was arrived at was wrong too: the SERP was read
+in a narrow, signed-out browser pane, and Google drops the sitelink block
+at narrow widths. A full-width signed-in view shows both miniOrange and
+Scalefusion carrying a six-link block. The guess was built on a layout
+artefact.
+
+What they actually carry:
+
+    miniOrange   Careers · About Us · Identity and Access Management ·
+                 Single Sign-On (SSO) Solution · Product Datasheets
+    Scalefusion  Mobile Device Management · Download Scalefusion Agent ·
+                 About Us · Scalefusion Account · Scalefusion Pricing
+
+"Download Scalefusion Agent", "Scalefusion Account" and "Product
+Datasheets" are not top-level navigation on either site. What the set has
+in common is something else: every one is a page a visitor arrives
+intending to reach. Download the agent. Sign in. See the price. Find a
+job. That is the pattern, not the menu.
+
+**Where the two halves come from, fetched and compared:**
+
+| page | its own title tag | label Google showed |
+|---|---|---|
+| miniorange.com/career/ | `Openings` | **Careers** |
+| scalefusion.com/about-us | `About Scalefusion` | **About Us** |
+
+So the **label is not the title tag**. Google substitutes a short generic
+navigational word, which tracks the anchor text a site uses to link the
+page rather than the title it gives it.
+
+The **description usually is the meta description, verbatim**. miniOrange's
+careers description begins "Be a part of our enthusiastic and fast growing
+team and get an opportunity to work with..." and the SERP prints "Be a
+part of our enthusiastic and fast growing team and get an ...". Same for
+its About page. Three of the five checked matched exactly; on the two that
+did not, Google substituted a generic sentence of its own, which is what it
+does when it judges the supplied description unhelpful.
+
+That matters because it splits the problem in two: the line under each
+link is fully ours, while which pages get chosen and what they are called
+is not.
+
+**A separate mechanism, often mistaken for the same thing.** The
+Scalefusion block that started this was under "Sponsored Results". Those
+are Google Ads sitelink assets: hand-written, four to six per ad, live
+within hours of approval, and nothing to do with the organic block.
+JumpCloud was buying Scalefusion's brand name on the same page and showing
+its own inline sitelinks underneath. See section 5.
+
+---
+
+## 5. The plan, fastest first
+
+### Today, and fully ours: a brand-term ad
+
+A Google Ads campaign on "instasafe" and its misspellings, carrying
+sitelink assets. This is the only path where the links are written by us
+rather than chosen by Google, and the only one that can be live this week.
+It also solves the ranking problem sideways: an ad sits above the organic
+results, so instasafe.com appears above the tenant login host without
+waiting for that host to be deindexed.
+
+Four assets minimum, six better. Each needs its own landing page, and the
+policy expects those pages to be substantially different from one another,
+which these are:
+
+    Book a Demo                 -> /book-a-demo/
+    Multi-Factor Authentication -> /multifactor-authentication/
+    Replace Your VPN            -> /zero-trust-network-access/
+    Find Your Login Page        -> /login/
+    Platform Overview           -> /platform/
+    About InstaSafe             -> /about-us/
+
+Two constraints worth knowing before writing them: two assets with the
+same or near-identical text means only one of them serves, and sitelinks
+should not be scheduled differently from the ads. Budget on own-brand
+terms is small because almost nobody else bids on it — though JumpCloud
+bidding on "scalefusion" is a reminder that a competitor can start any
+day, and a brand campaign is the defence against that too.
+
+### Weeks, ours to control: the descriptions
+
+Because sitelink descriptions are lifted from the meta description, the
+candidate pages' descriptions should be written as if they will appear
+under a link, because that is where they will appear. Measured today:
+
+    /careers/          141 chars   fine
+    /book-a-demo/      147 chars   fine
+    /about-us/         156 chars   fine
+    /resource-center/  161 chars   borderline
+    /login/            175 chars   will truncate
+    /contact-us/       204 chars   will truncate badly
+
+The first clause has to carry the meaning, since everything past roughly
+160 characters becomes an ellipsis.
+
+### Weeks: make the anchor text the label we want
+
+Since the label tracks anchor text rather than the title, the words used
+to link these pages should be the words we want printed: Careers, About
+Us, Pricing, Login. Nav and footer already agree with each other; what is
+missing is that several of these pages are barely linked at all.
+
+### A pricing page, and the stale one already live
+
+"Scalefusion Pricing" is one of their six. Pricing is among the most
+reliable sitelinks a B2B brand gets, because it is one of the few pages
+people navigate to by name. The position here is worse than not having
+one.
+
+`https://instasafe.com/pricing/` **answers 200 right now**, with
+`index, follow`, a self-canonical, the title "InstaSafe Pricing |
+Per-User, No Hardware" and a meta description reading "Modular per-user
+pricing: SSO, MFA, or the full Zero Trust platform." It is linked from
+nowhere on the site, appears in neither lib/site.ts nor lib/indexable.ts
+nor the sitemap, and no current build produces it. It is a stale artefact
+of an older export still sitting on the production box, and it publishes
+per-user pricing, which the brand rules say never to do. Meanwhile
+`/instasafe-zero-trust-pricing` redirects to /contact-us rather than to
+it.
+
+This needs a decision rather than a task: delete the stale file, or
+replace it with a real "how InstaSafe is priced" page that names no
+per-user number, link it from the nav and footer, add it to the sitemap,
+and point the old pricing URL at it instead of at /contact-us.
+
+### Months, and still blocked on someone else
+
+Being the top result for the brand name. Nothing above substitutes for it,
+and section 2 is unchanged except that it is now worse. As of 2026-10-30
+the brand SERP carries **two** tenant login hosts, not one:
+`wns.app.instasafe.io` at the top and `ssfl.app.instasafe.io` further
+down. A second customer is now disclosed by the same mechanism, which is
+what section 2 said would keep happening until the `X-Robots-Tag` lands.
+
+**One thing did improve.** There is now an AI Overview for "instasafe",
+where on 2026-10-21 there was none: "InstaSafe is a cloud-based
+cybersecurity company that provides Zero Trust Network Access (ZTNA) and
+Secure Access Service Edge (SASE) solutions as a modern replacement for
+traditional corporate VPNs." One observation does not prove the entity
+work caused it, but that sentence has the shape the Organization
+description was written in.
+
+---
+
 ## 4. Off-site, in priority order
 
 Everything here is someone's account, not a deploy.
