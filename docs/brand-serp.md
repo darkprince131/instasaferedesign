@@ -457,6 +457,132 @@ description was written in.
 
 ---
 
+## 6. The pricing page, and every other sitelink candidate
+
+### 6.1 Pricing: build it, do not delete it and do not redirect it
+
+Three options, and the two obvious ones are both wrong.
+
+**Deleting the stale file** throws away a URL people type on purpose.
+"instasafe pricing" is a query that exists, it is one of the handful of
+brand-modifier searches every B2B company gets, and it is one of the six
+links Scalefusion earns. Removing the page does not remove the demand; it
+removes the only answer we control.
+
+**Redirecting to /contact-us**, which is what `/instasafe-zero-trust-pricing`
+does today, is worse than it looks. Someone searching the price has a
+specific question, and a contact form does not answer it. It does not even
+acknowledge it. The page they land on opens with "Reach the InstaSafe
+team", which reads as though they arrived by accident. A redirect also
+guarantees Pricing can never become a sitelink, because the destination is
+a contact page and nobody navigates to a contact page by the word
+"pricing".
+
+**Build the page.** It does not need a number to be worth having, and the
+rule against publishing per-user pricing is not a rule against discussing
+how pricing works. Those are different things, and enterprise security
+vendors routinely do the second without the first. What a buyer actually
+needs before a call is the shape of the deal: what is being licensed, what
+moves the figure up or down, what is included so they do not discover an
+appliance charge later, and what the next step is.
+
+The existing stale page has to go either way, because its title says
+"Per-User, No Hardware" and its description says "Modular per-user
+pricing", which publishes the licensing model as a headline. That is the
+part the rules actually reach. Replace the file rather than leave it.
+
+**Draft copy, to be reviewed before it ships.** Nothing here states a
+rate.
+
+> **How InstaSafe is priced**
+>
+> Straight answer: it depends on how many people you are protecting and
+> which parts of the platform you turn on. There is no appliance to buy
+> and no per-gateway charge, so the quote you get is the cost of the
+> thing, not the cost of the hardware it runs on.
+>
+> **What the figure is built from**
+>
+> *People, not devices.* Licensing follows the people who need access.
+> Someone who works from a laptop, a phone and a desktop is one of them,
+> not three.
+>
+> *What you switch on.* ZTNA, single sign-on and MFA, privileged session
+> recording, endpoint controls and the secure browser are separate
+> modules. Most customers start with one problem and add to it.
+>
+> *Term.* Annual commitments cost less than monthly ones, and multi-year
+> less again.
+>
+> **What is already included**
+>
+> Every deployment gets the full policy engine, all six MFA methods, the
+> twenty-five device posture checks, SIEM export and the audit trail.
+> These are not a higher tier. A smaller deployment is a smaller
+> deployment, not a weaker one.
+>
+> **What happens next**
+>
+> Tell us roughly how many people and which of those modules matter, and
+> you get a written quote. If you are comparing us against a VPN renewal
+> or another ZTNA vendor, say so and the quote will be laid out so you can
+> compare it line by line.
+>
+> [ Get a quote ]  [ Book a 45-minute walkthrough ]
+
+**Wiring, once the copy is approved.** Serve it at `/pricing/`, which is
+the URL already indexed and already answering 200. Point
+`/instasafe-zero-trust-pricing` at `/pricing/` instead of at
+`/contact-us/`, so the old pricing URL's equity lands on a pricing page.
+Add `/pricing` to lib/site.ts and to SHIPPED in lib/indexable.ts so it
+enters the sitemap, which it is currently absent from. Link it from the
+nav and the footer with the anchor text "Pricing", because the label
+Google prints tracks the anchor text.
+
+### 6.2 Every candidate link, and what each one needs
+
+Counted across the source today. "nav" and "footer" are appearances in
+iz-nav-data.tsx and iz-footer-data.ts.
+
+| page | links | nav | footer | what it needs |
+|---|---|---|---|---|
+| /book-a-demo/ | 80 | 0 | 0 | nothing structural; it is everywhere as a button |
+| /zero-trust-network-access/ | 48 | 1 | 1 | nothing |
+| /platform/ | 39 | 3 | 1 | nothing |
+| /multifactor-authentication/ | 23 | 1 | 1 | nothing |
+| /contact-us/ | 22 | 1 | 1 | shorten the 204-character description |
+| /resource-center/ | 15 | 3 | 1 | nothing |
+| /careers/ | 7 | 1 | 1 | more body links; it is a strong sitelink elsewhere |
+| /about-us/ | 5 | 1 | 1 | more body links |
+| **/login/** | **2** | **0** | **0** | **the big one, below** |
+| /pricing/ | 0 | 0 | 0 | build it, then nav and footer |
+
+### 6.3 /login is two links, and the nav sends people to the tenant hosts
+
+This is the most valuable fix on the list and it connects straight back to
+section 2.
+
+`/login/` — the page that answers "where do I sign in" for every customer
+— is linked twice in the entire codebase, and from neither the nav nor the
+footer. Meanwhile the nav's Log in menu points at
+`https://app.instasafe.io/` and `https://core.instasafe.com/`.
+
+So the site's own navigation sends Google and every visitor to the portal
+domain, and `/login` is left with almost no internal support. "instasafe
+login" is a real query; Google currently answers it with
+`wns.app.instasafe.io`. We are not merely failing to compete for it, we
+are pointing at the competitor, and the competitor is our own customer's
+hostname.
+
+Put `/login/` first in the Log in menu, labelled "Find your login page",
+above the two portal links, and add it to the footer with the anchor text
+"Login". That gives the page the internal support it has never had, gives
+Google a page on instasafe.com to answer the login query with, and reduces
+how much the site itself argues for the portal domain. It costs two
+entries in two data files.
+
+---
+
 ## 4. Off-site, in priority order
 
 Everything here is someone's account, not a deploy.
