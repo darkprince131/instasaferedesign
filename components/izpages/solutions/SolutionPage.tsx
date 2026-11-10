@@ -484,6 +484,16 @@ export function SolutionPage({ path, body }: { path: string; body: SolutionBody 
             );
 
           case "node":
+            /* A node that brings its own section and wrap gets neither
+               from here. Keyed on the id so the list key is stable
+               either way. */
+            if (s.bare) {
+              return (
+                <div key={id} id={s.id} className="izso-bare">
+                  {s.node}
+                </div>
+              );
+            }
             return (
               <Railed key={id} id={s.id} className="izso-built">
                 {s.node}

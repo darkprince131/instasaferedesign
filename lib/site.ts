@@ -204,8 +204,12 @@ const integration: PageDef[] = [
   ["/solutions/secure-access-for-google-workspace", "Google Workspace"],
   ["/solutions/secure-access-for-salesforce", "Salesforce"],
   ["/solutions/secure-access-for-jira", "Jira"],
-  ["/solutions/secure-access-for-github", "GitHub"],
-  ["/solutions/secure-access-for-gitlab", "GitLab"],
+  /* Neither GitHub nor GitLab is in this tuple list. They share one
+     written body (components/izpages/solutions/data-f.tsx), so the
+     generated title and description would be the one thing the
+     scaffold still owns on a page that is otherwise written — and the
+     generic sub is what Google would print under it. Their records
+     are the explicit entries below. */
   ["/solutions/secure-access-for-zoho", "Zoho"],
   ["/solutions/secure-access-for-outlook-web-access", "Outlook Web Access"],
   ["/solutions/securing-access-for-icewarp-email", "IceWarp Email"],
@@ -218,6 +222,56 @@ const integration: PageDef[] = [
     h1: `Zero Trust Access for ${app}.`,
     highlight: app.split(" "),
     sub: `Put a check in front of ${app}: the right person, on an approved device, in a session you can audit. Works straight from the browser, or with a small client app.`,
+  })
+);
+
+/* ──────────────────── GITLAB AND GITHUB ────────────────────
+   ONE PAGE, TWO ADDRESSES. The approved draft covers both products
+   in a single page, and the product story really is identical, so
+   data-f.tsx serves the same body at both paths.
+
+   BOTH URLS ARE KEPT. Each is an old live address and each is in
+   ALREADY_INDEXED, so neither may 404 and neither may redirect
+   without a decision that is not ours to make here. They differ only
+   in the words a searcher typed: the title and description lead with
+   the product that address is about, and the body underneath is the
+   same page.
+
+   ▸ OPEN ITEM ◂ two addresses serving one body want a canonical
+   pointing at whichever should win in search. `alternates.canonical`
+   in app/[...slug]/page.tsx currently echoes each page's own path,
+   so today they are two canonicals. That is a deliberate hold, not
+   an oversight: picking the winner is an SEO call. */
+integration.push(
+  P({
+    path: "/solutions/secure-access-for-github",
+    kind: "integration",
+    eyebrow: "GitHub",
+    title: "Secure Access for GitHub and GitLab",
+    h1: "Secure access to GitLab and GitHub.",
+    highlight: ["GitLab", "and", "GitHub."],
+    sub: "Give your developers fast, direct access to code. Keep everyone else out. InstaSafe connects verified users on trusted devices to GitHub and GitLab, without a VPN and without exposing your servers to the internet.",
+    desc: "Zero Trust access to GitHub and GitLab. Take self-hosted servers off the internet, make leaked tokens useless outside your path, and keep developers on the same URLs and git commands. No VPN.",
+  }),
+  P({
+    path: "/solutions/secure-access-for-gitlab",
+    kind: "integration",
+    eyebrow: "GitLab",
+    title: "Secure Access for GitLab and GitHub",
+    h1: "Secure access to GitLab and GitHub.",
+    highlight: ["GitLab", "and", "GitHub."],
+    sub: "Give your developers fast, direct access to code. Keep everyone else out. InstaSafe connects verified users on trusted devices to GitLab and GitHub, without a VPN and without exposing your servers to the internet.",
+    desc: "Zero Trust access to GitLab and GitHub. Take self-managed servers off the internet, make leaked tokens useless outside your path, and keep developers on the same URLs and git commands. No VPN.",
+  }),
+  P({
+    path: "/solutions/secure-access-for-github/architecture",
+    kind: "integration",
+    eyebrow: "Architecture brief",
+    title: "Secure Access for GitHub: Architecture Brief",
+    h1: "Secure access for GitHub, at the level your reviewers will ask about.",
+    highlight: ["your", "reviewers"],
+    sub: "Exposure inventory, eight threat scenarios with their residual risk, both deployment patterns, the operations answers and the six tests that verify the result.",
+    desc: "An architecture brief for securing GitHub Enterprise Server and GitHub Enterprise Cloud access: exposure inventory, eight threat scenarios with residual risk, both deployment patterns, and the verification tests.",
   })
 );
 

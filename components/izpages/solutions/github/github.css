@@ -1,0 +1,1413 @@
+/* ============================================================
+   github.css — the four blocks the two GitHub pages add to the
+   solution-page vocabulary.
+
+     .izgh-paths   the two deployment architectures, side by side
+     .izgh-tbl     a wide headed table that scrolls itself
+     .izgh-threats the T1–T8 threat ledger
+     .izgh-hosts   the mono list of destinations
+
+   All four are WRAPLESS by the house rule: SolutionPage's `node` kind
+   owns the section, the heading and the gutter, so these render a bare
+   element and never set their own horizontal padding. See
+   feedback_wrapless_components — a block that insets itself here ends
+   up double-gutered on every page that wraps it properly.
+
+   Every value is an iz-system.css token. No hex, so both themes and
+   the data-system switcher follow for free.
+   ============================================================ */
+
+/* ============================================================
+   0 · izghm — the GitHub mark as a fake-3D medallion in the hero.
+
+   Colour is the whole of the 3D illusion, so every face gets its own
+   token and both themes retune them. They are all mixed FROM
+   --accent, so the data-system switcher carries them along: a teal
+   page gets a teal medallion rather than a stubbornly orange one.
+   ============================================================ */
+.izghm {
+  --ghm-face: var(--accent);
+  --ghm-hi: color-mix(in srgb, var(--accent) 44%, #fff);
+  --ghm-face-lo: color-mix(in srgb, var(--accent) 86%, #000);
+  /* The two rims have to be the same DISTANCE from the face or the
+     object looks lit from one side and painted on the other. First
+     pass had the shade at 46% accent and the lit at 38% white, so
+     the dark edge read as a heavy brown outline and the light edge
+     did not read at all. */
+  --ghm-lit: color-mix(in srgb, var(--accent) 22%, #fff);
+  /* The midpoints of the bevel gradient are the SAME colours at zero
+     alpha, not `transparent`. A stop at the CSS-wide `transparent`
+     keyword is rgba(0,0,0,0), so interpolating to it drags the rim
+     through grey and leaves a dirty band across the middle of the
+     object. */
+  --ghm-lit-0: color-mix(in srgb, var(--ghm-lit) 0%, transparent);
+  --ghm-shade-0: color-mix(in srgb, var(--ghm-shade) 0%, transparent);
+  --ghm-shade: color-mix(in srgb, var(--accent) 62%, #000);
+  --ghm-side: color-mix(in srgb, var(--accent) 56%, #000);
+  --ghm-side-lo: color-mix(in srgb, var(--accent) 33%, #000);
+  --ghm-glow: color-mix(in srgb, var(--accent) 58%, transparent);
+  --ghm-spec: color-mix(in srgb, #fff 15%, transparent);
+  --ghm-shadow: color-mix(in srgb, #000 52%, transparent);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  /* An ornament beside the hero's buttons. Without this the SVG box,
+     which is wider than the drawing, swallows clicks aimed at them. */
+  pointer-events: none;
+}
+
+/* Paper is a light field, so the glow has to come down or it reads as
+   a smudge, and the contact shadow has to warm up or it reads as a
+   hole. The faces themselves are unchanged: --accent already differs
+   per theme. */
+.iz[data-theme="paper"] .izghm {
+  --ghm-glow: color-mix(in srgb, var(--accent) 34%, transparent);
+  --ghm-spec: color-mix(in srgb, #fff 24%, transparent);
+  --ghm-shadow: color-mix(in srgb, #2a2114 26%, transparent);
+}
+
+.izghm-svg {
+  width: 100%;
+  height: auto;
+  max-width: 440px;
+  overflow: visible;
+}
+
+/* ---------- the sway ----------
+   Two periods that do not divide into each other (6.4s and 4.3s), so
+   the rise and the glow never land on the same beat and the loop
+   stops being countable. `alternate` rather than a full cycle: a
+   pendulum has no seam to hide. */
+.izghm-float {
+  transform-box: fill-box;
+  transform-origin: 50% 38%;
+}
+
+/* Counter-motion: the shadow tightens and darkens as the object
+   rises away from it. Same period as the sway, so they stay locked. */
+.izghm-shadow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* ---------- the live state ----------
+   Every animation is DECLARED HERE and nowhere else, so when the
+   mark leaves the viewport the animations are removed rather than
+   paused and the element returns to its authored resting pose. That
+   pose is already correct: the glow has no opacity of its own so it
+   rests lit, and the shadow rests at scale 1. `will-change` lives
+   here too — an unconditional one holds a compositor layer for the
+   life of the page, including under reduced motion where nothing
+   ever moves. See IzGhMascot.tsx for what sets the attribute. */
+.izghm[data-live="1"] .izghm-float {
+  animation: izghm-sway 6.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.izghm[data-live="1"] .izghm-glow {
+  animation: izghm-pulse 4.3s ease-in-out infinite alternate;
+}
+
+.izghm[data-live="1"] .izghm-shadow {
+  animation: izghm-ground 6.4s ease-in-out infinite alternate;
+}
+
+@keyframes izghm-sway {
+  from {
+    transform: rotate(-2.6deg) translateY(-16px);
+  }
+  to {
+    transform: rotate(2.4deg) translateY(12px);
+  }
+}
+
+@keyframes izghm-pulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes izghm-ground {
+  from {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* A phone keeps the sway, which is one composited transform, and
+   loses the two blurred layers' animation: a 38-unit Gaussian
+   repainting at 60fps is the expensive half, and it is the half
+   nobody sees at 375px. */
+@media (max-width: 760px) {
+  .izghm-svg {
+    max-width: 240px;
+  }
+  /* Specificity has to match the live rule above, or these no longer
+     win — the animation is no longer declared on the bare class. */
+  .izghm[data-live="1"] .izghm-glow,
+  .izghm[data-live="1"] .izghm-shadow {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Belt and braces: the hook never sets `data-live` under reduced
+     motion, so these rules should already have nothing to switch
+     off. They stay because a stale attribute left by a theme change
+     or a fast-refresh must not be able to start the loop. */
+  .izghm[data-live="1"] .izghm-float,
+  .izghm[data-live="1"] .izghm-glow,
+  .izghm[data-live="1"] .izghm-shadow {
+    animation: none;
+  }
+  /* The final frame has to be the LIT one. With the animation gone
+     the glow falls back to its authored opacity of 1 and the shadow
+     to scale 1, which is the resting pose, so nothing else is
+     needed here. */
+}
+
+/* ---------- the hero this sits in ----------
+   `[data-art="node"]` means the full-screen pedestal hero that
+   /what-is-zero-trust and /craft-a-zero-trust-strategy use: one
+   screen tall, no bottom padding, the artwork standing on the
+   section's bottom edge. A medallion hovering beside the copy wants
+   none of that, so it opts out by name rather than by editing rules
+   four other pages depend on. */
+.izso-hero[data-art="node"]:has(.izghm) {
+  display: block;
+  height: auto;
+  min-height: 0;
+  /* back to the scaffold hero's own padding, which `[data-layout]`
+     and `[data-art="node"]` had each taken away one half of */
+  padding: clamp(96px, 12vw, 156px) 0 var(--sp-section);
+}
+
+@media (min-width: 900px) {
+  .izso-hero[data-art="node"]:has(.izghm) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: clamp(96px, 12vw, 156px) 0 var(--sp-section);
+  }
+  .izso-hero[data-layout="side"]:has(.izghm) .izso-hero-node {
+    align-self: center;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+/* ============================================================
+   1 · izgh-paths — Server gets hidden, Cloud gets fenced.
+
+   Two tracks, each three stations with a connector between. The
+   connector is a ::before on the station that FOLLOWS it, not a
+   separate element, so the markup stays a list and the arrow cannot
+   get out of step with the station it points at.
+
+   Desktop: a row, connectors horizontal. Under 760px: a column,
+   connectors vertical, which is the same diagram rotated rather than
+   a different one. The rotation is one rule, not a second layout.
+   ============================================================ */
+.izgh-paths {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-10);
+}
+
+.izgh-track {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.izgh-track-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+/* the verb the track performs — "hidden" / "fenced" */
+.izgh-track-tag {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  border: var(--bw) solid color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+}
+
+.izgh-stations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The stations warm but do NOT lift: each one is joined to the next
+   by a connector drawn from its own edge, and moving a station
+   breaks the join it is the point of. */
+.izgh-station {
+  transition: border-color var(--dur-fast) var(--ease-out);
+  position: relative;
+  min-width: 0;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  padding: var(--pad-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+/* the connector: a dashed run out of the gap to the left, with the
+   arrowhead drawn as a rotated square so no glyph or extra node is
+   needed. `--sp-10` is the gap, so the run is always the gap wide. */
+.izgh-station + .izgh-station::before,
+.izgh-station + .izgh-station::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.izgh-station + .izgh-station::before {
+  top: 50%;
+  right: 100%;
+  width: var(--sp-10);
+  /* --bw-thick, not --bw. At a hairline and 55% the dash measured
+     0.8px rendered and disappeared against the dark surface, so the
+     diagram read as three unconnected cards. */
+  border-top: var(--bw-thick) dashed color-mix(in srgb, var(--accent) 75%, transparent);
+}
+.izgh-station + .izgh-station::after {
+  top: 50%;
+  right: 100%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-top: var(--bw-thick) solid var(--accent);
+  border-right: var(--bw-thick) solid var(--accent);
+  transform: translateX(3px) rotate(45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .izgh-station:hover {
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line-strong));
+  }
+}
+
+.izgh-station-k {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.izgh-station-t {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+
+.izgh-station-p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* the station the whole track exists to protect */
+.izgh-station[data-hold="true"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.izgh-track-note {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+@media (max-width: 760px) {
+  .izgh-stations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+  /* the same connector, turned ninety degrees: out of the gap ABOVE
+     rather than the gap to the left */
+  .izgh-station + .izgh-station::before {
+    top: auto;
+    right: auto;
+    bottom: 100%;
+    left: var(--sp-6);
+    width: 0;
+    height: var(--sp-8);
+    border-top: 0;
+    border-left: var(--bw-thick) dashed color-mix(in srgb, var(--accent) 75%, transparent);
+  }
+  .izgh-station + .izgh-station::after {
+    top: auto;
+    right: auto;
+    bottom: 100%;
+    left: var(--sp-6);
+    margin: 0 0 0 -3px;
+    transform: translateY(3px) rotate(135deg);
+  }
+}
+
+/* ============================================================
+   2 · izgh-tbl — the wide headed table.
+
+   The exposure inventory is six columns of facts about one surface
+   and the approach comparison is four about one design: read ACROSS,
+   which is the definition of tabular data. So it stays a real table
+   with a real thead, and the scroll belongs to the table's own
+   region rather than to the page — same contract as IzAccessMatrix,
+   including the focusable labelled region, because a keyboard user
+   with no pointer still has to reach the last column.
+   ============================================================ */
+.izgh-tbl-scroll {
+  overflow-x: auto;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  -webkit-overflow-scrolling: touch;
+}
+.izgh-tbl-scroll:focus-visible {
+  outline: var(--bw-thick) solid var(--accent);
+  outline-offset: 2px;
+}
+
+.izgh-tbl {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.izgh-tbl--wide .izgh-tbl {
+  min-width: 940px;
+}
+
+.izgh-tbl th,
+.izgh-tbl td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: var(--bw) solid var(--line);
+}
+.izgh-tbl tbody tr:last-child th,
+.izgh-tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.izgh-tbl thead th {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+.izgh-tbl thead th i {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+.izgh-tbl tbody th {
+  font-weight: 500;
+  color: var(--tx);
+}
+
+.izgh-tbl code,
+.izgh-ck {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+/* The one cell per row that carries the verdict. Mono, so it reads as
+   a machine's answer rather than a claim, but NOT uppercase: these
+   cells hold sentences, and a sentence in caps is shouting rather than
+   emphasising. (Shipped uppercase once, caught in review.) */
+.izgh-tbl td[data-mark] {
+  font-family: var(--mono);
+  font-size: var(--fs-body-sm);
+}
+.izgh-tbl td[data-mark="no"] {
+  color: var(--deny);
+}
+.izgh-tbl td[data-mark="yes"] {
+  color: var(--allow);
+}
+
+.izgh-tbl-note {
+  margin: var(--sp-4) 0 0;
+  max-width: var(--measure);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   3 · izgh-threats — the threat ledger.
+
+   Eight scenarios, each answering the same six questions. A table
+   would be eight rows of six paragraphs and unreadable at any
+   width, so each scenario is a card and the six questions are a
+   description list inside it: the labels line up down the page, so
+   the reader can still scan one question across all eight.
+
+   NOT an accordion. Every scenario names a residual risk, and a
+   residual risk behind a disclosure control is a residual risk
+   nobody reads.
+   ============================================================ */
+.izgh-threats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.izgh-threat {
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  padding: var(--sp-6);
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+/* Acknowledge the card under the pointer. Eight cards of identical
+   shape are read by sweeping down them, and nothing was marking the
+   reader's place. Quieter than the site's link cards — these are
+   reading surfaces, not destinations — so the border warms and the
+   card lifts 2px, with no shadow change: `--panel-sh` repainted on
+   eight large cards buys nothing a border cannot say.
+
+   Gated on a fine pointer, or a tap on a phone leaves a stuck hover
+   on whichever card was touched last. */
+@media (hover: hover) and (pointer: fine) {
+  .izgh-threat:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line-strong));
+  }
+  .izgh-threat:hover .izgh-threat-ico {
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+}
+
+.izgh-threat-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+
+/* T1 … T8. This IS a sequence the brief cross-references, so the
+   no-index-numbers rule does not apply: the reader needs "the T3
+   row" to mean something. */
+/* The scenario glyph. A tinted square rather than a bare icon,
+   because a loose glyph beside a pill-shaped chip reads as a bullet
+   that lost its list; two bounded shapes read as a pair of labels.
+   `align-self` overrides the heading's baseline alignment, which
+   would otherwise sit the badge's bottom edge on the text baseline. */
+.izgh-threat-ico {
+  transition: background-color var(--dur-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: inset 0 0 0 var(--bw) color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.izgh-threat-id {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--accent-text);
+  border: var(--bw) solid color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+}
+
+.izgh-threat-g {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-6);
+  margin: 0;
+}
+
+.izgh-threat-g dt {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  line-height: 1.9;
+  color: var(--accent-text);
+}
+
+.izgh-threat-g dd {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* what is left over, said plainly rather than in the same ink as the
+   claim above it */
+.izgh-threat-g dt[data-tone="residual"] {
+  color: var(--tx-dim);
+}
+
+@media (max-width: 760px) {
+  .izgh-threat-g {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-1) 0;
+  }
+  .izgh-threat-g dd {
+    margin-bottom: var(--sp-4);
+  }
+  .izgh-threat-g dd:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* ============================================================
+   4 · izgh-hosts — the destinations panel.
+
+   A list of hostnames with what each one carries. Written as a
+   two-column list rather than a <pre>, because a <pre> at 375px
+   either scrolls sideways or shrinks the type, and the content is
+   not code: it is a table of two short strings.
+   ============================================================ */
+.izgh-hosts {
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: var(--panel-sh);
+  overflow: hidden;
+}
+
+.izgh-hosts-lab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izgh-hosts-lab i {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+.izgh-hosts-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.izgh-hosts-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 20em) minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-6);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: var(--bw) solid var(--line);
+}
+.izgh-hosts-list li:last-child {
+  border-bottom: 0;
+}
+
+.izgh-hosts-list b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-body-sm);
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+
+.izgh-hosts-list span {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izgh-hosts-foot {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-top: var(--bw) solid var(--line);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+@media (max-width: 640px) {
+  .izgh-hosts-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   5 · izgh-clock — the two-column frame around the session console.
+
+   UcSession is the kit's third-party console and it is already a
+   finished object: a titled window with the terms of an engagement,
+   a verdict and the one thing in the kit that moves on its own, a
+   countdown. It is NOT wrapless — it brings its own border, surface
+   and shadow — so all this adds is a column beside it for the three
+   sentences that say what the reader is looking at.
+
+   Why a console and not a diagram: "access that ends on its own" is a
+   claim about time, and the only honest way to show time passing is
+   to let a clock run. A static screenshot of 01:29:58 proves nothing.
+   ============================================================ */
+.izgh-clock {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--sp-10);
+  align-items: start;
+}
+
+.izgh-clock-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  margin: 0;
+}
+
+.izgh-clock-copy > div {
+  display: grid;
+  gap: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: var(--bw) solid var(--line);
+}
+
+.izgh-clock-copy dt {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izgh-clock-copy dd {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* The console is sized in em off its own font-size, so it would happily
+   stretch to a 700px window where the type stays 13px and the whole
+   thing reads as an empty tray. Capped and left-anchored instead. */
+.izgh-clock .uc-console {
+  width: 100%;
+  max-width: 520px;
+}
+
+@media (max-width: 860px) {
+  .izgh-clock {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+  .izgh-clock .uc-console { max-width: none; }
+}
+
+/* ============================================================
+   6 · izgh-stop — the "where does this die" strip on a threat card.
+
+   Five hops, one cap, three inks. Identical geometry on all eight
+   cards so the ONE thing that differs — the cap's position — is
+   comparable down the page at a glance. See IzGhStop.tsx for what
+   each state means.
+
+   The leg belongs to the hop it arrives at, drawn as a ::before on
+   that hop, which is the same trick the deployment stations use: the
+   markup stays a list and a leg can never get out of step with its
+   node.
+   ============================================================ */
+.izgh-stop {
+  margin: 0 0 var(--sp-5);
+}
+
+/* Visually hidden, never display:none — the sentence IS the finding
+   for a screen reader, and the strip beside it is aria-hidden. */
+.izgh-stop-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Capped. Stretched to the full card width the five hops sit 210px
+   apart and the strip reads as four stray dots and a line; at ~620
+   it reads as one diagram, which is the only way the cap position is
+   comparable from card to card down the page. */
+.izgh-stop-rail {
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.izgh-stop-hop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding-top: 7px;
+}
+
+.izgh-stop-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  box-sizing: border-box;
+}
+
+.izgh-stop-k {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  color: var(--tx-dim);
+}
+
+/* ---------- the leg into each hop ---------- */
+.izgh-stop-hop + .izgh-stop-hop::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: 50%;
+  width: 100%;
+  border-top: var(--bw-thick) solid var(--line);
+  pointer-events: none;
+}
+
+/* ---------- state: how far the attack gets ---------- */
+.izgh-stop-hop[data-state="reach"] .izgh-stop-dot,
+.izgh-stop-hop[data-state="cap"] .izgh-stop-dot {
+  background: var(--deny);
+}
+.izgh-stop-hop[data-state="reach"] + .izgh-stop-hop::before,
+.izgh-stop-hop[data-state="cap"] + .izgh-stop-hop::before {
+  border-top-color: var(--deny);
+}
+.izgh-stop-hop[data-state="reach"] .izgh-stop-k {
+  color: var(--tx);
+}
+
+/* ---------- state: the control that ends it ----------
+   The cap is a bar ACROSS the leg, not a coloured dot: a wall is a
+   thing you hit, and a recoloured dot would read as one more hop. */
+.izgh-stop-hop[data-state="cap"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: calc(50% + 11px);
+  width: var(--bw-thick);
+  height: 17px;
+  background: var(--accent);
+  border-radius: var(--r-hair);
+}
+.izgh-stop-hop[data-state="cap"] .izgh-stop-dot {
+  background: transparent;
+  border: var(--bw-thick) solid var(--accent);
+}
+.izgh-stop-hop[data-state="cap"] .izgh-stop-k {
+  color: var(--accent-text);
+}
+
+/* ---------- state: the residual, and the hops nothing reaches ----
+   Dashed `--deny` at reduced opacity rather than `--tx-mute`, which
+   is recorded in this codebase as failing AA. Opacity on a line is
+   not text and is not held to that ratio. */
+.izgh-stop-hop[data-state="ghost"] .izgh-stop-dot {
+  background: transparent;
+  border: var(--bw) dashed color-mix(in srgb, var(--deny) 70%, transparent);
+}
+.izgh-stop-hop[data-state="ghost"] + .izgh-stop-hop::before,
+.izgh-stop-hop[data-state="cap"] + .izgh-stop-hop[data-state="ghost"]::before {
+  border-top-style: dashed;
+  border-top-color: color-mix(in srgb, var(--deny) 55%, transparent);
+}
+
+.izgh-stop-hop[data-state="out"] .izgh-stop-dot {
+  background: transparent;
+  border: var(--bw) solid var(--line-strong);
+}
+.izgh-stop-hop[data-state="out"] + .izgh-stop-hop::before {
+  border-top-style: dashed;
+  border-top-color: var(--line);
+}
+.izgh-stop-hop[data-state="out"] .izgh-stop-k {
+  color: var(--tx-mute);
+}
+
+/* The strip holds its five labels down to 320px at --fs-micro; below
+   the card's own padding it is the padding that gives first. */
+@media (max-width: 460px) {
+  .izgh-stop-k {
+    font-size: 8px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ============================================================
+   7 · izgh-funnel — many destinations, one address, one entry.
+
+   Three columns: the set, the fan, the single exit. The two counts
+   at the ends are the argument; everything between them is the
+   collapse that produces it. Below 760px the fan is removed rather
+   than rotated — a fan drawn down a phone screen is a bracket, and a
+   bracket says grouping, not convergence. The two counts stack and
+   still carry the finding.
+   ============================================================ */
+.izgh-funnel {
+  display: grid;
+  gap: var(--sp-8);
+}
+
+.izgh-funnel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(56px, 9vw, 120px) minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+
+.izgh-funnel-col {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.izgh-funnel-cap {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izgh-funnel-cap b {
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  color: var(--accent-text);
+  margin-right: var(--sp-2);
+}
+
+.izgh-funnel-hosts {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.izgh-funnel-hosts li {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-dim);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-hair);
+  padding: 3px var(--sp-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.izgh-funnel-fan {
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  display: block;
+  color: color-mix(in srgb, var(--accent) 62%, transparent);
+}
+
+.izgh-funnel-node {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  border: var(--bw-thick) solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+/* The one wire out. A dashed rule above the label reads as the wire
+   itself rather than as a caption about one. */
+.izgh-funnel-wire {
+  margin: 0;
+  padding-top: var(--sp-3);
+  border-top: var(--bw-thick) dashed color-mix(in srgb, var(--accent) 62%, transparent);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.izgh-funnel-allow {
+  display: grid;
+  gap: var(--sp-2);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  padding: var(--pad-panel);
+}
+.izgh-funnel-entry {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx);
+}
+
+/* the reference list — hostname plus what it carries */
+.izgh-funnel-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--bw) solid var(--line);
+  padding-top: var(--sp-5);
+}
+.izgh-funnel-list li {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.izgh-funnel-list b {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  color: var(--accent-text);
+  overflow-wrap: anywhere;
+}
+.izgh-funnel-list span {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+@media (max-width: 860px) {
+  .izgh-funnel-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+}
+
+@media (max-width: 760px) {
+  .izgh-funnel-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+  .izgh-funnel-fan {
+    display: none;
+  }
+}
+
+/* ============================================================
+   8 · izgh-surf — the attack surface, open and gated.
+
+   Three columns: the outside, the gate, the subject. The gate column
+   exists in BOTH states so the two drawings line up and the only
+   thing that changes between them is the bar — which is the one
+   change the pages are arguing for.
+
+   Socket ink: `--deny` for a port that answers a stranger, `--allow`
+   for one that answers only an authorised client, `--line` for one
+   that answers nobody. No other colour appears in the block.
+   ============================================================ */
+.izgh-surf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) clamp(72px, 10vw, 132px) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 0;
+}
+
+/* ---------- outside ---------- */
+.izgh-surf-out {
+  display: grid;
+  gap: var(--sp-2);
+  padding-right: var(--sp-4);
+}
+.izgh-surf-outk {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.izgh-surf-outv {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---------- the gate column ---------- */
+.izgh-surf-gate {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--sp-3);
+  min-height: 120px;
+}
+
+/* the run of dashes that says "nothing is in the way" */
+.izgh-surf-nogate,
+.izgh-surf-gatebar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.izgh-surf-nogate {
+  left: 0;
+  right: 0;
+  border-top: var(--bw-thick) dashed color-mix(in srgb, var(--deny) 70%, transparent);
+  top: 50%;
+  bottom: auto;
+  height: 0;
+}
+
+.izgh-surf-gatebar {
+  left: 50%;
+  width: var(--bw-thick);
+  margin-left: calc(var(--bw-thick) / -2);
+  background: var(--accent);
+}
+.izgh-surf-gatek {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--accent-text);
+  background: var(--bg);
+  padding: var(--sp-2) var(--sp-1);
+}
+
+/* ---------- the subject ---------- */
+.izgh-surf-box {
+  display: grid;
+  gap: var(--sp-3);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  padding: var(--pad-panel);
+}
+.izgh-surf-subject {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* an enclosure: a policy that owns some of the sockets */
+.izgh-surf-encl[data-named] {
+  border: var(--bw) dashed color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: var(--r-sm);
+  padding: var(--sp-3);
+}
+.izgh-surf-encl-k {
+  display: block;
+  margin-bottom: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izgh-surf-ports {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.izgh-surf-ports--loose {
+  padding-top: var(--sp-1);
+}
+
+.izgh-surf-port {
+  display: grid;
+  grid-template-columns: 10px auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--sp-3);
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-dim);
+}
+.izgh-surf-port b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx);
+}
+.izgh-surf-port span:last-child {
+  overflow-wrap: anywhere;
+}
+
+/* the socket itself — a ring, because a port is a hole */
+.izgh-surf-sock {
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--r-pill);
+  box-sizing: border-box;
+  border: var(--bw-thick) solid var(--allow);
+}
+.izgh-surf-port[data-open] .izgh-surf-sock {
+  border-color: var(--deny);
+  background: color-mix(in srgb, var(--deny) 45%, transparent);
+}
+.izgh-surf-port[data-off] .izgh-surf-sock {
+  border-color: var(--line-strong);
+  background: transparent;
+}
+.izgh-surf-port[data-off] b,
+.izgh-surf-port[data-off] span {
+  color: var(--tx-mute);
+}
+
+@media (max-width: 760px) {
+  .izgh-surf-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+  /* Stacked, the gate is a rule across the column rather than a post
+     beside it — same meaning, rotated, which is what the deployment
+     tracks do at this width too. */
+  .izgh-surf-gate {
+    min-height: 0;
+    padding: var(--sp-3) 0;
+  }
+  .izgh-surf-gatebar {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: var(--bw-thick);
+    margin-left: 0;
+  }
+  .izgh-surf-out {
+    padding-right: 0;
+  }
+}
+
+/* ============================================================
+   9 · izghs — the brief's hero schematic.
+
+   Three lanes down into one decision, then a fork into two
+   terminations. It runs vertically because it lives in a hero side
+   column, and because the other converging drawing on this page
+   (izgh-funnel) runs horizontally — two diagrams that share a page
+   should not share a silhouette.
+
+   Nothing here animates. See the component header.
+   ============================================================ */
+.izghs {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 460px;
+}
+
+.izghs-cap {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+.izghs-lanes,
+.izghs-ends {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.izghs-lanes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.izghs-ends {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.izghs-lanes li,
+.izghs-ends li {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  min-width: 0;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  padding: var(--sp-3);
+}
+.izghs-lanes b,
+.izghs-ends b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.izghs-lanes span,
+.izghs-ends span {
+  font-size: var(--fs-micro);
+  line-height: 1.35;
+  color: var(--tx-dim);
+}
+
+.izghs-wire {
+  display: block;
+  width: 100%;
+  height: 42px;
+  color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.izghs-node {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  text-align: center;
+  border: var(--bw-thick) solid color-mix(in srgb, var(--accent) 48%, transparent);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-4);
+}
+.izghs-node b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.izghs-node span {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-dim);
+}
+
+/* The hero this sits in. Same opt-out as the medallion: the
+   `[data-art="node"]` rules mean the full-screen pedestal hero that
+   /what-is-zero-trust uses, and a schematic beside the copy wants
+   none of it. Opted out by name rather than by editing rules other
+   pages depend on — see the `:has(.izghm)` block above. */
+.izso-hero[data-art="node"]:has(.izghs) {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: clamp(96px, 12vw, 156px) 0 var(--sp-section);
+}
+@media (min-width: 900px) {
+  .izso-hero[data-art="node"]:has(.izghs) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: clamp(96px, 12vw, 156px) 0 var(--sp-section);
+  }
+  .izso-hero[data-layout="side"]:has(.izghs) .izso-hero-node {
+    align-self: center;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .izghs {
+    max-width: none;
+  }
+  .izghs-wire {
+    height: 30px;
+  }
+}

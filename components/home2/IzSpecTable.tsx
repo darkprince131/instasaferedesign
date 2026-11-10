@@ -36,7 +36,14 @@ export type SpecRow = {
   diff?: boolean;
   /** variants "checklist" (grouping + filters) */
   group?: string;
-  /** variant "rail" */
+  /** variants "rail", "ledger" and "checklist".
+
+      On a rail the icon IS the node on the spine. On a ledger or a
+      checklist it is a leading glyph inside the key, which is the one
+      place it can go without a third grid track: the key is already a
+      flex row whose `::after` draws the dotted leader, so an icon
+      added as its first child pushes nothing and the leader still
+      runs to the value. */
   icon?: Icon;
   /** variant "rail": optional second line under the value */
   note?: string;
@@ -54,6 +61,31 @@ type Props = {
   footNote?: string;
   className?: string;
 };
+
+/* ---------- shared: the key, with an optional leading glyph ----------
+   Baseline-aligned text next to a baseline-aligned SVG puts the glyph's
+   bottom edge on the text's baseline, which reads as a dropped icon.
+   `align-self: center` on the glyph (see `.izst-kico`) is the fix, and
+   it has to be on the glyph rather than on the row, because the dotted
+   leader is positioned off the same baseline. */
+function Key({ row }: { row: SpecRow }) {
+  const RowIcon = row.icon;
+  return (
+    <span className="izst-k">
+      {RowIcon && (
+        <span className="izst-kico" aria-hidden="true">
+          {/* Bold, not the duotone the rail uses. A duotone glyph is a
+              line drawing plus a tint, and at the 17px a mono key line
+              can carry, the tint closes the counters and the whole
+              thing renders as an orange smudge. The rail can afford
+              duotone because its node is twice this size. */}
+          <RowIcon size={17} weight="bold" />
+        </span>
+      )}
+      {row.key}
+    </span>
+  );
+}
 
 /* ---------- shared header ---------- */
 function Head({ label, children }: { label?: string; children?: React.ReactNode }) {
@@ -307,7 +339,7 @@ export function IzSpecTable({
                         <span className="izst-tick" aria-hidden="true">
                           {on ? "✓" : "□"}
                         </span>
-                        <span className="izst-k">{row.key}</span>
+                        <Key row={row} />
                         <span className="izst-v">{row.value}</span>
                       </button>
                     </li>
@@ -346,7 +378,7 @@ export function IzSpecTable({
         {rows.map((r) => (
           <li key={r.key}>
             <div className="izst-row izst-row--static">
-              <span className="izst-k">{r.key}</span>
+              <Key row={r} />
               <span className="izst-v">{r.value}</span>
             </div>
           </li>

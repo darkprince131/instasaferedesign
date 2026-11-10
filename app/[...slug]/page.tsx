@@ -33,6 +33,18 @@ import "@/components/izpages/industries/industries.css";
    section sheet loads here too — `.izso-*` plus the three components
    that only exist on those pages. */
 import "@/components/izpages/solutions/solutions.css";
+/* the four blocks the GitHub pair adds on top of that vocabulary — the
+   two deployment tracks, the wide self-scrolling tables, the threat
+   ledger and the destinations panel. Scoped `.izgh-*`, so it reaches
+   nothing else rendered by this catch-all. */
+import "@/components/izpages/solutions/github/github.css";
+/* `.izct-*`, `.izeg-*`, `.izvt-*`, `.izva-*`, `.izvs-*`, `.izdw-*` —
+   the blocks for the GitLab + GitHub page. */
+/* The /about-us globe is reused inside the GitLab + GitHub page, and
+   it reads its palette off `--ab-globe-*` — flat hex, because a
+   THREE.Color cannot parse an rgba() token. Those live here. */
+import "@/components/izpages/about/about.css";
+import "@/components/izpages/solutions/gitcode/gitcode.css";
 /* the seven customer stories and their hub render through the same
    catch-all (components/izpages/casestudies/CaseStudyPage.tsx). It
    sits below solutions.css because the story pages reuse `.izso-sec`,

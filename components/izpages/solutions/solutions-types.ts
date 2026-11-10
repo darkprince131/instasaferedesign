@@ -108,7 +108,12 @@ export type FaqItem = { q: string; a: string };
     `kind: "case study"` links only, and always to that story's own hero
     photograph: those pages are photographed, so a card carrying the
     isometric drawing would not be the page it opens. */
-export type RelatedLink = { title: string; href: string; kind: "platform" | "solution" | "industry" | "resource" | "case study"; desc: string; thumb?: string };
+/** `thumbLogo` is the other override: a product mark, centred and
+    contained in the well instead of cover-fitted like a scene. Set it
+    where the linked page is about one named third-party product — the
+    GitLab card on the GitHub pages — and the reader recognises the
+    mark faster than any drawing of a repository. */
+export type RelatedLink = { title: string; href: string; kind: "platform" | "solution" | "industry" | "resource" | "case study"; desc: string; thumb?: string; thumbLogo?: { src: string; mono?: boolean; motif?: "halo" | "blueprint" } };
 
 export type SolutionSection =
   /* IzAnswerStrip — the plain answer. `points` carry the master's numbered
@@ -144,7 +149,14 @@ export type SolutionSection =
   /* an arbitrary built block inside the standard railed section — the
      secure browser's simulator, a legal document, the sitemap. The
      renderer supplies the section and the wrap; the node is the content. */
-  | { kind: "node"; id?: string; node: ReactNode };
+  /* `bare` is for a node that is ALREADY a section: the library has
+     both kinds, and IzLogoGrid is the second — it renders its own
+     `<section className="izlg iz-railed">` with its own `.iz-wrap`
+     inside. Wrapping it again gives it two gutters and two rails, so
+     the renderer stands back and emits the node alone. Everything
+     wrapless (the default) stays wrapped — see
+     feedback_wrapless_components. */
+  | { kind: "node"; id?: string; node: ReactNode; bare?: boolean };
 
 export type SolutionBody = {
   hero: SolutionHero;

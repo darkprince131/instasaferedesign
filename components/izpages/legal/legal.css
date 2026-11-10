@@ -4,18 +4,29 @@
    rail stacks above the text below 900px.
    ============================================================ */
 
-.izlg {
+/* NAMESPACE NOTE (2026-11-07). These were `.izlg-*` until the GitHub
+   overview put IzLogoGrid — whose prefix is ALSO `.izlg-*`, in
+   izpages/pro/blocks.css — on a page that loads this file too. Both
+   stylesheets ship in the one bundle the catch-all route imports, so
+   `.izlg { display: grid; grid-template-columns: minmax(0,240px)
+   minmax(0,68ch) }` from here silently re-laid-out the logo section:
+   its copy column collapsed to 68px and the lattice to thirteen-pixel
+   cells. The legal page renamed rather than the component, because it
+   is the smaller of the two and `izlegal` is the clearer name anyway.
+   A prefix in this codebase is a namespace — check it is free. */
+
+.izlegal {
   display: grid;
   grid-template-columns: minmax(0, 240px) minmax(0, 68ch);
   gap: var(--sp-10) var(--sp-12);
   align-items: start;
 }
-.izlg-toc {
+.izlegal-toc {
   position: sticky;
   top: calc(var(--nav-h, 66px) + 24px);
   min-width: 0;
 }
-.izlg-toc-lab {
+.izlegal-toc-lab {
   margin: 0 0 var(--sp-3);
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
@@ -23,7 +34,7 @@
   text-transform: uppercase;
   color: var(--tx-mute);
 }
-.izlg-toc ol {
+.izlegal-toc ol {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -31,7 +42,7 @@
   flex-direction: column;
   border-left: 1px solid var(--line);
 }
-.iz .izlg-toc a {
+.iz .izlegal-toc a {
   display: block;
   padding: 7px 0 7px 14px;
   margin-left: -1px;
@@ -41,23 +52,23 @@
   color: var(--tx-dim);
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.iz .izlg-toc a:hover,
-.iz .izlg-toc a:focus-visible {
+.iz .izlegal-toc a:hover,
+.iz .izlegal-toc a:focus-visible {
   color: var(--orange-text);
   border-left-color: var(--orange);
 }
-.izlg-body {
+.izlegal-body {
   min-width: 0;
 }
-.izlg-sec {
+.izlegal-sec {
   scroll-margin-top: calc(var(--nav-h, 66px) + 24px);
 }
-.izlg-sec + .izlg-sec {
+.izlegal-sec + .izlegal-sec {
   margin-top: var(--sp-10);
   padding-top: var(--sp-8);
   border-top: 1px solid var(--line);
 }
-.izlg-h2 {
+.izlegal-h2 {
   margin: 0 0 var(--sp-5);
   font-family: var(--disp);
   font-weight: var(--fw-disp);
@@ -66,33 +77,33 @@
   letter-spacing: -0.01em;
   color: var(--tx);
 }
-.izlg-h3 {
+.izlegal-h3 {
   margin: var(--sp-7) 0 var(--sp-3);
   font-size: var(--fs-body);
   font-weight: 600;
   color: var(--tx);
 }
-.izlg-body p {
+.izlegal-body p {
   margin: 0 0 var(--sp-4);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--tx-dim);
 }
-.izlg-ul {
+.izlegal-ul {
   margin: 0 0 var(--sp-4);
   padding-left: 1.2em;
   color: var(--tx-dim);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
-.izlg-ul li + li {
+.izlegal-ul li + li {
   margin-top: var(--sp-2);
 }
 @media (max-width: 900px) {
-  .izlg {
+  .izlegal {
     grid-template-columns: minmax(0, 1fr);
   }
-  .izlg-toc {
+  .izlegal-toc {
     position: static;
   }
 }

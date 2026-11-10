@@ -18,10 +18,10 @@ import "./legal.css";
    ============================================================ */
 
 function Block({ b }: { b: LegalBlock }) {
-  if ("h" in b) return <h3 className="izlg-h3">{b.h}</h3>;
+  if ("h" in b) return <h3 className="izlegal-h3">{b.h}</h3>;
   if ("ul" in b)
     return (
-      <ul className="izlg-ul">
+      <ul className="izlegal-ul">
         {b.ul.map((li, i) => (
           <li key={i}>{li}</li>
         ))}
@@ -45,10 +45,10 @@ export function LegalProse({ doc }: { doc: keyof typeof LEGAL_DOCS }) {
   const d = LEGAL_DOCS[doc];
   const named = d.sections.filter((s) => s.h);
   return (
-    <div className="izlg">
+    <div className="izlegal">
       {named.length > 1 && (
-        <nav className="izlg-toc" aria-label="Contents">
-          <p className="izlg-toc-lab">contents</p>
+        <nav className="izlegal-toc" aria-label="Contents">
+          <p className="izlegal-toc-lab">contents</p>
           <ol>
             {d.sections.map((s, i) =>
               s.h ? (
@@ -60,10 +60,10 @@ export function LegalProse({ doc }: { doc: keyof typeof LEGAL_DOCS }) {
           </ol>
         </nav>
       )}
-      <article className="izlg-body">
+      <article className="izlegal-body">
         {d.sections.map((s, i) => (
-          <section key={i} id={s.h ? anchor(s.h, i) : undefined} className="izlg-sec">
-            {s.h && <h2 className="izlg-h2">{s.h}</h2>}
+          <section key={i} id={s.h ? anchor(s.h, i) : undefined} className="izlegal-sec">
+            {s.h && <h2 className="izlegal-h2">{s.h}</h2>}
             {s.blocks.map((b, k) => (
               <Block key={k} b={b} />
             ))}

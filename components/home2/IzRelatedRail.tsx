@@ -38,6 +38,31 @@ export type RelatedLink = {
   desc?: string;
   /** e.g. "/related/zero-trust-application-access.webp" */
   thumb?: string;
+  /** A PRODUCT MARK instead of a scene.
+
+      A different thing from `thumb`, not a shorthand for it: a scene
+      is artwork that fills a 16:9 well, and a logo is an object that
+      has to be centred inside one with air around it and never
+      cropped. Cover-fitting a 1:1 mark into 16:9 cuts a third off
+      both sides of it, which is both ugly and, for somebody else's
+      trademark, not ours to do. Use it only where the linked page is
+      about one named product the reader will recognise faster by its
+      mark than by a drawing.
+
+      `mono` knocks a single-ink mark through to the page's own
+      foreground, which is the ONLY way a near-black mark like
+      GitHub's is visible on a dark theme. Never set it on a
+      multi-colour mark: it would flatten the GitLab tanuki to a
+      silhouette, and recolouring a brand's own palette is a different
+      thing from rendering its one-ink version.
+
+      `motif` is what the mark sits ON, and it is how two cards that
+      carry the SAME mark stay distinguishable. The GitHub pair links
+      to itself in both directions, so the overview card takes the
+      accent halo and the brief card takes a blueprint field — one
+      says headline, the other says drawing, before either title is
+      read. */
+  thumbLogo?: { src: string; mono?: boolean; motif?: "halo" | "blueprint" };
 };
 
 export type RelatedCluster = {
@@ -109,8 +134,54 @@ function ThumbArt({ kind }: { kind?: string }) {
   );
 }
 
+/* The blueprint field behind a `motif: "blueprint"` mark. Drawn
+   rather than a repeating-linear-gradient so the lines stay exactly
+   1px at any DPR and the construction marks can sit where they mean
+   something: on the mark's own centre lines. It is the same dashed
+   vocabulary the page sections are ruled with (izgrid.css), which is
+   what makes "a drawing of this thing" read instead of "graph
+   paper". */
+function BlueprintField() {
+  return (
+    <svg className="izrr-blueprint" viewBox="0 0 160 90" aria-hidden="true" preserveAspectRatio="none">
+      <g stroke="currentColor" strokeWidth="0.5" fill="none">
+        {[18, 36, 54, 72, 90, 108, 126, 142].map((x) => (
+          <path key={`v${x}`} d={`M${x} 0V90`} strokeDasharray="2 4" opacity="0.5" />
+        ))}
+        {[18, 36, 54, 72].map((y) => (
+          <path key={`h${y}`} d={`M0 ${y}H160`} strokeDasharray="2 4" opacity="0.5" />
+        ))}
+        {/* the two centre lines, solid: the axes a thing is drawn about */}
+        <path d="M80 0V90M0 45H160" strokeWidth="0.7" opacity="0.9" />
+        {/* corner ticks, as on a plate */}
+        <path d="M74 45h12M80 39v12" strokeWidth="0.9" opacity="0.9" />
+      </g>
+    </svg>
+  );
+}
+
 function Thumb({ link }: { link: RelatedLink }) {
   const [failed, setFailed] = useState(false);
+  /* A mark wins over everything, including the scene: it is the most
+     specific art a card can be given. It gets its own well modifier
+     rather than `thumb`'s, because the two want opposite fits. */
+  if (link.thumbLogo && !failed) {
+    const { src, mono, motif = "halo" } = link.thumbLogo;
+    return (
+      <span className="izrr-thumb izrr-thumb--logo" data-motif={motif}>
+        {motif === "blueprint" && <BlueprintField />}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={mono ? "izrr-logo-mono" : undefined}
+          src={src}
+          alt=""
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+        {link.kind && <span className="izrr-kind">{link.kind}</span>}
+      </span>
+    );
+  }
   /* hrefs are authored with and without a trailing slash across the site */
   const scene = SCENE_THUMB[link.href.replace(/\/+$/, "") || "/"];
   const src = link.thumb ?? scene;

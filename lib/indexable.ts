@@ -87,6 +87,13 @@ export const SHIPPED: ReadonlySet<string> = new Set([
   "/solutions/secure-voip",
   "/solutions/third-party-access",
   "/solutions/vdi-alternative",
+  /* Promoted 2026-11-07, with the GitHub pair. The overview's own path
+     is already in ALREADY_INDEXED (it is an old live URL); this is the
+     architecture brief, a brand-new URL with a full bespoke body —
+     exposure inventory, eight threat scenarios, both deployment
+     patterns and the verification tests. A new URL that is genuinely
+     finished has nothing to lose from being advertised. */
+  "/solutions/secure-access-for-github/architecture",
   "/solutions/vpn-alternative",
   /* Promoted 2026-09-05 with the case-study photography pass. A brand-new
      URL — not one of the inherited, capitalised case-study paths — built
