@@ -32,14 +32,29 @@ export type Frame = "whole" | "horizon";
     Shorter than it was. At 100x120 the two cards took most of a
     laptop viewport between them and the section stopped being a
     comparison a reader could hold in one look. */
-export const STAGE = { w: 100, h: 104 };
+/* HALVED, 2026-11-12. At 100x104 each card came out 510px tall on a
+   1440 viewport, so the pair ate a whole laptop viewport and the
+   reader had to scroll to compare two things whose whole point is
+   being compared side by side. 100x56 lands them at ~275px: still
+   the same two framings, now readable in one look. Everything below
+   is re-derived from the new height rather than scaled, because a
+   sphere cannot be squashed — the globes get smaller instead. */
+export const STAGE = { w: 100, h: 56 };
 
 /** Element width as a share of the stage, and where its centre sits.
     `whole` is deliberately small: a planet with space around it
     reads as a planet, and the space above it is where the arcs go. */
 const FRAMES: Record<Frame, { w: number; cy: number }> = {
-  whole: { w: 60, cy: 72 },
-  horizon: { w: 104, cy: STAGE.h },
+  /* 60 -> 34. The whole planet still has air on every side of it in
+     a stage half as tall, which is the only thing this framing has
+     to achieve. Smaller also reads as more deliberate: at 60 it was
+     a globe filling a box, at 34 it is a planet being looked at. */
+  whole: { w: 30, cy: 38 },
+  /* 104 -> 82. The sphere's centre still sits on the bottom edge, so
+     this is still a horizon rather than a ball; the cap is just
+     shallower, which leaves the room the VPN box and the complaints
+     need now that there is half as much of it. */
+  horizon: { w: 82, cy: STAGE.h },
 };
 
 export function globeFor(frame: Frame) {

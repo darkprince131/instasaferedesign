@@ -36,8 +36,13 @@ const CHECKS: Check[] = [
   { label: "Password", value: "Verified", Icon: Lock },
   { label: "MFA", value: "Approved", Icon: Fingerprint },
   { label: "Device", value: "Trusted", Icon: Monitor },
-  { label: "Location", value: "Bangalore, India", Icon: MapPin },
-  { label: "Risk", value: "Low", Icon: ShieldCheck },
+  /* Bengaluru, not Bangalore — one spelling across the site. */
+  { label: "Location", value: "Bengaluru, India", Icon: MapPin },
+  /* "Risk · Low" implied a risk engine running on every sign-in.
+     Adaptive step-up is real but it runs on risk profiles, and only
+     where they have been configured, so a sign-in drawn as the
+     default case shows the policy that actually decided it. */
+  { label: "Policy", value: "Finance group", Icon: ShieldCheck },
 ];
 
 /* Seven applications, six of them real brand marks we ship. Jira and
@@ -63,7 +68,10 @@ export function SsoHeroScene() {
       <div className="ssoh-login">
         <LogoMark size={26} />
         <b>Welcome back</b>
-        <span className="ssoh-field">alen.j@instasafe.com</span>
+        {/* one persona across the site, and a customer's address
+            rather than ours — this is a drawing of a user signing in
+            to their own tenant, not of us signing in to it */}
+        <span className="ssoh-field">alen.joseph@acme.in</span>
         <span className="ssoh-field ssoh-field--pw">
           ••••••••••
           <EyeSlash size={13} weight="regular" />
@@ -119,31 +127,34 @@ export function SsoHeroScene() {
 }
 
 /* ============================================================
-   The four claims under the hero. Text only — this is the summary of
+   The three claims under the hero. Text only — this is the summary of
    the picture above it, so a second set of graphics would restate
    what the reader has just looked at.
+
+   WAS FOUR, AND TWO OF THEM WERE NOT CLAIMS. "One identity" restated
+   the headline, and "Nothing extra — no shared passwords, no excess
+   access, no exceptions" is a slogan: three negations in a row that
+   promise nothing a buyer can check. What is left is three things
+   that are each either true or false about the product, and the
+   third one ("off in one step") is the one competitors find hardest
+   to match.
    ============================================================ */
 
 const CELLS: { t: string; d: string; Icon: Icon }[] = [
   {
-    t: "One identity",
-    d: "One username and password for everything you're allowed to access.",
-    Icon: Fingerprint,
-  },
-  {
-    t: "Built-in security",
-    d: "MFA, device trust and risk checks protect every login by default.",
+    t: "Checked at the door",
+    d: "MFA and a device check run on the one sign-in, every time — not as a second portal afterwards.",
     Icon: ShieldCheck,
   },
   {
-    t: "Zero friction",
-    d: "Users get to their work faster. IT stays in control.",
-    Icon: SquaresFour,
+    t: "Keeps your provider",
+    d: "Use InstaSafe as your identity provider, or behind the Entra ID, Okta or Google you already run.",
+    Icon: Fingerprint,
   },
   {
-    t: "Nothing extra",
-    d: "No shared passwords. No excess access. No exceptions.",
-    Icon: EyeSlash,
+    t: "Off in one step",
+    d: "Disable a leaver once: refused everywhere, and cut immediately on private apps behind the gateway.",
+    Icon: SquaresFour,
   },
 ];
 

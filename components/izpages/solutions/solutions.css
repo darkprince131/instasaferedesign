@@ -1463,3 +1463,177 @@
     margin-top: var(--sp-8);
   }
 }
+
+/* ============================================================
+   IzDocNav + the technical-page density
+
+   These two belong together: the rail only appears on pages carrying
+   `docNav`, and those are the pages that also get the tighter
+   rhythm and the larger body type. A reader who came for the port
+   table is not being courted, they are being answered, so the page
+   stops leaving a screen of air between every answer.
+   ============================================================ */
+
+.izdn {
+  position: fixed;
+  top: calc(var(--nav-h, 68px) + var(--sp-8));
+  left: var(--sp-5);
+  z-index: 30;
+  width: var(--izdn-w);
+  max-height: calc(100vh - var(--nav-h, 68px) - var(--sp-12));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: none;
+  gap: var(--sp-3);
+  align-content: start;
+}
+.izso--tech { --izdn-w: 168px; }
+
+/* THE PAGE MAKES ROOM; THE RAIL DOES NOT STEAL IT.
+
+   First attempt put the rail in the existing left gutter. At 1440
+   that gutter is 115px and the rail is 168 wide, so it sat straight
+   on top of the opening words of every section. A centred wrap does
+   not leave a documentation gutter and no breakpoint conjures one:
+   either the content moves over, or the rail cannot exist above a
+   1600px viewport nobody has.
+
+   So the page takes a left inset equal to the rail's footprint and
+   the wrap re-centres inside what is left. The rail stops being an
+   overlay and becomes the page's first column, which is what it
+   always was semantically. */
+@media (min-width: 1240px) {
+  .izdn { display: grid; }
+  .izso--tech { padding-inline-start: calc(var(--izdn-w) + var(--sp-10)); }
+}
+
+.izdn-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.izdn-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-start: 1px solid var(--line);
+}
+.izdn .izdn-list a {
+  display: block;
+  padding: var(--sp-2) var(--sp-4);
+  /* the active marker rides the rail itself rather than being a
+     second element beside it */
+  margin-inline-start: -1px;
+  border-inline-start: 1px solid transparent;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--tx-mute);
+  text-decoration: none;
+  transition: color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+.izdn .izdn-list a:hover { color: var(--tx); }
+.izdn .izdn-list a.is-on {
+  color: var(--tx);
+  font-weight: 600;
+  border-inline-start-color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .izdn .izdn-list a { transition: none; }
+}
+
+/* ---------- the technical rhythm ---------- */
+
+/* was clamp(56px, 7vw, 96px). Roughly two thirds: enough that a new
+   section still announces itself, not so much that scrolling between
+   two tables is a journey. */
+.izso--tech .izso-sec {
+  padding-block: clamp(40px, 4.4vw, 64px);
+}
+/* Bigger body copy, because this is the reading people came to do.
+   Scoped to the page class so the marketing solution pages keep the
+   measure they were set at. */
+.izso--tech {
+  --fs-body: 1.0625rem;
+  --fs-body-sm: 1rem;
+}
+.izso--tech p,
+.izso--tech li {
+  font-size: var(--fs-body);
+  line-height: 1.62;
+}
+/* Tables and spec rows are the densest thing here and were the
+   smallest; they come up with everything else. */
+.izso--tech td,
+.izso--tech th {
+  font-size: var(--fs-body-sm);
+}
+
+/* ============================================================
+   IzCodeSpotlight — the block that hands off to the code-platform
+   pages. Copy left, mascot right; stacked with the drawing first on
+   a phone, where a 300px ornament above three lines of copy is the
+   wrong way round and the copy is what the section is for.
+   ============================================================ */
+.izcs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+  gap: var(--sp-12);
+  align-items: center;
+}
+.izcs-copy { display: grid; gap: var(--sp-4); align-content: start; }
+.izcs-h {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  color: var(--tx);
+  text-wrap: balance;
+}
+.izcs-h em { font-style: normal; color: var(--orange-text); }
+.izcs-copy p {
+  margin: 0;
+  max-width: 56ch;
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.izcs .izcs-cta { justify-self: start; margin-top: var(--sp-2); }
+
+/* The art sizes itself to its box, and the box is capped: at the
+   hero's size the mascot would be the loudest thing on a page it is
+   only a signpost on. */
+.izcs-art {
+  min-width: 0;
+  max-width: 320px;
+  justify-self: center;
+}
+
+/* The flat-logo variant. A vendor mark alone on a page reads as a
+   stray asset, so it gets the plate the rest of the system gives a
+   logo — the same square tile the integrations grid uses, scaled up. */
+.izcs-art[data-art="logo"] { max-width: 200px; }
+.izcs-plate {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: var(--sp-10);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+}
+.izcs-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .izcs { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .izcs-art { order: -1; max-width: 220px; justify-self: start; }
+}

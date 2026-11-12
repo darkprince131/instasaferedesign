@@ -42,8 +42,14 @@ function monogram(name: string) {
 }
 
 function Card({ item }: { item: Integration }) {
-  return (
-    <li className="itg-card">
+  /* Most cards are a logo and a line and have nowhere to go. The few
+     that do become one link covering the whole card — not a "read
+     more" under the blurb, because a 56px tile with a second tap
+     target inside it is a card nobody hits cleanly. The chip is the
+     indicator; without it a linked card is indistinguishable from
+     the sixty around it until the cursor happens to cross it. */
+  const inner = (
+    <>
       <span className={item.logo ? "itg-logo" : "itg-logo is-mono"}>
         {item.logo ? (
           <>
@@ -76,7 +82,18 @@ function Card({ item }: { item: Integration }) {
       <span className="itg-txt">
         <b>{item.name}</b>
         <em>{item.blurb}</em>
+        {item.href && <span className="itg-more">Solution page &rarr;</span>}
       </span>
+    </>
+  );
+
+  if (!item.href) return <li className="itg-card">{inner}</li>;
+
+  return (
+    <li className="itg-card is-linked">
+      <a className="itg-cardlink" href={item.href}>
+        {inner}
+      </a>
     </li>
   );
 }

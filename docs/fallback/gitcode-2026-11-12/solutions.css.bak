@@ -1,0 +1,1465 @@
+/* ============================================================
+   solutions.css — 00 · Solutions hero (the fourteen-point map).
+   All values are iz-system.css tokens.
+   ============================================================ */
+
+/* `--sp-12 / --sp-10` is the house hero padding, not a value picked for
+   this page: .iph (platform), .iam-hero, .mfa-hero, .pos-hero,
+   .dbg-hero and .itg-hero all carry exactly this. This hero was the one
+   outlier at `--sp-section` (clamp 96–140px) over `--sp-12`, which is
+   two to three times the top padding every other hero has — the reason
+   the page looked like it belonged to a different site despite sharing
+   the design system. */
+.izsh {
+  position: relative;
+  padding: var(--sp-12) 0 var(--sp-10);
+  background: var(--bg);
+}
+
+.izsh-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  gap: clamp(var(--sp-6), 4vw, var(--sp-12));
+  align-items: center;
+}
+
+/* ---------- left: the claim ---------- */
+
+.izsh-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+.izsh-eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--accent-text);
+}
+.izsh-eyebrow i {
+  font-style: normal;
+  animation: izsh-blink 1.1s steps(1) infinite;
+}
+@keyframes izsh-blink {
+  50% { opacity: 0; }
+}
+
+.izsh-h1 {
+  /* `.izsh-copy` is align-items: flex-start, so children size to
+     fit-content — without the cap a long headline grows to max-content
+     and runs under the plate instead of wrapping. */
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  /* `--fs-hero`/`--lh-hero`/`--ls-hero` are the real token names — there
+     is no `--fs-h1`. An undefined var() voids the WHOLE declaration
+     rather than falling back, so the first pass shipped this headline at
+     inherited body size. Same trap as the missing --sp-7. */
+  /* A step under `--fs-hero`. The full hero size is tuned for a
+     headline that owns the whole wrap; here it shares the row with the
+     map, and at 68px "Same platform." breaks across two lines, which
+     costs the headline its three-beat shape. */
+  font-size: clamp(38px, 4.1vw, 56px);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+  color: var(--tx);
+}
+.izsh-h1 em {
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--accent-text);
+}
+
+.izsh-sub {
+  max-width: 46ch;
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izsh-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+/* THE BUTTONS ARE `.iz-btn` NOW, not a local `.izsh-btn`.
+
+   This block used to restate the whole button — its own padding, its own
+   border, its own hover, and `border-radius: var(--r-sm)` where the
+   system's is `--r-pill`. That is why these two CTAs were the only
+   square-ish buttons on the site: nothing was overriding the design
+   system, the hero simply never used it. Every other page hero
+   (IamPage, MfaPage, PosturePage, BindingPage) writes
+   `className="iz-btn iz-btn-pri"` and inherits the pill, the weight and
+   the lift for free.
+
+   All that is left here is the arrow, which `.iz-btn` does not style
+   because most callers do not have one. */
+.izsh-ctas .iz-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.izsh-ctas .iz-btn:hover svg { transform: translateX(3px); }
+
+/* ---------- right: the map ----------
+   Aspect-locked so the cards (placed in %) and the connectors (drawn
+   in viewBox units) resolve to the same coordinate space. `cqw` sizes
+   everything off the plate's own width, so the whole diagram scales
+   as one object instead of the type drifting against the geometry. */
+
+.izsh-plate {
+  position: relative;
+  aspect-ratio: 1000 / 740;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.izsh-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: color-mix(in srgb, var(--accent) 55%, transparent);
+  pointer-events: none;
+}
+.izsh-wire {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  /* the plate scales; the hairline must not scale with it */
+  vector-effect: non-scaling-stroke;
+  transition: stroke-width var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+/* The live route. Declared INSIDE `.is-live` rather than paused outside
+   it — an animation left running and merely paused resumes mid-stride on
+   the next pass instead of reading as a fresh signal. */
+.izsh-wire.is-live {
+  color: var(--accent-text);
+  stroke-width: 2.2;
+  animation: izsh-flow 820ms linear infinite;
+}
+@keyframes izsh-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+/* ---------- the fourteen ---------- */
+
+.izsh-card {
+  position: absolute;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 1.5cqw 1.9cqw;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  white-space: nowrap;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+/* Live: the card the current route is feeding. It lifts toward the light
+   the platter is already lit by, so the cue belongs to the same scene
+   instead of being a highlight bolted on. */
+.izsh-card.is-live {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--accent) 42%, transparent), var(--panel-sh);
+}
+.izsh-l.is-live { transform: translate(-0.6cqw, -50%); }
+.izsh-r.is-live { transform: translate(0.6cqw, -50%); }
+.izsh-card.is-live .izsh-ic { color: var(--accent-text); }
+.izsh-card.is-live .izsh-n { color: var(--accent-text); }
+/* Anchored to the column edge the connectors aim at, so the lines land
+   on the card rather than near it. */
+/* Fed from LEFT_EDGE/RIGHT_EDGE in the component so the card edge and the
+   route endpoint aimed at it are the same number by construction — they
+   were two hard-coded 70%s before, and moving the columns silently left
+   every arrow pointing 14 units short. */
+.izsh-l { right: var(--l-edge); }
+.izsh-r { left: var(--r-edge); }
+
+.izsh-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  color: var(--tx-dim);
+  transition: color var(--dur) var(--ease);
+}
+.izsh-ic svg { width: 100%; height: 100%; }
+
+.izsh-n {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 1.4cqw;
+  color: var(--tx-mute);
+  padding-right: 1.1cqw;
+  border-right: var(--bw) solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.izsh-lbl {
+  font-size: 1.5cqw;
+  line-height: 1.35;
+  color: var(--tx);
+}
+
+/* ---------- the hub ---------- */
+
+.izsh-hub {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqw;
+  text-align: center;
+}
+
+/* ---------- the platter ----------
+   Four stacked ellipses, not a 3D transform. The scene needs exactly one
+   eye level, so a fixed 0.525 flattening IS the perspective — and flat
+   ellipses cannot be un-flattened by an ancestor's containment or lost
+   to a stray stacking context, which is what makes this reliable inside
+   a container-query plate.
+
+   24cqw x 12.6cqw is HUB_RX/HUB_RY doubled. One viewBox unit is 0.1cqw
+   on both axes because the plate's aspect is locked, so the routes in
+   the SVG land exactly on this ellipse's edge. Change one, change both. */
+.izsh-plinth {
+  position: relative;
+  width: 24cqw;
+  height: 12.6cqw;
+}
+.izsh-plinth > i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: block;
+}
+
+/* contact shadow — the thing that puts the platter ON a floor */
+.izsh-cast {
+  transform: translateY(14%) scale(1.02, 0.9);
+  background: rgba(24, 18, 10, 0.34);
+  filter: blur(1.4cqw);
+}
+/* the platter's thickness, seen from just above eye level */
+.izsh-rim {
+  transform: translateY(5.5%);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 26%, var(--surface)),
+    color-mix(in srgb, var(--accent) 52%, #000));
+}
+/* The lit face. It needs its own edge: filled with `--surface` alone it
+   was the same value as the page behind it, so the platter vanished and
+   the mark read as floating loose in the middle of the routes. */
+.izsh-face {
+  background:
+    radial-gradient(120% 160% at 32% 8%, #fff 0%, #fff 34%, color-mix(in srgb, var(--surface) 88%, #fff) 68%, color-mix(in srgb, var(--accent) 8%, var(--surface)) 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    inset 0 -0.5cqw 1.4cqw -0.6cqw color-mix(in srgb, var(--accent) 34%, transparent);
+}
+/* a soft accent bloom sitting on the face, under the mark */
+.izsh-halo {
+  background: radial-gradient(60% 70% at 50% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+}
+
+/* The mark, laid flat on the face and taking most of it — this is the
+   brand's own object, so it gets the room rather than floating small in
+   the middle of a plate. */
+.izsh-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scaleY(0.525);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 3px 4px rgba(24, 18, 10, 0.26));
+}
+/* `LogoMark` sets width/height as an INLINE style from its `size` prop,
+   so a plain selector loses to it and the mark renders at a hard 200px
+   regardless of the plate — it overflowed the platter entirely. The
+   override has to out-rank an inline style, hence !important; `size` is
+   left at a large value only so the raster is never upscaled. */
+.izsh-mark > span {
+  width: 100% !important;
+  height: 100% !important;
+}
+.izsh-mark img { width: 100%; height: 100%; object-fit: contain; }
+
+.izsh-hub b {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: 1.7cqw;
+  line-height: 1.35;
+  color: var(--tx);
+}
+
+/* On dark the floor is dark, so the cast shadow does no work and the
+   face must read as a lit surface rather than a white hole. */
+.iz[data-theme="dark"] .izsh-cast { background: rgba(0, 0, 0, 0.55); }
+.iz[data-theme="dark"] .izsh-face {
+  background:
+    radial-gradient(120% 150% at 34% 12%,
+      color-mix(in srgb, var(--surface) 60%, #fff) 0%,
+      color-mix(in srgb, var(--surface) 92%, #fff) 40%,
+      var(--surface-2) 100%);
+}
+
+/* ---------- the verdict ---------- */
+
+.izsh-verdict {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.4cqw;
+  padding: 1.8cqw 2.4cqw;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  text-align: left;
+}
+.izsh-verdict svg {
+  flex: none;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  color: var(--accent-text);
+}
+.izsh-verdict span {
+  font-size: 1.5cqw;
+  line-height: 1.45;
+  color: var(--tx-dim);
+}
+.izsh-verdict b {
+  display: block;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+/* Tablet: the copy stops sharing a row with a diagram that needs the
+   width more than it does. */
+@media (max-width: 1100px) {
+  .izsh-cols { grid-template-columns: minmax(0, 1fr); }
+  .izsh-copy { max-width: 62ch; }
+  .izsh-plate { margin-top: var(--sp-8); }
+}
+
+/* Phone: the radial map stops being readable well before it stops
+   fitting — fourteen cards fanned around a hub at 390px is a diagram
+   of nothing. The same fourteen become a counted two-column list,
+   which is what the headline actually promises, and the hub becomes a
+   single line above them saying what they all pass through. */
+@media (max-width: 780px) {
+  .izsh-plate {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+    container-type: normal;
+  }
+  .izsh-wires { display: none; }
+
+  .izsh-card {
+    position: static;
+    transform: none;
+    right: auto;
+    left: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    padding: var(--sp-3);
+    white-space: normal;
+    min-width: 0;
+  }
+  .izsh-ic { width: 20px; height: 20px; }
+  .izsh-n {
+    font-size: var(--fs-mono-xs);
+    padding: 0 0 0 var(--sp-2);
+    border-right: 0;
+    border-left: var(--bw) solid color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .izsh-lbl { font-size: var(--fs-label); }
+
+  /* hub first, spanning the pair of columns, so the list reads as
+     "one platform, then the fourteen" rather than as a bare grid */
+  .izsh-hub {
+    position: static;
+    transform: none;
+    order: -1;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: var(--sp-3);
+    align-items: center;
+    padding-bottom: var(--sp-3);
+  }
+  /* The platter is a scene prop; at this size there is no scene, so it
+     goes back to a plain mark rather than a 44px ellipse pretending to
+     have perspective. */
+  .izsh-plinth { width: 40px; height: 40px; }
+  .izsh-cast, .izsh-rim, .izsh-halo { display: none; }
+  .izsh-face { box-shadow: none; background: none; }
+  .izsh-mark { width: 100%; transform: translate(-50%, -50%); }
+  .izsh-hub b { font-size: var(--fs-body-sm); text-align: left; }
+
+  /* The loop is desktop-only, but a resize from desktop leaves the last
+     pair still classed — neutralise the cue rather than stranding two
+     cards permanently lit. */
+  .izsh-card.is-live {
+    border-color: var(--line);
+    box-shadow: var(--panel-sh);
+    transform: none;
+  }
+  .izsh-card.is-live .izsh-ic { color: var(--tx-dim); }
+  .izsh-card.is-live .izsh-n { color: var(--tx-mute); }
+
+  .izsh-verdict {
+    position: static;
+    transform: none;
+    grid-column: 1 / -1;
+    margin-top: var(--sp-3);
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+  }
+  .izsh-verdict svg { width: 18px; height: 18px; }
+  .izsh-verdict span { font-size: var(--fs-body-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izsh-eyebrow i { animation: none; }
+  .izsh-ctas .iz-btn svg { transition: none; }
+  .izsh-ctas .iz-btn:hover svg { transform: none; }
+  /* The cycle is already suppressed in JS; this covers the transitions
+     that would still fire on the last-set pair. */
+  .izsh-wire,
+  .izsh-card,
+  .izsh-ic { transition: none; }
+  .izsh-wire.is-live { animation: none; }
+}
+
+/* ============================================================
+   THE CHOOSER'S RHYTHM
+
+   Every section on this page carried `padding: var(--sp-section) 0`,
+   so each junction was two 140px paddings meeting: a 280px gap
+   between every pair, repeated all the way down. One value repeated
+   is not rhythm — it gives every boundary the same weight, and the
+   four groups read as four separate pages stacked rather than as one
+   run you are moving through.
+
+   So the run gets a tighter internal interval and keeps the full
+   section interval only at its two edges. The contrast is the point:
+   ~144px inside the run against ~280px where the page actually
+   changes subject.
+   ============================================================ */
+
+.izsol-chooser > section {
+  padding-block: clamp(var(--sp-12), 5vw, 72px);
+}
+/* the run's outer edges keep the full interval — this is where the
+   page changes movement, and that boundary should read as one */
+.izsol-chooser > section:first-child { padding-top: var(--sp-section); }
+.izsol-chooser > section:last-child { padding-bottom: var(--sp-section); }
+
+/* ============================================================
+   THE FOURTEEN SOLUTION PAGE BODIES — `.izso-*`
+   (components/izpages/solutions/SolutionPage.tsx)
+
+   Everything above this line styles the /solutions HUB. Everything
+   below styles the DETAIL pages the hub links to: the section shell
+   the renderer wraps every wrapless library component in, the head
+   grammar shared by every kind, and the three components that only
+   exist here — IzKeyedList, IzAccessMatrix, IzAside.
+
+   Three rules this file is written to, all of them learned the hard
+   way and all of them cheap to break:
+
+   1. TOKENS ONLY, and only the spacing steps that exist: 1 2 3 4 5
+      6 8 10 12. There is no --sp-7, --sp-9 or --sp-11 — a
+      declaration naming one resolves to nothing and the rule
+      silently disappears.
+   2. ONE ORANGE PER SECTION. The eyebrow OR the key OR the node,
+      never all three: a page of fourteen blocks each with three
+      accents has no accent at all.
+   3. `.iz a { color: inherit }` in home2.css is (0,1,1) and beats a
+      bare class selector, so every link rule here names the anchor
+      (`.iz a.izso-xref`) or it will not apply.
+   ============================================================ */
+
+/* ---------- the illustrated hero ----------
+   `.izso-hero` sits ON TOP OF `.izsc-hero` — the scaffold hero keeps
+   the padding, the eyebrow chip, the h1 size and the buttons, and
+   every rule below is scoped under `.izso-hero` so the fifty-one
+   scaffold routes that share those classes cannot be reached from
+   here. A page with no `hero.art` carries the class but no
+   `data-layout`, and gets exactly what it got before.
+
+   TWO COMPOSITIONS, ONE HEADLINE STYLE. `data-layout="wide"` centres
+   the copy and hangs the figure full width beneath it; "side" keeps
+   the left-aligned copy and sets the figure in the second column from
+   900px up. Only ALIGNMENT changes between them — `.izsc-h1` keeps its
+   size, weight, measure and balance in both, because two hero type
+   scales across one set of fourteen pages is how a family drifts.
+
+   ▸ THE STAGE IS THE PICTURE ◂ The artist cut every scene off at the
+   desk. That cut is the composition: it has to land ON the hero's
+   bottom edge, where the section boundary reads as its frame — hence
+   `padding-bottom: 0` below. It also means the artwork is never
+   cropped: all fourteen scenes use 87–100% of their own height, so
+   cover-cropping a 3:2 picture into a shorter box cuts through the
+   laptop. Instead the stage takes the file's OWN ratio and is sized by
+   one formula:
+
+       width  = min(100% of the column, cap × ratio)
+       height = width / ratio          (via aspect-ratio)
+
+   so the height can never exceed the cap, the width can never exceed
+   the column, and the box is always exactly the picture's shape —
+   zero crop at every viewport. Below ~960px the column binds and the
+   figure runs the full content width; above it the cap binds and the
+   figure settles at roughly 860px, centred. `--izso-ar` comes in per
+   page from the renderer because the fourteen files are not one ratio
+   (1.424 to 1.545).
+
+   ▸ WIDTH IS THE WRAP'S WIDTH, NOT THE VIEWPORT'S ◂ the stage is a
+   child of `.iz-wrap` inside `.iz-railed`, so it inherits the same
+   `--wrap-gutter + --rail-inset` content edge every other section on
+   the page has, and its side edges line up with the answer strip
+   below it. Nothing here bleeds past the rails. */
+
+.izso-hero .izso-herowrap {
+  display: flex;
+  flex-direction: column;
+  /* the scaffold wrap is `align-items: flex-start`, which would shrink
+     the copy column to its content and defeat the centred layout */
+  align-items: stretch;
+}
+
+/* No gap under the figure: the stage's bottom edge IS the hero's. Only
+   an illustrated hero gives up its bottom padding — `[data-layout]`
+   is present exactly when `hero.art` is. */
+.izso-hero[data-layout] {
+  padding-bottom: 0;
+}
+
+.izso-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.izso-hero[data-layout="wide"] .izso-hero-copy {
+  align-items: center;
+  text-align: center;
+}
+/* THE SAME CENTRING, WITHOUT A PICTURE. `data-align="center"` is for a
+   hero whose first fold is not artwork — the secure enterprise browser
+   opens on its console, and the lead above it has to sit over the
+   window's centre line, not to one side of it. Alignment only: type
+   scale, measure and buttons are the hero's own. */
+.izso-hero[data-align="center"] .izso-hero-copy {
+  align-items: center;
+  text-align: center;
+}
+.izso-hero[data-align="center"] .izsc-cta {
+  justify-content: center;
+}
+/* THE FOLD HAS TO SHOW THE WINDOW. The section under a centred hero is
+   the console itself, and a reader who cannot see it will not try it.
+   The scaffold's hero padding plus a full section gap put the window
+   ~810px down a 980px screen; trimming both lands its top third inside
+   the first screen on a laptop. */
+.izso-hero[data-align="center"] {
+  padding-top: clamp(64px, 7vw, 96px);
+  padding-bottom: var(--sp-8);
+}
+.izso-hero[data-align="center"] + .izso-sec {
+  padding-top: var(--sp-8);
+}
+
+/* a centred lead reads wider than a left-aligned one before it starts
+   to feel like a column of ragged middles */
+.izso-hero[data-layout="wide"] .izsc-sub,
+.izso-hero[data-align="center"] .izsc-sub {
+  max-width: 62ch;
+}
+.izso-hero[data-layout="wide"] .izsc-cta {
+  justify-content: center;
+}
+
+/* THE EDGE THE CUT LANDS ON. A desk sliced off against nothing reads
+   as a picture that ran out; sliced off against a rule it reads as a
+   frame — which is the whole reason the artwork was trimmed this way.
+   It is `.iz-ruled-top`'s recipe (same --rail, same 12/16 dash, same
+   faded ends) drawn at the BOTTOM, at the rails' own x, so the two
+   verticals and this close into a bracket around the figure. Only an
+   illustrated hero draws it. */
+.izso-hero-rule {
+  position: absolute;
+  bottom: 0;
+  left: max(var(--wrap-gutter), calc(50% - (var(--wrap-max) / 2)));
+  right: max(var(--wrap-gutter), calc(50% - (var(--wrap-max) / 2)));
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--rail) 0,
+    var(--rail) 12px,
+    transparent 12px,
+    transparent 16px
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- the stage ---------- */
+
+.izso-hero-stage {
+  /* the height ceiling. `62vw` is generous on purpose: it keeps the
+     figure at full column width on phones and tablets, where a
+     centred, narrower picture would look stranded, and only hands over
+     to the 560px cap around 960px. */
+  --izso-cap: clamp(280px, 62vw, 560px);
+
+  position: relative;
+  width: min(100%, calc(var(--izso-cap) * var(--izso-ar, 1.5)));
+  /* auto margins centre the figure once the cap makes it narrower than
+     the column; below that they resolve to zero */
+  margin: clamp(var(--sp-10), 5vw, 64px) auto 0;
+  aspect-ratio: var(--izso-ar, 1.5);
+  overflow: hidden;
+}
+/* A short landscape laptop should not give the hero two thirds of the
+   screen. Guarded rather than inlined: an unsupported unit inside
+   `min()` is invalid at computed-value time, which would take
+   `--izso-cap` — and with it the whole stage — down with it. */
+@supports (height: 1svh) {
+  .izso-hero-stage {
+    --izso-cap: min(clamp(280px, 62vw, 560px), 62svh);
+  }
+}
+
+/* The artwork is transparent, so what sits behind it is a design
+   decision rather than a leftover. The site's own 16px field, at three
+   quarters of its usual weight, carries the scene on the same ground
+   every panel on the page uses instead of on flat paper.
+
+   THE MASK IS THE POINT. The field is only visible where the artwork
+   is not, which is most of the box — so an unmasked one would draw a
+   hard-edged rectangle around the figure. Fading it out toward every
+   edge leaves texture through the middle and nothing to terminate.
+   `--grid-line` is already per-theme, so this needs no dark variant. */
+.izso-hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.75;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(112% 104% at 50% 58%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(112% 104% at 50% 58%, #000 40%, transparent 100%);
+}
+
+.izso-hero-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* the box is already the picture's ratio, so `cover` crops nothing —
+     it is here to absorb sub-pixel rounding rather than to reframe.
+     Top-anchored for the same reason the ratio is exact: the floating
+     UI cards live in the top rows and may never be clipped. */
+  object-fit: cover;
+  object-position: 50% 0;
+  /* theme-neutral art, drawn on transparent ground with its own white
+     panels — no filter, no blend mode, no tint. */
+  animation: izso-hero-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ONE authored moment on the page: the figure settles in as the copy
+   is read. No parallax, nothing scroll-bound. */
+@keyframes izso-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izso-hero-art {
+    animation: none;
+  }
+}
+
+/* ---------- a DRAWN hero, rather than a rendered scene ----------
+   The raster stage exists to crop a scene on the hero's bottom edge:
+   that cut is the composition. A component-drawn hero is not cropped,
+   but this one still ENDS on that edge — its pedestal stands on it —
+   so it keeps `padding-bottom: 0` and keeps the dashed rule, which now
+   reads as the ground the object is standing on.
+   ============================================================ */
+.izso-hero-node {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(var(--sp-10), 5vw, 64px);
+}
+
+.izso-hero-node .zcal {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Stacked under the copy the artwork is width-led: the column is
+   narrower than any sensible height, so leading with height would
+   letterbox the box and leave dead space that swallows the pointer. */
+.izso-hero-node .zcal-svg {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+/* ---------- and, from the side breakpoint, EXACTLY ONE SCREEN ----------
+   The object is the wordmark and its pedestal stands on the section's
+   bottom edge, so the section has to be the height of the window: any
+   shorter and the reader has to scroll to see what the zero is standing
+   on; any taller and there is an unexplained band under it.
+
+   `svh` rather than `vh` because on mobile browsers `vh` is the height
+   with the address bar RETRACTED, which puts the pedestal under the
+   toolbar on first paint. The nav is in flow above the section, so its
+   height comes off the total. */
+/* The WIDE node hero: the component IS the ground.
+
+   It is a sibling of the wrap, not a child, so it can be pinned to the
+   section and run edge to edge — a backdrop inside `.iz-wrap` would be
+   inset by the gutter and capped at the copy's width. The copy then
+   sits on top of it, held in the UPPER half so the heading and buttons
+   stay clear while the scene behind them reaches the whole screen. */
+.izso-hero[data-art="node"][data-layout="wide"] .izso-hero-node {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  display: block;
+}
+
+/* ONE SCREEN AT EVERY WIDTH, not only from the side breakpoint. The
+   backdrop is absolutely positioned and so contributes no height; with
+   the viewport rule stuck behind a media query the section collapsed to
+   the height of its copy on anything narrower, and the scene came out
+   330px tall on an 880px window. */
+.izso-hero[data-art="node"][data-layout="wide"] {
+  display: flex;
+  height: calc(100svh - var(--nav-h, 66px));
+  min-height: 34rem;
+  padding-top: clamp(var(--sp-10), 9vh, 104px);
+  padding-bottom: 0;
+}
+
+.izso-hero[data-art="node"][data-layout="wide"] .izso-herowrap {
+  flex: 1;
+}
+
+/* THE WRAP MUST LET POINTERS THROUGH TOO, not just the copy inside it.
+   `.iz-wrap` is a full-height centred column ~1200px wide sitting over
+   the scene, so with only the copy made transparent the middle of the
+   hero still swallowed every stroke and drawing worked at the margins
+   only. Both layers pass pointers down; the controls take them back. */
+.izso-hero[data-art="node"][data-layout="wide"] .izso-herowrap {
+  position: relative;
+  z-index: 1;
+  /* the copy rides high; the lower half belongs to the scene */
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.izso-hero[data-art="node"][data-layout="wide"] .izso-hero-copy {
+  align-items: center;
+  text-align: center;
+  /* THE COPY MUST NOT EAT THE CANVAS. The scene is drawable across the
+     whole hero, including behind the headline, so the copy block lets
+     pointers through and only its own controls take them back. */
+  pointer-events: none;
+}
+
+.izso-hero[data-art="node"][data-layout="wide"] .izso-hero-copy a,
+.izso-hero[data-art="node"][data-layout="wide"] .izso-hero-copy button {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* MOBILE WANTS ROOM TO DRAW. On a phone the copy alone fills most of a
+   screen, which left a band too shallow to swing a loop in. The section
+   grows past the viewport instead, and the hold clamps scrolling to the
+   section's own bottom — so a thumb can travel down into the drawing
+   room but still cannot reach the next section. */
+@media (max-width: 899px) {
+  .izso-hero[data-art="node"][data-layout="wide"] {
+    height: auto;
+    min-height: calc(100svh - var(--nav-h, 66px));
+    padding-bottom: clamp(300px, 48svh, 440px);
+  }
+}
+
+@media (min-width: 900px) {
+  .izso-hero[data-art="node"] {
+    display: flex;
+    /* HEIGHT, not min-height. The artwork sizes itself from the row it
+       is given; with only a minimum the row has no definite height, the
+       SVG falls back to its intrinsic size, and the two feed each other
+       into a section taller than the screen. A definite height breaks
+       the loop. `min-height` then acts as the floor for a very short
+       window, where one screen would crush the copy. */
+    height: calc(100svh - var(--nav-h, 66px));
+    min-height: 40rem;
+    padding-top: clamp(var(--sp-10), 9vh, 104px);
+  }
+
+  .izso-hero[data-art="node"] .izso-herowrap {
+    flex: 1;
+  }
+
+  /* An explicit height, chained the whole way down. `align-self:
+     stretch` alone is not enough: it stretches an item to its row but
+     does not CAP it, so an SVG asking for its intrinsic height still
+     pushed the column past the screen and the pedestal fell off the
+     bottom. `height: 100%` resolves against the grid area, which is
+     definite because the section's is, and `min-height: 0` stops the
+     automatic minimum size from restoring the overflow. */
+  .izso-hero[data-layout="side"] .izso-hero-node {
+    margin-block-start: 0;
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* the wide node is pinned to the section and takes none of this */
+  .izso-hero[data-art="node"][data-layout="wide"] .izso-hero-node {
+    height: auto;
+  }
+
+  .izso-hero-node .zcal {
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* Height-led here, so the object fills the screen it was given and
+     the pedestal lands on the bottom edge. Width follows the ratio. */
+  .izso-hero-node .zcal-svg {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+  }
+}
+
+/* ---------- side layout, from 900px ----------
+   Below this it is the wide layout's stack in DOM order — copy, then
+   figure — which is also the reading order on a phone. */
+@media (min-width: 900px) {
+  .izso-hero[data-layout="side"] .izso-herowrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(var(--sp-8), 4vw, 64px);
+    /* the copy centres against the figure's height; the figure itself
+       overrides this and drops to the hero's bottom edge */
+    align-items: center;
+  }
+  .izso-hero[data-layout="side"] .izso-hero-stage {
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+/* ---------- the section shell ----------
+   The renderer wraps IzAnswerStrip, IzSpecTable, ChatFaq,
+   IzRelatedRail and the three new components in this. The components
+   that carry their own section (IzProblemCards, IzOutcomes,
+   IzFinalCta, the scene modules) never get it — they bring their own
+   padding, and a second one would double every junction. */
+
+.izso-sec {
+  position: relative;
+  padding-block: clamp(56px, 7vw, 96px);
+  background: var(--bg);
+}
+/* a scope note is a footnote to the section above it, not a peer:
+   it sits close to what it qualifies and keeps its distance below */
+.izso-sec--tight {
+  padding-top: 0;
+  padding-bottom: var(--sp-section);
+}
+
+/* ---------- head grammar ----------
+   Identical to the industry pages' `.izin-*` on purpose. Two page
+   families sharing one heading treatment is what makes them read as
+   one site; two families inventing their own is what made the old
+   scaffold pages look borrowed. */
+
+.izso-head {
+  max-width: 46ch;
+  margin-bottom: clamp(var(--sp-8), 4vw, var(--sp-12));
+}
+
+.izso-ey {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izso-h2 {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  color: var(--tx);
+  text-wrap: balance;
+}
+.izso-h2 em { font-style: normal; color: var(--accent-text); }
+
+.izso-head .izso-sub {
+  margin: var(--sp-4) 0 0;
+  max-width: 62ch;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+
+/* the footnote under a keyed list — the master's parenthetical */
+.izso-foot {
+  margin: var(--sp-6) 0 0;
+  max-width: 72ch;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  line-height: 1.7;
+  color: var(--tx-dim);
+}
+
+/* ---------- shared: the key and its sentence ----------
+   The 00am rail grammar, same as `.izin-k` / `.izin-v`: mono key,
+   uppercase, tracked; body sentence at reading size beside it. */
+
+.izso-k {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--tx);
+}
+.izso-k svg { flex: none; margin-top: 1px; color: var(--accent-text); }
+
+/* "what you retire" — the key is struck through because the thing it
+   names is going away. Muted as well as struck: a live strikethrough
+   at full contrast reads as an error state. */
+.izso-k--retire { color: var(--tx-mute); }
+.izso-k--retire span { text-decoration: line-through; text-decoration-thickness: 1px; }
+.izso-k--retire svg { color: var(--tx-mute); }
+
+.izso-v {
+  display: block;
+  min-width: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+
+/* the optional cross-reference, inline at the end of the sentence */
+.iz a.izso-xref {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.iz a.izso-xref svg { width: 11px; height: 11px; }
+.iz a.izso-xref:hover { border-bottom-color: var(--accent-text); }
+.iz a.izso-xref:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ============================================================
+   IzKeyedList · layout "rail" — an ORDER
+   One accent spine, one node per step. The node is the ordinal, so
+   there are no 01/02/03 markers (docs/no-index-numbers-rule.md).
+   ============================================================ */
+
+.izso-rail {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--sp-8);
+  list-style: none;
+}
+/* the spine is a pseudo-element: an <ol> may only contain <li>, and a
+   <span> in there gets hoisted out of the list by the parser */
+.izso-rail::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: var(--sp-4);
+  bottom: var(--sp-4);
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 22%, transparent)
+  );
+}
+
+.izso-rail-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: var(--sp-3) var(--sp-10);
+  padding: var(--sp-5) 0;
+}
+
+.izso-node {
+  position: absolute;
+  left: calc(var(--sp-8) * -1 + 1px);
+  top: calc(var(--sp-5) + 6px);
+  width: 9px;
+  height: 9px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+/* ============================================================
+   IzKeyedList · layout "grid" — a SET
+   Equal cells, no spine, no order. Five controls that all apply at
+   once are not five stages, and drawing them on a rail would say
+   they were.
+   ============================================================ */
+
+.izso-cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.izso-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-8) var(--sp-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+/* the vertical hairline belongs between the columns, not down the
+   outer edge, so the grid reads as one field rather than two lists */
+.izso-cell:nth-child(odd) { border-right: 1px solid var(--line); }
+.izso-cell:nth-child(even) { padding-left: var(--sp-8); padding-right: 0; }
+
+/* ============================================================
+   IzKeyedList · layout "tiers" — a MATURITY LEDGER
+   The tier is named ONCE, as a chip on the band, instead of being
+   repeated on every row. The reader's question is which bucket their
+   engine is in, not what GA means six times over.
+   ============================================================ */
+
+.izso-keyed--tiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.izso-tier {
+  padding: var(--sp-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.izso-tierlab {
+  display: inline-block;
+  margin-bottom: var(--sp-5);
+  padding: 3px var(--sp-3);
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+/* only the shipped tier gets the accent. Beta and alpha stay neutral:
+   colouring all three would make the ledger a traffic light, and an
+   alpha engine is not a failure state. */
+.izso-tier--ga { border-color: color-mix(in srgb, var(--accent) 34%, var(--line)); }
+.izso-tier--ga .izso-tierlab {
+  color: var(--accent-text);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.izso-tier-rows { margin: 0; padding: 0; list-style: none; }
+
+.izso-tier-row {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-8);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--line);
+}
+.izso-tier-row:first-child { border-top: 0; padding-top: 0; }
+
+/* ============================================================
+   IzAccessMatrix — WHO / DEVICE / BEST PATH / CONTROLS
+   ============================================================ */
+
+.izso-matrix-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid var(--line);
+}
+.izso-matrix-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.izso-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.izso-matrix th,
+.izso-matrix td {
+  padding: var(--sp-5) var(--sp-6) var(--sp-5) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.izso-matrix td:last-child,
+.izso-matrix th:last-child { padding-right: 0; }
+
+.izso-matrix thead th {
+  padding-top: var(--sp-3);
+  padding-bottom: var(--sp-3);
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  white-space: nowrap;
+}
+.izso-matrix thead th i { font-style: normal; color: var(--accent-text); }
+
+.izso-matrix td {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+/* the "best path" is the answer the row exists to give — it is the
+   only cell that carries the ink weight */
+.izso-matrix td.izso-path { color: var(--tx); }
+
+.izso-who {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  font-weight: 400;
+  min-width: 0;
+}
+.izso-who-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.izso-who-txt b {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-body-sm);
+  color: var(--tx);
+}
+.izso-who-txt i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   IzAside — the honest-scope note
+   A hairline rule and a label. NO fill, NO icon, NO amber: saying
+   what the product does not do is a trust move, and a caution panel
+   would turn it into a disclaimer.
+   ============================================================ */
+
+.izso-aside {
+  max-width: 72ch;
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-6);
+  border-left: 2px solid var(--line-strong);
+}
+.izso-aside-lab {
+  display: block;
+  margin-bottom: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.izso-aside p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  text-wrap: pretty;
+}
+.iz a.izso-aside-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.iz a.izso-aside-link svg { width: 12px; height: 12px; }
+.iz a.izso-aside-link:hover { border-bottom-color: var(--accent-text); }
+.iz a.izso-aside-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ============================================================
+   The docs cards — a sibling of the related rail
+   IzRelatedRail renders `href` as-is, with no target/rel and no
+   external mark, so a documentation link inside it would replace the
+   page the reader is evaluating with no warning. These are a
+   separate grid in the same section, matched to `.izrr-card` radius
+   for radius and hairline for hairline so the two read as one block
+   with two kinds of destination.
+   ============================================================ */
+
+.izso-docs { margin-top: clamp(var(--sp-8), 4vw, var(--sp-10)); }
+
+.izso-docs-lab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izso-docs-lab i { font-style: normal; color: var(--accent-text); }
+
+.izso-docs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+.iz a.izso-doc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  text-decoration: none;
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur) var(--ease);
+}
+.iz a.izso-doc:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: var(--panel-sh);
+}
+.iz a.izso-doc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.izso-doc-kind {
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.izso-doc-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+.izso-doc-title i {
+  font-style: normal;
+  color: var(--tx-dim);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.iz a.izso-doc:hover .izso-doc-title i { color: var(--accent-text); transform: translate(2px, -2px); }
+.izso-doc-desc {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   RESPONSIVE
+   The rule that matters on a phone: nothing here may make the BODY
+   scroll sideways. The matrix scrolls inside its own region, the
+   grids collapse to one column, and the rail keeps its spine but
+   drops the two-column row.
+   ============================================================ */
+
+@media (max-width: 860px) {
+  .izso-docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  /* below this the four columns cannot hold a sentence each, so the
+     table gets a floor and the REGION scrolls — not the page */
+  /* under 760px the six-row table becomes six cards. A sideways-scrolling
+     table on a phone hides the two columns that carry the argument (best
+     path, controls) behind a swipe nobody makes; stacking keeps every cell
+     readable and the WHO cell becomes the card's head. `data-l` on each td
+     restores the column head as a mono label. */
+  .izso-matrix { min-width: 0; }
+  .izso-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .izso-matrix, .izso-matrix tbody, .izso-matrix tr, .izso-matrix td, .izso-matrix th[scope="row"] { display: block; }
+  .izso-matrix tr { padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .izso-matrix tr:first-child { border-top: 0; }
+  .izso-matrix th[scope="row"] { padding: 0 0 var(--sp-3); border: 0; }
+  .izso-matrix td { padding: 6px 0; border: 0; display: grid; grid-template-columns: 7.5em 1fr; gap: var(--sp-3); align-items: baseline; }
+  .izso-matrix td::before { content: attr(data-l); font-family: var(--mono); font-size: var(--fs-mono-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-mute); }
+}
+
+@media (max-width: 720px) {
+  .izso-rail-row,
+  .izso-tier-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+
+  .izso-cells { grid-template-columns: minmax(0, 1fr); }
+  .izso-cell,
+  .izso-cell:nth-child(even) {
+    padding: var(--sp-5) 0;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .izso-sec { padding: clamp(var(--sp-12), 12vw, 88px) 0; }
+  .izso-sec--tight { padding-top: 0; }
+  .izso-docs-grid { grid-template-columns: minmax(0, 1fr); }
+  .izso-rail { padding-left: var(--sp-6); }
+  .izso-node { left: calc(var(--sp-6) * -1 + 1px); }
+  .izso-rail::before { left: 4px; }
+}
+
+/* two data sections back to back share one rhythm: the second one gives
+   up part of its top padding so a 4-row grid after a 3-row rail does not
+   float in a field of paper. Sections with their own band (outcomes,
+   cards, scenes, cta) are not .izso-sec and keep their own spacing. */
+.izso-sec + .izso-sec { padding-top: clamp(24px, 3vw, 40px); }
+
+/* a JSON or terminal proof panel is one long line per field; on a phone
+   the strip is ~300px and a line like "aws ap-south-1 · private" walks
+   off the right edge. Wrap inside the panel rather than letting the
+   panel scroll — nobody swipes a code block. */
+@media (max-width: 640px) {
+  .izso-sec pre, .izso-sec .izp-json { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+}
+
+/* ---------- review fixes, 2026-09-04 ----------
+   1. THE WIDE HERO MUST FIT A LAPTOP. Copy plus a full-ratio figure ran
+      to 1168px at a 760px viewport, with the picture entirely below the
+      fold. The figure is a desk scene cut off at the bottom by design,
+      so the stage is a VIEWPORT onto it: full wrap width, a fixed
+      height, top-anchored — the desk is what gets clipped, the floating
+      cards never are. Copy padding comes down with it.
+   2. ON A PHONE THE STAGE BLEEDS TO THE SCREEN EDGES. The rail inset
+      costs 104px of a 375px screen; a figure squeezed into the
+      remaining 271px is a postage stamp. Both layouts cancel the wrap
+      padding under 640px and keep the picture's own ratio (a fixed
+      height would crop the sides instead). */
+.izso-hero[data-layout] {
+  padding-top: clamp(40px, 6vw, 72px);
+}
+@media (min-width: 640px) {
+  /* the stage shows a FRACTION of the picture (--izso-show, per page),
+     so its height follows the picture rather than the viewport: a desk
+     scene with the person in the lower half asks for 0.8 and gets it at
+     every width, instead of a fixed band that stopped at the shoulders
+     on six pages. 72svh is the ceiling so a short window still sees the
+     copy; the picture's top rows (--izso-focus) stay pinned. */
+  .izso-hero[data-layout="wide"] .izso-hero-stage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: calc(var(--izso-ar, 1.5) / var(--izso-show, 0.66));
+    max-height: 72svh;
+    /* the picture moves up towards the CTAs: with the stage now the
+       taller element, the gap under the buttons was the one slack
+       band left in the hero (the compliance page showed it plainly) */
+    margin-top: clamp(var(--sp-6), 3vw, 36px);
+  }
+  .izso-hero[data-layout="wide"] .izso-hero-art {
+    object-position: 50% var(--izso-focus, 0%);
+  }
+}
+@media (max-width: 639px) {
+  .izso-hero .izso-hero-stage {
+    --izso-bleed: calc(var(--wrap-gutter) + var(--rail-inset, 0px));
+    width: calc(100% + 2 * var(--izso-bleed));
+    max-width: none;
+    margin-inline: calc(-1 * var(--izso-bleed));
+    margin-top: var(--sp-8);
+  }
+}

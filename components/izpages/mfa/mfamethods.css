@@ -74,3 +74,31 @@
     text-align: left;
   }
 }
+
+/* ============================================================
+   The backup-codes note.
+
+   It sits directly under `.mfm-tie`, and it must NOT be a second
+   accent box: two tinted display panels stacked read as two
+   conclusions arguing, and only the first one is the conclusion.
+   This is a correction of a common misreading, so it is set as a
+   quiet aside — body size, left aligned, hairline border, no fill.
+   ============================================================ */
+.mfm-tie--note {
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px dashed var(--line-strong);
+  background: none;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
+  color: var(--tx-dim);
+  text-align: left;
+  max-width: 78ch;
+  margin-inline: auto;
+}
+.mfm-tie--note em { color: var(--tx); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .mfm-tie--note { padding: var(--sp-4) var(--sp-5); }
+}

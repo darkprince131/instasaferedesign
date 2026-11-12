@@ -73,7 +73,23 @@ const Arrow = (
 
 /* `embed` renders only the isometric deck (no card chrome / footer)
    so it can be dropped into another card's media slot. */
-export function AggregateStack({ href = "/zero-trust-network-access/", embed = false }: { href?: string; embed?: boolean }) {
+/* `label` is optional and defaults to the old "Learn more", so every
+   existing caller renders exactly as before. It exists because a bare
+   "Learn more" tells a reader nothing about where it goes, and a page
+   that points this deck at its own reporting page should be able to
+   say so. */
+export function AggregateStack({
+  href = "/zero-trust-network-access/",
+  embed = false,
+  label = "Learn more",
+}: {
+  /** `null` renders the deck with no link at all — for a caller whose
+      only sensible destination is a page not worth sending anyone to
+      yet. Better a deck with no link than a link to a stub. */
+  href?: string | null;
+  embed?: boolean;
+  label?: string;
+}) {
   const stage = (
     <div className={`ag-stage${embed ? " embed" : ""}`} aria-hidden="true">
       <div className="ag-stack">
@@ -119,9 +135,11 @@ export function AggregateStack({ href = "/zero-trust-network-access/", embed = f
         <p className="ag-desc">
           Top apps, devices, users and locations rolled up from every access event — and exportable to your SIEM.
         </p>
-        <a className="ag-learn" href={href}>
-          Learn more {Arrow}
-        </a>
+        {href === null ? null : (
+          <a className="ag-learn" href={href}>
+            {label} {Arrow}
+          </a>
+        )}
       </div>
     </div>
   );

@@ -75,6 +75,23 @@ export type VideoItem = {
    ------------------------------------------------------------ */
 
 export const BROCHURES: Brochure[] = [
+  /* Added 2026-11-12 from the file the user supplied. ⚠️ THE TITLE AND
+     BLURB NEED CONFIRMING: the PDF is a four-page Canva export whose
+     pages are images, so there is no text in it to read — the only
+     page that could be rendered here was the cover, which is the
+     site's own doorway-portal photograph. Everything below is
+     therefore a description of the artefact rather than of its
+     contents. It is `legacyFile`-less in spirit: SELF_HOSTED is true,
+     so the card serves /docs/instasafe-company-brochure.pdf, and the
+     legacy name is recorded only to match the shape of its neighbours. */
+  {
+    id: "instasafe-company-brochure",
+    title: "InstaSafe — company brochure",
+    blurb: "The short company brochure: who InstaSafe is and what the Zero Trust platform covers, in four pages.",
+    topic: "Overview",
+    legacyFile: "InstaSafe brochure.pdf",
+    pages: 4,
+  },
   {
     id: "zero-trust-access-brochure",
     title: "Zero Trust Application Access for Secure Remote Access",

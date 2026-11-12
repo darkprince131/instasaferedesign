@@ -1,0 +1,177 @@
+/* ============================================================
+   mfa.css — /multifactor-authentication
+
+   Only what this page's own sections need. The hero uses the same
+   split as ZTAA / IAM / SSO so the platform-deep pages read as one
+   template.
+   ============================================================ */
+
+.iz { --zt-nav: 66px; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.mfa-hero { padding: var(--sp-12) 0 var(--sp-10); }
+/* Same reasoning as the IAM and SSO heroes: the scene is a panel
+   plus two stacked cards, and at the 1200 wrap the middle column
+   loses its sub-labels. Nothing else on the page is widened. */
+.mfa-hero .iz-wrap { max-width: 1340px; }
+.mfa-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.mfa-hero h1 { max-width: 9ch; }
+.mfa-hero .iz-lead { max-width: 44ch; }
+.mfa-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+@media (max-width: 1200px) {
+  .mfa-hero-in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+}
+
+/* ============================================================
+   Section rhythm
+   ============================================================ */
+.mfa-sec { padding: var(--sp-section) 0; }
+.mfa-sec--alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+
+.mfa-head { margin-bottom: var(--sp-10); max-width: 60ch; }
+.mfa-head h2 {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.mfa-head h2 em { font-style: normal; color: var(--orange-text); }
+.mfa-head p {
+  max-width: 60ch;
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* The v3 simulator paints entirely from the `--db-*` set, which
+   iz-system.css already bridges to the active `.iz` theme and accent
+   (see its section 7b). So it needs a frame here and nothing else —
+   no colour overrides, and it follows the page's design system. */
+.mfa-sim {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  padding: var(--sp-6);
+  overflow: hidden;
+}
+/* On a phone this was a bordered card holding a bordered card: the
+   simulator draws its own `rounded-2xl border`, so `.mfa-sim`'s frame
+   and padding were 34px of a 375px screen spent drawing a second edge
+   1px outside the first. Handing that width to the simulator is what
+   the review meant by "use the whitespace around it" — the flow inside
+   gets 321px instead of 287. */
+@media (max-width: 720px) {
+  .mfa-sim {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* ============================================================
+   WHERE MFA APPLIES — two stacked console rows.
+   The rows alternate via ConsoleRow's own `reverse`, so all this
+   needs to own is the gap between them.
+   ============================================================ */
+.mfa-applies { display: grid; gap: var(--sp-12); min-width: 0; }
+
+@media (max-width: 900px) {
+  .mfa-applies { gap: var(--sp-10); }
+}
+
+/* ============================================================
+   TRY IT · THE WINDOWS LOGON — the teaser for
+   /multifactor-authentication/windows-login.
+
+   Copy left, drawing right. The figure is ExplodedLaptopStatic held
+   at --progress 0.16, which is the one frame worth teasing: the lid
+   about eighty degrees up, every layer still assembled, no callouts
+   and no stamp. Past ~0.18 the base starts coming apart, which would
+   promise a disassembly this link does not lead to.
+   ============================================================ */
+.mfa-wl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: var(--sp-10);
+  padding: var(--sp-10);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+}
+.mfa-wl-copy h2 {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.mfa-wl-copy h2 em { font-style: normal; color: var(--orange-text); }
+.mfa-wl-copy p {
+  max-width: 52ch;
+  margin: var(--sp-5) 0 var(--sp-6);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.mfa-wl-fig-wrap { min-width: 0; }
+/* The generator's sheet is 1600x1520 with wide callout gutters this
+   teaser has no use for, and the figure landed as a thumbnail in the
+   middle of them. The viewBox belongs to the shared component, so the
+   crop is done here: the drawing is scaled up inside a clipped box and
+   nudged down to sit on the window's centre. Same trick the sheet's
+   own phone breakpoint uses (width: 205%), one level out. */
+.xl-static.mfa-wl-fig { overflow: hidden; }
+.xl-static.mfa-wl-fig .xl { transform: scale(2.2) translateY(12.9%); }
+/* Higher specificity than `.xl-static { --progress: 1 }`, and
+   !important so the sheet's reduced-motion override — written for a
+   pinned scrub that does not exist here — cannot explode the teaser. */
+.xl-static.mfa-wl-fig { --progress: 0.16 !important; }
+.xl-static.mfa-wl-fig .xl { max-height: 340px; }
+
+@media (max-width: 900px) {
+  .mfa-wl {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+    padding: var(--sp-6);
+  }
+  .xl-static.mfa-wl-fig .xl { max-height: 240px; }
+}
+
+/* THE CROP HAS TO BE RE-AIMED ON A PHONE, NOT JUST SHRUNK. The desktop
+   figure sits in a ~550px column; the same `scale(2.2)` in a 270px one
+   left 158px of empty sheet on the left and cut 127px off the laptop's
+   right — the mobile pass caught it as "the laptop illustration is cut
+   off". Scale is fine, the drawing just needed pulling back into the
+   box: the translate is measured, and lands the laptop with even
+   margins on all four sides at phone widths. */
+@media (max-width: 640px) {
+  .xl-static.mfa-wl-fig .xl {
+    transform: scale(2.2) translate(-12%, 12.9%);
+    /* The drawing's rendered width follows max-height, not the box, so a
+       flat 240px still clipped it on a 320px phone. Tie the two together
+       and the crop holds from 320 up to the 640 breakpoint. */
+    max-height: min(240px, calc(72vw - 32px));
+  }
+}

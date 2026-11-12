@@ -135,23 +135,27 @@ const METHODS: Query[] = [
   {
     icon: IcBiometric,
     title: "Biometric",
-    desc: "The one factor that cannot be lent to a colleague.",
+    desc: "Fingerprint or face. The one factor that cannot be lent to a colleague.",
     q: "On the shop floor the terminals are shared. People pass passwords to each other because it's faster, and I cannot prove who actually did what.",
     readMs: 8500,
-    foot: "ten-finger enrolment · cannot be shared",
+    foot: "fingerprint or face · cannot be shared",
     a: (
       <>
         <p>
           <b>A fingerprint or a face cannot be read out over a shoulder or sent on WhatsApp.</b> It is the one factor
           that cannot be lent to a colleague, which is what turns a shared terminal back into an attributable session.
         </p>
-        <p>Enrolment supports all ten fingers, so a bandaged hand does not become a helpdesk ticket.</p>
+        <p>
+          Fingerprint enrolment supports all ten fingers, so a bandaged hand does not become a helpdesk ticket, and
+          facial recognition is available on the devices whose camera supports it. Both are the same factor here: the
+          person, verified on their own enrolled device.
+        </p>
       </>
     ),
   },
   {
     icon: IcKey,
-    title: "Hardware token · FIDO",
+    title: "Security key · FIDO2",
     desc: "Origin-bound. A convincing fake login page gets nothing.",
     q: "Our treasury team releases payment files. The board has started asking specifically whether that approval is phishing-resistant.",
     readMs: 9000,
@@ -159,12 +163,14 @@ const METHODS: Query[] = [
     a: (
       <>
         <p>
-          <b>A FIDO key is bound to the origin it was registered against.</b> A convincing replica of your login page
-          cannot make the key sign for it, because the key checks where the request came from before it responds.
+          <b>A FIDO2 / WebAuthn key is bound to the origin it was registered against.</b> A convincing replica of your
+          login page cannot make the key sign for it, because the key checks where the request came from before it
+          responds. That property is what the word &quot;phishing-resistant&quot; actually means.
         </p>
         <p>
-          For the small group of people who approve the largest things, this is the factor that answers the board&apos;s
-          question directly.
+          It works as a hardware key on a keyring, or as a passkey held by the platform authenticator already on the
+          machine. For the small group of people who approve the largest things, this is the factor that answers the
+          board&apos;s question directly.
         </p>
       </>
     ),
@@ -177,7 +183,7 @@ export function MfaMethods() {
       <QaTriptych
         items={METHODS}
         asker={ASKER}
-        sides={["Getting the code to the person", "Making the approval hard to fake"]}
+        sides={["Works for everyone", "Harder to phish"]}
         time="10:06 AM"
         /* null, not a replacement: the section already carries its own
            eyebrow and heading, and C38's default header is a 76px
@@ -194,7 +200,20 @@ export function MfaMethods() {
           hardware keys is only interesting inside one policy. */}
       <p className="mfm-tie">
         Six methods, and <em>no requirement to pick one</em>. Auth profiles are set globally and then overridden per
-        user or per group, so the field team can be on SMS while treasury is on hardware keys, inside the same policy.
+        user or per group, so the field team can be on SMS while treasury is on security keys, inside the same policy.
+      </p>
+
+      {/* BACKUP CODES ARE NOT A SEVENTH METHOD, and the old page's
+          outcomes diagram listed them as one. A code printed in
+          advance proves nothing at the moment it is used — it is what
+          gets a user back in when the factor itself is gone, which is
+          a different job from authenticating them. Named here, beside
+          the six, because an evaluator will look for it and should
+          find it framed correctly rather than counted. */}
+      <p className="mfm-tie mfm-tie--note">
+        Backup codes sit alongside these six as a <em>recovery path, not a sign-in factor</em>. A pre-issued code is
+        how someone gets back in when the phone is lost, broken or replaced, which is a different job from proving who
+        they are at the login. It is counted as recovery in the specification sheet, never as a method.
       </p>
     </div>
   );

@@ -196,7 +196,10 @@
    full width. */
 .ssoh-cells {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* three cells since 2026-11-11: "One identity" restated the
+     headline and "Nothing extra" was a slogan, so both came out.
+     See the note on CELLS in SsoScenes.tsx. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   /* `.iz-wrap` is `min(100%, --wrap-max)` centred with `--wrap-gutter`
      of padding, so its CONTENT edge is `(100% - wrap-max)/2` clamped at

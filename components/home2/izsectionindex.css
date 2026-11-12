@@ -1,0 +1,101 @@
+/* ============================================================
+   izsectionindex.css — the under-hero index (IzSectionIndex)
+
+   Lopsided on purpose: the contents take the width they need and the
+   evaluator's shortcut sits beside them as a bordered block, so the
+   two readers this serves can each find their own half without
+   reading the other's.
+   ============================================================ */
+
+.izsx {
+  padding: var(--sp-10) 0;
+  border-block: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.izsx-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: var(--sp-12);
+  align-items: start;
+}
+
+/* ---------- the contents ---------- */
+.izsx-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) 0;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* A hairline between entries rather than a bullet or a slash: the
+   list has to read as one line of contents, not as eleven buttons. */
+.izsx-list li + li {
+  border-inline-start: 1px solid var(--line-strong);
+}
+.izsx-list li a {
+  display: inline-block;
+  padding: 0 var(--sp-4);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--tx-dim);
+  text-decoration: none;
+}
+.izsx-list li:first-child a { padding-inline-start: 0; }
+/* `.iz a` carries its own colour at a specificity a bare class loses
+   to — the recurring trap from the shield-field footer build. */
+.izsx .izsx-list li a:hover {
+  color: var(--tx);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The spec sheet keeps its place in the reading order and is marked
+   in ink rather than pulled out of the list. */
+.izsx .izsx-list li a.is-key {
+  color: var(--tx);
+  font-weight: 600;
+}
+
+/* ---------- the evaluator's shortcut ---------- */
+.izsx-short {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: var(--r-lg);
+}
+.izsx-short-ey {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+.izsx-short .izsx-short-btn {
+  justify-self: start;
+  text-align: center;
+}
+.izsx-short-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--tx-dim);
+}
+
+@media (max-width: 960px) {
+  .izsx-in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  /* The button goes full width once it is no longer sharing a row —
+     a 230px pill stranded in a 100% column reads as unfinished. */
+  .izsx-short .izsx-short-btn { justify-self: stretch; }
+}
+
+@media (max-width: 640px) {
+  .izsx { padding: var(--sp-8) 0; }
+  /* The dividers come off at phone width. Wrapped to four or five
+     rows they stop reading as separators between entries and start
+     reading as a broken table. */
+  .izsx-list li + li { border-inline-start: 0; }
+  .izsx-list li a { padding-inline: 0; }
+  .izsx-list ul { gap: var(--sp-3) var(--sp-5); }
+}

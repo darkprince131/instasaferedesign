@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Sign-On (SSO) | InstaSafe — DRAFT Rev 2 (Blueprint C1)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    /* Live instasafe.com tokens (read from the page, Nov 2026) */
+    --bg:#f9f9f7;
+    --bg-alt:#f2f1ec;
+    --card:#ffffff;
+    --ink:#1b1a17;
+    --ink-soft:#5c594f;
+    --line:#e4e2da;
+    --accent:#f2480a;        /* large headings only: 3.9:1 on --bg */
+    --accent-ink:#c43a06;    /* small text, eyebrows, links: 5.1:1 on --bg */
+    /* Draft markup colors (removed before publish) */
+    --insert-bg:#fff6da; --insert-border:#caa531; --insert-ink:#6b5610;
+    --note-bg:#eef3fb;   --note-border:#3b66ad;   --note-ink:#24478c;
+    --ask:#5b2bb5;       --ask-bg:#f6f2fd;        --ask-line:#cbb8ee;
+    --bench:#0f5c4d;     --bench-bg:#eef7f4;
+    --focus:#1456d6;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Geist,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:1rem; line-height:1.6;
+  }
+  a{color:var(--accent-ink); text-underline-offset:3px;}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px;}
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--ink); color:#fff; padding:.75rem 1rem; z-index:300;}
+  .skip-link:focus{left:0;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 1.5rem;}
+  .narrow{max-width:760px;}
+
+  /* ---------- draft chrome ---------- */
+  .draft-banner{background:#17161a; color:#fff; text-align:center; padding:.6rem 1rem; font-size:.85rem; font-weight:600;}
+  .draft-banner strong{color:#ffd166;}
+  .legend{display:flex; flex-wrap:wrap; gap:.75rem 1.75rem; justify-content:center; padding:.7rem 1rem; background:#fff; border-bottom:1px solid var(--line); font-size:.8rem;}
+  .legend span{display:flex; align-items:center; gap:.45rem;}
+  .sw{width:16px; height:16px; border-radius:4px; flex-shrink:0;}
+  .sw.ins{background:var(--insert-bg); border:1px dashed var(--insert-border);}
+  .sw.note{background:var(--note-bg); border:1px dashed var(--note-border);}
+  .sw.s-ask{background:var(--ask);}
+  .sw.s-bench{background:var(--bench);}
+  .sw.hatch{background:repeating-linear-gradient(45deg,#ece9df 0 6px,#f7f5ef 6px 12px); border:1px dashed #a49f90;}
+
+  .insert{background:var(--insert-bg); border:1px dashed var(--insert-border); border-radius:4px; padding:0 .3rem; font-style:italic; color:var(--insert-ink);}
+  .designer-note{display:block; margin:1rem 0; font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-style:italic; font-size:.78rem; line-height:1.55; background:var(--note-bg); border:1px dashed var(--note-border); color:var(--note-ink); border-radius:6px; padding:.65rem .8rem;}
+  .designer-note .tag{font-style:normal; font-weight:800; text-decoration:underline; text-transform:uppercase; letter-spacing:.06em; margin-right:.35rem;}
+  .designer-note ul{margin:.35rem 0 0; padding-left:1.1rem;}
+
+  /* ---------- "Input needed" box ---------- */
+  .ask{margin:1.5rem 0; background:var(--ask-bg); border:1px solid var(--ask-line); border-radius:14px; overflow:hidden; box-shadow:0 6px 24px -14px rgba(91,43,181,.45); font-size:.92rem;}
+  .ask-head{display:flex; align-items:center; gap:.6rem; background:var(--ask); color:#fff; padding:.55rem 1rem; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;}
+  .ask-head .qid{background:#fff; color:var(--ask); border-radius:999px; padding:.05rem .55rem; font-weight:800;}
+  .ask-body{padding:.9rem 1.1rem 1rem;}
+  .ask-body p{margin:.2rem 0 .55rem;}
+  .ask-q{font-weight:700; color:#2c1660; font-size:1rem;}
+  .ask-why{color:#4b3a72; font-size:.85rem;}
+  .ask-opts{list-style:none; margin:.4rem 0 0; padding:0; display:grid; gap:.35rem;}
+  .ask-opts li{background:#fff; border:1px solid var(--ask-line); border-radius:8px; padding:.4rem .65rem; display:flex; gap:.55rem; align-items:flex-start;}
+  .ask-opts li::before{content:""; flex:0 0 14px; height:14px; margin-top:.25rem; border:2px solid var(--ask); border-radius:3px;}
+  .reuse{display:inline-block; margin-left:.4rem; background:#fff; color:var(--ask); border-radius:999px; padding:0 .5rem; font-size:.68rem;}
+
+  /* ---------- benchmark panel ---------- */
+  .bench{margin:2rem auto; background:var(--bench-bg); border:1px solid #bfdcd3; border-radius:16px; padding:1.4rem 1.5rem;}
+  .panel-title{margin:.2rem 0 .4rem; font-size:1.35rem; font-weight:650; color:var(--ink);}
+  .bench .eyebrow{color:var(--bench);}
+  .bench .eyebrow::before{background:var(--bench);}
+  .bench table{width:100%; border-collapse:collapse; font-size:.86rem; background:#fff; border-radius:10px; overflow:hidden; margin-top:.8rem;}
+  .bench th,.bench td{padding:.6rem .7rem; text-align:left; vertical-align:top; border-bottom:1px solid #dcebe6;}
+  .bench thead th{background:var(--bench); color:#fff; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase;}
+  .bench tbody th{font-weight:700; white-space:nowrap;}
+  .bench .take{color:var(--bench); font-weight:600;}
+  .bench .verdict{margin:1rem 0 0; padding:.85rem 1rem; background:#fff; border-left:4px solid var(--bench); border-radius:6px; font-size:.92rem;}
+  .table-scroll{overflow-x:auto;}
+
+  .inputs-index{margin:1.5rem auto 0; background:#fff; border:1px solid var(--ask-line); border-radius:14px; padding:1.1rem 1.3rem;}
+  .inputs-index ol{margin:0; padding-left:1.3rem; columns:2 320px; column-gap:2rem; font-size:.88rem;}
+  .inputs-index li{break-inside:avoid; margin-bottom:.3rem;}
+
+  /* ---------- page system (mirrors live site) ---------- */
+  .site-header{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 1.5rem; max-width:1120px; margin:0 auto;}
+  .logo{font-weight:800; font-size:1.2rem; letter-spacing:-.01em;}
+  .logo span{color:var(--accent-ink);}
+  .eyebrow{display:flex; align-items:center; gap:.6rem; font-family:"Geist Mono","IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 .9rem;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--accent-ink);}
+  h1,h2,h3{font-weight:600; letter-spacing:-.02em; line-height:1.15; color:var(--ink);}
+  h2{font-size:clamp(1.6rem,3.2vw,2.1rem); margin:.2rem 0 .8rem;}
+  h3{font-size:1.3rem; margin:.2rem 0 .6rem;}
+  .hl{color:var(--accent);}
+  h2 .hl{color:var(--accent-ink);}
+  .lede{font-size:1.15rem; color:var(--ink-soft); max-width:640px;}
+  p{color:var(--ink-soft);}
+  section.blk{padding:4.5rem 0; border-top:1px solid var(--line);}
+  section.alt{background:var(--bg-alt);}
+  .two{display:grid; grid-template-columns:1.05fr 1fr; gap:2.5rem; align-items:start;}
+  @media (max-width:860px){ .two{grid-template-columns:1fr;} }
+  .btns{display:flex; flex-wrap:wrap; gap:.75rem; margin:1.4rem 0;}
+  .btn{display:inline-block; padding:.75rem 1.3rem; border-radius:999px; font-weight:600; text-decoration:none; font-size:.95rem;}
+  .btn.primary{background:var(--accent-ink); color:#fff;}
+  .btn.ghost{border:1px solid var(--ink); color:var(--ink);}
+  .byline{font-size:.85rem; color:var(--ink-soft);}
+  .hero-h1{font-size:clamp(2.4rem,4.6vw,3.3rem); line-height:1.02; letter-spacing:-.035em; margin:.1rem 0 1.1rem; font-weight:600;}
+  .hero-h1 .hl{display:block; white-space:nowrap;}
+  @media (max-width:420px){ .hero-h1 .hl{white-space:normal;} }
+  .hero-def{font-size:1.15rem; color:var(--ink-soft); max-width:600px; margin:0 0 .7rem;}
+  .hero-edge{font-size:1.15rem; color:var(--ink); max-width:600px; margin:0;}
+
+  .ill{position:relative; min-height:220px; border:1.5px dashed #a49f90; border-radius:16px; background:repeating-linear-gradient(45deg,#ece9df 0 10px,#f7f5ef 10px 20px); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:1.3rem; color:#4f4b40;}
+  .ill b{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; background:#fff; border:1px solid #a49f90; border-radius:999px; padding:.2rem .7rem; margin-bottom:.6rem; color:#3b382f;}
+  .ill span{font-size:.88rem; max-width:420px;}
+  .ill.tall{min-height:340px;}
+  .ill.cut{background:repeating-linear-gradient(45deg,#f3e3dc 0 10px,#faf3ef 10px 20px); border-color:#c9876b;}
+
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.5rem;}
+  .cards.four{grid-template-columns:repeat(4,1fr);}
+  @media (max-width:980px){ .cards.four{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:860px){ .cards,.cards.four{grid-template-columns:1fr;} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.2rem 1.25rem;}
+  .card h3{font-size:1.08rem; margin-bottom:.4rem;}
+  .card p{margin:0; font-size:.95rem;}
+  .card .k{font-family:"Geist Mono","IBM Plex Mono",ui-monospace,monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 .3rem;}
+
+  .method-cols{display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:1.5rem;}
+  @media (max-width:860px){ .method-cols{grid-template-columns:1fr;} }
+  .col{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.25rem;}
+  .col h3{font-size:.8rem; font-family:"Geist Mono","IBM Plex Mono",ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 .2rem;}
+  .col .sub{font-size:.88rem; margin:0 0 .8rem;}
+  .col dl{margin:0;}
+  .col dt{font-weight:650; color:var(--ink); margin-top:.8rem;}
+  .col dd{margin:.15rem 0 0; color:var(--ink-soft); font-size:.95rem;}
+
+  .callout{margin:1.6rem 0 0; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent-ink); border-radius:10px; padding:1.1rem 1.25rem;}
+  .callout h3{font-size:1.1rem;}
+  .callout p{margin:.3rem 0 0;}
+
+  .steps{counter-reset:s; list-style:none; padding:0; margin:1rem 0 0; display:grid; gap:.6rem;}
+  .steps li{counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.7rem .9rem .7rem 3rem; position:relative; color:var(--ink-soft); font-size:.95rem;}
+  .steps li::before{content:counter(s); position:absolute; left:.85rem; top:.65rem; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--accent-ink); color:#fff; font-size:.8rem; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .steps b{color:var(--ink);}
+
+  .specs{display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem 1rem; margin:1.1rem 0; padding:1rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  @media (max-width:600px){ .specs{grid-template-columns:1fr;} }
+  .specs div{font-size:.9rem;}
+  .specs .l{display:block; font-family:"Geist Mono","IBM Plex Mono",ui-monospace,monospace; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink);}
+  .specs .v{color:var(--ink);}
+
+  .subsec{padding:2.6rem 0; border-top:1px solid var(--line);}
+
+  .spec-table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.94rem;}
+  .spec-table th,.spec-table td{padding:.7rem .9rem; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  .spec-table thead th{font-family:"Geist Mono","IBM Plex Mono",ui-monospace,monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); background:#fbfaf7;}
+  .spec-table tbody th{font-weight:650; white-space:nowrap;}
+  .tagc{font-family:"Geist Mono","IBM Plex Mono",ui-monospace,monospace; font-size:.7rem; letter-spacing:.08em; color:var(--accent-ink);}
+
+  .quote{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.6rem 1.7rem; margin:0;}
+  .quote blockquote{margin:0; font-size:1.25rem; line-height:1.45; color:var(--ink);}
+  .quote figcaption{margin-top:1rem; font-size:.92rem; color:var(--ink-soft);}
+
+  .faq h3{font-size:1.12rem; margin:1.8rem 0 .4rem;}
+  .faq p{margin:0;}
+
+  .cta-final{text-align:center; padding:5rem 0;}
+  .cta-final .eyebrow{justify-content:center;}
+  .cta-final .btns{justify-content:center;}
+  .cta-final p{margin-left:auto; margin-right:auto;}
+
+  .site-footer{border-top:1px solid var(--line); padding:2rem 1.5rem; text-align:center; font-size:.85rem; color:var(--ink-soft);}
+
+  .col h4.colh{font-size:.8rem; font-family:"Geist Mono","IBM Plex Mono",ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 .2rem; font-weight:600;}
+  .card h3 a{color:var(--ink);}
+  .card a{font-weight:600;}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="draft-banner" role="note">INTERNAL DRAFT — not for publish. <strong>Copy + direction for /zero-trust-features/single-sign-on/</strong> — Head of Marketing → Design. <strong>Rev 2 (Nov 10): rebuilt to blueprint C1, the 10-slot feature page.</strong> Same URL, same title tag, same illustrations. Q numbers unchanged from Rev 1.</div>
+<div class="legend" role="note" aria-label="How to read this draft">
+  <span><span class="sw ins" aria-hidden="true"></span>Yellow italic = copy waiting on a real fact</span>
+  <span><span class="sw note" aria-hidden="true"></span>Blue, labeled DESIGNER = instruction, never publish</span>
+  <span><span class="sw s-ask" aria-hidden="true"></span>Purple box = input needed from you (Q1–Q13)</span>
+  <span><span class="sw hatch" aria-hidden="true"></span>Hatched frame = reuse the existing illustration</span>
+  <span><span class="sw s-bench" aria-hidden="true"></span>Green = benchmark and blueprint notes (internal)</span>
+</div>
+
+<!-- =========================================================
+     INTERNAL: BLUEPRINT MAP + BENCHMARK + INPUT INDEX (delete before build)
+     ========================================================= -->
+<div class="wrap">
+
+  <aside class="bench" aria-labelledby="map-h">
+    <p class="eyebrow">Blueprint map · internal</p>
+    <p id="map-h" class="panel-title">What moved: Rev 1 (live order) → Rev 2 (blueprint C1)</p>
+    <p style="margin:0;">Every feature page now follows the same ten slots with the same menu labels, so a visitor who has read the MFA page knows where everything is on this one. Nothing on the live page is lost: sections are moved, merged, or cut where they repeated. Three short sections are new (Platform, Resources, and a sourced Problem card).</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Slot</th><th scope="col">Menu label</th><th scope="col">What's in it</th><th scope="col">Where it came from</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 · Hero</th><td>Overview</td><td>H1, definition, edge, 2 buttons, byline, 3 points</td><td class="take">Rev 1 hero. Points strip cut from 4 to 3.</td></tr>
+        <tr><th scope="row">2 · Problem</th><td>Problem</td><td>3 risk cards, one with a Verizon DBIR source</td><td class="take">Moved up from "Password sprawl, felt" (was section 3).</td></tr>
+        <tr><th scope="row">3 · Overview</th><td>What is SSO</td><td>Definition, how it works, SSO vs MFA</td><td class="take">Rev 1 "What is SSO". The four benefit tiles that sat here move to slot 4.</td></tr>
+        <tr><th scope="row">4 · Benefits</th><td>Benefits</td><td>3 verb-led cards</td><td class="take">Moved up from "Outcomes" (was near the end). <b>The executive skim ends here.</b></td></tr>
+        <tr><th scope="row">5 · Use cases</th><td>Use cases</td><td>4 situations, each H3 + spec strip + link</td><td class="take">Built from "How it flows" (IdP/SP), legacy apps, protocols (desktop/network), revoke card.</td></tr>
+        <tr><th scope="row">6 · Capabilities</th><td>Capabilities</td><td>Protocols, MFA + device check, apps, audit, portal, demo</td><td class="take">Rev 1 protocols, security, applications, audit and portal sections, merged under one H2.</td></tr>
+        <tr><th scope="row">7 · Platform</th><td>Platform</td><td>How SSO feeds ZTNA, posture, context, browser</td><td class="take"><b>New.</b> Our main edge from the benchmark, now its own section.</td></tr>
+        <tr><th scope="row">8 · Proof</th><td>Customers</td><td>Named quote + logo strip</td><td class="take">Rev 1 customer block (still waiting on Q12).</td></tr>
+        <tr><th scope="row">9 · Specifications</th><td>Specifications</td><td>RFP table</td><td class="take">Rev 1 spec table, unchanged rows.</td></tr>
+        <tr><th scope="row">10 · Resources → FAQ → Demo</th><td>Resources · FAQ · Demo</td><td>3 links, 8 FAQs, final CTA</td><td class="take"><b>Resources new.</b> FAQ trimmed to 8 (SSO vs MFA moved to slot 3).</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="verdict"><strong>Cut:</strong> the "Before / With / After SSO" strip (third telling of "many logins vs one", and its "or Sign in with MFA" button suggests MFA is optional). <strong>Merged:</strong> "Aggregate access data" into the audit block.</p>
+  </aside>
+
+  <aside class="bench" aria-labelledby="bench-h">
+    <p class="eyebrow">Benchmark · internal</p>
+    <p id="bench-h" class="panel-title">How the market writes SSO pages, and what this draft takes from each</p>
+    <p style="margin:0;">Unchanged from Rev 1. Four SSO vendors plus Zscaler as the style reference, checked against Microsoft's SSO documentation, OMB M-22-09 and the Verizon 2026 DBIR.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Page</th><th scope="col">How they lead</th><th scope="col">Proof &amp; structure</th><th scope="col">What this draft takes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Okta SSO</th><td>Outcome H1: "Raise the bar for security and user experience at once".</td><td>Help-desk and integration-speed stats, Gartner Magic Quadrant, list price ($2/user/month). Catalog lists 8,000+ integrations.</td><td class="take">Don't compete on catalog size. Lead with what happens at the sign-in.</td></tr>
+        <tr><th scope="row">Microsoft Entra SSO</th><td>Product-named H1, then "What is single sign-on?".</td><td>SSO organised by method: SaaS gallery, OpenID Connect, SAML, app proxy for on-premises apps.</td><td class="take">In Microsoft 365 shops SSO is already paid for. Say plainly that InstaSafe works behind Entra ID (use case 1).</td></tr>
+        <tr><th scope="row">miniOrange SSO</th><td>"Secure Single Sign-On (SSO) Solution".</td><td>30K+ customers, 6,000+ integrations, cloud or on-premises, thick-client SSO, six-question FAQ.</td><td class="take">Visible FAQ; answer "on-premises?" directly; win on Zero Trust enforcement (slot 7).</td></tr>
+        <tr><th scope="row">Cisco Duo SSO</th><td>SSO as the place to apply MFA and device checks.</td><td>Checks user and device before the app opens; per-app policy.</td><td class="take">Closest to our story. Out-do it with the network path: private apps stay unreachable until the check passes.</td></tr>
+        <tr><th scope="row">Zscaler (style)</th><td>Fixed section menu on every product page.</td><td>Problem → Overview → Benefits → Use cases → Platform → Stories → Resources → FAQ → Demo.</td><td class="take">The 10-slot order itself (blueprint C1), tone, card pattern, quote format.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="verdict"><strong>Main finding:</strong> most buyers already own SSO (Entra ID or Okta). We lose on catalog size (800+ vs 6,000–8,000+) and win on three things an identity provider doesn't do alone: keep your IdP and add device and network enforcement behind it; carry the same sign-in to private apps, the Windows desktop and network gear; and make revocation cut the network path. Accuracy fixes carried from Rev 1: RADIUS and TACACS+ give one identity, not single sign-on; FIDO2 is a factor, not an SSO protocol; FAQ answers must be in the page source.</p>
+  </aside>
+
+  <nav class="inputs-index" aria-labelledby="inputs-h">
+    <p id="inputs-h" class="panel-title" style="color:var(--ask);font-size:1.1rem;">Inputs needed from you (13). Four reuse your MFA answers. Jump to each box:</p>
+    <ol>
+      <li><a href="#q1">Q1 · SSO for private apps — <strong>blocks the headline</strong> (slot 1)</a></li>
+      <li><a href="#q2">Q2 · Which IdPs we run behind (slot 5)</a></li>
+      <li><a href="#q3">Q3 · What "revoke" actually ends (slot 5)</a></li>
+      <li><a href="#q4">Q4 · Provisioning: SCIM or just-in-time? (slot 5)</a></li>
+      <li><a href="#q5">Q5 · Risk checks at sign-in — same as MFA Q3 (slot 7)</a></li>
+      <li><a href="#q6">Q6 · "800+ applications": source + logos (slot 6)</a></li>
+      <li><a href="#q7">Q7 · Legacy and thick-client apps (slot 5)</a></li>
+      <li><a href="#q8">Q8 · Desktop SSO (Kerberos) conditions (slot 5)</a></li>
+      <li><a href="#q9">Q9 · Log export formats + event count (slot 6)</a></li>
+      <li><a href="#q10">Q10 · Methods and profiles count — same as MFA Q1/Q6 (slot 6)</a></li>
+      <li><a href="#q11">Q11 · Cloud, on-premises, or both? (slot 10)</a></li>
+      <li><a href="#q12">Q12 · Named customer quote (slot 8)</a></li>
+      <li><a href="#q13">Q13 · Reviewer byline — same as MFA Q12</a></li>
+    </ol>
+  </nav>
+</div>
+
+<!-- =========================================================
+     PAGE STARTS
+     ========================================================= -->
+<header class="site-header">
+  <div class="logo" aria-label="InstaSafe">Insta<span>Safe</span></div>
+  <span class="designer-note" style="margin:0;"><span class="tag">Designer:</span> Keep the existing global header and nav unchanged.</span>
+</header>
+
+<main id="main">
+
+<!-- ======== SEO / METADATA ======== -->
+<div class="wrap">
+  <div class="designer-note" role="note">
+    <span class="tag">Designer / Dev — metadata:</span> URL stays <b>/zero-trust-features/single-sign-on/</b> (no redirect). Canonical is already correct.
+    <ul>
+      <li><b>Title:</b> Single Sign-On (SSO) — InstaSafe ZTNA | InstaSafe — <i>kept (standard A1): no title change until Search Console data for this URL says it's safe. The only planned edit later is removing the doubled brand.</i></li>
+      <li><b>Meta description:</b> InstaSafe single sign-on: one login with MFA and device checks for SaaS, internal, and legacy apps. Works with Entra ID, Okta, and Active Directory.</li>
+      <li><b>og:title / twitter:title:</b> same as Title. <b>og:description:</b> same as meta description. <b>og:url:</b> https://instasafe.com/zero-trust-features/single-sign-on/ (today all three use the homepage defaults).</li>
+      <li>Remove the meta-keywords tag. Keep the existing Organization graph; add <b>WebPage</b> + <b>SoftwareApplication</b> (SecurityApplication) + <b>FAQPage</b> for the slot 10 FAQ.</li>
+      <li><b>Page code (standard E5):</b> add <code>&lt;meta name="instasafe-page-code"&gt;</code> with blueprint <b>01</b> and this page's serial from the page register <span class="insert">&lt;insert: W01-serial&gt;</span>. It ships only when every check symbol is 1 or 9.</li>
+      <li>Images: 89 of 106 have no alt text. Decorative parts get <code>alt=""</code>; every app logo gets its name.</li>
+      <li>Fix sitewide bugs seen here: "// READY WHEN YOU ARE //", trailing underscores on labels ("YOUR DIRECTORY_"), "&gt;_ Single sign-on", frozen "0 % / 0 logins / 0 resets" counters, logo marquee printed twice in the HTML.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======== SLOT 1 · HERO ======== -->
+<section id="overview" aria-labelledby="hero-h">
+  <div class="wrap two" style="padding-top:2.5rem; padding-bottom:3rem;">
+    <div>
+      <p class="eyebrow">Single sign-on</p>
+      <h1 id="hero-h" class="hero-h1"><span class="hl">Single sign&#8209;on</span> for cloud, private, and legacy apps</h1>
+      <p class="hero-def">Single sign-on (SSO) lets people sign in once, with one set of credentials, and open every application they're allowed to use.</p>
+      <p class="hero-edge">InstaSafe checks MFA and the device at that one sign-in, then carries it to SaaS apps, internal apps behind Zero Trust access, and the Windows desktop, under one access policy. Already run Microsoft Entra ID or Okta? InstaSafe works behind it.</p>
+      <div class="btns">
+        <a class="btn primary" href="/book-a-demo/">Book a demo</a>
+        <a class="btn ghost" href="#demo-race">Try the sign-in simulator</a>
+      </div>
+      <p class="byline">Reviewed by <span class="insert">&lt;insert: name, title (Q13)&gt;</span> · Updated <span class="insert">&lt;insert: date of publish&gt;</span></p>
+      <div class="designer-note"><span class="tag">Designer · C1 slot 1:</span>
+        <ul>
+          <li>"Single sign-on" is the largest type on the page, accent orange, on its own line (non-breaking hyphen). Second line in ink. Real &lt;h1&gt;, not an image.</li>
+          <li>Definition first, edge second (standard B3). Both plain paragraphs.</li>
+          <li>Buttons use the fixed labels (B3): "Book a demo" (primary, #c43a06 with white text) and "Try the [name] simulator" (secondary), which jumps to the demo in slot 6.</li>
+        </ul>
+      </div>
+      <div class="ask" id="q1" role="note" aria-labelledby="q1-t">
+        <div class="ask-head"><span class="qid">Q1</span> Blocker before publish · Headline claim</div>
+        <div class="ask-body">
+          <p class="ask-q" id="q1-t">Can users single-sign-on into private, internal web apps that are reachable only through InstaSafe ZTNA?</p>
+          <p class="ask-why">"Private" in the headline is our main difference from Okta and Entra ID, so it must be exactly true. Does InstaSafe pass the identity to the app (SAML/OIDC through the gateway, or a trusted header), or does the user skip only the network login and still sign in to the app? Fallback headline: "Single sign-on with MFA and device checks built in".</p>
+          <ul class="ask-opts">
+            <li>Yes: SAML/OIDC apps behind the gateway get true SSO</li>
+            <li>Yes, plus header-based identity for apps with no SAML support</li>
+            <li>Network access only; the app still asks for its own login — use the fallback</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ill tall"><b>Reuse · Hero</b><span>Existing "Welcome back" sign-in card → Authentication checklist → "Access granted" app list.</span></div>
+      <div class="designer-note"><span class="tag">Designer:</span> Text inside the illustration only:
+        <ul>
+          <li>"alen.j@instasafe.com" → <b>alen.joseph@acme.in</b> (one persona everywhere, standard A5).</li>
+          <li>"Bangalore, India" → "Bengaluru, India".</li>
+          <li>"RISK · Low" stays only if Q5 = yes; otherwise "POLICY · Finance group".</li>
+          <li>Tag "HR Portal" as "(internal)" only if Q1 = yes.</li>
+        </ul>
+      </div>
+      <div class="designer-note"><span class="tag">Designer — 3 points under the hero (was 4):</span>
+        <ul>
+          <li><b>Checked at the door</b> — MFA and a device check run on the one sign-in, every time.</li>
+          <li><b>Keeps your IdP</b> — Use InstaSafe as your identity provider, or behind Entra ID, Okta, or Google.</li>
+          <li><b>Off in one step</b> — Disable a leaver once and they can't sign in to any connected app.</li>
+        </ul>
+        Cut "One identity" (repeats the H1) and "Nothing extra" (slogan, not a feature).
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="designer-note"><span class="tag">Designer — sticky menu (fixed labels, blueprint C1):</span> Overview · Problem · What is SSO · Benefits · Use cases · Capabilities · Platform · Customers · Specifications · Resources · FAQ · Demo. Same component and same labels on every feature page; only "What is [X]" changes. Highlight the current section; never cover a focused element.</div>
+</div>
+
+<!-- ======== SLOT 2 · PROBLEM ======== -->
+<section class="blk alt" id="problem" aria-labelledby="problem-h">
+  <div class="wrap">
+    <p class="eyebrow">The problem</p>
+    <h2 id="problem-h">Three risks that come with <span class="hl">a password per app</span></h2>
+    <div class="cards">
+      <div class="card"><p class="k">Stolen passwords</p><h3>Stolen credentials show up across breaches</h3><p>Verizon's 2026 Data Breach Investigations Report found credential abuse at some stage of 39% of breaches. Every extra password is one more that can be phished, reused, or bought. <a href="https://www.verizon.com/business/resources/reports/dbir/">Read the DBIR</a></p></div>
+      <div class="card"><p class="k">Offboarding</p><h3>Leavers keep accounts nobody remembered</h3><p>Every app has its own account to close. One missed console is a live login for someone who has left.</p></div>
+      <div class="card"><p class="k">Visibility</p><h3>No single record of who accessed what</h3><p>Without one sign-in point, "which apps did this person use last quarter?" means pulling logs from every app.</p></div>
+    </div>
+    <div class="designer-note"><span class="tag">Designer · C1 slot 2:</span> Same three-card component as the live "Password sprawl, felt" block, moved up. One risk per card, stated as fact, with a source where one exists (standard B2). Don't use the older "22% of breaches" figure: that's the 2025 report, and the 2026 edition changed how initial access is counted. Keep the "watch the mood drop" toy only if its counters show a real starting state in the HTML; otherwise drop it.</div>
+  </div>
+</section>
+
+<!-- ======== SLOT 3 · OVERVIEW ======== -->
+<section class="blk" id="what" aria-labelledby="what-h">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">What is SSO</p>
+      <h2 id="what-h">What is single sign-on (SSO)?</h2>
+      <p><strong style="color:var(--ink);">Single sign-on (SSO) is an authentication method that lets a user sign in once to a trusted identity provider and then open many applications without signing in again.</strong> Each application trusts a signed message from the identity provider, usually a SAML assertion or an OpenID Connect token, instead of keeping its own password for that user.</p>
+
+      <h3>How does single sign-on work?</h3>
+      <ol class="steps">
+        <li><b>The user opens an app</b>, such as Salesforce. The app sends them to the identity provider.</li>
+        <li><b>The identity provider signs them in</b> with their password, MFA, and a device check.</li>
+        <li><b>It sends the app a signed message</b> saying who the user is and which groups they belong to.</li>
+        <li><b>The app trusts the message</b> and opens. The next app skips the sign-in, because the session already exists.</li>
+      </ol>
+
+      <h3>What is the difference between SSO and MFA?</h3>
+      <p>SSO decides <em>how often</em> people sign in: once. MFA decides <em>how strongly</em> they prove who they are at that sign-in. Together they replace many weak logins with one strong one. <a href="/blog/what-is-the-difference-between-mfa-and-sso/">Read more on MFA vs SSO</a></p>
+      <div class="designer-note"><span class="tag">Designer · C1 slot 3:</span> Bolded definition is the first paragraph under the H2. Steps replace the "THE LONG VERSION +" expander (its content isn't in the page source). Comparisons go here as visible H3s, not expanders (C1 rule). The H3 links to our existing blog post on the same question so the two pages support each other instead of competing.</div>
+    </div>
+    <div>
+      <div class="ill"><b>Reuse · One user → IdP → apps</b><span>Existing "login once → InstaSafe identity provider → one signed assertion → every app" diagram.</span></div>
+      <div class="designer-note"><span class="tag">Designer:</span> Remove the stat strip under it ("1 login to defend · 1 action to offboard · 3 protocols"): scorecard styling (standard A1). The four tiles that sat beside this section (Security / Operations / Experience / Visibility) become the three Benefit cards in slot 4.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SLOT 4 · BENEFITS ======== -->
+<section class="blk alt" id="benefits" aria-labelledby="ben-h">
+  <div class="wrap">
+    <p class="eyebrow">Benefits</p>
+    <h2 id="ben-h">What changes with <span class="hl">single sign-on</span></h2>
+    <p class="lede">Dozens of logins become one, and that one is protected properly.</p>
+    <div class="cards">
+      <div class="card"><p class="k">Security</p><h3>Shrink the password problem to one</h3><p>Protect one sign-in with MFA and a device check instead of dozens of separate passwords. Fewer password resets reach the help desk too.</p></div>
+      <div class="card"><p class="k">Lifecycle</p><h3>Onboard and offboard by group</h3><p>Add a joiner to a group and they get the right apps. Disable a leaver once and they can't sign in to any of them.</p></div>
+      <div class="card"><p class="k">Audit</p><h3>Answer access questions with a report</h3><p>Every app sign-in is one line in one log, so "who opened what, when, and from where" is a report, not an investigation.</p></div>
+    </div>
+    <div class="designer-note"><span class="tag">Designer · C1 slot 4:</span> Same three-card component as the live "ONE DOOR. EVERYTHING BEHIND IT." block, moved up from near the end. Sentence-case H2 replaces the all-caps one. Verb-led titles (B3). A CISO who stops reading here has the what, the why and the so-what.</div>
+  </div>
+</section>
+
+<!-- ======== SLOT 5 · USE CASES ======== -->
+<section class="blk" id="use-cases" aria-labelledby="uc-h">
+  <div class="wrap">
+    <p class="eyebrow">Use cases</p>
+    <h2 id="uc-h">Where InstaSafe SSO <span class="hl">fits</span></h2>
+    <p class="lede">Four situations we're asked about most, from keeping the identity provider you already pay for to the leaver who still has a login somewhere.</p>
+    <div class="designer-note"><span class="tag">Designer · C1 slot 5:</span> One H3 per situation, 2–3 sentences, a 3-item spec strip and a link (standard B2). Same "subsec two" layout as the MFA page's "Where MFA applies".</div>
+
+    <!-- UC1 -->
+    <div class="subsec two" aria-labelledby="uc1-h">
+      <div>
+        <p class="eyebrow">Keep your identity provider</p>
+        <h3 id="uc1-h">SSO behind Microsoft Entra ID, Okta, or Google</h3>
+        <p>Your identity provider keeps signing users in. InstaSafe sits behind it as a service provider and adds the device check and the Zero Trust access decision before any app opens. You don't migrate users or rebuild app integrations. If you have no identity provider, InstaSafe can be one.</p>
+        <div class="specs">
+          <div><span class="l">Modes</span><span class="v">Identity provider, or service provider behind yours</span></div>
+          <div><span class="l">Tested with</span><span class="v"><span class="insert">&lt;Entra ID, Okta, Google — Q2&gt;</span></span></div>
+          <div><span class="l">Adds</span><span class="v">Device check · Zero Trust access decision</span></div>
+        </div>
+        <a href="/blog/identity-provider-sso-vs-service-provider-sso/">Identity provider SSO vs service provider SSO</a>
+      </div>
+      <div>
+        <div class="ill"><b>Reuse · Directory → InstaSafe → apps flow</b><span>Existing three-column flow with SAML assertion / session token / access decision cards.</span></div>
+        <div class="designer-note"><span class="tag">Designer:</span> Column titles: <b>Your identity source</b> · <b>InstaSafe checks</b> · <b>Your apps</b> (no trailing underscores). Under the first column list Active Directory, Microsoft Entra ID, Google Workspace, Okta (Okta is an identity provider, not a directory). Keep the token details; confirm "ttl: 8h" is the real default. "revoke: one click" → "revoke: one action".</div>
+      </div>
+    </div>
+    <div class="ask" id="q2" role="note" aria-labelledby="q2-t">
+      <div class="ask-head"><span class="qid">Q2</span> Input needed · IdP and SP modes</div>
+      <div class="ask-body">
+        <p class="ask-q" id="q2-t">Which upstream identity providers have customers actually run InstaSafe behind?</p>
+        <p class="ask-why">This use case unlocks Microsoft 365 shops, which is most of the Indian enterprise market. I'll cut any provider you haven't seen in production.</p>
+        <ul class="ask-opts">
+          <li>Microsoft Entra ID (Azure AD)</li>
+          <li>Okta</li>
+          <li>Google Workspace</li>
+          <li>ADFS / other SAML IdP: ________</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- UC2 -->
+    <div class="subsec two" aria-labelledby="uc2-h">
+      <div>
+        <p class="eyebrow">Private and legacy apps</p>
+        <h3 id="uc2-h">SSO for internal apps that aren't on the internet</h3>
+        <p>Internal web apps, older on-premises systems, and admin consoles sit behind InstaSafe Zero Trust access, so they have no public address to attack. Users reach them from the same portal and the same sign-in as their SaaS apps. <span class="insert">&lt;insert per Q1/Q7: how identity reaches apps with no SAML support&gt;</span></p>
+        <div class="specs">
+          <div><span class="l">Exposure</span><span class="v">Not reachable from the internet</span></div>
+          <div><span class="l">Sign-in</span><span class="v">SAML · OIDC <span class="insert">&lt;+ Q7&gt;</span></span></div>
+          <div><span class="l">Path</span><span class="v">Through InstaSafe ZTNA only</span></div>
+        </div>
+        <a href="/solutions/legacy-apps/">Legacy application access</a>
+      </div>
+      <div>
+        <div class="designer-note" style="margin-top:0;"><span class="tag">Designer:</span> No existing illustration fits. Text-only block, or reuse the app tiles from the slot 3 diagram (HR portal, Finance, Dev console) with an "internal" tag. Don't draw a new one.</div>
+        <div class="ask" id="q7" role="note" aria-labelledby="q7-t">
+          <div class="ask-head"><span class="qid">Q7</span> Input needed · Legacy apps</div>
+          <div class="ask-body">
+            <p class="ask-q" id="q7-t">For apps with no SAML or OIDC support, what does the user actually experience?</p>
+            <p class="ask-why">miniOrange sells SSO for thick-client and legacy ERP apps; Entra ID uses header-based sign-in through its app proxy. If we have neither, we say "secure access" for these apps, not "SSO".</p>
+            <ul class="ask-opts">
+              <li>Header-based identity for internal web apps</li>
+              <li>Password vaulting / form-fill</li>
+              <li>RDP / SSH through InstaSafe without re-entering credentials</li>
+              <li>None — secure access only; user signs in to the app</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UC3 -->
+    <div class="subsec two" aria-labelledby="uc3-h">
+      <div>
+        <p class="eyebrow">Desktop and network gear</p>
+        <h3 id="uc3-h">One identity at the Windows desktop and the router console</h3>
+        <p>On domain-joined Windows devices, the morning's Windows sign-in carries into the InstaSafe portal through Kerberos, so there's no second prompt. Routers, switches, and firewalls can't do SSO, but they can check administrators against InstaSafe over RADIUS or TACACS+, with the same account, groups, and MFA.</p>
+        <div class="specs">
+          <div><span class="l">Desktop SSO</span><span class="v">Kerberos <span class="insert">&lt;conditions — Q8&gt;</span></span></div>
+          <div><span class="l">Network devices</span><span class="v">RADIUS · TACACS+</span></div>
+          <div><span class="l">Same everywhere</span><span class="v">Account · groups · MFA</span></div>
+        </div>
+        <a href="/zero-trust-features/always-on/">How Always-On connectivity works</a>
+      </div>
+      <div>
+        <div class="designer-note" style="margin-top:0;"><span class="tag">Designer:</span> Text-only, or reuse the Windows lock-screen illustration from the MFA page (same component, same persona). Don't draw a new one.</div>
+        <div class="ask" id="q8" role="note" aria-labelledby="q8-t">
+          <div class="ask-head"><span class="qid">Q8</span> Input needed · Desktop SSO</div>
+          <div class="ask-body">
+            <p class="ask-q" id="q8-t">What does Kerberos desktop SSO need to work?</p>
+            <p class="ask-why">Buyers will ask about remote laptops. It usually needs a domain-joined Windows device that can reach a domain controller, which for remote users is where Always-On comes in.</p>
+            <ul class="ask-opts">
+              <li>Domain-joined Windows; remote works via Always-On</li>
+              <li>Domain-joined Windows, office network only</li>
+              <li>Also macOS / Entra-joined devices: ________</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UC4 -->
+    <div class="subsec two" aria-labelledby="uc4-h">
+      <div>
+        <p class="eyebrow">Joiners and leavers</p>
+        <h3 id="uc4-h">Remove a leaver's access in one action</h3>
+        <p>Add a joiner to a group in your directory and their apps appear in the portal. Disable a leaver once and they can no longer sign in to any connected app. <span class="insert">&lt;insert per Q3: what happens to sessions already open&gt;</span></p>
+        <div class="specs">
+          <div><span class="l">Joiner</span><span class="v">Add to a group</span></div>
+          <div><span class="l">Leaver</span><span class="v">Disable once</span></div>
+          <div><span class="l">Record</span><span class="v">Every change in the sign-in log</span></div>
+        </div>
+        <a href="/glossary/what-is-user-provisioning-and-deprovisioning/">What is user provisioning and deprovisioning?</a>
+      </div>
+      <div>
+        <div class="ill"><b>Reuse · Revoke card</b><span>Existing admin.acme.in / Anita R. / "access removed from 4 applications, 2 sessions closed".</span></div>
+        <div class="designer-note"><span class="tag">Designer:</span> The log line stays only if Q3 confirms open sessions are actually closed.</div>
+      </div>
+    </div>
+    <div class="ask" id="q3" role="note" aria-labelledby="q3-t">
+      <div class="ask-head"><span class="qid">Q3</span> Input needed · Revocation</div>
+      <div class="ask-body">
+        <p class="ask-q" id="q3-t">When an admin revokes a user, what exactly ends, and how fast?</p>
+        <p class="ask-why">The live page says one action ends "every application, every device and every session already open". With standard SAML, an app that already has a session usually keeps it until it expires. If our ZTNA gateway cuts the connection to private apps, that's a real edge over identity-only products, and we should say it precisely.</p>
+        <ul class="ask-opts">
+          <li>Private apps behind ZTNA: connection cut immediately</li>
+          <li>SaaS: sessions ended through SCIM / app APIs for: ________</li>
+          <li>SaaS: user can't sign in again; open sessions run until expiry</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ask" id="q4" role="note" aria-labelledby="q4-t">
+      <div class="ask-head"><span class="qid">Q4</span> Input needed · Provisioning</div>
+      <div class="ask-body">
+        <p class="ask-q" id="q4-t">Do we create and delete accounts inside the apps, or only control who can sign in?</p>
+        <p class="ask-why">The live page says "group membership is provisioning". Buyers read "provisioning" as SCIM. If we only gate sign-in, the copy says "access follows group membership".</p>
+        <ul class="ask-opts">
+          <li>SCIM provisioning for: ________</li>
+          <li>Just-in-time account creation at first sign-in</li>
+          <li>Sign-in control only</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SLOT 6 · CAPABILITIES ======== -->
+<section class="blk alt" id="capabilities" aria-labelledby="cap-h">
+  <div class="wrap">
+    <p class="eyebrow">Capabilities</p>
+    <h2 id="cap-h">What InstaSafe SSO <span class="hl">includes</span></h2>
+    <p class="lede">The protocols your apps already speak, the checks every sign-in carries, and the record it leaves behind.</p>
+    <div class="designer-note"><span class="tag">Designer · C1 slot 6:</span> One H2, five H3 blocks below, then the demo. Merges five live sections ("What SSO includes", "The single login carries the strong factors", "If it speaks SAML…", "Login time, result, device, location", "Every door your role opens"). Keep each block's existing illustration.</div>
+
+    <!-- Protocols -->
+    <div class="subsec" aria-labelledby="proto-h" style="border-top:0;">
+      <h3 id="proto-h">Supported protocols</h3>
+      <p>Web and cloud apps get true single sign-on through SAML 2.0 and OpenID Connect; Windows desktops through Kerberos. Network equipment and directory-bound apps can't do SSO, but they use the same identity and MFA through RADIUS, TACACS+, and LDAP.</p>
+      <div class="method-cols">
+        <div class="col">
+          <h4 class="colh">Single sign-on</h4>
+          <p class="sub">The user signs in once; these apps don't ask again.</p>
+          <dl>
+            <dt>SAML 2.0</dt>
+            <dd>The standard most business SaaS uses. Sign-in can start from the app or from the InstaSafe portal.</dd>
+            <dt>OpenID Connect (on OAuth 2.0)</dt>
+            <dd>The standard newer web and mobile apps expect. OIDC adds a signed identity token to OAuth 2.0, which handles scoped access without sharing a password.</dd>
+            <dt>Kerberos (desktop SSO)</dt>
+            <dd>The Windows domain sign-in carries into the InstaSafe portal.</dd>
+          </dl>
+        </div>
+        <div class="col">
+          <h4 class="colh">Same identity, outside the browser</h4>
+          <p class="sub">The user still signs in, with the same account, groups, and MFA.</p>
+          <dl>
+            <dt>RADIUS</dt>
+            <dd>Switches, wireless controllers, and VPN concentrators check users against InstaSafe instead of a local list.</dd>
+            <dt>TACACS+</dt>
+            <dd>Administrator logins to routers and firewalls, with per-command authorization and a logged session.</dd>
+            <dt>LDAP</dt>
+            <dd>Reads the users and groups you already maintain in Active Directory or another LDAP directory.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="designer-note"><span class="tag">Designer:</span> Replaces the eight-card "8 PROTOCOLS · ONE LOGIN" grid; same two-column component as MFA Methods. RADIUS, TACACS+ and LDAP move under "Same identity" (they aren't SSO). FIDO2 moves to the MFA block below (it's a factor, not a protocol). OAuth and OIDC merge into one entry.</div>
+    </div>
+
+    <!-- MFA + device -->
+    <div class="subsec two" aria-labelledby="checks-h">
+      <div>
+        <h3 id="checks-h">MFA and a device check on the one sign-in</h3>
+        <p>Choose the factors each group must use: authenticator codes for plant staff, security keys for administrators. The factor is set on the group, so a new app never needs its own MFA setup. Security keys (FIDO2/WebAuthn) are phishing-resistant: they won't respond to a look-alike sign-in page.</p>
+        <p>Optionally require an approved device as well. A correct password from an unknown laptop still fails.</p>
+        <a href="/multifactor-authentication/">See all MFA methods</a>
+      </div>
+      <div>
+        <div class="ill"><b>Reuse · MFA card + device-binding card</b><span>Existing "Group: Finance · profile 2 of 5" factor chips, and "credentials valid → MacBook-Air-7F2A not bound".</span></div>
+        <div class="designer-note"><span class="tag">Designer:</span> Two existing cards side by side or stacked; drop the "Hover any card to watch it happen" line (must work without hover). Factor chips = the MFA page's final method list. The device card shows a MacBook while bound devices have Windows names: fine only if binding works on macOS.</div>
+        <div class="ask" id="q10" role="note" aria-labelledby="q10-t">
+          <div class="ask-head"><span class="qid">Q10</span> Input needed · Counts <span class="reuse">same answer as MFA Q1 / Q6</span></div>
+          <div class="ask-body">
+            <p class="ask-q" id="q10-t">Six methods and how many authentication profiles?</p>
+            <p class="ask-why">This page shows "profile 2 of 5"; the IAM page and sitewide preview say 8 profiles. One number everywhere, or none.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Applications -->
+    <div class="subsec" aria-labelledby="apps-h">
+      <h3 id="apps-h">Which applications work with InstaSafe SSO?</h3>
+      <p>Any application that supports SAML 2.0 or OpenID Connect, including Microsoft 365, Google Workspace, Salesforce, Workday, ServiceNow, SAP SuccessFactors, GitLab, AWS, and your own internal web apps<span class="insert">&lt;, more than 800 in total — Q6&gt;</span>. Apps with their own <a href="/integrations/">setup guide</a> are the ones with a quirk worth writing down, such as a non-standard assertion or a desktop client.</p>
+      <div class="ill" style="min-height:150px;"><b>Reuse · Logo marquee</b><span>Existing moving logo rows grouped by category.</span></div>
+      <div class="designer-note"><span class="tag">Designer:</span> Old H2 "If it speaks SAML, it is already on the list." is removed (overclaims, and invites a catalog-size comparison we lose). Second copy of the marquee gets <code>aria-hidden="true"</code>. Replace the "CO" and "BO" initials with real Confluence and Box logos. Remove the "800+ · 3 · 1" stat strip.</div>
+      <div class="ask" id="q6" role="note" aria-labelledby="q6-t">
+        <div class="ask-head"><span class="qid">Q6</span> Input needed · Catalog</div>
+        <div class="ask-body">
+          <p class="ask-q" id="q6-t">Is "800+" a count of pre-built integrations, or an estimate of SAML/OIDC apps that could work?</p>
+          <p class="ask-why">Okta advertises 8,000+, miniOrange 6,000+. If 800 is an estimate, drop the number: "any SAML or OIDC app" is true and avoids the comparison. If it's a real catalog, link it here.</p>
+          <ul class="ask-opts">
+            <li>Real catalog — link: ________</li>
+            <li>Estimate — drop the number</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audit -->
+    <div class="subsec two" aria-labelledby="audit-h">
+      <div>
+        <h3 id="audit-h">A record of every sign-in</h3>
+        <p>Each sign-in is logged with the user, time, application, device, location, result, and the policy rule that allowed or refused it. Report on it in the console or send it to your SIEM as <span class="insert">&lt;insert: formats, Q9&gt;</span>.</p>
+        <a href="/solutions/idam-reporting-and-analytics/">See identity reporting and analytics</a>
+      </div>
+      <div>
+        <div class="ill"><b>Reuse · Analytics tiles</b><span>Existing Locations / Users / Devices / Top apps tiles.</span></div>
+        <div class="designer-note"><span class="tag">Designer:</span> Add a visible "Example data" label: the tiles' precise numbers read like real customer data. Merge the separate "Aggregate access data" H3 into this block.</div>
+      </div>
+    </div>
+    <div class="ask" id="q9" role="note" aria-labelledby="q9-t">
+      <div class="ask-head"><span class="qid">Q9</span> Input needed · Logs</div>
+      <div class="ask-body">
+        <p class="ask-q" id="q9-t">Name the "7 SIEM formats", and is "202 event types" a real, current count?</p>
+        <p class="ask-why">"Syslog, CEF, JSON over HTTPS…" tells an engineer whether their SIEM is covered; "7 formats" doesn't. I'd drop "202" unless the docs list them.</p>
+        <ul class="ask-opts">
+          <li>Formats: ________</li>
+          <li>Keep 202 (link to docs list)</li>
+          <li>Drop the event count</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Portal + demo -->
+    <div class="subsec two" id="demo-race" aria-labelledby="portal-h">
+      <div>
+        <h3 id="portal-h">One portal for every app a user is allowed</h3>
+        <p>After one sign-in, users see the apps their role gives them and open any of them with one click. Apps they aren't allowed don't appear.</p>
+        <p><strong style="color:var(--ink);">Try it:</strong> run the same morning twice, six apps with six passwords and a reset, then six apps after one InstaSafe sign-in. This is a simulation with example timings; no account needed.</p>
+      </div>
+      <div>
+        <div class="ill"><b>Reuse · Portal toggle + login race</b><span>Existing portal.acme.in toggle and "WITHOUT SSO 01:47 vs WITH INSTASAFE 0:09" timer.</span></div>
+        <div class="designer-note"><span class="tag">Designer — demo slot:</span> Both timers in the same format (01:47 vs 00:09), caption "Example timings". Toggle "SEE WITHOUT INSTASAFE" → "Show it without SSO". Button "Watch it run" → "Run the simulator". Announce the result with aria-live (standard B2). This anchor (#demo-race) is the hero's secondary button target.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SLOT 7 · PLATFORM (new) ======== -->
+<section class="blk" id="platform" aria-labelledby="plat-h">
+  <div class="wrap">
+    <p class="eyebrow">Platform</p>
+    <h2 id="plat-h">How SSO fits <span class="hl">the InstaSafe Zero Trust platform</span></h2>
+    <p class="lede">Single sign-on answers who the user is. The rest of InstaSafe decides what that user can reach, from which device, over which path, in the same access policy.</p>
+    <div class="cards four">
+      <div class="card"><p class="k">Network path</p><h3>Zero Trust Network Access</h3><p>Private apps take no inbound connections. A user reaches them only after the sign-in and the policy check pass. <a href="/zero-trust-network-access/">About ZTNA</a></p></div>
+      <div class="card"><p class="k">Device</p><h3>Device posture check</h3><p>Before connecting, the device is checked against your rules, and a failing device is refused even with a valid sign-in. <a href="/zero-trust-features/device-posture-check/">About posture checks</a></p></div>
+      <div class="card"><p class="k">Context</p><h3>Contextual access</h3><p>Location, time, device and role can narrow what a signed-in user may open, evaluated on every request. <a href="/platform/contextual-access/">About contextual access</a></p></div>
+      <div class="card"><p class="k">Browser</p><h3>Secure Enterprise Browser</h3><p>For sensitive web apps, block copy-paste, downloads and screen recording after the user signs in. <a href="/secure-enterprise-browser/">About the browser</a></p></div>
+    </div>
+    <div class="ill" style="margin-top:1.5rem; min-height:170px;"><b>Reuse · /platform request-flow diagram</b><span>Existing Identity → Device → Network → Application layered diagram from the Platform page, with "Identity" highlighted.</span></div>
+    <div class="designer-note"><span class="tag">Designer · C1 slot 7 (new section):</span> This is our edge from the benchmark ("part of the same Zero Trust policy"), so it gets its own section, not scattered links (C1 rule). Four cards, verb-free titles because they're product names. Reuse the Platform page's layered diagram rather than drawing one (standard A1, "reuse before you redraw"). Card copy avoids the counts on those pages ("25 check types", "21 policy combinations") until they're in the claim register.</div>
+    <div class="ask" id="q5" role="note" aria-labelledby="q5-t">
+      <div class="ask-head"><span class="qid">Q5</span> Input needed · Risk checks <span class="reuse">same answer as MFA Q3</span></div>
+      <div class="ask-body">
+        <p class="ask-q" id="q5-t">Does the sign-in step up automatically on risk (new device, unusual location)?</p>
+        <p class="ask-why">If yes, the Trust Engine earns a fifth card here ("risk-based step-up at sign-in") and the hero keeps "RISK · Low". If rule-based only, "risk" comes off this page and Contextual access covers the story.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SLOT 8 · PROOF ======== -->
+<section class="blk alt" id="customers" aria-labelledby="proof-h">
+  <div class="wrap narrow">
+    <p class="eyebrow">Customers</p>
+    <h2 id="proof-h"><span class="insert">&lt;insert: Customer&gt;</span> moves <span class="insert">&lt;insert: e.g. 3,000 employees and 40 apps&gt;</span> to one sign-in</h2>
+    <figure class="quote">
+      <p class="byline" style="margin:0 0 .6rem;"><span class="insert">&lt;INDUSTRY · HEADCOUNT&gt;</span></p>
+      <blockquote><p style="color:var(--ink); margin:0;">"<span class="insert">&lt;insert: 1–2 sentences on a specific result: fewer password-reset tickets, faster offboarding, an audit passed&gt;</span>"</p></blockquote>
+      <figcaption><span class="insert">&lt;NAME, TITLE, COMPANY&gt;</span></figcaption>
+    </figure>
+    <div class="ill" style="margin-top:1.2rem; min-height:110px;"><b>Reuse · Customer logo strip</b><span>Shown once, real alt text on every logo, permitted customers only.</span></div>
+    <div class="designer-note"><span class="tag">Designer · C1 slot 8:</span> Quote attribution follows B3 (industry · headcount / quote / name, title, company). If Q12 has no approved quote at build time, hide the quote and keep only the logo strip.</div>
+    <div class="ask" id="q12" role="note" aria-labelledby="q12-t">
+      <div class="ask-head"><span class="qid">Q12</span> Input needed · Proof</div>
+      <div class="ask-body">
+        <p class="ask-q" id="q12-t">Which customer can we name for SSO, with a quote and permission?</p>
+        <p class="ask-why">Best fit: a customer running InstaSafe behind Entra ID or Okta (proves use case 1), or one that cut offboarding time. A different customer from the MFA page is stronger.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SLOT 9 · SPECIFICATIONS ======== -->
+<section class="blk" id="specs" aria-labelledby="specs-h">
+  <div class="wrap">
+    <p class="eyebrow">Specifications</p>
+    <h2 id="specs-h">InstaSafe SSO <span class="hl">at a glance</span></h2>
+    <p class="lede">For your evaluation. Select the rows you need and copy them into your RFP or ticket.</p>
+    <div class="table-scroll">
+    <table class="spec-table">
+      <caption class="byline" style="caption-side:bottom; text-align:left; padding-top:.5rem;">Rows marked in yellow wait on confirmation.</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">Detail</th><th scope="col">Group</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">SSO protocols</th><td>SAML 2.0 (IdP- and SP-initiated), OpenID Connect / OAuth 2.0</td><td class="tagc">PROTOCOLS</td></tr>
+        <tr><th scope="row">Desktop SSO</th><td>Kerberos, Windows domain sign-in <span class="insert">&lt;Q8&gt;</span></td><td class="tagc">PROTOCOLS</td></tr>
+        <tr><th scope="row">Non-SSO systems</th><td>RADIUS and TACACS+ for network devices; same identity and MFA</td><td class="tagc">PROTOCOLS</td></tr>
+        <tr><th scope="row">Applications</th><td>Any SAML 2.0 or OIDC app <span class="insert">&lt;+ catalog size, Q6&gt;</span></td><td class="tagc">PROTOCOLS</td></tr>
+        <tr><th scope="row">Identity provider role</th><td>InstaSafe as IdP, or as SP behind <span class="insert">&lt;Entra ID, Okta, Google — Q2&gt;</span></td><td class="tagc">IDENTITY</td></tr>
+        <tr><th scope="row">Directories</th><td>Active Directory, LDAP, Microsoft Entra ID, Google Workspace</td><td class="tagc">IDENTITY</td></tr>
+        <tr><th scope="row">Provisioning</th><td><span class="insert">&lt;SCIM / just-in-time / sign-in control — Q4&gt;</span></td><td class="tagc">IDENTITY</td></tr>
+        <tr><th scope="row">Deployment</th><td><span class="insert">&lt;cloud / on-premises / both — Q11&gt;</span></td><td class="tagc">IDENTITY</td></tr>
+        <tr><th scope="row">MFA at sign-in</th><td>Required factors set per group <span class="insert">&lt;method list from MFA Q1&gt;</span></td><td class="tagc">SECURITY</td></tr>
+        <tr><th scope="row">Device check</th><td>Optional device binding and posture check on the same sign-in</td><td class="tagc">SECURITY</td></tr>
+        <tr><th scope="row">Revocation</th><td>One action blocks sign-in to every connected app <span class="insert">&lt;+ session scope, Q3&gt;</span></td><td class="tagc">SECURITY</td></tr>
+        <tr><th scope="row">Sign-in log</th><td>User, time, app, device, location, result, and policy rule</td><td class="tagc">AUDIT</td></tr>
+        <tr><th scope="row">Log export</th><td>Console reports; SIEM export as <span class="insert">&lt;formats, Q9&gt;</span></td><td class="tagc">AUDIT</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="designer-note"><span class="tag">Designer · C1 slot 9:</span> Keep the existing tick-and-copy component and filter chips (Protocols · Identity · Security · Audit). Replace the H2 "Single sign-on, as a checklist." and remove "Filtering hides rows; it never clears a tick." Rows still yellow at build time stay off the page (C1 rule). "Azure AD" → Microsoft Entra ID; "O365" removed (not a directory).</div>
+  </div>
+</section>
+
+<!-- ======== SLOT 10a · RESOURCES (new) ======== -->
+<section class="blk alt" id="resources" aria-labelledby="res-h">
+  <div class="wrap">
+    <p class="eyebrow">Resources</p>
+    <h2 id="res-h">Learn more about <span class="hl">single sign-on</span></h2>
+    <div class="cards">
+      <div class="card"><p class="k">Blog</p><h3><a href="/blog/identity-provider-sso-vs-service-provider-sso/">Identity provider SSO vs service provider SSO</a></h3><p>When InstaSafe should be your identity provider, and when it should sit behind the one you have.</p></div>
+      <div class="card"><p class="k">Blog</p><h3><a href="/blog/what-is-saml-and-how-does-saml-authentication-work/">What is SAML and how does SAML authentication work?</a></h3><p>The standard behind most business SSO, step by step.</p></div>
+      <div class="card"><p class="k"><span class="insert">&lt;Case study or Docs&gt;</span></p><h3><span class="insert">&lt;insert: SSO setup guide on docs.instasafe.com, or an SSO case study&gt;</span></h3><p><span class="insert">&lt;one-line description&gt;</span></p></div>
+    </div>
+    <div class="designer-note"><span class="tag">Designer / SEO · C1 slot 10a (new section):</span>
+      <ul>
+        <li>Three cards (B2 "Resources row"): ideally one blog post, one case study, one docs page. We have strong SSO blog posts; I couldn't find an SSO case study or a public SSO docs page to link. Send me either and it replaces the third card.</li>
+        <li>Internal linking: these existing posts should each link <i>back</i> to this page with the anchor text "single sign-on": What is the Difference Between MFA and SSO?, SAML vs. SSO, What is Federated SSO, How Enterprise SSO Integration Benefits Modern Organisations, and the glossary term "What is Web SSO?". That tells Google this page is the main SSO page, and stops the blog posts competing with it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SLOT 10b · FAQ ======== -->
+<section class="blk faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-h">Single sign-on: <span class="hl">common questions</span></h2>
+    <div class="designer-note"><span class="tag">Designer / Dev · C1 slot 10b — most important fix:</span> Today the answers aren't in the page source ("our assistant answers on the spot"), so search and AI engines see five questions with no answers. Render all eight answers in the HTML (visible, or inside a native &lt;details&gt;), add FAQPage JSON-LD, remove the "our assistant" line, keep the "Talk to us" link.</div>
+
+    <h3>What is single sign-on (SSO)?</h3>
+    <p>SSO lets a user sign in once to a trusted identity provider and then open many applications without signing in again. Each app trusts a signed message from the identity provider instead of keeping its own password.</p>
+
+    <h3>Isn't one login a single point of failure?</h3>
+    <p>It concentrates risk in one place, which is why that place must be well protected. With SSO you protect one sign-in with MFA and a device check, instead of trying to protect dozens of separate passwords. The US federal Zero Trust strategy takes the same view: it directs agencies to use centralized identity systems with strong MFA (<a href="https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf">OMB M-22-09</a>). <span class="insert">&lt;insert: availability commitment for the InstaSafe sign-in service and the break-glass option for admins&gt;</span></p>
+
+    <h3>What is the difference between SAML and OpenID Connect?</h3>
+    <p>Both let an app trust a sign-in done elsewhere. SAML 2.0 is the older, XML-based standard used by most business SaaS. OpenID Connect is newer, built on OAuth 2.0, and common in modern web and mobile apps. InstaSafe supports both.</p>
+
+    <h3>Which apps work with InstaSafe SSO?</h3>
+    <p>Any application that supports SAML 2.0 or OpenID Connect, including Microsoft 365, Google Workspace, Salesforce, Workday, ServiceNow, GitLab, and AWS. Internal and legacy apps can be reached through InstaSafe Zero Trust access. <span class="insert">&lt;finalize after Q1/Q6/Q7&gt;</span></p>
+
+    <h3>Can InstaSafe work with our existing identity provider?</h3>
+    <p>Yes. InstaSafe can sit behind <span class="insert">&lt;Microsoft Entra ID, Okta, or Google Workspace — Q2&gt;</span>: your identity provider signs users in, and InstaSafe adds the device check and the Zero Trust access decision. You don't migrate users.</p>
+
+    <h3>What happens when someone leaves the company?</h3>
+    <p>Disable the user once and they can no longer sign in to any app connected to InstaSafe. <span class="insert">&lt;session wording from Q3&gt;</span></p>
+
+    <h3>Can InstaSafe SSO run on-premises?</h3>
+    <p><span class="insert">&lt;answer from Q11&gt;</span></p>
+
+    <h3>Does SSO work for firewalls and switches?</h3>
+    <p>Network devices don't support SSO, but they can check administrators against InstaSafe over RADIUS or TACACS+. The admin signs in with the same account and MFA used everywhere else, and every session is logged.</p>
+
+    <div class="ask" id="q11" role="note" aria-labelledby="q11-t">
+      <div class="ask-head"><span class="qid">Q11</span> Input needed · Deployment</div>
+      <div class="ask-body">
+        <p class="ask-q" id="q11-t">Can the InstaSafe identity service run on-premises or in a customer's own cloud?</p>
+        <p class="ask-why">miniOrange answers this on its SSO page, and banks and PSUs ask it first. Keep products separate (standard A5): if only one InstaSafe product runs on-premises, the answer names which.</p>
+        <ul class="ask-opts">
+          <li>SaaS only</li>
+          <li>SaaS + on-premises / private cloud: ________</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SLOT 10c · DEMO ======== -->
+<section class="cta-final" id="demo" aria-labelledby="cta-h">
+  <div class="wrap narrow">
+    <p class="eyebrow">Get started</p>
+    <h2 id="cta-h">Give your team <span class="hl">one sign-in</span></h2>
+    <p class="lede">Single sign-on with MFA and device checks built in. See it running on your own applications in a 30-minute demo.</p>
+    <div class="btns">
+      <a class="btn primary" href="/book-a-demo/">Book a demo</a>
+      <a class="btn ghost" href="/contact-us/">Talk to sales</a>
+    </div>
+    <p><a href="/why-instasafe-zero-trust/">Regulated, air-gapped, or on-premises? See deployment options</a></p>
+    <div class="designer-note"><span class="tag">Designer · C1 slot 10c:</span> Fixed buttons (B3): "Book a demo" + "Talk to sales", plus one deployment-options link, same as the MFA page. Remove "// READY WHEN YOU ARE //". The live line "Already have an IdP? InstaSafe runs as SP behind it" is now use case 1, so it comes off here.</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="ask" id="q13" role="note" aria-labelledby="q13-t">
+    <div class="ask-head"><span class="qid">Q13</span> Input needed · E-E-A-T <span class="reuse">same answer as MFA Q12</span></div>
+    <div class="ask-body">
+      <p class="ask-q" id="q13-t">Same technical reviewer as the MFA page?</p>
+      <p class="ask-why">Standard A1: every technical page shows a named reviewer and review date. If the MFA reviewer is from product, they can cover this page too.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <span class="designer-note" style="display:inline-block;"><span class="tag">Designer:</span> Keep the existing global footer. Still open from the site audit: "25 device checks" and "Built to NIST SP 800-207" need a docs link that backs them up, and "CareersHiring" needs a space.</span>
+  <p>© 2026 InstaSafe Technologies Pvt. Ltd.</p>
+</footer>
+
+</body>
+</html>

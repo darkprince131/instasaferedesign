@@ -282,13 +282,13 @@ export function MfaBadges() {
       />
 
       <ListCard
-        eyebrow="Compliance supported"
+        eyebrow="Compliance"
         title={
           <>
-            The frameworks this evidence is <em>asked for by</em>.
+            MFA records for <em>audits and compliance</em>.
           </>
         }
-        body="MFA on every surface, with a login record per attempt, is what these three ask for in different words. The trail exports in the format your auditor already reads."
+        body="Every authentication attempt is recorded with the user, time, method, device, location and result. Export the log for your auditors in seven formats, among them CEF, LEEF and JSON. InstaSafe MFA supports the access-control requirements in:"
         seals={FRAMEWORKS}
       />
     </div>

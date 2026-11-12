@@ -18,7 +18,14 @@
 .mfa-hero .iz-wrap { max-width: 1340px; }
 .mfa-hero-in {
   display: grid;
-  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  /* THE COPY COLUMN IS 620, NOT 470, BECAUSE OF THE HEADLINE.
+     470 was sized for the old four-line sentence hero. "Phishing-
+     resistant" is held on one line by `.mfa-nb`, and at the h1's 68px
+     that single token measures 574px — so in a 470px column the
+     headline overflowed 104px to the right and ran into the hero
+     scene, which is why it read as hidden. The scene gives the width
+     up without noticing: it still gets ~660px of a 1340 wrap. */
+  grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
   gap: 56px;
   align-items: center;
 }
@@ -174,4 +181,219 @@
        and the crop holds from 320 up to the 640 breakpoint. */
     max-height: min(240px, calc(72vw - 32px));
   }
+}
+
+/* ============================================================
+   HERO HEADLINE — "Phishing-resistant MFA"
+
+   The 9ch measure above was cut for a four-line sentence hero. This
+   page now leads with a two-word category claim, and 9ch folds
+   "Phishing-resistant" onto three lines. 13ch lands it as exactly
+   two: the compound on line one, "MFA" on line two.
+   ============================================================ */
+.mfa-hero h1.mfa-hero-h1 { max-width: 13ch; }
+/* The compound holds on one line everywhere there is room for it.
+   The hyphen is an ordinary one and the hold is here, in CSS, so
+   that the phone rule below can actually let it break — a U+2011
+   non-breaking hyphen in the copy would not, and the headline ran
+   past the gutter at 375px. */
+.mfa-hero-h1 .mfa-nb { white-space: nowrap; }
+@media (max-width: 460px) {
+  .mfa-hero-h1 .mfa-nb { white-space: normal; }
+}
+/* Two paragraphs do two jobs here: the plain definition (quotable,
+   carries the keyword) and then our edge. The definition is the
+   quieter of the two, so the edge gets full-strength ink. */
+.mfa-hero-def { max-width: 46ch; margin: var(--sp-5) 0 0; }
+.mfa-hero-edge {
+  max-width: 46ch;
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx);
+}
+
+/* ============================================================
+   MfaRank — the strength ladder
+   ============================================================ */
+.mfr { display: grid; gap: var(--sp-6); }
+
+.mfr-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.mfr-rung {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: var(--sp-6);
+  padding: var(--sp-6);
+  background: var(--surface);
+}
+/* The recommended tier is the only tinted rung. Everything else is
+   plain surface, so "strongest" is read before a word of it is. */
+.mfr-rung.is-top {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.mfr-tier { display: grid; gap: var(--sp-2); align-content: start; }
+.mfr-name {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.mfr-rung.is-top .mfr-name { color: var(--orange-text); }
+.mfr-sub {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--tx-mute);
+}
+
+/* Editorial, not a measurement: the bar says "less than the one
+   above it" and nothing more precise, which is why it is hidden from
+   assistive tech and every rung also says why in words. */
+.mfr-meter {
+  display: block;
+  height: 4px;
+  margin-top: var(--sp-2);
+  border-radius: var(--r-hair);
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.mfr-meter i {
+  display: block;
+  width: var(--fill, 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ghost);
+}
+.mfr-rung.is-top .mfr-meter i { background: var(--accent); }
+
+.mfr-body { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; }
+.mfr-methods {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--tx);
+}
+.mfr-why {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.mfr-src {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--tx-mute);
+}
+/* `.iz a` sets its own colour at a specificity this would otherwise
+   lose to — the footer trap from the shield-field build. */
+.mfr .mfr-src a { color: var(--orange-text); text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .mfr-rung { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-5); }
+  .mfr-meter { max-width: 180px; }
+}
+
+/* ============================================================
+   The verdict strip under the ladder — the recommendation, which is
+   the one thing on this page that is ours rather than CISA's.
+   ============================================================ */
+/* It reads as the LAST RUNG of the ladder above it, not as a callout
+   bolted beside it: same surface, same hairline, same radius. A thick
+   accent bar down one edge was the first draft and it was wrong twice
+   over — it is the stock "important box" tell the site exists to
+   avoid, and it visually detached the recommendation from the four
+   tiers it is a conclusion of. The accent is carried instead by the
+   page's own eyebrow motif: a short rule before the heading. */
+.mfa-verdict {
+  margin-top: var(--sp-6);
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.mfa-verdict h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--tx);
+}
+.mfa-verdict h3::before {
+  content: "";
+  flex: 0 0 22px;
+  height: 1px;
+  background: var(--accent);
+}
+.mfa-verdict p {
+  margin: var(--sp-3) 0 0;
+  max-width: 76ch;
+  font-size: 0.98rem;
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   ADAPTIVE MFA — copy left, the contextual-access decision flow
+   right. The illustration is borrowed rather than redrawn: it is
+   the same policy engine, and drawing a second one here would say
+   there are two.
+   ============================================================ */
+.mfa-adapt {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--sp-12);
+  align-items: center;
+}
+.mfa-adapt-copy h2 {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.mfa-adapt-copy h2 em { font-style: normal; color: var(--orange-text); }
+.mfa-adapt-copy p {
+  max-width: 54ch;
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+/* The precondition. It is a condition of the claim above it, not a
+   footnote to be skipped, so it is set as a bordered aside rather
+   than small print. */
+.mfa-precond {
+  margin-top: var(--sp-6);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: 0.93rem;
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.mfa-adapt-cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
+.mfa-adapt-fig { min-width: 0; }
+
+@media (max-width: 1000px) {
+  .mfa-adapt { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
 }

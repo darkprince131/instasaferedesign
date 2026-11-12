@@ -909,6 +909,31 @@ export const BODIES_E: SolutionBodies = {
 
   /* ═══════════════════ THE ARCHITECTURE BRIEF ═══════════════════ */
   "/solutions/secure-access-for-github/architecture": {
+    /* The contents rail, and the denser technical rhythm with it.
+       This page is fifteen sections of control architecture read by
+       security architects checking one thing — the egress list, the
+       rollback order, the residual risk — so the structure is what
+       they want on arrival, permanently open and never collapsed.
+       Labels are shortened from the headings: a rail is scanned, not
+       read, and "Pattern A, in the order that keeps a rollback
+       possible" is a sentence. */
+    docNav: [
+      { id: "authentication-answers-who", label: "Authentication is not access" },
+      { id: "exposure-inventory", label: "Exposure inventory" },
+      { id: "threats", label: "Threat scenarios" },
+      { id: "control-architecture", label: "Control architecture" },
+      { id: "access-sequence", label: "Access sequence" },
+      { id: "compare", label: "What an unknown client sees" },
+      { id: "pattern-a", label: "Pattern A · Enterprise Server" },
+      { id: "pattern-a-order", label: "Pattern A · rollout order" },
+      { id: "destinations", label: "Egress destinations" },
+      { id: "pattern-b-order", label: "Pattern B · rollout order" },
+      { id: "side-effects", label: "Allow-list side effects" },
+      { id: "residual", label: "Residual risk" },
+      { id: "operations", label: "Operations" },
+      { id: "verification", label: "Verification tests" },
+      { id: "trademarks", label: "Trademarks" },
+    ],
     hero: {
       eyebrow: "ARCHITECTURE BRIEF",
       h1: "Secure access for GitHub, at the level your reviewers will ask about.",

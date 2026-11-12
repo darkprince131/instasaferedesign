@@ -218,33 +218,201 @@
   min-width: 0;
 }
 .izsso-trail .iz-headblock { margin: 0; }
-.izsso-trailfacts {
-  margin: var(--sp-5) 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: var(--sp-2);
-}
-.izsso-trailfacts li {
-  position: relative;
-  padding-left: var(--sp-5);
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-body);
-  color: var(--tx-dim);
-}
-.izsso-trailfacts li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 8px;
-  height: 1px;
-  background: var(--accent);
-}
-
 @media (max-width: 1080px) {
   .izsso-trail {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-8);
   }
+}
+
+/* ============================================================
+   HERO HEADLINE — "Single sign-on for cloud and private apps"
+   ============================================================ */
+.izsso-h1 { max-width: 17ch; }
+/* The category name holds together on one line: "Single / sign-on"
+   split across two lines is the one way this headline reads badly.
+   An ordinary hyphen plus CSS, never a U+2011 — a non-breaking hyphen
+   cannot break even where the phone rule allows wrapping, and that is
+   how a headline ends up past the gutter at 375px. */
+.izsso-h1 .izsso-keep { white-space: nowrap; font-style: normal; color: var(--orange); }
+@media (max-width: 460px) {
+  .izsso-h1 .izsso-keep { white-space: normal; }
+}
+/* Two paragraphs doing two jobs: the plain definition, which carries
+   the keyword and is the sentence an answer engine lifts, and then
+   the part that is about us. The definition is the quieter of the
+   two, so the edge keeps full-strength ink. */
+.izsso-def { max-width: 46ch; }
+.izsso-edge {
+  max-width: 48ch;
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx);
+}
+
+/* ============================================================
+   BENEFITS — three columns, no boxes
+
+   The bento above and the related-pages rail below are both boxed.
+   A third outlined grid between them makes the middle of the page
+   read as the same section three times, so these sit on the page's
+   own ground and are opened by an accent hairline instead.
+   ============================================================ */
+.izsso-ben {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-10);
+}
+.izsso-ben-col { display: grid; gap: var(--sp-3); align-content: start; }
+.izsso-ben-col::before {
+  content: "";
+  height: 2px;
+  width: 36px;
+  background: var(--orange);
+  border-radius: var(--r-hair);
+}
+.izsso-ben-k {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.izsso-ben-col h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--tx);
+}
+.izsso-ben-col p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+@media (max-width: 900px) {
+  .izsso-ben { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+}
+
+/* ============================================================
+   USE CASES — four alternating rows
+
+   Copy on one side, a three-fact strip and the onward link on the
+   other, flipping each row so four of them do not read as one long
+   column. Separated by the page's own hairline rather than put in
+   cards: these are situations, and a card implies a product.
+   ============================================================ */
+.izsso-uc { display: grid; gap: var(--sp-12); }
+.izsso-uc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--sp-10);
+  padding-top: var(--sp-10);
+  border-top: 1px solid var(--line);
+}
+.izsso-uc-row:first-child { padding-top: 0; border-top: 0; }
+/* The flip is done with grid order, not by reversing the DOM: the
+   copy stays first in the source, so the reading order and the tab
+   order survive the alternation. */
+.izsso-uc-row.is-flip .izsso-uc-copy { order: 2; }
+.izsso-uc-row.is-flip .izsso-uc-side { order: 1; }
+
+.izsso-uc-copy h3 {
+  margin: var(--sp-3) 0 0;
+  font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--tx);
+  text-wrap: balance;
+}
+.izsso-uc-copy p {
+  margin: var(--sp-4) 0 0;
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izsso-uc-side { display: grid; gap: var(--sp-5); align-content: start; min-width: 0; }
+.izsso-uc-facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: var(--sp-5) var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.izsso-uc-facts > div {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--line);
+}
+.izsso-uc-facts > div:first-child { padding-top: 0; border-top: 0; }
+.izsso-uc-facts > div:last-child { padding-bottom: 0; }
+.izsso-uc-facts dt {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+.izsso-uc-facts dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--tx);
+}
+
+/* `.iz a` sets its own colour at a specificity a bare class loses to
+   — the trap from the shield-field footer build. */
+.izsso-uc a.izsso-uc-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--orange-text);
+  text-decoration: none;
+}
+.izsso-uc a.izsso-uc-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .izsso-uc-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    padding-top: var(--sp-8);
+  }
+  /* The flip is a desktop device. Stacked, it would put the fact
+     strip above the heading it belongs to on every other row. */
+  .izsso-uc-row.is-flip .izsso-uc-copy,
+  .izsso-uc-row.is-flip .izsso-uc-side { order: 0; }
+}
+
+/* The capabilities note that separates true SSO from "same identity,
+   somewhere SSO cannot reach". Quieter than the lead above it,
+   because it is a qualification of that lead rather than a second one. */
+.izsso-cap-note {
+  margin-top: var(--sp-4);
+  font-size: 1rem;
+  color: var(--tx-mute);
+}
+
+/* The still frame's two numbers are a stand-in for a run, not a
+   measurement of one. Saying so under them costs a line and removes
+   the only reading of this section that would be dishonest. The
+   flex column already centres it; the negative top margin pulls it
+   up against the button it belongs to rather than floating a full
+   gap below it. */
+.izsso-race-cap {
+  margin: calc(var(--sp-6) * -1 + var(--sp-2)) 0 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
 }

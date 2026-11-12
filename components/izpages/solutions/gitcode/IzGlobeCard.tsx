@@ -43,18 +43,23 @@ import { IzGlobe } from "./IzGlobe";
     of the silhouette) and how far out it springs before it turns.
     Hand-placed, not generated: the spread across the visible rim and
     the variety of heights are the composition. */
+/* Lifts roughly halved with the stage. The air between the planet's
+   top and the plate's bottom is ~8 units now rather than ~26, so a
+   lift of 21 would send an arc out of the card. The SPREAD of the
+   lifts is what matters — the set has to read as a network rather
+   than a fan — so the ratios between them are kept. */
 const ARCS: { deg: number; lift: number; bad?: boolean }[] = [
-  { deg: -100, lift: 11 },
-  { deg: -70, lift: 21, bad: true },
-  { deg: -42, lift: 13 },
-  { deg: -12, lift: 23 },
-  { deg: 18, lift: 12 },
-  { deg: 48, lift: 20, bad: true },
-  { deg: 80, lift: 14 },
+  { deg: -100, lift: 5 },
+  { deg: -70, lift: 10, bad: true },
+  { deg: -42, lift: 6 },
+  { deg: -12, lift: 11 },
+  { deg: 18, lift: 5.5 },
+  { deg: 48, lift: 9.5, bad: true },
+  { deg: 80, lift: 6.5 },
 ];
 
-const PLATE = 20;
-const PLATE_CY = 13;
+const PLATE = 13;
+const PLATE_CY = 8.5;
 /** where the arcs converge: the plate's lower edge */
 const TARGET = { x: STAGE.w / 2, y: PLATE_CY + PLATE / 2 };
 
@@ -81,7 +86,10 @@ export function IzGlobeCard() {
               way — but the glow is a blurred COPY under the line, not
               a shadow on it, so the line itself stays a hairline. */}
           <filter id={`izgc-glow-${uid}`} x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="1.6" />
+            {/* 1.6 -> 0.9: the blur is in stage units, so halving the
+              stage doubled its apparent weight and the seven arcs
+              fused into one halo around the planet. */}
+            <feGaussianBlur stdDeviation="0.9" />
           </filter>
         </defs>
 

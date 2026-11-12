@@ -71,18 +71,24 @@ const LOOP = STEP * LINES.length;
    arriving at a box halfway up rather than reaching all the way to
    the code, and the drawing has four messages to share the room
    with. */
+/* Same halving as the card beside it, for the same reason. */
 const ARCS: { deg: number; lift: number; bad?: boolean }[] = [
-  { deg: -78, lift: 13 },
-  { deg: -44, lift: 22, bad: true },
-  { deg: -8, lift: 16 },
-  { deg: 32, lift: 21 },
-  { deg: 68, lift: 14 },
+  { deg: -78, lift: 6 },
+  { deg: -44, lift: 10, bad: true },
+  { deg: -8, lift: 7.5 },
+  { deg: 32, lift: 9.5 },
+  { deg: 68, lift: 6.5 },
 ];
 
-const BOX = 26;
-const BOX_CY = 54;
-const PLATE = 20;
-const PLATE_CY = 16;
+/* THE BOX AND THE PLATE BOTH SHRINK. At 26 and 20 in a stage half as
+   tall they would have filled the card's middle and left the four
+   complaints nowhere to stand. The box still has to read as sitting
+   ON the horizon rather than beside it, so its centre is placed just
+   above where the cap's top edge falls (cy 56 - r 32.4 ≈ 23.6). */
+const BOX = 14;
+const BOX_CY = 34;
+const PLATE = 13;
+const PLATE_CY = 9;
 const TARGET = { x: STAGE.w / 2, y: BOX_CY + BOX / 2 };
 
 export function IzVpnTangle() {
@@ -186,7 +192,10 @@ export function IzVpnTangle() {
                 style={{ ["--i" as string]: i }}
               >
                 <span className="izvt-face">
-                  {user ? <IzAvatar user={user} size={22} /> : null}
+                  {/* 22 -> 30: the bubbles grew, and a 22px face
+                      beside 13px text read as a favicon rather than
+                      a person. */}
+                  {user ? <IzAvatar user={user} size={30} /> : null}
                 </span>
                 <span className="izvt-bubble">
                   <b>{user?.name ?? l.who}</b>

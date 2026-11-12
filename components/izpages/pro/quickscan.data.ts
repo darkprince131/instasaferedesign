@@ -20,15 +20,32 @@ import type { Spec } from "./IzQuickScan";
    ============================================================ */
 
 export const MFA_SPECS: Spec[] = [
-  { group: "Methods", label: "Factors", value: "6 — SMS OTP, Email OTP, TOTP, push, biometric, FIDO hardware key" },
+  { group: "Methods", label: "Factors", value: "6 — SMS OTP, Email OTP, TOTP, push, biometric, FIDO2 security key" },
+  {
+    group: "Methods",
+    label: "Phishing-resistant",
+    value: "FIDO2 / WebAuthn — hardware security keys and platform passkeys",
+  },
   { group: "Methods", label: "Offline capable", value: "TOTP — a fresh code every 30s with no SMS, data or Wi-Fi" },
   { group: "Methods", label: "Push platforms", value: "Windows, Android, iOS; macOS and Linux get the OTP field directly" },
-  { group: "Methods", label: "Biometric enrolment", value: "All ten fingers; face where the device supports it" },
+  { group: "Methods", label: "Biometric enrolment", value: "All ten fingers; face where the device's camera supports it" },
+  /* Recovery, NOT a factor, and labelled as such. The old outcomes
+     diagram counted backup codes as a seventh method; a pre-issued
+     code proves nothing at the moment it is used. */
+  { group: "Methods", label: "Recovery", value: "Backup codes — a way back in when the factor is lost, not a factor" },
   { group: "Coverage", label: "Web and SaaS", value: "SAML 2.0, OAuth 2.0, OpenID Connect — 800+ business applications" },
   { group: "Coverage", label: "Desktop login", value: "Windows domain and local logon, before sign-in rather than after" },
   { group: "Coverage", label: "Network equipment", value: "RADIUS and TACACS+ — router, switch, firewall, VPN concentrator" },
   { group: "Coverage", label: "Directory apps", value: "ADFS, LDAP and Kerberos, without modifying the application" },
-  { group: "Policy", label: "Auth profiles", value: "8 — set globally, overridden per user or per group" },
+  /* The count is gone on purpose: "8 auth profiles" read as a cap on
+     how many you may have, which is the opposite of what the feature
+     does. What matters is the override, and that is what it now says. */
+  { group: "Policy", label: "Auth profiles", value: "Set globally, then overridden per user or per group" },
+  {
+    group: "Policy",
+    label: "Adaptive step-up",
+    value: "On groups with a risk profile configured: another factor, a reduced session, or a refusal",
+  },
   { group: "Policy", label: "Device binding", value: "Optional per profile: an approved device even with valid credentials" },
   { group: "Audit", label: "Record", value: "One login event per attempt — time, result, method, device, location" },
   { group: "Audit", label: "Frameworks", value: "GDPR, ISO 27001, SOC 2" },

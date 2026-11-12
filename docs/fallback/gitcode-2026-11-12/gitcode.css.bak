@@ -1,0 +1,1052 @@
+/* ============================================================
+   gitcode.css — the blocks for the GitLab + GitHub page.
+
+     1 · izct  the prime-target alert board
+     2 · izgc  the globe card
+     3 · izvt  the VPN complaints
+     4 · izva  the legacy architecture diagram
+     5 · izvs  the two "neither works" cards
+     6 · izdw  deploy your way
+
+   All are WRAPLESS: SolutionPage's `node` kind owns the section, the
+   heading and the gutter, so nothing here sets its own horizontal
+   padding. See feedback_wrapless_components.
+
+   Every value is an iz-system.css token. No hex, so both themes and
+   the data-system switcher follow for free. `--deny` carries the
+   threat ink throughout.
+   ============================================================ */
+
+/* ============================================================
+   1 · izct — "Your code platform is a prime target."
+
+   A pulse leaves the centre; when it reaches a corner the alert
+   waiting there pops in, holds, and goes. Four pulses, four alerts,
+   one loop. Every element runs the SAME keyframes over `--loop` and
+   differs only by `animation-delay` — no master clock to drift from.
+
+   Consecutive alerts overlap in TIME (`--hold` is longer than
+   `--step`) but never in POSITION: the four slots are fixed corners.
+   ============================================================ */
+.izct-sr,
+.izvt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.izct-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.18;
+  max-height: 560px;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.izct-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.izct-ring {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 7;
+}
+
+.izct-mark {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* The core the bands leave from. Small and steady — the pulse is
+   the event, this is only the place it comes from. */
+.izct-core {
+  fill: var(--deny);
+  opacity: 0.7;
+}
+
+/* THE PULSE — a band of light, not a drawn ring.
+
+   A hexagon stroked at 58 units and blurred, so both its edges fall
+   off into a gradient and the middle is a luminous mass. The first
+   version stroked it at 2px and it read as a circle being drawn
+   outward; what this has to look like is something pushing through
+   the field.
+
+   `transform: scale` and not an animated radius: the stroke scales
+   with the shape, so the band thickens as it travels — which is both
+   what the reference does and what a spreading wave does — and it is
+   the only version of this that composites. */
+.izct-pulse {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.izct-pulse path {
+  fill: none;
+  /* RED, because red is the alert colour and this band is the alert
+     arriving. An earlier version mixed it most of the way to black
+     for atmosphere and lost the one thing it was for. `--deny` is
+     the site's own danger token, so it flips with the theme and
+     stays the same red every refusal on the site is drawn in. */
+  stroke: var(--deny);
+  stroke-width: 84;
+  stroke-linejoin: round;
+}
+
+/* ---------- the alerts ---------- */
+.izct-alerts {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.izct-alert {
+  position: absolute;
+  width: min(42%, 268px);
+  display: grid;
+  gap: var(--sp-2);
+  justify-items: start;
+  opacity: 0;
+}
+.izct-alert[data-at="tl"] { left: 5%; top: 9%; }
+.izct-alert[data-at="tr"] { right: 5%; top: 9%; }
+.izct-alert[data-at="bl"] { left: 5%; bottom: 9%; }
+.izct-alert[data-at="br"] { right: 5%; bottom: 9%; }
+
+.izct-chip {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  /* Flips with the theme for free: on dark `--deny` is a light red
+     and `--surface` a dark panel; on paper both invert. */
+  color: var(--surface);
+  background: var(--deny);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-2xs);
+}
+
+.izct-card {
+  width: 100%;
+  min-width: 0;
+  border: var(--bw) solid var(--line-strong);
+  border-left: var(--bw-thick) solid var(--deny);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  padding: var(--sp-4);
+  display: grid;
+  gap: var(--sp-2);
+}
+
+/* the source row: its mark, its name, the surface it lands on */
+.izct-card-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+.izct-card-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: var(--r-2xs);
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 var(--bw) var(--line);
+}
+.izct-card-mark img {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+}
+/* A source with no mark of its own — a public scan, a cloud
+   subscription — gets a plain dot rather than a borrowed logo. */
+.izct-card-mark i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--tx-mute);
+}
+.izct-card-top b {
+  font-weight: 500;
+  color: var(--tx);
+}
+.izct-card-top i {
+  font-style: normal;
+  margin-left: auto;
+  color: var(--tx-mute);
+}
+
+.izct-card-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+
+.izct-card-meta {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+.izct-card-meta b {
+  font-weight: 500;
+  color: var(--deny);
+}
+.izct-card[data-tone="high"] .izct-card-meta b {
+  color: color-mix(in srgb, var(--deny) 78%, var(--tx));
+}
+
+.izct-card-b {
+  margin: 0;
+  font-size: var(--fs-micro);
+  line-height: 1.5;
+  color: var(--tx-dim);
+}
+
+/* On paper the stage is a light ground and the same haze reads as a
+   stain rather than as light. Half the strength, and the band carries
+   on doing its job. */
+/* Paper: the same red at lower alpha. The stage is a light ground
+   and a full-strength band on it reads as a stain rather than as a
+   warning — but it stays `--deny`, not a different colour. */
+.iz[data-theme="paper"] .izct-pulse path {
+  stroke: color-mix(in srgb, var(--deny) 50%, transparent);
+}
+
+/* ---------- the live state ----------
+   Declared here and nowhere else, so leaving the viewport REMOVES
+   the animation and the board rests on its authored state. */
+.izct[data-live="1"] .izct-pulse {
+  animation: izct-pulse var(--loop) linear infinite;
+  animation-delay: calc(var(--i) * var(--step));
+}
+.izct[data-live="1"] .izct-alert {
+  animation: izct-alert var(--loop) linear infinite;
+  animation-delay: calc(var(--i) * var(--step) + var(--lead));
+}
+.izct[data-live="1"] .izct-core {
+  animation: izct-core var(--step) ease-out infinite;
+}
+.izct[data-live="1"] .izct-ring {
+  animation: izct-ring calc(var(--loop) * 0.75) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * 0.6s);
+}
+
+/* The band travels out over the first 24% of the loop — about 2.9s —
+   which is the distance from the core to a corner. It never reaches
+   full opacity: this is a glow behind the board, and a bright one
+   would compete with the alert that it is delivering. */
+@keyframes izct-pulse {
+  0% { transform: scale(0.12); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1); }
+  8% { opacity: 0.62; }
+  24% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes izct-core {
+  0% { opacity: 1; r: 9px; }
+  40%, 100% { opacity: 0.55; r: 7px; }
+}
+
+/* Pop, hold, go. `--hold` is 3.6s of a 12s loop = 30%; the entrance
+   and the exit are cut from inside it, so the second of overlap with
+   the next card is real rather than an accident of rounding. */
+@keyframes izct-alert {
+  0% { opacity: 0; transform: translateY(8px) scale(0.97); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  4% { opacity: 1; transform: none; animation-timing-function: linear; }
+  26% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+  30% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+
+@keyframes izct-ring {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+/* On a phone four corner cards cannot coexist. The field becomes a
+   backdrop and the alerts become the column they always were
+   semantically — same cascade, same one-at-a-time. */
+@media (max-width: 760px) {
+  .izct-stage {
+    aspect-ratio: auto;
+    max-height: none;
+    padding: var(--sp-5);
+  }
+  .izct-field { opacity: 0.55; }
+  .izct-alerts {
+    position: relative;
+    inset: auto;
+    display: grid;
+    gap: var(--sp-3);
+  }
+  .izct-alert {
+    position: static;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izct[data-live="1"] .izct-pulse,
+  .izct[data-live="1"] .izct-alert,
+  .izct[data-live="1"] .izct-core,
+  .izct[data-live="1"] .izct-ring {
+    animation: none;
+  }
+}
+
+/* Two states that are NOT "running": no JS (the attribute is never
+   written) and scrolled away ("0"). In both, every alert is simply
+   visible and still — the board's resting state is the finished
+   board, never a blank one. */
+.izct:not([data-live]) .izct-alert,
+.izct[data-live="0"] .izct-alert {
+  opacity: 1;
+}
+
+/* ============================================================
+   2 · izgc — "Put it on the internet."
+
+   The world, cropped by the bottom of the card, with arcs springing
+   off the surface to reach the code above it. A whole small sphere
+   floating in a card reads as a logo; a large one running off the
+   bottom edge reads as the world, with the card looking at part of
+   it. All the geometry comes from gitcode-globe.ts so this card and
+   the one beside it cannot drift apart.
+   ============================================================ */
+.izgc,
+.izvt-field {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+}
+.izvt-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* The globe is bigger than the stage and hangs off the bottom of it.
+   Both numbers arrive as custom properties from the one geometry
+   module, so moving the crop moves the arcs with it. */
+/* THREE LAYERS, NAMED. The globe is the ground, the rig is drawn on
+   it, and the dialogues sit over both. DOM order already gives this,
+   but the globe is absolutely positioned and the canvas inside it
+   sets its own `z-index: 1` (see about.css), so leaving it implicit
+   put the WebGL canvas over the arcs. */
+.izgc-globe,
+.izvt-globe {
+  position: absolute;
+  left: var(--gl);
+  top: var(--gt);
+  width: var(--gw);
+  z-index: 0;
+}
+.izgc-rays,
+.izvt-rig {
+  z-index: 1;
+}
+.izvt-lines {
+  z-index: 2;
+}
+.izglobe {
+  width: 100%;
+  min-width: 0;
+}
+.izglobe .ab-globe-canvas {
+  max-width: none;
+}
+
+.izgc-rays,
+.izvt-rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- the arcs ----------
+   A hairline for the line itself and a blurred copy beneath it for
+   the glow. The halo is a separate path, never a shadow on the line,
+   so the line stays one pixel at every scale. */
+.izgc-arc {
+  --arc: var(--accent);
+}
+/* HOSTILE TRAFFIC IS A HARD LINE, NOT A GLOW.
+
+   Two changes in one, and the second is the reason for the first.
+   `--deny` blurred next to a field of orange reads as PURPLE — the
+   halo desaturates it and the eye resolves the result against its
+   neighbours rather than on its own. Dropping the halo keeps the red
+   red. It also says something true: ordinary traffic is ambient and
+   diffuse, an attack is a single clean line that either arrives or
+   does not. The difference is now legible without colour at all,
+   which is the test a colour distinction should pass. */
+.izgc-arc[data-bad] {
+  --arc: var(--deny);
+}
+.izgc-arc[data-bad] .izgc-halo {
+  display: none;
+}
+.izgc-arc[data-bad] .izgc-line {
+  stroke-width: 1.3;
+}
+
+.izgc-line,
+.izgc-halo {
+  fill: none;
+  stroke: var(--arc);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.izgc-line {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.izgc-halo {
+  stroke-width: 1.6;
+  opacity: 0;
+}
+
+/* THE LINE IS DRAWN, NOT DASHED. A travelling dash says data is
+   flowing along an established route; what this shows is somebody
+   REACHING the server, so the arc draws itself from the surface,
+   holds while the connection stands, and goes. `pathLength="1"` on
+   every path means one set of keyframes draws them all at the same
+   rate whatever their real length. */
+.izgc-line,
+.izgc-halo {
+  animation: izgc-draw 4.2s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.5s);
+}
+.izgc-halo {
+  animation-name: izgc-draw-halo;
+}
+
+@keyframes izgc-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; animation-timing-function: cubic-bezier(0.22, 0.72, 0.28, 1); }
+  4% { opacity: 1; }
+  30% { stroke-dashoffset: 0; opacity: 1; animation-timing-function: linear; }
+  70% { stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in; }
+  86%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes izgc-draw-halo {
+  0% { stroke-dashoffset: 1; opacity: 0; animation-timing-function: cubic-bezier(0.22, 0.72, 0.28, 1); }
+  4% { opacity: 0.5; }
+  30% { stroke-dashoffset: 0; opacity: 0.5; animation-timing-function: linear; }
+  70% { stroke-dashoffset: 0; opacity: 0.5; animation-timing-function: ease-in; }
+  86%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* ---------- the square plates ----------
+   Square, and the glyph inside is the one orange thing in either
+   drawing: it is what everything on the surface is reaching for. */
+.izgc-plate rect,
+.izvt-plate rect,
+.izvt-box rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.izgc-plate text,
+.izvt-plate text,
+.izvt-box text {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  fill: var(--accent-text);
+}
+.izgc-plate text { font-size: 7px; }
+.izvt-plate text { font-size: 6.4px; }
+.izvt-box text { font-size: 6.4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* The resting state is the finished drawing: every arc present and
+     complete, nothing moving. */
+  .izgc-line,
+  .izgc-halo {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .izgc-halo { opacity: 0.5; }
+}
+
+/* ============================================================
+   3 · izvt — "Hide it behind a VPN."
+
+   The same world, the same crop, the same code plate — and the arcs
+   still arrive. They stop at the box rather than the code, which is
+   the card's second sentence, but there are just as many of them and
+   the box is standing on the same exposed surface they came from.
+   ============================================================ */
+.izvt {
+  width: 100%;
+  min-width: 0;
+}
+
+.izvt-arc {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 88%, transparent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.izvt-arc[data-bad] {
+  stroke: var(--deny);
+  stroke-width: 1.3;
+}
+
+.izvt-wire {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 2 2.5;
+}
+
+/* The box is the subject of this card, so its edge is the one that
+   is drawn rather than implied. */
+.izvt-box rect {
+  stroke: var(--tx-dim);
+  stroke-width: 1.4;
+}
+
+/* ---------- the complaints ---------- */
+.izvt-lines {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: var(--sp-4);
+  list-style: none;
+}
+
+/* Narrow enough to clear the centre column. The VPN box is 26 of
+   100 stage units wide, so two bubbles at 38% leave it a lane of its
+   own — the dialogues are on top of the drawing, never on top of its
+   subject. */
+.izvt-line {
+  position: absolute;
+  width: min(38%, 178px);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  opacity: 0;
+}
+.izvt-line[data-at="tl"] { left: var(--sp-4); top: var(--sp-4); }
+.izvt-line[data-at="tr"] { right: var(--sp-4); top: var(--sp-4); }
+.izvt-line[data-at="bl"] { left: var(--sp-4); bottom: var(--sp-4); }
+.izvt-line[data-at="br"] { right: var(--sp-4); bottom: var(--sp-4); }
+
+.izvt-face {
+  flex: none;
+  margin-top: 2px;
+}
+
+.izvt-bubble {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  padding: var(--sp-3);
+}
+.izvt-bubble b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.izvt-bubble span {
+  font-size: var(--fs-micro);
+  line-height: 1.45;
+  color: var(--tx);
+}
+.izvt-line[data-tone="deny"] .izvt-bubble {
+  border-left: var(--bw-thick) solid var(--deny);
+}
+.izvt-line[data-tone="deny"] .izvt-bubble b {
+  color: var(--deny);
+}
+
+.izvt[data-live="1"] .izvt-line {
+  animation: izvt-line var(--loop) linear infinite;
+  animation-delay: calc(var(--i) * var(--step));
+}
+
+/* `--hold` is 3.4s of a 10.4s loop = 33%; the pop and the vanish are
+   cut from inside it, so the second of permitted overlap with the
+   next message is real rather than an accident of rounding. */
+@keyframes izvt-line {
+  0% { opacity: 0; transform: translateY(6px) scale(0.98); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  5% { opacity: 1; transform: none; animation-timing-function: linear; }
+  28% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+  33% { opacity: 0; transform: translateY(-5px) scale(0.99); }
+  100% { opacity: 0; transform: translateY(-5px) scale(0.99); }
+}
+
+@media (max-width: 760px) {
+  /* Stacked, the drawing keeps its whole self — globe, arcs, box and
+     code plate — and the complaints come out from under it as the
+     column they always were semantically. Four quarter-width bubbles
+     cannot coexist on a phone; the drawing can. */
+  .izvt-stage {
+    display: grid;
+    gap: var(--sp-5);
+  }
+  .izvt-lines {
+    position: relative;
+    inset: auto;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-3);
+  }
+  .izvt-line {
+    position: static;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izvt[data-live="1"] .izvt-line {
+    animation: none;
+  }
+}
+
+.izvt:not([data-live]) .izvt-line,
+.izvt[data-live="0"] .izvt-line {
+  opacity: 1;
+}
+
+/* ============================================================
+   4 · izva — the legacy architecture, drawn.
+
+   Three cells with the connector label sitting ON the gap between
+   them, a horizon rule under the exposed station, and a destination
+   that is a bounded zone rather than a box. Generous padding is the
+   point of the block — it replaces a run-on line of labels.
+   ============================================================ */
+.izva {
+  display: grid;
+  gap: var(--sp-8);
+}
+
+.izva-lab {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.izva-lab i {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+.izva-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--sp-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: stretch;
+}
+
+.izva-st {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+  min-width: 0;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  padding: var(--pad-panel);
+}
+
+.izva-st-k {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.izva-st-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+.izva-st-s {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* THE EXPOSED STATION. The gateway is the thing the section is
+   warning about, so it is the only cell that is marked — a deny-ink
+   rule along its top edge and a chip naming the condition. */
+.izva-st[data-exposed] {
+  border-top: var(--bw-thick) solid var(--deny);
+}
+.izva-open {
+  justify-self: start;
+  margin-top: var(--sp-1);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--deny);
+  border: var(--bw) solid color-mix(in srgb, var(--deny) 42%, transparent);
+  border-radius: var(--r-pill);
+  padding: 2px var(--sp-2);
+}
+
+/* The connector, drawn out of the grid gap on the station that
+   FOLLOWS, so a label can never drift from its arrow. */
+.izva-st + .izva-st::before,
+.izva-st + .izva-st::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.izva-st + .izva-st::before {
+  top: 46px;
+  right: 100%;
+  width: var(--sp-12);
+  border-top: var(--bw-thick) dashed color-mix(in srgb, var(--tx-dim) 60%, transparent);
+}
+.izva-st + .izva-st::after {
+  top: 46px;
+  right: 100%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-top: var(--bw-thick) solid var(--tx-dim);
+  border-right: var(--bw-thick) solid var(--tx-dim);
+  transform: translateX(3px) rotate(45deg);
+}
+
+/* the label that rides on the connector */
+.izva-out {
+  position: absolute;
+  left: 100%;
+  top: 46px;
+  width: var(--sp-12);
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+  background: var(--bg);
+  padding: 2px 0;
+}
+
+/* THE ZONE. Dashed, because it is a boundary rather than a box, and
+   it holds a list so the reader can see that the arrow lands beside
+   the git server, not on it. */
+.izva-zone {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--deny) 5%, var(--surface));
+}
+.izva-zone-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.izva-zone-list li {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-dim);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-2xs);
+  padding: 3px var(--sp-2);
+}
+/* The git server is named, and it is the one the reader came for. */
+.izva-zone-list li[data-target] {
+  color: var(--tx);
+  border-color: color-mix(in srgb, var(--deny) 50%, transparent);
+}
+
+/* ---------- what it costs ---------- */
+.izva-problems {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-6);
+  margin: 0;
+  padding: var(--sp-6) 0 0;
+  list-style: none;
+  border-top: var(--bw) solid var(--line);
+}
+.izva-problems li {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  min-width: 0;
+}
+.izva-problem-ico {
+  display: inline-flex;
+  color: var(--deny);
+}
+.izva-problems b {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-body-sm);
+  color: var(--tx);
+}
+.izva-problems span:last-child {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+@media (max-width: 980px) {
+  .izva-problems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* Stacked, the connector turns a quarter and the label goes with
+     it — the same diagram rotated, not a second one. */
+  .izva-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+  .izva-st + .izva-st::before {
+    top: auto;
+    bottom: 100%;
+    right: auto;
+    left: 34px;
+    width: 0;
+    height: var(--sp-10);
+    border-top: 0;
+    border-left: var(--bw-thick) dashed color-mix(in srgb, var(--tx-dim) 60%, transparent);
+  }
+  .izva-st + .izva-st::after {
+    top: auto;
+    bottom: 100%;
+    right: auto;
+    left: 31px;
+    margin-top: 0;
+    margin-bottom: -3px;
+    transform: translateY(3px) rotate(135deg);
+  }
+  .izva-out {
+    left: 48px;
+    top: auto;
+    bottom: calc(100% + var(--sp-10) / 2);
+    width: auto;
+    transform: translateY(50%);
+    text-align: left;
+    padding: 2px var(--sp-2);
+  }
+  .izva-problems {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   5 · izvs — the two "neither works" cards.
+
+   A PAIR, and they have to be read as one: identical stage, the
+   illustration on top so the two drawings sit side by side on the
+   same line and can be compared before either heading is read.
+   ============================================================ */
+.izvs-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-12);
+}
+
+.izvs-card {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  min-width: 0;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--pad-panel);
+}
+
+/* TEXT FIRST, PICTURE UNDER IT. The card reads top to bottom as a
+   claim and then its evidence; the illustration led in the first
+   version and the heading arrived after the reader had already
+   started interpreting a drawing with no caption. */
+.izvs-card > .izgc,
+.izvs-card > .izvt {
+  margin-top: var(--sp-3);
+}
+
+.izvs-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.izvs-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+.izvs-b {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ============================================================
+   6 · izdw — "Self-hosted or cloud."
+
+   Two columns of ordered steps. These ARE sequences — the draft's
+   own order matters, and the last step in the self-hosted column
+   ("Remove public access") is only safe once the four above it are
+   done — so they are an `<ol>` and they are numbered. That is the
+   exception docs/no-index-numbers-rule.md allows: a real sequence
+   carries its index.
+   ============================================================ */
+.izdw {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-10);
+}
+
+.izdw-col {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  min-width: 0;
+  border-top: var(--bw-thick) solid var(--accent);
+  padding-top: var(--sp-5);
+}
+
+.izdw-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.izdw-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+.izdw-lead {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izdw-steps {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: izdw;
+}
+.izdw-steps li {
+  counter-increment: izdw;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: baseline;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.izdw-steps li::before {
+  content: counter(izdw);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+
+.izdw-note {
+  margin: var(--sp-2) 0 0;
+  padding-top: var(--sp-3);
+  border-top: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx-mute);
+}
+
+@media (max-width: 860px) {
+  .izvs-cards,
+  .izdw {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+}

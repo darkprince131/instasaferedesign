@@ -161,6 +161,12 @@ export type SolutionSection =
 export type SolutionBody = {
   hero: SolutionHero;
   sections: SolutionSection[];
+  /* Present only on the technical pages. Carrying it switches on the
+     always-open contents rail AND the denser, larger-type rhythm
+     (`.izso--tech`), because the two exist for the same reader: one
+     who came for a specific answer rather than for the argument.
+     Each entry's id must match a section's own id. */
+  docNav?: { id: string; label: string }[];
 };
 
 export type SolutionBodies = Record<string, SolutionBody>;

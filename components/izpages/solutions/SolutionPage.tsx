@@ -17,6 +17,7 @@ import { IzAccessMatrix } from "./IzAccessMatrix";
 import { IzAside } from "./IzAside";
 import { IzKeyedList } from "./IzKeyedList";
 import type { SolutionSection, SolutionBody, SolutionHeroArt } from "./solutions-types";
+import { IzDocNav } from "./IzDocNav";
 import { emph } from "./Emph";
 
 /* ============================================================
@@ -225,7 +226,12 @@ export function SolutionPage({ path, body }: { path: string; body: SolutionBody 
   const primary = hero.primary ?? { label: "Book a demo", href: "/book-a-demo/" };
 
   return (
-    <>
+    <div className={body.docNav ? "izso--tech" : undefined}>
+      {/* The always-open contents rail, on the technical pages only.
+          It is fixed in the left gutter rather than a layout column,
+          so nothing below has to move to make room for it. */}
+      {body.docNav && <IzDocNav items={body.docNav} />}
+
       {/* ---------- hero ----------
           Still the scaffold's `izsc-*` hero — same eyebrow chip, same h1
           size, same buttons — so a page that gains a bespoke body does
@@ -503,6 +509,6 @@ export function SolutionPage({ path, body }: { path: string; body: SolutionBody 
             return null;
         }
       })}
-    </>
+    </div>
   );
 }

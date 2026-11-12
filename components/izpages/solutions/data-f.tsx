@@ -95,6 +95,24 @@ const R = {
    THE BODY. Written once, exported twice.
    ============================================================ */
 const BODY = {
+  /* The contents rail, and with it the denser technical rhythm. These
+     two pages are read by somebody who came for the egress addresses
+     or the port table, so the structure is the thing they want first
+     and the page stops leaving a screenful of air between answers.
+     Every id below is the id the section already renders with. */
+  docNav: [
+    { id: "why-it-matters", label: "Why it matters" },
+    { id: "the-problem", label: "The problem" },
+    { id: "recent-flaws", label: "Recent flaws" },
+    { id: "vpn-shortfall", label: "Where VPNs fall short" },
+    { id: "how-it-works", label: "How it works" },
+    { id: "benefits", label: "Benefits" },
+    { id: "close-every-gap", label: "Closing the gaps" },
+    { id: "deploy", label: "Deployment" },
+    { id: "capabilities", label: "Capabilities" },
+    { id: "use-cases", label: "Use cases" },
+    { id: "faq", label: "FAQ" },
+  ],
   hero: {
     eyebrow: "ZERO TRUST FOR DEVOPS",
     h1: "Secure access to GitLab and GitHub.",

@@ -83,35 +83,49 @@ const layerDy = (id: string, ty: number) => ty - (DECK_TY + (AO[id] ?? 0));
    layers' exploded positions (generator sheet coordinates). */
 type Callout = { label: string; side: "l" | "r"; row: number; at: [number, number]; min?: boolean };
 
+/* ▸ THE LABELS ARE THE REAL POSTURE CHECKS ◂ 2026-11-10.
+
+   This manifest used to read FAN RPM OK, THERMALS OK, MIC ARRAY OK,
+   BATTERY HEALTH, CHASSIS INTEGRITY, PHYSICAL LOCK — hardware
+   telemetry that the InstaSafe agent does not collect and that no
+   access decision has ever been made on. On an MFA page read by
+   security teams that is not flavour, it is a fabricated capability
+   claim, and a reader who knows the product spots it immediately.
+   `OS 14.2` was worse: a macOS version number, on a Windows logon.
+
+   Every label below is now a check the agent actually runs, taken
+   from the list the device-posture page already publishes (see
+   components/izpages/posture/ and POSTURE_SPECS in
+   components/izpages/pro/quickscan.data.ts). RISK SCORE closes the
+   right column because that is what the posture log ends with, and
+   it is the input the adaptive step-up reads.
+
+   Sixteen, not twenty-four. There are ~25 real check types and the
+   four lowest rows on each side anchored into the deck and the base,
+   where padding the list out would have meant inventing again. The
+   drawing is better with eight honest callouts a side than twelve
+   where the last four are decoration. */
 const L: Callout[] = [
-  { label: "OS 14.2", side: "l", row: 0, at: [742, 240] },
-  { label: "AV DEFS 2d", side: "l", row: 1, at: [752, 380] },
+  { label: "OS VERSION", side: "l", row: 0, at: [742, 240] },
+  { label: "PATCH 30d", side: "l", row: 1, at: [752, 380] },
   { label: "FIREWALL", side: "l", row: 2, at: [790, 500], min: true },
   { label: "DISK ENC", side: "l", row: 3, at: [CX - 236, 566], min: true },
   { label: "SECURE BOOT", side: "l", row: 4, at: [CX - 350, 668], min: true },
   { label: "TPM 2.0", side: "l", row: 5, at: [CX - 320, 856], min: true },
-  { label: "MEMORY TEST", side: "l", row: 6, at: [CX - 270, 912] },
-  { label: "CPU HEALTH", side: "l", row: 7, at: [CX - 30, 872] },
-  { label: "FAN RPM OK", side: "l", row: 8, at: [CX + 210, 820] },
-  { label: "THERMALS OK", side: "l", row: 9, at: [CX + 24, 866] },
-  { label: "KEYBOARD OK", side: "l", row: 10, at: [CX - 310, 690] },
-  { label: "TOUCHPAD OK", side: "l", row: 11, at: [CX - 94, 710] },
+  { label: "ANTIVIRUS", side: "l", row: 6, at: [CX - 270, 912] },
+  { label: "AV DEFS 2d", side: "l", row: 7, at: [CX - 30, 872] },
 ];
 const R: Callout[] = [
-  { label: "BIOS 1.18.0", side: "r", row: 0, at: [1176, 320], min: true },
-  { label: "FW UPTODATE", side: "r", row: 1, at: [1152, 640] },
-  { label: "DISPLAY OK", side: "r", row: 2, at: [1165, 420] },
-  { label: "CAMERA OK", side: "r", row: 3, at: [956, 244] },
-  { label: "MIC ARRAY OK", side: "r", row: 4, at: [980, 246] },
-  { label: "WIFI 6 OK", side: "r", row: 5, at: [CX + 111, 1051], min: true },
-  { label: "BT 5.2 OK", side: "r", row: 6, at: [CX + 71, 1050] },
-  { label: "I/O PORTS OK", side: "r", row: 7, at: [CX + 114, 1045] },
-  { label: "STORAGE SMART", side: "r", row: 8, at: [CX - 15, 990] },
-  { label: "BATTERY HEALTH", side: "r", row: 9, at: [CX + 168, 1177], min: true },
-  { label: "CHASSIS INTEGRITY", side: "r", row: 10, at: [CX + 346, 1364] },
-  { label: "PHYSICAL LOCK", side: "r", row: 11, at: [CX + 69, 1470], min: true },
+  { label: "DOMAIN JOIN", side: "r", row: 0, at: [1176, 320], min: true },
+  { label: "DEVICE CERT", side: "r", row: 1, at: [1152, 640] },
+  { label: "SCREEN LOCK", side: "r", row: 2, at: [1165, 420] },
+  { label: "DEVICE ID", side: "r", row: 3, at: [956, 244] },
+  { label: "ROOT CHECK", side: "r", row: 4, at: [980, 246] },
+  { label: "USB STORAGE", side: "r", row: 5, at: [CX + 111, 1051], min: true },
+  { label: "DEV TOOLS", side: "r", row: 6, at: [CX + 71, 1050] },
+  { label: "RISK SCORE", side: "r", row: 7, at: [CX + 114, 1045] },
 ];
-const CALLOUTS: Callout[] = Array.from({ length: 12 }, (_, i) => [L[i], R[i]]).flat();
+const CALLOUTS: Callout[] = Array.from({ length: L.length }, (_, i) => [L[i], R[i]]).flat();
 const calloutWin = (idx: number) => {
   const a = 0.45 + idx * 0.0145;
   return { a: f2(a), b: f2(a + 0.09) };

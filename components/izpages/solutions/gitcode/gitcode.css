@@ -559,8 +559,14 @@
   position: absolute;
   inset: 0;
   margin: 0;
-  padding: var(--sp-4);
+  padding: var(--sp-3);
   list-style: none;
+  /* TOP LAYER, EXPLICITLY. The complaints are the point of this card
+     and they must never be covered by the globe canvas, the rig, or
+     anything the next section puts over the top. The field beside
+     them clips its own contents; these are a sibling of it precisely
+     so they can sit over the drawing and past its edge. */
+  z-index: 40;
 }
 
 /* Narrow enough to clear the centre column. The VPN box is 26 of
@@ -569,16 +575,22 @@
    subject. */
 .izvt-line {
   position: absolute;
-  width: min(38%, 178px);
+  /* Wider than the old min(38%, 178px). The stage is half as tall
+     now, so a bubble that wrapped to four lines ate the card; given
+     more width the same sentence takes two. The centre lane is still
+     clear: the VPN box is 17 of 100 stage units, so two bubbles at
+     42% leave it to itself. */
+  width: min(36%, 196px);
   display: flex;
   align-items: flex-start;
   gap: var(--sp-2);
   opacity: 0;
+  z-index: 1;
 }
-.izvt-line[data-at="tl"] { left: var(--sp-4); top: var(--sp-4); }
-.izvt-line[data-at="tr"] { right: var(--sp-4); top: var(--sp-4); }
-.izvt-line[data-at="bl"] { left: var(--sp-4); bottom: var(--sp-4); }
-.izvt-line[data-at="br"] { right: var(--sp-4); bottom: var(--sp-4); }
+.izvt-line[data-at="tl"] { left: var(--sp-2); top: var(--sp-2); }
+.izvt-line[data-at="tr"] { right: var(--sp-2); top: var(--sp-2); }
+.izvt-line[data-at="bl"] { left: var(--sp-2); bottom: var(--sp-2); }
+.izvt-line[data-at="br"] { right: var(--sp-2); bottom: var(--sp-2); }
 
 .izvt-face {
   flex: none;
@@ -587,24 +599,31 @@
 
 .izvt-bubble {
   display: grid;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
   border: var(--bw) solid var(--line-strong);
   border-radius: var(--r-card);
   background: var(--surface);
-  box-shadow: var(--panel-sh);
-  padding: var(--sp-3);
+  /* A real shadow, not the panel's. These float over a drawing now
+     rather than sitting on the page, and --panel-sh is `none` in
+     dark, which left them edge-only against the globe. */
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.32);
+  padding: var(--sp-3) var(--sp-4);
 }
 .izvt-bubble b {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: var(--fs-micro);
+  /* was --fs-micro, the same size as the sentence under it, which
+     made the name and the complaint one grey block */
+  font-size: 0.68rem;
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
   color: var(--tx-mute);
 }
 .izvt-bubble span {
-  font-size: var(--fs-micro);
+  /* --fs-micro is ~11px. These are the only words on the card and a
+     reader is meant to read them, not register that someone spoke. */
+  font-size: 0.82rem;
   line-height: 1.45;
   color: var(--tx);
 }

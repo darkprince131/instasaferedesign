@@ -40,10 +40,14 @@ type Step = { label: string; sub: string; Icon: Icon; state: "ok" | "pending" };
 const STEPS: Step[] = [
   { label: "Password", sub: "Verified against the directory", Icon: Lock, state: "ok" },
   { label: "Device trust", sub: "This device is enrolled", Icon: Monitor, state: "ok" },
-  { label: "Location", sub: "Bangalore, India", Icon: MapPin, state: "ok" },
-  { label: "Risk assessment", sub: "Risk score is low", Icon: ShieldCheck, state: "ok" },
+  { label: "Location", sub: "Bengaluru, India", Icon: MapPin, state: "ok" },
+  /* "Risk assessment · Risk score is low" implied a risk engine
+     running on every sign-in. Adaptive step-up is real, but it runs
+     on risk profiles and only where they are configured, so the
+     default sign-in shows the policy that actually decided it. */
+  { label: "Policy", sub: "Finance group", Icon: ShieldCheck, state: "ok" },
   { label: "Second factor", sub: "Waiting for approval", Icon: Numpad, state: "pending" },
-  { label: "Access decision", sub: "Finalising", Icon: SealCheck, state: "pending" },
+  { label: "Access decision", sub: "Granting access", Icon: SealCheck, state: "pending" },
 ];
 
 export function MfaHeroScene() {
@@ -59,12 +63,14 @@ export function MfaHeroScene() {
         <div className="mfah-who">
           <div>
             <span className="mfah-mono mfah-dim">User</span>
-            <b>alen.j@instasafe.com</b>
+            {/* the customer's own tenant, not ours — one persona across
+                the site */}
+            <b>alen.joseph@acme.in</b>
           </div>
           <div>
             <span className="mfah-mono mfah-dim">Device</span>
             <b>MacBook Pro 14&quot; · macOS 14.4</b>
-            <i>Bangalore, India · 08:42 AM IST</i>
+            <i>Bengaluru, India · 08:42 AM IST</i>
           </div>
         </div>
 

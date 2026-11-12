@@ -207,7 +207,9 @@ const FACTORS: { label: string; Icon: Icon; on?: boolean }[] = [
   { label: "TOTP", Icon: Clock },
   { label: "Push", Icon: DeviceMobile, on: true },
   { label: "Biometric", Icon: Fingerprint },
-  { label: "Hardware key", Icon: Key, on: true },
+  /* "Security key", not "Hardware key": one name for FIDO2/WebAuthn
+     across the site, matching the MFA page's method list. */
+  { label: "Security key", Icon: Key, on: true },
   { label: "SMS OTP", Icon: ChatText },
   { label: "Email OTP", Icon: Envelope },
 ];
@@ -228,7 +230,11 @@ export function MockMfaDoor({ url = "app.acme.in/sign-in" }) {
 
         {/* the tray, inside the same window */}
         <span className="izm-tray">
-          <span className="izm-group">Group: Finance · profile 2 of 5</span>
+          {/* The count came off: "profile 2 of 5" put a ceiling on
+              auth profiles that does not exist, and it disagreed with
+              the 8 quoted elsewhere. What the line is for is saying
+              the factor comes from the GROUP, which it still does. */}
+          <span className="izm-group">Group: Finance · auth profile</span>
           <span className="izm-chips">
             {FACTORS.map((f, i) => (
               <span

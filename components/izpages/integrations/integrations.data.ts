@@ -33,6 +33,11 @@ export type Integration = {
   /** light-ink variant, only where the default is ink-on-white */
   dark?: string;
   blurb: string;
+  /** A product that has a page of its own. Carrying this turns the
+      card into a link and marks it as one — most entries here are a
+      logo and a line, and the few with somewhere to go have to look
+      different or nobody finds them. */
+  href?: string;
 };
 
 export type Category = {
@@ -97,8 +102,18 @@ export const CATEGORIES: Category[] = [
     items: [
       { name: "Salesforce", logo: "salesforce.svg", blurb: "SAML sign-on with the factor decided by the user's group, not the app." },
       { name: "Jira", logo: "jira.svg", blurb: "One login into the tracker, and one action that removes a leaver from it." },
-      { name: "GitLab", logo: "gitlab.svg", blurb: "OpenID Connect sign-on for the platform and its CI, on the same policy." },
-      { name: "GitHub", logo: "github.svg", blurb: "SAML sign-on for the organisation, with repository access behind the tunnel." },
+      {
+        name: "GitLab",
+        logo: "gitlab.svg",
+        blurb: "OpenID Connect sign-on for the platform and its CI, on the same policy.",
+        href: "/solutions/secure-access-for-gitlab/",
+      },
+      {
+        name: "GitHub",
+        logo: "github.svg",
+        blurb: "SAML sign-on for the organisation, with repository access behind the tunnel.",
+        href: "/solutions/secure-access-for-github/",
+      },
       { name: "Slack", logo: "slack.svg", blurb: "OAuth sign-on, so leaving the directory closes the workspace too." },
       { name: "Zoom", logo: "zoom.svg", blurb: "SAML sign-on for the meeting account, with the same second factor." },
       { name: "SAP", logo: "sap.svg", blurb: "Reach the SAP portal over a per-app tunnel — no inbound port, no VPN." },
@@ -159,8 +174,18 @@ export const CATEGORIES: Category[] = [
     items: [
       { name: "Terraform", logo: "terraform.svg", blurb: "Declare resources, policies and groups as code and apply them with the rest of your estate." },
       { name: "Jenkins", logo: "jenkins.svg", blurb: "Give a build agent a scoped identity instead of a shared credential." },
-      { name: "GitHub", logo: "github.svg", blurb: "Secure workflows and Codespaces without handing a runner network-wide reach." },
-      { name: "GitLab", logo: "gitlab.svg", blurb: "Bring per-app access into the CI pipeline, scoped to the job that needs it." },
+      {
+        name: "GitHub",
+        logo: "github.svg",
+        blurb: "Secure workflows and Codespaces without handing a runner network-wide reach.",
+        href: "/solutions/secure-access-for-github/",
+      },
+      {
+        name: "GitLab",
+        logo: "gitlab.svg",
+        blurb: "Bring per-app access into the CI pipeline, scoped to the job that needs it.",
+        href: "/solutions/secure-access-for-gitlab/",
+      },
       { name: "Bitbucket", logo: "bitbucket.svg", blurb: "Repository access on the same policy as everything else the developer touches." },
       { name: "Kubernetes", logo: "kubernetes.svg", blurb: "Manage gateways and resources declaratively from inside the cluster." },
     ],

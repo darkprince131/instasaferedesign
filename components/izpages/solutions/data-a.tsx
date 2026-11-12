@@ -1,4 +1,5 @@
 "use client";
+import { IzCodeSpotlight } from "./IzCodeSpotlight";
 import {
   AppWindow,
   Archive,
@@ -450,6 +451,34 @@ export const BODIES_A: SolutionBodies = {
         ],
       },
       { kind: "scenes" },
+      /* Source code, handed off to the pages that answer it properly.
+         It sits after the use-case scenes and before the outcomes:
+         the scenes have just shown who is getting access to what, and
+         the repository is the one destination among them where the
+         answer is a different page rather than another row. */
+      {
+        kind: "node",
+        id: "source-code",
+        node: (
+          <IzCodeSpotlight
+            /* the real mark, flat and in its own colours — the tanuki
+               cannot be extruded from the SVG we ship; see the note
+               at the top of IzCodeSpotlight */
+            art="logo"
+            logo="gitlab.svg"
+            logoAlt="GitLab"
+            eyebrow="Source code"
+            heading="Remote access to your repositories is its own problem."
+            emphasis="its own problem"
+            body={[
+              "A repository is not an application you publish to staff — it is the thing an attacker is working towards, reached by developers at home, by contractors on their own laptops, and by CI runners that never sleep. Giving all three a VPN gives all three the network.",
+              "InstaSafe puts GitLab and GitHub behind the same access decision as everything else on this page: verified user, checked device, one application rather than a route into the estate. Self-hosted servers stop answering the internet; cloud organisations accept only your own egress address.",
+            ]}
+            ctaLabel="Secure access for GitLab"
+            ctaHref="/solutions/secure-access-for-gitlab/"
+          />
+        ),
+      },
       {
         kind: "outcomes",
         tag: "OUTCOMES",

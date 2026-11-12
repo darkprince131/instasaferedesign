@@ -247,3 +247,55 @@
 @media (prefers-reduced-motion: reduce) {
   .itg-card:hover { transform: none; }
 }
+
+/* ============================================================
+   Linked cards — the few products with a page of their own
+
+   The link covers the whole card rather than sitting inside it as a
+   "read more". At this tile size a second target inside the card is
+   one nobody hits cleanly, and the hover lift the card already has
+   then means two different things depending on where the cursor is.
+   ============================================================ */
+.itg-card.is-linked {
+  /* the anchor becomes the grid; the li is only the frame */
+  display: block;
+  padding: 0;
+}
+.itg-card.is-linked:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+.itg-cardlink {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  /* `.iz a` sets its own colour at a specificity a bare class loses
+     to, and this one has to inherit so the name and blurb inside
+     keep the ink they have on every other card. */
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+}
+.itg-cardlink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* THE INDICATOR. Without it a linked card is indistinguishable from
+   the sixty around it until a cursor happens to cross it — and on a
+   touch screen, never. */
+.itg-more {
+  display: inline-block;
+  margin-top: var(--sp-2);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+.itg-cardlink:hover .itg-more { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .itg-card.is-linked { transition: border-color var(--dur) var(--ease); }
+}
