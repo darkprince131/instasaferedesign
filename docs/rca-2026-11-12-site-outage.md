@@ -1,0 +1,194 @@
+# RCA — instasafe.com outage, 12 November 2026
+
+**Status:** resolved, with a temporary workaround still in place on the server
+**Severity:** full site outage, ~3h25m
+**Author:** prepared from the deploy logs, pm2 logs and the server state
+
+---
+
+## Summary
+
+instasafe.com returned errors for roughly three and a half hours on
+12 November 2026 after a routine deploy. No data was lost and nothing
+was compromised.
+
+The cause was not traffic, and the site is not heavy — the running
+application uses about **21–65 MB**. The cause is that **the production
+server builds the site in place, on top of the copy it is currently
+serving**. The moment a build starts, the live site has nothing to
+serve. If that build then fails, the site stays down until a later
+build succeeds.
+
+That is a design fault in the deploy process, not a one-off. It has
+been latent since the current deploy script was written and would have
+fired on any failed build.
+
+---
+
+## Impact
+
+| | |
+| --- | --- |
+| Window | approx. 14:00 – 17:24 UTC, 12 Nov 2026 (~3h25m) |
+| Scope | every page on instasafe.com |
+| Symptom | `Internal: NoFallbackError` on every request |
+| Data loss | none |
+| Security impact | none |
+| Detection | by a person noticing, not by monitoring |
+
+---
+
+## What actually happened
+
+### 1. The build deletes what the site is serving
+
+`~/deploy.sh` on the app box runs, in order:
+
+```
+git reset --hard origin/main
+npm ci
+npm run build          # <- Next writes into ./.next, in place
+pm2 restart instasafe-web
+```
+
+`next start` serves from `./.next`. `next build` **clears and rewrites
+that same directory**. There is one copy and the build destroys it
+before producing a replacement.
+
+From the first seconds of the build, the live process has no page
+manifests. Every request from that point returned `NoFallbackError`,
+which is exactly what fills the pm2 error log for this window.
+
+**The site was down before anything went wrong.** A successful build
+would have ended the outage in a few minutes and nobody would have
+noticed. Everything below is about why it did not end quickly.
+
+### 2. The build failed on a transient network fetch
+
+The first build died on:
+
+```
+Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+```
+
+This is the Google Fonts loader failing to fetch at build time. It is
+intermittent — the same failure occurred twice on a local machine the
+same day and passed on retry, and `fonts.googleapis.com` answered 200
+from the box when tested afterwards.
+
+`deploy.sh` runs `set -euo pipefail`, so the script aborted at the
+build and **never reached `pm2 restart`**. That is correct behaviour
+in isolation: it refused to restart into a broken build. But because
+the build had already destroyed the serving copy, "abort safely" left
+the site down rather than leaving it untouched.
+
+### 3. Recovery was slow because the box cannot comfortably build
+
+The box is **2 vCPU / 908 MB RAM** with 2 GB swap.
+
+The retry compiled in 5.5 minutes and then stalled in the TypeScript
+checking pass, thrashing against swap for over fifteen minutes with no
+progress. That pass is what turned a short outage into a long one.
+
+Recovery was achieved by skipping type checking and linting for that
+build — safe, because `tsc --noEmit` had already passed on the
+developer machine before the commit — rebuilding, and restarting.
+
+### 4. A correction to an earlier statement
+
+During the incident the kernel log was read as showing OOM kills.
+Those entries are dated **6 September 2026** and are unrelated. There
+is no evidence the kernel killed the application on 12 November. The
+mechanism was the missing build directory, not an OOM kill.
+
+---
+
+## Timeline (UTC, 12 Nov 2026)
+
+| Time | Event |
+| --- | --- |
+| ~13:56 | `deploy.sh` starts; repo reset to `211d877`; `npm ci` |
+| ~14:00 | `next build` begins and clears `.next` — **site down from here** |
+| ~14:05 | Build fails on the Google Fonts fetch; script aborts before restart |
+| 14:05–16:52 | Site serving `NoFallbackError`; failure not yet noticed |
+| 16:52 | Rebuild started |
+| ~16:58 | Compiled in 5.5 min, then stalls in the TypeScript pass |
+| ~17:07 | Confirmed still stalled; box thrashing, 181 MB free |
+| ~17:10 | Build killed; type check and lint disabled for this build |
+| 17:24 | Build succeeds, `pm2 restart`, **site back up** |
+
+Times are taken from deploy log modification times; the start of the
+outage is inferred from when the build began rather than measured, so
+treat ~14:00 as approximate.
+
+---
+
+## Root cause
+
+**In-place builds on the production host, with no second copy and no
+rollback.**
+
+Three contributing factors, each of which made it worse:
+
+1. **No atomicity** — the build writes over the live artefacts instead
+   of building beside them and switching once it succeeds.
+2. **An undersized host doing heavy work** — the box serves the site in
+   65 MB and then has to run a 265-route production build, including a
+   type check, in 908 MB. Build and serve compete for the same memory.
+3. **No monitoring** — nothing alerted. The outage was found by a
+   person, hours in. Mean time to *detect* was most of the downtime.
+
+A fourth, honest point: the deploy was run without a tested rollback
+path. The first failed build left no previous build to fall back to,
+and that possibility was not checked before starting.
+
+---
+
+## What is still outstanding
+
+**`next.config.ts` on the server is modified and uncommitted.** It
+carries `typescript.ignoreBuildErrors` and `eslint.ignoreDuringBuilds`,
+added during recovery. Because `deploy.sh` begins with
+`git reset --hard origin/main`, **the next deploy will discard it and
+reintroduce the slow type-check pass that extended this outage.**
+
+The original file is saved at `/tmp/next.config.ts.orig` on the box.
+This must be resolved before the next deploy, either by committing the
+change deliberately or by moving type checking into CI.
+
+---
+
+## Remediation
+
+### Immediate — before the next deploy
+
+| # | Action | Why |
+| --- | --- | --- |
+| 1 | Make deploys atomic: build into a new directory, switch only on success, keep the previous build | A failed build stops being an outage |
+| 2 | Move type check and lint out of the deploy build | They are the slowest part and are already run before commit |
+| 3 | Add uptime monitoring with alerting | 3h25m of downtime, none of it detected automatically |
+
+### Structural — move the build off the production box
+
+The server should not compile the site at all. It should receive a
+finished build and restart.
+
+This also resolves a second problem visible today: the repository lives
+in a **personal GitHub account** (`darkprince131/instasaferedesign`)
+and the production box pulls from it with a deploy key. Company
+infrastructure depending on an individual's personal account is a
+continuity risk independent of this incident.
+
+The migration plan is in **`docs/cicd-migration-gitlab.md`**.
+
+---
+
+## What went right
+
+- `set -euo pipefail` stopped the script from restarting into a broken
+  build. Without it the failure would have been harder to diagnose.
+- No data was lost, nothing was exposed, and the fix required no
+  database or content recovery.
+- The repository already carries a working `.gitlab-ci.yml` for the
+  private preview, so the CI move starts from something proven rather
+  than from nothing.
