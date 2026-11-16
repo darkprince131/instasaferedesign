@@ -15,8 +15,43 @@ import { GLOSSARY_REDIRECTS, REDIRECTS } from "./lib/redirects";
    index. Production builds run without the variable and are unaffected. */
 const PREVIEW = process.env.NEXT_EXPORT === "1";
 
+/* THE PRODUCTION BOX SKIPS THE TYPE CHECK. DELIBERATELY. OFF BY DEFAULT.
+
+   `next build` runs tsc and eslint over 265 routes. On a developer
+   machine that costs about 90 seconds. On the app box — 2 vCPU, 908 MB
+   RAM — it costs eighteen minutes of thrashing against swap, and it is
+   eighteen minutes during which the site is DOWN, because `next build`
+   clears the `.next` directory that `next start` is serving from. That
+   pass is what turned a five-minute deploy into a 3h25m outage on
+   12 Nov 2026 and a 1h15m one on 16 Nov. Both are written up in
+   docs/rca-2026-11-12-site-outage.md.
+
+   Skipping it on the box is safe for exactly one reason: `tsc --noEmit`
+   is run before the commit, so the box's pass is a duplicate of a check
+   that has already passed on the same code. KEEP THAT TRUE. The day
+   something ships without being type-checked somewhere, this becomes
+   what it looks like — a disabled safety net.
+
+   It is an env var rather than a plain `true` because an unconditional
+   skip would disable type checking for every local build as well, which
+   is where the check actually earns its keep. deploy.sh on the box
+   exports SKIP_TYPECHECK=1; nothing else sets it.
+
+   This also replaces a hand-edit that lived UNCOMMITTED on the server
+   after the first outage. `deploy.sh` starts with `git reset --hard`,
+   so that copy was silently destroyed by the next deploy and the slow
+   pass came back — which is what made the second outage slow. A
+   committed switch cannot be wiped by a reset. */
+const SKIP_TYPECHECK = process.env.SKIP_TYPECHECK === "1";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  ...(SKIP_TYPECHECK
+    ? {
+        typescript: { ignoreBuildErrors: true },
+        eslint: { ignoreDuringBuilds: true },
+      }
+    : {}),
   /* `X-Powered-By: Next.js` names the framework and version family to
      anyone scanning, and buys nothing. Caddy also strips it at the edge;
      this removes it at the source so a change to the edge config cannot

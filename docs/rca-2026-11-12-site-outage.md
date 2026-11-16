@@ -146,15 +146,36 @@ and that possibility was not checked before starting.
 
 ## What is still outstanding
 
-**`next.config.ts` on the server is modified and uncommitted.** It
-carries `typescript.ignoreBuildErrors` and `eslint.ignoreDuringBuilds`,
-added during recovery. Because `deploy.sh` begins with
-`git reset --hard origin/main`, **the next deploy will discard it and
-reintroduce the slow type-check pass that extended this outage.**
+### ~~`next.config.ts` on the server is modified and uncommitted~~ — CLOSED 16 Nov 2026
 
-The original file is saved at `/tmp/next.config.ts.orig` on the box.
-This must be resolved before the next deploy, either by committing the
-change deliberately or by moving type checking into CI.
+**It happened exactly as predicted here, before it was closed.** The
+server copy carried `typescript.ignoreBuildErrors` and
+`eslint.ignoreDuringBuilds`, added during recovery on 12 Nov. The next
+deploy — 16 Nov — began with `git reset --hard origin/main`, silently
+destroyed it, and reinstated the eighteen-minute type-check pass. A
+second deploy that day stalled in that pass and the site was down for
+roughly 1h15m. The warning in this section was correct and was not
+acted on in time.
+
+It is now a committed switch, which a reset cannot wipe:
+
+- `next.config.ts` reads `SKIP_TYPECHECK`. **Off by default**, so local
+  and CI builds still type-check; an unconditional skip would have
+  disabled the check where it actually earns its keep.
+- `~/deploy.sh` on the box exports `SKIP_TYPECHECK=1` before
+  `npm run build`. Backup of the previous script:
+  `/tmp/deploy.sh.before-1116`.
+- Verified rather than assumed: `SKIP_TYPECHECK=1 npm run build`
+  produces zero `Running TypeScript` lines and exits 0, while every
+  other build log in this repository contains that line.
+
+**This is a mitigation, not the fix.** It shortens the window; it does
+not remove it. The site is still down for the duration of every build,
+because the build still destroys the directory being served. Item 1 of
+the remediation table below is the actual fix and is still open.
+
+The 12 Nov original is at `/tmp/next.config.ts.orig` on the box; the
+16 Nov hand-patched copy is at `/tmp/next.config.ts.before-1116`.
 
 ---
 
