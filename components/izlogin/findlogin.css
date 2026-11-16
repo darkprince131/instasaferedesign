@@ -185,12 +185,19 @@
    something they do not know and cannot check. So this says the one
    true thing loudly and stops.
 
-   An accent bar rather than a box: a second bordered panel inside a
-   bordered card reads as a nested form, and this is a statement. */
+   THE EMPHASIS IS TYPE, NOT A BAR. This had a 3px accent border down
+   its left edge, which is the stock "callout" of every generated
+   interface and reads as a component rather than as a sentence someone
+   meant. The hierarchy works without it: the statement is set at
+   display scale against 14.5px body copy and sits in its own space,
+   which is the same way every other section on this site raises its
+   voice. The hairline above it is the site's own rule weight, matching
+   .izfl-stuck and the FAQ items rather than introducing a second
+   idiom. */
 .izfl-notice {
-  margin: var(--sp-2) 0 0;
-  padding-left: clamp(var(--sp-4), 2.5vw, var(--sp-5));
-  border-left: 3px solid var(--accent);
+  margin: var(--sp-5) 0 0;
+  padding-top: var(--sp-5);
+  border-top: var(--bw) solid var(--line-strong);
 }
 
 .izfl-notice-h {
