@@ -141,19 +141,30 @@ function NoMatch({ domain }: { domain?: string }) {
   );
 }
 
+/* THE DESTINATION IS NOT PRINTED. The hostname used to sit in mono type
+   under the button, on the reasoning that a login portal is a thing
+   people are told to be suspicious of, so showing where they are going
+   is a courtesy. In practice it put a customer's access hostname on
+   screen for anyone who got this far, which is the one thing this
+   feature is supposed to hand out sparingly: it can be read over a
+   shoulder, screenshotted, or scraped off a rendered page without ever
+   clicking. The button carries the same address and does the same
+   thing, so nothing is lost but the copy-and-keep.
+
+   The href is still in the markup, because this has to stay an ordinary
+   link — keyboard, middle-click, "open in new tab" and screen readers
+   all depend on it. Anyone reading the page source still sees it. This
+   removes the casual read, not the determined one. */
 function GoButton({ href, product, outcome }: { href: string; product: ProductKey; outcome: string }) {
   return (
-    <>
-      <a
-        className="izfl-btn izfl-btn-pri"
-        href={href}
-        onClick={() => track("redirect_click", { login_product: product, login_outcome: outcome })}
-      >
-        Go to your login page
-        <Arrow />
-      </a>
-      <p className="izfl-url">{href.replace(/^https?:\/\//, "").replace(/\/$/, "")}</p>
-    </>
+    <a
+      className="izfl-btn izfl-btn-pri"
+      href={href}
+      onClick={() => track("redirect_click", { login_product: product, login_outcome: outcome })}
+    >
+      Go to your login page
+      <Arrow />
+    </a>
   );
 }
 
@@ -334,8 +345,10 @@ export function IzLoginFinder({ variant = "page" }: { variant?: Variant } = {}) 
                     onClick={() => track("redirect_click", { login_product: o.product, login_outcome: "multi" })}
                   >
                     <b>{o.productName}</b>
+                    {/* Same rule as GoButton: the card is the thing you
+                        click, not a printed address. */}
                     <em>
-                      {o.loginUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                      Go to this login
                       <Arrow />
                     </em>
                   </a>
