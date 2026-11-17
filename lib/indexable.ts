@@ -109,6 +109,14 @@ export const SHIPPED: ReadonlySet<string> = new Set([
      rather than scaffolded, and the nav and the footer have to be
      allowed to link it, which the link audit gates on this list. */
   "/login",
+  /* Promoted 2026-11-18, the day it shipped. /academy is InstaSafe
+     Academy: a brand-new URL with a full bespoke body — learning
+     paths, the certification ladder, delivery formats, labs and the
+     audiences — and the footer has to be allowed to link it, which the
+     link audit gates on this list. The courses themselves live on the
+     learning platform, so the page is finished in the only sense that
+     matters here: nothing on it is a placeholder. */
+  "/academy",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

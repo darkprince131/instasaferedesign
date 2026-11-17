@@ -1,0 +1,571 @@
+/* ============================================================
+   /academy — InstaSafe Academy.
+
+   The hero is /careers' photographic hero, reused wholesale: the
+   route imports careers.css and the markup carries the same
+   `czr-hero czr-hero--shot` classes, so the two company pages open on
+   the same room and nothing about that hero is duplicated here. What
+   IS here is `izac-hero`, this page's own scrim (see below).
+
+   Everything below the hero is this sheet: a two-track grid with the
+   contents rail in the left track, GitLab's solution-page pattern.
+   The rail is a LAYOUT COLUMN rather than a floating gutter rail
+   (which is what components/izpages/solutions/IzDocNav is) because on
+   this page the structure is the content.
+
+   ▸ ONE BREAKPOINT THAT MATTERS ◂ below 1024px there is no room for
+   two tracks, so the grid collapses to one, the rail unsticks and
+   becomes a contents block above the body, and the markup does not
+   change. Below 640px that block is a single column.
+   ============================================================ */
+
+/* ============================================================
+   HERO SCRIM — why this page overrides the careers ramp
+
+   careers.css holds `--bg` at 0.90 to 40% of the hero height and
+   fades out by 76%, measured for a block that is eyebrow, headline,
+   rule, lead and one button. This hero carries a second button and a
+   badge row, so the copy runs to roughly 70% of the frame and the
+   last two elements were sitting on bare photograph: the badge row
+   and the tail of the lead land where the window light and the desk
+   lamps are, which is the brightest band in both exposures.
+
+   So: hold the background opaque longer and fade later. The stops
+   below put the whole copy block on the page's own background colour
+   in both themes, which is what makes the contrast a known quantity
+   rather than a function of what the photograph is doing. The picture
+   survives in the bottom third, where the desk and the chair are and
+   where there is no text at all. Re-measure if the copy block grows.
+   ============================================================ */
+.izac-hero .czr-shot::after {
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 0%,
+    var(--bg) 58%,
+    color-mix(in srgb, var(--bg) 85%, transparent) 70%,
+    color-mix(in srgb, var(--bg) 42%, transparent) 82%,
+    transparent 96%
+  );
+}
+
+/* On a phone the same copy wraps to roughly twice the lines, so the
+   badge row lands near the bottom of the frame instead of just past
+   its middle. Hold the background to 80% of the height there. The
+   tight phone crop is close to abstract anyway, so there is less
+   picture to lose. This overrides careers.css's own 720px ramp, which
+   is measured for the shorter careers block. */
+@media (max-width: 720px) {
+  .izac-hero .czr-shot::after {
+    background: linear-gradient(
+      to bottom,
+      var(--bg) 0%,
+      var(--bg) 80%,
+      color-mix(in srgb, var(--bg) 70%, transparent) 90%,
+      transparent 100%
+    );
+  }
+}
+
+/* The lead is `--tx-dim` by default. On a photographic hero that is
+   the line most at risk, and this one is long, so it takes full
+   `--tx`: still a quiet weight, no longer a contrast question. */
+.izac-hero .czr-hero-in .iz-lead {
+  color: var(--tx);
+}
+
+/* The badge row under the buttons. Not stats and not links: three
+   facts about the programme, set as quiet chips so they read as a
+   caption to the CTA rather than as a fourth call to action. */
+.izac-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3) var(--sp-5);
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.izac-hero-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+}
+.izac-hero-badges svg {
+  color: var(--orange-text);
+  flex: none;
+}
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+.izac-shell {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: clamp(var(--sp-8), 6vw, var(--sp-12));
+  padding-block: var(--sp-section);
+  align-items: start;
+}
+
+/* ============================================================
+   RAIL
+
+   ▸ NO INNER SCROLLBAR ◂ the first version was a sticky box with
+   `max-height` and `overflow-y: auto`, which gave the page a second
+   scroll area that swallowed the wheel whenever the pointer crossed
+   it. Seven rows fit any laptop screen; if the list grows past the
+   viewport, shorten the list rather than putting the scrollbar back.
+   ============================================================ */
+.izac-rail {
+  position: sticky;
+  /* the site nav is 66px and sticky; clear it, then air */
+  top: calc(var(--nav-h, 66px) + var(--sp-6));
+  min-width: 0;
+}
+
+.izac-rail-in {
+  display: grid;
+  gap: var(--sp-5);
+  padding-inline: var(--sp-5) var(--sp-3);
+  border-inline-start: 1px solid var(--line);
+}
+
+.izac-rail-label {
+  font: 600 var(--fs-label) / 1 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.izac-rail ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The link. SCOPED TO THE LIST, not to `.izac-rail a`: the catalogue
+   button at the foot of the rail is an anchor too, and the bare
+   descendant selector turned it into a two-column grid with a 16px
+   icon track and no icon in it — a 30px-wide pill with the label
+   wrapped to two lines inside it.
+
+   `--tx-dim`, not `--tx-mute`: mute fails AA on paper at this size
+   (measured on the footer pass). */
+.izac-rail ul a {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 7px 0;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--tx-dim);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.izac-rail ul a svg {
+  color: var(--tx-dim);
+  transition: color 0.15s ease;
+}
+.izac-rail ul a:hover,
+.izac-rail ul a:hover svg {
+  color: var(--tx);
+}
+
+/* Current section. The bar sits in the gutter the border already
+   occupies, so the active row does not shift its own text. */
+.izac-rail ul a.is-on,
+.izac-rail ul a.is-on svg {
+  color: var(--orange-text);
+}
+.izac-rail ul a.is-on {
+  position: relative;
+  font-weight: 600;
+}
+.izac-rail ul a.is-on::before {
+  content: "";
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: calc(-1 * var(--sp-5) - 1px);
+  width: 2px;
+  background: var(--orange);
+}
+
+/* The one button in the rail: the thing the page is for. A ghost
+   button rather than a link so it does not read as an eighth row. */
+.izac-rail-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  /* two words that must stay on one line: the pill is as wide as the
+     rail track, and a wrap inside a 36px-tall pill reads as a bug */
+  white-space: nowrap;
+  color: var(--tx);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.izac-rail .izac-rail-cta:hover {
+  border-color: var(--orange-text);
+  color: var(--orange-text);
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+.izac-body {
+  min-width: 0;
+}
+
+.izac-sec {
+  padding-block: var(--sp-12);
+  border-top: 1px solid var(--line);
+}
+.izac-sec:first-child {
+  padding-block-start: 0;
+  border-top: 0;
+}
+.izac-sec--last {
+  padding-block-end: 0;
+}
+
+.izac-sec .iz-h2 {
+  margin-top: var(--sp-4);
+}
+
+.izac-lead {
+  max-width: 68ch;
+  margin-top: var(--sp-5);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+.izac-sub {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-12);
+  font: 600 var(--fs-body) / 1.3 var(--body);
+  color: var(--tx);
+}
+.izac-sub svg {
+  color: var(--orange-text);
+}
+
+.izac-note {
+  max-width: 72ch;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--tx-dim);
+}
+
+/* ---------------- CARDS ---------------- */
+.izac-cards {
+  display: grid;
+  gap: var(--sp-4);
+  margin: var(--sp-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.izac-cards--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.izac-cards--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.izac-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-6);
+}
+.izac-card h3 {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font: 600 var(--fs-body) / 1.3 var(--body);
+  color: var(--tx);
+}
+.izac-card p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+.izac-ic {
+  display: block;
+  color: var(--orange-text);
+}
+
+/* The in-card link. `margin-top: auto` pins it to the bottom edge so
+   a row of cards with uneven copy still has its links on one line. */
+.izac-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--orange-text);
+  text-decoration: none;
+}
+.izac-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* the prerequisite line on a path card */
+.izac-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  font: 500 var(--fs-label) / 1 var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--tx-dim);
+}
+
+/* ---------------- CERTIFICATION TIERS ----------------
+   A ladder, so it is an <ol> that reads as rows rather than as three
+   price-style columns: the tiers are sequential, and a three-column
+   layout invites a comparison between peers, which these are not. */
+.izac-tiers {
+  margin: var(--sp-8) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-4);
+}
+.izac-tier {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding: var(--sp-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+}
+.izac-tier-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--orange-text);
+}
+.izac-tier-code {
+  display: inline-block;
+  font: 600 var(--fs-label) / 1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izac-tier-body h3 {
+  margin: var(--sp-2) 0;
+  font: 600 var(--fs-h3) / 1.25 var(--disp);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+.izac-tier-body p {
+  margin: 0;
+  max-width: 70ch;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--tx-dim);
+}
+.izac-tier-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin: var(--sp-5) 0 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+.izac-tier-facts dt {
+  font: 600 var(--fs-label) / 1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+.izac-tier-facts dd {
+  margin: 6px 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--tx);
+}
+
+/* ---------------- BADGES ---------------- */
+.izac-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.izac-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  color: var(--tx);
+}
+.izac-badges svg {
+  color: var(--orange-text);
+  flex: none;
+}
+
+/* ---------------- FACTS ---------------- */
+.izac-facts {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-8) 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 76ch;
+}
+.izac-facts li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+.izac-facts svg {
+  margin-top: 1px;
+  color: var(--orange-text);
+}
+
+/* ---------------- SECTION CTA ----------------
+   Button plus one line of explanation, side by side: the line says
+   what is on the other end of the link, which a button label of four
+   words cannot. Wraps to a stack before the text gets narrow enough
+   to rag. */
+.izac-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4) var(--sp-6);
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--line);
+}
+.izac-cta .iz-btn {
+  gap: var(--sp-2);
+  flex: none;
+}
+.izac-cta p {
+  flex: 1 1 24ch;
+  margin: 0;
+  max-width: 48ch;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+/* ---------------- SPLIT ---------------- */
+.izac-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8);
+  margin-top: var(--sp-8);
+}
+.izac-split h3 {
+  margin: var(--sp-3) 0 var(--sp-2);
+  font: 600 var(--fs-body) / 1.3 var(--body);
+  color: var(--tx);
+}
+.izac-split p {
+  margin: 0;
+  max-width: 54ch;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--tx-dim);
+}
+.izac-btn {
+  margin-top: var(--sp-5);
+}
+
+/* ============================================================
+   NARROW
+   ============================================================ */
+@media (max-width: 1023px) {
+  .izac-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+    padding-block-start: var(--sp-10);
+  }
+  /* no second track, so the rail stops being a rail: a contents block
+     at the top of the page, in flow, not sticky */
+  .izac-rail {
+    position: static;
+  }
+  .izac-rail-in {
+    border-inline-start: 0;
+    padding-inline: 0;
+    border-block: 1px solid var(--line);
+    padding-block: var(--sp-5);
+  }
+  .izac-rail ul {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: var(--sp-2) var(--sp-6);
+  }
+  .izac-rail ul a.is-on::before {
+    display: none;
+  }
+  .izac-rail-cta {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 860px) {
+  .izac-cards--three,
+  .izac-cards--two,
+  .izac-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .izac-tier {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+  .izac-tier-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+  .izac-sec {
+    padding-block: var(--sp-10);
+  }
+}
+
+@media (max-width: 640px) {
+  .izac-rail ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izac-rail ul a,
+  .izac-rail ul a svg,
+  .izac-rail-cta {
+    transition: none;
+  }
+}

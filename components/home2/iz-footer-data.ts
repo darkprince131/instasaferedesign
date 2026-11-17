@@ -200,6 +200,12 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Why InstaSafe", href: "/why-instasafe-zero-trust/" },
       { label: "About Us", href: "/about-us/" },
       { label: "Partner Program", href: "/partners/" },
+      /* Added 2026-11-18 with /academy, in Company at the user's
+         direction: the Academy is a part of the company with its own
+         credentials and its own audience, not another thing to read
+         alongside the blog and the glossary. It sits beside Careers for
+         the same reason both are here. */
+      { label: "Academy", href: "/academy/" },
       { label: "Contact Us", href: "/contact-us/" },
       { label: "InstaSafe on GeM", href: "/instasafe-on-gem/" },
       { label: "Careers", href: "/careers/", badge: "We're hiring" },

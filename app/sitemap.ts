@@ -73,6 +73,10 @@ const BESPOKE = [
      for "InstaSafe login" ahead of the demo form, so that the end users
      who search it stop arriving as false leads. */
   "/login",
+  /* InstaSafe Academy. A new URL, advertised from day one: the training
+     queries it answers ("cybersecurity training", "zero trust training")
+     have never had a page on this site to rank. */
+  "/academy",
 ];
 
 const PRIORITY: Record<string, number> = {
