@@ -183,11 +183,49 @@ The 12 Nov original is at `/tmp/next.config.ts.orig` on the box; the
 
 ### Immediate — before the next deploy
 
-| # | Action | Why |
-| --- | --- | --- |
-| 1 | Make deploys atomic: build into a new directory, switch only on success, keep the previous build | A failed build stops being an outage |
-| 2 | Move type check and lint out of the deploy build | They are the slowest part and are already run before commit |
-| 3 | Add uptime monitoring with alerting | 3h25m of downtime, none of it detected automatically |
+| # | Action | Why | Status |
+| --- | --- | --- | --- |
+| 1 | Make deploys atomic: build into a new directory, switch only on success, keep the previous build | A failed build stops being an outage | **DONE 18 Nov 2026** (interim, see below) |
+| 2 | Move type check and lint out of the deploy build | They are the slowest part and are already run before commit | DONE 16 Nov 2026, `SKIP_TYPECHECK` |
+| 3 | Add uptime monitoring with alerting | 3h25m of downtime, none of it detected automatically | **STILL OPEN** |
+
+### Item 1, as built — 18 Nov 2026
+
+`next.config.ts` reads `NEXT_DIST_DIR`, default `.next`, so local builds
+are unchanged. The box alternates between `.next.a` and `.next.b`: the
+deploy builds into whichever is not live while the running process keeps
+serving the other, and traffic moves only at the pm2 restart, which is
+started with the same variable. Renaming a finished directory was
+rejected — the build records its own `distDir` in
+`required-server-files.json`, so a renamed directory names a path that
+no longer exists.
+
+Reference copies: `deploy/deploy.sh` and `deploy/rollback.sh`.
+
+Proved on the 18 Nov deploy rather than assumed: instasafe.com answered
+200 throughout the build, `.next` and `.next.a` both existed on disk,
+and the only interruption was the restart. Rollback is
+`~/rollback.sh` — a restart onto the previous directory, seconds, no
+rebuild. **The rollback path has not yet been exercised deliberately;**
+the RCA's own remediation plan asks for that, and it is still owed.
+
+Two things the script also fixes, both hazards the old one carried:
+
+- `npm ci` deletes `node_modules` while the live app is reading it. It
+  now runs only when the lockfile actually changed, and even then needs
+  `ALLOW_NPM_CI=1`, so it cannot happen by surprise.
+- The deploy checks for a `BUILD_ID` before switching and curls the
+  homepage after, so a bad build fails the deploy instead of becoming
+  an outage.
+
+**`~/deploy.sh` on the box is still the OLD in-place script.** The new
+one is installed beside it as `~/deploy-atomic.sh`. Anyone who runs
+`~/deploy.sh` out of habit gets the old behaviour and the old outage.
+Swapping them is one command and is the next thing to do:
+
+```bash
+ssh -i <pem> ubuntu@3.108.204.3   'cp ~/deploy.sh ~/deploy.sh.in-place.bak && cp ~/deploy-atomic.sh ~/deploy.sh'
+```
 
 ### Structural — move the build off the production box
 

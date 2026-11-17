@@ -8,8 +8,25 @@ copy of `Caddyfile` lives at `/etc/caddy/Caddyfile` on the app server.
 ## The shape of production
 
 `instasafe.com` resolves to a single app box running **Caddy** on 80/443 in
-front of **Next under pm2** on `127.0.0.1:3000`. Deploys are `~/deploy.sh`:
-`git reset --hard origin/main`, `npm ci`, `npm run build`, `pm2 restart`.
+front of **Next under pm2** on `127.0.0.1:3000`.
+
+Deploys are `deploy/deploy.sh` (on the box as `~/deploy-atomic.sh`, and it
+should replace `~/deploy.sh`): fetch and reset to `origin/main`, build into
+whichever of `.next.a` / `.next.b` is **not** live, check the build produced
+a `BUILD_ID`, restart pm2 with `NEXT_DIST_DIR` pointed at the new one, curl
+the homepage, and keep the previous build for rollback. `deploy/rollback.sh`
+restarts onto that previous build in seconds without rebuilding.
+
+The site stays up for the whole build. That is the point of it: the previous
+script built in place, and because `next build` clears the directory
+`next start` serves, every deploy took the site down until the build finished
+and left it down if the build failed. It did, twice — see
+`docs/rca-2026-11-12-site-outage.md`. The box should not be building at all;
+that is `docs/cicd-migration-gitlab.md`.
+
+`npm ci` is skipped unless the lockfile changed, because it deletes
+`node_modules` out from under the running app. When it must run, pass
+`ALLOW_NPM_CI=1` and expect a rough couple of minutes.
 
 Two paths do **not** belong to this app. They live on a **separate legacy
 instance at `172.31.28.21`**, which is private to the VPC and unreachable
