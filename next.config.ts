@@ -44,8 +44,32 @@ const PREVIEW = process.env.NEXT_EXPORT === "1";
    committed switch cannot be wiped by a reset. */
 const SKIP_TYPECHECK = process.env.SKIP_TYPECHECK === "1";
 
+/* WHICH DIRECTORY THIS BUILD WRITES TO, and which one `next start`
+   serves. Default `.next`, so nothing changes for a local build.
+
+   It exists so the production box can stop taking the site down to
+   deploy. `next build` CLEARS the directory it writes into, and
+   `next start` serves from that same directory, so building in place
+   on the serving host means the site has nothing to serve from the
+   first second of the build — that is the mechanism behind both the
+   12 Nov and 16 Nov outages (docs/rca-2026-11-12-site-outage.md).
+
+   With this switch the box builds into the colour that is NOT live
+   (`.next.a` / `.next.b`) while the running process keeps serving the
+   other one, and only a pm2 restart with the new value moves traffic
+   across. A failed build then changes nothing at all, and rolling
+   back is a restart with the previous colour rather than a rebuild.
+
+   It has to be read at BOTH build and run time, and pm2 is restarted
+   with the variable set, because `next start` resolves the directory
+   from this config. Renaming directories instead would leave the
+   build's own `required-server-files.json` naming a path that no
+   longer exists. */
+const DIST_DIR = process.env.NEXT_DIST_DIR || ".next";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  distDir: DIST_DIR,
   ...(SKIP_TYPECHECK
     ? {
         typescript: { ignoreBuildErrors: true },
