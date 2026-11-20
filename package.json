@@ -5,14 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "audit:links": "node lib/scripts/audit-links.mjs",
-    "test": "node --test lib/scripts/*.test.mjs components/izanswer/*.test.mjs",
+    "test": "node --test lib/scripts/*.test.mjs components/izanswer/*.test.mjs lib/exposure-check/*.test.ts",
     "prebuild": "node lib/scripts/audit-links.mjs",
     "build": "next build",
     "build:static": "node lib/scripts/build-static.mjs",
     "build:preview": "node lib/scripts/build-static.mjs --preview",
     "deploy:preview": "npm run build:preview && netlify deploy --dir=out",
     "deploy:live": "npm run build:static && netlify deploy --dir=out --prod",
-    "start": "next start"
+    "start": "next start",
+    "partner-kit": "node lib/scripts/partner-kit.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -23,6 +24,7 @@
     "@react-three/fiber": "^9.6.1",
     "clsx": "^2.1.1",
     "d3": "^7.9.0",
+    "docx": "^9.15.4",
     "framer-motion": "^12.40.0",
     "gsap": "^3.15.0",
     "lottie-react": "^2.4.1",
@@ -44,6 +46,7 @@
     "@types/node": "^25.9.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "playwright": "^1.65.0",
     "postcss": "^8.5.15",
     "puppeteer-core": "^25.10.0",
     "tailwindcss": "^4.3.1",

@@ -262,16 +262,6 @@ integration.push(
     highlight: ["GitLab", "and", "GitHub."],
     sub: "Give your developers fast, direct access to code. Keep everyone else out. InstaSafe connects verified users on trusted devices to GitLab and GitHub, without a VPN and without exposing your servers to the internet.",
     desc: "Zero Trust access to GitLab and GitHub. Take self-managed servers off the internet, make leaked tokens useless outside your path, and keep developers on the same URLs and git commands. No VPN.",
-  }),
-  P({
-    path: "/solutions/secure-access-for-github/architecture",
-    kind: "integration",
-    eyebrow: "Architecture brief",
-    title: "Secure Access for GitHub: Architecture Brief",
-    h1: "Secure access for GitHub, at the level your reviewers will ask about.",
-    highlight: ["your", "reviewers"],
-    sub: "Exposure inventory, eight threat scenarios with their residual risk, both deployment patterns, the operations answers and the six tests that verify the result.",
-    desc: "An architecture brief for securing GitHub Enterprise Server and GitHub Enterprise Cloud access: exposure inventory, eight threat scenarios with residual risk, both deployment patterns, and the verification tests.",
   })
 );
 

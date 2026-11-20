@@ -1,0 +1,403 @@
+/* ============================================================
+   The belt section of /conditional-access.
+
+   Outlined laptops drift left past a scanner line at the middle of
+   the screen. Right of it, a machine. At it, a cloud of orange pixels.
+   Left of it, the packet lines the gateway actually receives.
+
+   THE LAPTOP IS NOT REDRAWN HERE. Its chrome comes from
+   components/izpages/mfa/windowslogin.css, which the route already
+   imports. This sheet only sizes it, puts a boot screen on the glass,
+   and hangs the spec pills off it.
+   ============================================================ */
+
+.ca-sec-belt {
+  padding: var(--sp-section) 0 0;
+  position: relative;
+  overflow: clip;
+}
+
+.cab-belt {
+  --cw: 46vw;
+  --ch: 30vw;
+  --gap: 4.75vw;
+  position: relative;
+  width: 100%;
+  height: calc(var(--ch) + 140px);
+  margin-top: var(--sp-12);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.cab-belt.is-drag {
+  cursor: grabbing;
+}
+
+/* ── the three stacked layers ────────────────────────────────── */
+.cab-codes,
+.cab-cards {
+  position: absolute;
+  inset: 0;
+}
+/* the oldest code dissolves into the page as it runs off to the left */
+.cab-codes {
+  mask-image: linear-gradient(90deg, transparent 0, #000 24vw);
+}
+.cab-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cab-card,
+.cab-code {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: var(--cw);
+  height: var(--ch);
+  will-change: transform, clip-path;
+}
+
+/* ── the machine, and the pills hanging off it ───────────────── */
+.cab-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.cab-card[data-kind="specs"] {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 3cqw;
+}
+.cab-lap {
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+}
+
+/* windowslogin.css sizes the machine from --mw, and derives the deck
+   height as `calc(var(--mw) * .625 + 11px)`.
+
+   --mw MUST BE A LENGTH. Handing it `100%` made that calc resolve its
+   percentage against the DECK WRAPPER'S HEIGHT rather than the
+   machine's width, and the deck came out 1px tall: no keys, no
+   trackpad, just a hairline under the lid. So the machine is sized as
+   a share of the card width, which is itself a vw length. */
+.cab-machine {
+  --mw: calc(var(--cw) * 0.74);
+  --lidh: calc(var(--mw) * 0.625 + 11px);
+  width: var(--mw);
+  margin: 0;
+}
+.cab-card[data-kind="specs"] .cab-machine {
+  --mw: calc(var(--cw) * 0.55);
+}
+
+/* ── the boot screen on the glass ───────────────────────────
+   The lock screen from the Windows-login page, reduced to what reads
+   at this size: a clock in the corner, the person, their directory
+   account, a dead password field and a status line. Everything is in
+   cqw so one rule serves a 344px machine and a 463px one. */
+.cab-boot {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  color: #fff;
+  overflow: hidden;
+}
+/* the faint arc the real lock screen wears */
+.cab-arc {
+  position: absolute;
+  right: -18%;
+  top: -34%;
+  width: 92%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+}
+.cab-clock {
+  position: absolute;
+  left: 6cqw;
+  top: 5cqw;
+  display: grid;
+  gap: 0.4cqw;
+}
+.cab-clock b {
+  font-family: var(--body);
+  font-size: 9cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.cab-clock i {
+  font-style: normal;
+  font-family: var(--body);
+  font-size: 2.5cqw;
+  opacity: 0.8;
+}
+
+/* THE PROFILE IS THE SUBJECT. It was a 48px thumbnail lost in the
+   middle of the screen; the whole point of the shot is whose machine
+   this is, so it carries the composition. */
+.cab-who {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.6cqw;
+}
+.cab-who img {
+  width: 19cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 0.5cqw rgba(255, 255, 255, 0.22);
+}
+.cab-who b {
+  font-family: var(--body);
+  font-size: 5cqw;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.cab-who i {
+  font-style: normal;
+  font-family: var(--body);
+  font-size: 2.4cqw;
+  letter-spacing: 0.02em;
+  opacity: 0.66;
+  margin-top: -0.8cqw;
+}
+/* a dead password field: the machine is at the question, not past it */
+.cab-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 42cqw;
+  height: 6.4cqw;
+  margin-top: 1.2cqw;
+  padding: 0 2cqw;
+  border-radius: 0.8cqw;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.cab-field u {
+  text-decoration: none;
+  font-family: var(--body);
+  font-size: 2.6cqw;
+  opacity: 0.7;
+}
+.cab-field em {
+  position: absolute;
+  right: 2cqw;
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-right: 1px solid rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  transform: rotate(45deg);
+}
+.cab-foot {
+  position: absolute;
+  right: 5cqw;
+  bottom: 4cqw;
+  font-family: var(--body);
+  font-size: 2cqw;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  opacity: 0.5;
+}
+
+/* ── the spec pills, on leader lines ─────────────────────────
+   A vertical stack beside the machine, each pill joined back to it by
+   a hairline, the way a spec drawing calls out a part. */
+.cab-specs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6cqw;
+  min-width: 0;
+  /* the spine every leader runs back to */
+  border-left: var(--bw) solid color-mix(in srgb, var(--accent) 45%, transparent);
+  padding-left: 2.6cqw;
+}
+.cab-specs li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.cab-lead {
+  position: absolute;
+  left: -2.6cqw;
+  width: 2.6cqw;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.cab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9cqw;
+  padding: 0.7cqw 1.4cqw;
+  border-radius: var(--r-pill);
+  border: var(--bw) solid var(--line-strong);
+  background: var(--surface);
+  font-family: var(--body);
+  font-size: clamp(8px, 1.25cqw, 13px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--tx);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cab-pill svg {
+  flex: none;
+  color: var(--allow);
+}
+.cab-specs li[data-ok="no"] .cab-pill {
+  border-color: color-mix(in srgb, var(--deny) 55%, var(--line-strong));
+  color: var(--deny);
+}
+.cab-specs li[data-ok="no"] .cab-pill svg {
+  color: var(--deny);
+}
+
+/* ── the verdict side ───────────────────────────────────────
+   The answer, built out of the vocabulary of the machine that was just
+   read. It fills the card it replaces, so the two halves of the
+   picture carry the same weight. */
+.cab-code {
+  overflow: hidden;
+  visibility: hidden;
+  display: grid;
+  place-items: center;
+  padding: 4% 6%;
+}
+.cab-verdict {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+.cab-verdict text {
+  font-family: var(--mono);
+  font-weight: 500;
+  fill: var(--tx-dim);
+}
+/* the loose digits filling the thin stems: quieter than the phrases,
+   so they read as the grain of the letterform rather than as words */
+.cab-verdict text.cab-tick {
+  fill: var(--tx-mute);
+  opacity: 0.75;
+}
+
+/* ── the scanner ─────────────────────────────────────────────
+   Measured against the BELT. Positioned against the section it was
+   offset from the section's padded top edge, which ran the line up
+   through the heading and dropped the counter on the headline. */
+.cab-scan {
+  position: absolute;
+  left: 50%;
+  top: 56px;
+  width: 0;
+  height: calc(var(--ch) + 28px);
+  z-index: 4;
+  pointer-events: none;
+}
+.cab-scan i {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ff7a3c 0%, #ff5a1f 12%, #ff5a1f 88%, #ff7a3c 100%);
+  box-shadow:
+    0 0 10px 2px rgba(255, 90, 31, 0.85),
+    0 0 34px 10px rgba(255, 90, 31, 0.38);
+}
+/* the halo spills onto the machine side only, which is what makes the
+   line read as consuming the card rather than sitting behind it */
+.cab-scan b {
+  position: absolute;
+  left: 0;
+  top: 4%;
+  bottom: 4%;
+  width: 42px;
+  background: linear-gradient(90deg, rgba(255, 110, 50, 0.55), rgba(255, 110, 50, 0));
+  filter: blur(6px);
+}
+
+/* ── the counter riding on the line ──────────────────────────── */
+.cab-badge {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.cab-badge-label {
+  font-family: var(--body);
+  font-size: 11.5px;
+  color: var(--tx-mute);
+}
+.cab-badge-pill {
+  display: flex;
+  align-items: stretch;
+  height: 26px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  box-shadow: 0 0 18px rgba(255, 90, 31, 0.35);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.cab-num {
+  display: grid;
+  place-items: center;
+  padding: 0 11px 0 13px;
+  min-width: 7.5ch;
+  background: var(--accent);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.cab-pct {
+  display: grid;
+  place-items: center;
+  padding: 0 12px 0 10px;
+  background: #ffe1d3;
+  color: #d9430f;
+  font-size: 11px;
+}
+.cab-pct[data-bad="yes"] {
+  background: color-mix(in srgb, var(--deny) 22%, #fff);
+  color: var(--deny);
+}
+
+/* ── responsive ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .cab-belt {
+    --cw: 84vw;
+    --ch: 52vw;
+    --gap: 7vw;
+  }
+  .cab-codes {
+    mask-image: linear-gradient(90deg, transparent 0, #000 30vw);
+  }
+  /* the pills do not fit beside the machine at this width */
+  .cab-card[data-kind="specs"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cab-specs {
+    display: none;
+  }
+}
+
+

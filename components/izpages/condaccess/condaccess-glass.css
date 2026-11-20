@@ -1,0 +1,337 @@
+/* ============================================================
+   The glass section of /conditional-access.
+
+   IT FOLLOWS THE PAGE THEME. The first version pinned the band dark in
+   both, which put a black slab in the middle of a paper page looking
+   like a different website. Every colour here comes from the theme
+   tokens, so paper gets pale frosted glass on a warm field and dark
+   gets the smoked version, and the two read as one design.
+
+   THE CANVAS IS TRANSPARENT. The alert is the CSS layer underneath it
+   rather than a second render pass, so the wash spreads past the slab
+   into the whole band, costs nothing, and comes out of --deny like
+   every other refusal on the page.
+
+   Layer order, bottom to top: field, alert, static slab, canvas,
+   reveal.
+   ============================================================ */
+
+.ca-sec-glass {
+  padding: var(--sp-section) 0 0;
+}
+
+.ca-glassband {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--sp-12);
+  min-height: clamp(520px, 78svh, 880px);
+  overflow: clip;
+  background: var(--bg-2);
+  border-top: var(--bw) solid var(--line);
+  border-bottom: var(--bw) solid var(--line);
+  cursor: pointer;
+}
+.ca-glassband[data-phase="broken"],
+.ca-glassband[data-phase="breaking"] {
+  cursor: default;
+}
+
+/* ── the field the glass floats in ───────────────────────────── */
+.cgh-field,
+.cgh-alert {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cgh-field {
+  background:
+    radial-gradient(
+      120% 90% at 18% 6%,
+      color-mix(in srgb, var(--accent) 9%, transparent) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      90% 70% at 86% 94%,
+      color-mix(in srgb, var(--tx) 7%, transparent) 0%,
+      transparent 62%
+    ),
+    var(--bg-2);
+}
+/* PAPER NEEDS A DEEPER GROUND. The shards are near-white, so the field
+   has to sit below them or there is no figure, no gap and no cut. Dark
+   keeps --bg-2, which is already well under the smoked glass. */
+.iz[data-theme="paper"] .cgh-field {
+  background:
+    radial-gradient(120% 90% at 18% 6%, rgba(242, 72, 10, 0.1) 0%, transparent 58%),
+    radial-gradient(90% 70% at 86% 94%, rgba(20, 18, 12, 0.1) 0%, transparent 62%),
+    #e5e2da;
+}
+
+/* ── the alert ───────────────────────────────────────────────── */
+.cgh-alert {
+  opacity: 0;
+  transition: opacity 0.55s var(--ease);
+  background:
+    radial-gradient(
+      70% 55% at 50% 44%,
+      color-mix(in srgb, var(--deny) 38%, transparent) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      120% 80% at 50% 112%,
+      color-mix(in srgb, var(--deny) 24%, transparent) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      42% 32% at 10% 18%,
+      color-mix(in srgb, var(--deny) 18%, transparent) 0%,
+      transparent 72%
+    );
+}
+.ca-glassband[data-phase="breaking"] .cgh-alert,
+.ca-glassband[data-phase="broken"] .cgh-alert {
+  opacity: 1;
+}
+/* a slow breath once it has settled, so the broken state is not a
+   still image of a disaster */
+.ca-glassband[data-phase="broken"] .cgh-alert {
+  animation: cgh-breathe 5.5s var(--ease-linear) infinite;
+}
+@keyframes cgh-breathe {
+  0%,
+  100% {
+    opacity: 0.84;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ── the canvas ──────────────────────────────────────────────── */
+.cgh-stage {
+  position: absolute;
+  inset: 0;
+}
+.cgh-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── the static slab, for no WebGL ───────────────────────────── */
+.cgh-fallback {
+  position: absolute;
+  inset: clamp(16px, 8.5vh, 80px) clamp(16px, 5.5vw, 96px);
+  display: grid;
+  grid-template-rows: 10.8% 1fr;
+  gap: 14px;
+  pointer-events: none;
+}
+.ca-glassband[data-gl="on"] .cgh-fallback {
+  display: none;
+}
+.cgh-fb-bar,
+.cgh-fb-panel {
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface) 92%, var(--tx) 8%) 0%,
+    var(--surface) 55%,
+    color-mix(in srgb, var(--surface) 94%, var(--tx) 6%) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    0 24px 60px -30px color-mix(in srgb, var(--tx) 55%, transparent);
+}
+.cgh-fb-panel {
+  position: relative;
+}
+.cgh-fb-panel::after {
+  /* one hairline cut, so the static version still reads as shards */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    106deg,
+    transparent 0 43%,
+    var(--bg-2) 43% 44.1%,
+    transparent 44.1% 100%
+  );
+}
+
+/* ── the reveal: cinematic, in three beats ───────────────────
+   The tagline lands first and alone, then the paragraph saying what
+   just happened, then the way out. Each beat waits on the one before
+   it, which is the whole difference between a reveal and three things
+   appearing at once. */
+/* CENTRED, BECAUSE THE BREAK CLEARS THE WHOLE BAND. While the slab is
+   whole there is a composition to hang off, and the copy sat left for
+   it. Once the shards have gone the field is empty and symmetrical,
+   and type pinned to the left edge of an empty band reads as a column
+   that lost the thing it was beside. */
+.cgh-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--wrap-gutter);
+  pointer-events: none;
+  color: var(--tx);
+}
+.cgh-desc {
+  margin-left: auto;
+  margin-right: auto;
+}
+.cgh-reveal-cta {
+  justify-content: center;
+}
+.ca-glassband[data-phase="broken"] .cgh-reveal {
+  pointer-events: auto;
+}
+
+.cgh-tagline,
+.cgh-desc,
+.cgh-reveal-cta {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease);
+}
+.ca-glassband[data-phase="breaking"] .cgh-tagline,
+.ca-glassband[data-phase="broken"] .cgh-tagline {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.3s;
+}
+.ca-glassband[data-phase="breaking"] .cgh-desc,
+.ca-glassband[data-phase="broken"] .cgh-desc {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.58s;
+}
+.ca-glassband[data-phase="breaking"] .cgh-reveal-cta,
+.ca-glassband[data-phase="broken"] .cgh-reveal-cta {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.82s;
+}
+/* out together and fast, before the shards land */
+.ca-glassband[data-phase="restoring"] .cgh-tagline,
+.ca-glassband[data-phase="restoring"] .cgh-desc,
+.ca-glassband[data-phase="restoring"] .cgh-reveal-cta {
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.22s var(--ease);
+  transition-delay: 0s;
+}
+
+.cgh-tagline {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: clamp(30px, 4.4vw, 68px);
+  line-height: 1.04;
+  letter-spacing: var(--ls-hero);
+  margin: 0 0 var(--sp-6);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.cgh-desc {
+  margin: 0 0 var(--sp-10);
+  max-width: 54ch;
+  font-size: var(--fs-lead);
+  line-height: 1.62;
+  color: var(--tx-dim);
+}
+.cgh-reveal-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+.cgh-reveal-cta .iz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* ── put it back ─────────────────────────────────────────────── */
+.cgh-break {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-pill);
+  border: var(--bw) solid var(--line-strong);
+  background: transparent;
+  color: var(--tx);
+  font-family: var(--body);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.cgh-break:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.cgh-break:active {
+  transform: scale(0.98);
+}
+
+/* ── responsive ──────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .ca-glassband {
+    min-height: clamp(500px, 76svh, 700px);
+  }
+  .cgh-reveal {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .cgh-desc {
+    font-size: var(--fs-body-sm);
+    margin-bottom: var(--sp-8);
+  }
+  /* the reveal needs its own ground on a small screen, where the
+     shards are larger relative to the band and leave later */
+  .ca-glassband[data-phase="breaking"] .cgh-reveal::before,
+  .ca-glassband[data-phase="broken"] .cgh-reveal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-2) 70%, transparent) 0%,
+      color-mix(in srgb, var(--bg-2) 88%, transparent) 50%,
+      color-mix(in srgb, var(--bg-2) 70%, transparent) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-glassband[data-phase="broken"] .cgh-alert {
+    animation: none;
+    opacity: 1;
+  }
+  /* nothing is thrown, so the slab leaves quietly instead */
+  .ca-glassband[data-phase="broken"] .cgh-stage,
+  .ca-glassband[data-phase="broken"] .cgh-fallback {
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+  }
+  .cgh-tagline,
+  .cgh-desc,
+  .cgh-reveal-cta {
+    transition-duration: 0.01ms;
+    transition-delay: 0s !important;
+    transform: none;
+  }
+}

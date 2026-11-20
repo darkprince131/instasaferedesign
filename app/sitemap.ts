@@ -77,6 +77,14 @@ const BESPOKE = [
      queries it answers ("cybersecurity training", "zero trust training")
      have never had a page on this site to rank. */
   "/academy",
+  /* Conditional access. Built standalone for a separate domain and
+     carried no site furniture, but it is linked from the mega menu and
+     the footer now, so it is a page of this site and has to be
+     advertised like one. A nav link to a URL the sitemap withholds is
+     the worst of both. */
+  "/conditional-access",
+  /* Exposure Check. A tool URL with its own queries, shipped 2026-11-17. */
+  "/research/exposure-check",
 ];
 
 const PRIORITY: Record<string, number> = {

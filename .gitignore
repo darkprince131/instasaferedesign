@@ -4,6 +4,7 @@
 # next.js
 /.next/
 /out/
+/dist/
 
 # build artifacts
 tsconfig.tsbuildinfo
@@ -47,3 +48,13 @@ Thumbs.db
 
 # session scratch: throwaway render output, never shipped
 scratchpad/
+
+# motion-capture output: frame sequences and assembled video
+.motion/
+# exposure-check result records: a drain-me buffer, never committed
+.data/
+
+# Customer call transcripts extracted for the conditional-access page.
+# They name the customer and its employees and describe its security
+# configuration. The remote is a personal GitHub account; these stay local.
+docs/research/ca-transcripts-*.md

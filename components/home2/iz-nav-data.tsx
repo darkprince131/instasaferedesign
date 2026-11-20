@@ -231,6 +231,11 @@ export const PANES: Pane[] = [
           { t: "Secure Enterprise Browser", d: "Chromium with the controls at the tab: DLP on any device", href: "/secure-enterprise-browser/", Icon: Browser },
           { t: "Endpoint Controls", d: "What the session allows after access is granted", href: "/platform/endpoint-controls/", Icon: ClipboardText },
           { t: "Contextual Access", d: "IP, location, time, device and role on every request", href: "/platform/contextual-access/", Icon: SlidersHorizontal },
+          /* Conditional access sits directly under contextual access because
+             the pair is the question readers arrive with: contextual weighs
+             signals, conditional is a yes/no on device state. Side by side,
+             the distinction is legible; apart, they read as synonyms. */
+          { t: "Conditional Access", d: "A yes or no on device state, before the application opens", href: "/conditional-access/", Icon: SlidersHorizontal },
           /* directly under Contextual Access on purpose: that entry supplies
              the conditions, this one is what weighs them and answers. */
           { t: "The Trust Engine", d: "Where the conditions are weighed and the answer comes back", href: "/platform/trust-engine/", Icon: Scales },

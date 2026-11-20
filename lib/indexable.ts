@@ -93,7 +93,6 @@ export const SHIPPED: ReadonlySet<string> = new Set([
      exposure inventory, eight threat scenarios, both deployment
      patterns and the verification tests. A new URL that is genuinely
      finished has nothing to lose from being advertised. */
-  "/solutions/secure-access-for-github/architecture",
   "/solutions/vpn-alternative",
   /* Promoted 2026-09-05 with the case-study photography pass. A brand-new
      URL — not one of the inherited, capitalised case-study paths — built
@@ -117,6 +116,11 @@ export const SHIPPED: ReadonlySet<string> = new Set([
      learning platform, so the page is finished in the only sense that
      matters here: nothing on it is a placeholder. */
   "/academy",
+  /* Conditional access. Linked from the mega menu and the footer, so the
+     link audit needs it here and the sitemap gate has to pass it. */
+  "/conditional-access",
+  /* Exposure Check, shipped 2026-11-17: a tool URL with queries of its own. */
+  "/research/exposure-check",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

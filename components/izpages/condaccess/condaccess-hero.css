@@ -1,0 +1,412 @@
+/* ============================================================
+   The threshold hero of /conditional-access.
+
+   A generated night plate with four browser-drawn layers over it. The
+   plate and its overlays share one wrapper and therefore one
+   transform, which is what keeps the glow inside the arch and the scan
+   on the machine at every size.
+
+   EVERY COORDINATE HERE WAS MEASURED off the plate (1774x887) by a
+   luminance pass, not estimated: arch mouth at 74%/48% with its peak
+   at 90%/46%, the machine's dark mass from 62% to 78% across and 50%
+   to 85% down, and the left 42% empty. They are custom properties so a
+   re-generated plate can be retuned in one block.
+   ============================================================ */
+
+.cah {
+  --arch-x: 74%;
+  --arch-y: 48%;
+  --arch-w: 46%;
+  --arch-h: 78%;
+
+  /* how far the plate travels toward the reader across the hero */
+  --push: 0.09;
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* up under the sticky bar, by the bar's measured height. Without
+     this the transparent bar shows the page's paper rather than the
+     plate, and the band starts with a light seam across it. */
+  margin-top: calc(-1 * var(--ca-bar-h, 66px));
+  min-height: clamp(560px, 92svh, 900px);
+  display: grid;
+  align-items: center;
+  background: #06070a;
+
+  /* ── THE INVERTED-BAND DECLARATIONS ────────────────────────
+     `.ca` declares `color` on itself, so children inherit the COMPUTED
+     paper ink rather than re-reading the variable, and home2.css
+     aliases --orange / --orange-text on `.iz`, which bakes the page
+     theme's accent. Both have to be restated on a band that flips, or
+     the headline comes out near-invisible and .iz-ey paints at 2.3:1.
+     Site-wide trap, not a quirk of this page. */
+  color: #f4f3f1;
+  --orange: #ff6a2c;
+  --orange-text: #ff8a5c;
+  --accent: #ff6a2c;
+  --accent-text: #ff8a5c;
+}
+
+/* ── the plate, and everything registered to it ──────────────── */
+.cah-plate {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* ONE TRANSFORM FOR THE PICTURE AND ITS OVERLAYS. The origin sits on
+     the arch rather than the centre of the frame, so the push reads as
+     moving toward the doorway instead of a flat zoom. */
+  transform-origin: var(--arch-x) var(--arch-y);
+  transform: scale(calc(1 + var(--push) * var(--p, 0)));
+  will-change: transform;
+}
+
+.cah-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* the arch is right of centre, so a narrow viewport should crop the
+     empty left rather than cut the doorway in half */
+  object-position: 62% 50%;
+  display: block;
+}
+
+/* ── the arch breathes ───────────────────────────────────────
+   Screen blend over an already-lit arch: the plate supplies the shape
+   and the falloff, this only varies the intensity. Painting a new
+   light instead would fight the picture's own. */
+.cah-glow {
+  position: absolute;
+  left: var(--arch-x);
+  top: var(--arch-y);
+  width: var(--arch-w);
+  height: var(--arch-h);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(255, 128, 66, 0.52) 0%,
+    rgba(255, 106, 44, 0.27) 38%,
+    rgba(255, 90, 31, 0) 74%
+  );
+  animation: cah-breathe 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes cah-breathe {
+  from {
+    opacity: 0.48;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+/* ── dust in the beam ────────────────────────────────────────── */
+.cah-dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: 1;
+}
+
+/* ── the screen's own plane ──────────────────────────────────
+   A 100x100 box that a matrix3d maps onto the lid's four measured
+   corners. Children lay out in that square and come out in
+   perspective, so a plain translateY inside here travels down the
+   SCREEN rather than down the viewport.
+
+   That distinction is the whole point: the previous version slid a bar
+   down the page behind the machine. It read as something passing in
+   front of the laptop, not as the laptop being read. */
+.cah-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  /* nothing until the matrix has been solved, or one frame of an
+     unmapped 100px square sits in the corner of the plate */
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.cah-screen[data-ready="yes"] {
+  opacity: 1;
+}
+
+/* ── the scan ────────────────────────────────────────────────
+   Once in a while, not continuously: the point is that something is
+   read at a moment, and a permanent sweep reads as a loading state. */
+.cah-scan {
+  position: absolute;
+  left: -6%;
+  width: 112%;
+  height: 20%;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 150, 90, 0) 0%,
+    rgba(255, 190, 140, 0.6) 40%,
+    rgba(255, 224, 196, 0.95) 52%,
+    rgba(255, 160, 100, 0.18) 78%,
+    rgba(255, 150, 90, 0) 100%
+  );
+  /* LINEAR, DELIBERATELY. An eased sweep was measured covering only a
+     third of the lid by 85% of its cycle and then crossing the rest in
+     the last fifth, which reads as a dropped frame rather than a
+     machine reading something. A scanner moves at one speed; the
+     opacity ramps handle the entrance and exit. */
+  animation: cah-scan 7.5s linear infinite;
+}
+/* THE TRAVEL IS THE PLANE, NOT A MULTIPLE OF IT. An earlier version
+   ran to 500%, so the bar spent four fifths of its visible window
+   already past the bottom of the lid and clipped away: sampled
+   mid-sweep, there was nothing on the screen at all. It now starts
+   just clear of the top edge and ends just clear of the bottom one. */
+/* THE TRAVEL IS IN PIXELS, NOT PERCENT. A percentage translate
+   resolves against the ELEMENT's own box, and the bar is 20% of the
+   plane, so `translateY(122%)` moved it 24px down a 100px screen and
+   the sweep died a fifth of the way across. The plane is exactly
+   100px by construction, which is the point of giving it a fixed
+   coordinate space: here a pixel is a percent of the screen, and the
+   two cannot be confused. */
+@keyframes cah-scan {
+  0%,
+  55% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(102px);
+    opacity: 0;
+  }
+}
+
+/* ── the glass itself ────────────────────────────────────────
+   A faint diagonal sheen lying in the same plane, so the screen does
+   not read as a flat black hole between scans. Static: the plate's own
+   lighting already moves with the glow underneath it. */
+.cah-sheen {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    198deg,
+    rgba(255, 178, 130, 0.17) 0%,
+    rgba(255, 150, 90, 0.06) 34%,
+    rgba(255, 140, 80, 0) 64%
+  );
+}
+
+/* ── ground for the copy ─────────────────────────────────────
+   The plate's left side is dark but not uniformly: there is a soft
+   lift toward the arch that body text at 15px cannot survive. This
+   deepens the left third only, and stops before the doorway. */
+.cah-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    94deg,
+    rgba(4, 5, 8, 0.9) 0%,
+    rgba(4, 5, 8, 0.78) 26%,
+    rgba(4, 5, 8, 0.34) 46%,
+    rgba(4, 5, 8, 0) 62%
+  );
+}
+
+/* ── the copy ────────────────────────────────────────────────── */
+.cah-in {
+  position: relative;
+  z-index: 1;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: clamp(96px, 14vh, 150px) clamp(20px, 5vw, 76px) clamp(64px, 10vh, 110px);
+}
+.cah-copy {
+  max-width: min(46%, 620px);
+  /* lifts a little faster than the plate, which is the parallax */
+  transform: translate3d(0, calc(var(--p, 0) * -42px), 0);
+  will-change: transform;
+}
+.cah-ey {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff8a5c;
+}
+.cah-ey::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+}
+.cah-h1 {
+  margin: var(--sp-6) 0 0;
+  font-family: var(--disp);
+  font-weight: 500;
+  font-size: clamp(34px, 4.6vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #fbfaf8;
+  text-wrap: balance;
+}
+.cah-h1 em {
+  font-style: normal;
+  color: #ff8a5c;
+}
+.cah-lead {
+  margin: var(--sp-6) 0 0;
+  max-width: 54ch;
+  font-size: var(--fs-lead);
+  line-height: 1.62;
+  /* measured against #06070a under the scrim: this clears AA for body
+     text, and --tx-dim would not */
+  color: #cfcbc5;
+}
+.cah-cta {
+  margin-top: var(--sp-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+.cah-cta .iz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+/* the ghost button cannot use the page's, which is drawn for paper */
+.cah-ghost {
+  border: var(--bw) solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f3f1;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.cah-ghost:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+/* ── responsive ──────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .cah-copy {
+    max-width: min(62%, 560px);
+  }
+  .cah {
+    --arch-x: 78%;
+  }
+}
+
+@media (max-width: 720px) {
+  /* THE PICTURE BECOMES THE LOWER HALF, NOT A BACKDROP. At this width
+     the copy covers the arch whatever the scrim does, so the plate is
+     pushed below the text and framed on its own. */
+  .cah {
+    min-height: 0;
+    display: block;
+    padding-bottom: clamp(220px, 46vw, 340px);
+  }
+  .cah-plate {
+    top: auto;
+    height: clamp(220px, 46vw, 340px);
+    transform: none;
+  }
+  .cah-img {
+    object-position: 68% 50%;
+  }
+  .cah-scrim {
+    background: linear-gradient(0deg, rgba(4, 5, 8, 0) 40%, rgba(4, 5, 8, 0.95) 100%);
+  }
+  .cah-in {
+    padding: clamp(64px, 12vh, 96px) 18px clamp(28px, 6vh, 44px);
+  }
+  /* CENTRED ON A PHONE. The desktop composition hangs the copy off the
+     left edge because the plate fills the right; stacked above a
+     full-width plate there is no right-hand mass to balance against,
+     and left-aligned type under a centred picture reads as a column
+     that lost its other half. */
+  .cah-copy {
+    max-width: none;
+    transform: none;
+    text-align: center;
+  }
+  .cah-ey {
+    justify-content: center;
+  }
+  /* the rule reads as a pointer toward the text, so on a centred
+     block it belongs on both sides or neither */
+  .cah-ey::after {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+  }
+  .cah-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cah-cta {
+    justify-content: center;
+  }
+  .cah-h1 {
+    font-size: clamp(30px, 8.2vw, 42px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the plate stands on its own: it was composed as a still */
+  .cah-plate,
+  .cah-copy {
+    transform: none;
+  }
+  .cah-glow {
+    animation: none;
+    opacity: 0.8;
+    transform: translate(-50%, -50%);
+  }
+  .cah-scan,
+  .cah-dust {
+    display: none;
+  }
+  /* the sheen is static, so it stays: it is lighting, not motion */
+}
+
+/* ── the bar while it is over the plate ──────────────────────
+   Transparent, no rule, white lockup, light controls. The swap is
+   driven from the page, which observes the hero: the bar is sticky and
+   crosses both a black band and paper, so it cannot be styled once.
+   The transition is on colour only — animating backdrop-filter costs a
+   repaint of everything behind it on every frame of the scroll. */
+.ca-bar[data-over="hero"] {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+.ca-bar[data-over="hero"] .ca-theme {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f3f1;
+}
+.ca-bar[data-over="hero"] .ca-theme:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.ca-bar {
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}

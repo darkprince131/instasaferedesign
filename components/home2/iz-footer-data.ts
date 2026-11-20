@@ -96,6 +96,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Domain Joining", href: "/domain-joining/" },
       { label: "Identity & Access Management", href: "/platform/iam/" },
       { label: "Contextual Access", href: "/platform/contextual-access/" },
+      { label: "Conditional Access", href: "/conditional-access/" },
       { label: "The Trust Engine", href: "/platform/trust-engine/" },
       { label: "Zero Trust Network Access", href: "/zero-trust-network-access/" },
       { label: "Zero Trust Application Access", href: "/zero-trust-application-access/" },

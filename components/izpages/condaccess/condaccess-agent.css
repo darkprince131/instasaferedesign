@@ -1,0 +1,602 @@
+/* ============================================================
+   The agent stage of /conditional-access.
+
+   NO CARDS. Type sits straight on the field, as in the reference.
+   Hairline rules and a grid strip carry the structure, and the only
+   framed thing on screen is the active cell in that strip. Every
+   paragraph used to be a rounded box and the stage read as a stack
+   of chips.
+
+   FLAT FIELD. The only tone is the floor under the plinth; the three
+   guides at 17/50/83% are the layout.
+   ============================================================ */
+
+.cag3-scroll {
+  --col: 17%;
+  position: relative;
+  background: var(--bg);
+}
+
+.cag3-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* one screen of scroll per beat */
+.cag3-rail > div {
+  height: 100svh;
+}
+
+/* ── the field: flat, three guides ───────────────────────────── */
+.cag3-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--bg);
+}
+.cag3-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, var(--line) 0 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 0 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 0 1px, transparent 1px);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position:
+    var(--col) 0,
+    50% 0,
+    calc(100% - var(--col)) 0;
+}
+.cag3-field::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--tx) 6%, transparent) 100%
+  );
+}
+
+.cag3-stage {
+  position: absolute;
+  inset: 0;
+}
+.cag3-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── the grid strip ──────────────────────────────────────────
+   Cells of a hairline grid, the active one drawn in full with
+   registration marks and the rest left as faint structure. The run
+   slides so the active cell sits on the left guide. */
+.cag3-strip {
+  position: absolute;
+  top: clamp(42px, 9vh, 96px);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 56px;
+  overflow: hidden;
+  pointer-events: none;
+  translate: 0 calc(var(--u, 0) * -8px);
+}
+/* POSITIONED FROM --fs, THE CONTINUOUS BEAT POSITION. It used to take
+   an integer and ease to it over 0.9s, which meant the one piece of
+   structure on screen arrived after the scroll that asked for it. */
+.cag3-strip-run {
+  --cell: clamp(190px, 21vw, 290px);
+  display: flex;
+  height: 100%;
+  margin-left: var(--col);
+  transform: translateX(calc(var(--fs, 0) * var(--cell) * -1));
+}
+.cag3-cell {
+  flex: none;
+  width: var(--cell);
+  height: 100%;
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: center;
+  position: relative;
+  border-top: var(--bw) solid var(--line);
+  border-bottom: var(--bw) solid var(--line);
+  /* every cell draws its own LEFT edge and only the last draws a right
+     one, so neighbours share a single hairline instead of stacking two */
+  border-left: var(--bw) solid var(--line);
+  color: var(--tx);
+  opacity: 0.14;
+  transition: opacity 0.5s var(--ease);
+}
+.cag3-cell:last-child {
+  border-right: var(--bw) solid var(--line);
+}
+.cag3-cell-tick {
+  justify-self: center;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cag3-cell-label {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  text-align: center;
+  padding-right: var(--sp-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* the dividing rule between the tick cell and the label cell, which
+   is what makes it read as a grid rather than a chip */
+.cag3-cell-label::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 54px;
+  border-left: var(--bw) solid var(--line);
+}
+.cag3-cell[data-state="past"] {
+  opacity: 0.08;
+}
+.cag3-cell[data-state="on"] {
+  opacity: 1;
+  border-color: var(--line-strong);
+  /* THE ACTIVE CELL IS FRAMED ON ALL FOUR SIDES. Its right edge belongs
+     to the next cell, which is drawn at 14% ink, so the box read as
+     unfinished. Two inset shadows draw both verticals at full strength
+     regardless of what the neighbours are doing. */
+  box-shadow:
+    inset 1px 0 0 var(--line-strong),
+    inset -1px 0 0 var(--line-strong);
+}
+.cag3-cell[data-state="on"] .cag3-cell-label::before {
+  border-color: var(--line-strong);
+}
+/* registration marks on the active cell only */
+.cag3-cell[data-state="on"]::before,
+.cag3-cell[data-state="on"]::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent);
+}
+.cag3-cell[data-state="on"]::before {
+  top: -4px;
+  left: -4px;
+  border-width: 1px 0 0 1px;
+}
+.cag3-cell[data-state="on"]::after {
+  bottom: -4px;
+  right: -4px;
+  border-width: 0 1px 1px 0;
+}
+
+/* ── the paragraph column ────────────────────────────────────
+   One layer holding every beat at the same place, pushed apart by the
+   frame loop. The column takes no pointer events: the only clickable
+   thing on the stage is the closing link, which sits outside it. */
+.cag3-col {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  /* THE COLUMN DISSOLVES BEFORE THE GRID STRIP. A paragraph on its way
+     out climbs past the top of the stage, and tuning its fade steeply
+     enough to clear those cells made it vanish almost as soon as it
+     started moving. The strip's own band is cut out of the column
+     instead, so the copy can travel the full distance and simply is
+     not drawn where the structure lives. */
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0 calc(clamp(42px, 9vh, 96px) + 62px),
+    #000 calc(clamp(42px, 9vh, 96px) + 124px)
+  );
+}
+.cag3-col-ghost {
+  z-index: 2;
+}
+
+/* NO KEYFRAME, NO TRANSITION. `transform` and `opacity` are written
+   every frame from the scroll position, and that is the whole reason
+   the stage can be scrubbed: a keyframe played on a beat change, so
+   stopping halfway still finished the move and scrolling back up
+   replayed it rather than reversing it.
+
+   The travel is most of the viewport, because the distance is the
+   point — it is what the agent's head follows, and a 34px hop gave it
+   nothing to watch. The starting values here only cover the first
+   frame before the loop writes its own.
+
+   TOP SITS HIGH ENOUGH FOR THE TALLEST BEAT. At 32% the beat carrying
+   both pills and the logo grid ran past the foot of a short window. */
+.cag3-read {
+  position: absolute;
+  left: clamp(18px, 4vw, 64px);
+  top: 26%;
+  width: min(32%, 440px);
+  opacity: 0;
+  transform: translate3d(0, 62svh, 0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.cag3-note[data-typing="yes"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 0.12em;
+  vertical-align: -0.14em;
+  background: var(--accent);
+  animation: cag3-caret 0.8s steps(1) infinite;
+}
+@keyframes cag3-caret {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cag3-body {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: clamp(19px, 2.1vw, 34px);
+  line-height: 1.19;
+  letter-spacing: -0.018em;
+  color: var(--tx);
+}
+
+/* ── the supporting line ────────────────────────────────────
+   The machine's own detail under the headline: smaller, quieter and
+   in the mono face, so it reads as output rather than as a second
+   sentence of prose. This is the line that types. */
+.cag3-note {
+  margin: var(--sp-4) 0 0;
+  max-width: 44ch;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  line-height: 1.62;
+  letter-spacing: 0.02em;
+  color: var(--tx-dim);
+  /* it types, so the block must not reflow as characters arrive */
+  min-height: 3.2em;
+}
+
+/* ── the next one, ghosted past the right guide ──────────────
+   The ghost column runs one beat ahead of the type, so the paragraph
+   resting here is the one about to arrive on the left, and it leaves
+   as its real copy lands. Positioned per frame like the column it
+   shadows, at a faster rate: the thing further away travels more, and
+   that difference is the parallax. */
+.cag3-ghost {
+  position: absolute;
+  left: calc(100% - var(--col) + 22px);
+  top: 26%;
+  width: 30%;
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: clamp(19px, 2.1vw, 34px);
+  line-height: 1.19;
+  letter-spacing: -0.018em;
+  color: var(--tx);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 62svh, 0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* ── pills ───────────────────────────────────────────────────── */
+.cag3-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--sp-5);
+  /* CARRIED ON OPACITY, NOT ON MOUNTING. These used to be rendered
+     only once the detail line had finished printing, which changed the
+     block's height under the reader mid-beat. They are always in flow
+     and simply unlit until the line completes, and because that state
+     is derived from scroll it unlights again on the way back up. */
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.cag3-read[data-ready="yes"] .cag3-pills,
+.cag3-read[data-ready="yes"] .cag3-apps {
+  opacity: 1;
+}
+.cag3-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 5px;
+  border-radius: var(--r-pill);
+  border: var(--bw) solid var(--line-strong);
+  background: var(--surface);
+  font-family: var(--body);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--tx);
+  white-space: nowrap;
+}
+.cag3-face {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.cag3-pill > svg {
+  flex: none;
+  margin-left: 4px;
+  color: var(--accent-text);
+}
+.cag3-pill[data-tone="anon"] {
+  border-style: dashed;
+  color: var(--tx-dim);
+}
+.cag3-pill[data-tone="anon"] > svg {
+  color: var(--tx-dim);
+}
+.cag3-pill[data-tone="ok"] {
+  border-color: color-mix(in srgb, var(--allow) 55%, var(--line-strong));
+  color: var(--allow);
+}
+.cag3-pill[data-tone="ok"] > svg {
+  color: var(--allow);
+}
+.cag3-pill[data-tone="deny"] {
+  border-color: color-mix(in srgb, var(--deny) 55%, var(--line-strong));
+  background: color-mix(in srgb, var(--deny) 10%, var(--surface));
+  color: var(--deny);
+}
+.cag3-pill[data-tone="deny"] > svg {
+  color: var(--deny);
+}
+
+/* A WHITE TILE UNDER EVERY LOGO. The marks in
+   public/logos/integrations are mostly dark-on-transparent, so on the
+   dark theme half of them would vanish. One tile is cheaper than a
+   light and a dark copy of every file. */
+.cag3-tile {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-xs);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(20, 18, 12, 0.08);
+}
+.cag3-tile img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── the applications, as grid cells rather than pills ───────── */
+.cag3-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--sp-5);
+  /* unlit until the detail line finishes, like the pills */
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  border-top: var(--bw) solid var(--line);
+  border-left: var(--bw) solid var(--line);
+}
+.cag3-app {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-right: var(--bw) solid var(--line);
+  border-bottom: var(--bw) solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  min-width: 0;
+}
+
+/* ── level meter and progress bar ────────────────────────────── */
+.cag3-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+  margin-left: 4px;
+}
+.cag3-eq i {
+  width: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  animation: cag3-eq 0.72s var(--ease-linear) infinite alternate;
+}
+.cag3-eq i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.cag3-eq i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+.cag3-eq i:nth-child(4) {
+  animation-delay: 0.08s;
+}
+@keyframes cag3-eq {
+  from {
+    height: 3px;
+    opacity: 0.45;
+  }
+  to {
+    height: 13px;
+    opacity: 1;
+  }
+}
+
+.cag3-prog {
+  position: relative;
+  display: inline-block;
+  width: 3px;
+  height: 15px;
+  margin-left: 6px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tx) 14%, transparent);
+  overflow: hidden;
+}
+.cag3-prog i {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  height: 40%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: cag3-prog 1.15s var(--ease) infinite;
+}
+@keyframes cag3-prog {
+  from {
+    transform: translateY(-110%);
+  }
+  to {
+    transform: translateY(260%);
+  }
+}
+
+/* ── the closing line, with a rule on its left ───────────────── */
+.cag3-try {
+  position: absolute;
+  left: clamp(18px, 4vw, 64px);
+  bottom: clamp(44px, 10vh, 110px);
+  z-index: 3;
+  padding-left: var(--sp-4);
+  border-left: var(--bw) solid var(--line-strong);
+  font-size: var(--fs-body-sm);
+  color: var(--tx-dim);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+.cag3-try:hover {
+  color: var(--accent-text);
+  border-left-color: var(--accent);
+}
+
+/* ── responsive ──────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .cag3-read {
+    width: min(42%, 420px);
+  }
+  .cag3-col-ghost {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .cag3-scroll {
+    --col: 0%;
+  }
+  .cag3-field::before {
+    display: none;
+  }
+  .cag3-strip {
+    top: clamp(28px, 6vh, 56px);
+    height: 46px;
+  }
+  .cag3-strip-run {
+    --cell: 200px;
+    margin-left: 18px;
+  }
+  .cag3-read {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: clamp(84px, 18vh, 150px);
+    width: auto;
+    padding: 0 18px;
+  }
+  .cag3-apps {
+    gap: 4px;
+  }
+  .cag3-body {
+    font-size: 20px;
+  }
+  .cag3-note {
+    font-size: var(--fs-mono-xs);
+    min-height: 3.6em;
+  }
+  /* the shorter phone climb is not a second keyframe any more: the
+     loop scales its own travel below 720px */
+  .cag3-apps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cag3-try {
+    left: 18px;
+    bottom: clamp(26px, 5vh, 48px);
+  }
+  /* the copy sits over the figure, so it gets its own ground */
+  .cag3-sticky::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    /* the block carries its pills and its logo grid at all times now,
+       so it is taller than when those were mounted only once the line
+       had printed; the ground under it has to reach further up or the
+       type lands on the agent's face */
+    height: 76%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--bg) 86%, transparent) 32%,
+      var(--bg) 62%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the stage never animated on its own clock, so there is nothing to
+     switch off here except the drifts and the pill fade; the loop
+     parks the last beat and prints its line in full */
+  .cag3-pills,
+  .cag3-apps {
+    transition: none;
+  }
+  .cag3-strip {
+    translate: none;
+  }
+  .cag3-note[data-typing="yes"]::after {
+    animation: none;
+  }
+  .cag3-strip-run {
+    transition: none;
+  }
+  .cag3-eq i,
+  .cag3-prog i {
+    animation: none;
+  }
+  .cag3-eq i {
+    height: 8px;
+  }
+  .cag3-rail > div:nth-child(n + 2) {
+    display: none;
+  }
+}
