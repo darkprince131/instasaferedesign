@@ -83,8 +83,6 @@ const BESPOKE = [
      advertised like one. A nav link to a URL the sitemap withholds is
      the worst of both. */
   "/conditional-access",
-  /* Exposure Check. A tool URL with its own queries, shipped 2026-11-17. */
-  "/research/exposure-check",
 ];
 
 const PRIORITY: Record<string, number> = {

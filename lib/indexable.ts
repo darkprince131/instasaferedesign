@@ -119,8 +119,6 @@ export const SHIPPED: ReadonlySet<string> = new Set([
   /* Conditional access. Linked from the mega menu and the footer, so the
      link audit needs it here and the sitemap gate has to pass it. */
   "/conditional-access",
-  /* Exposure Check, shipped 2026-11-17: a tool URL with queries of its own. */
-  "/research/exposure-check",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */
