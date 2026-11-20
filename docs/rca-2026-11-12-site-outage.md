@@ -266,3 +266,40 @@ The migration plan is in **`docs/cicd-migration-gitlab.md`**.
 - The repository already carries a working `.gitlab-ci.yml` for the
   private preview, so the CI move starts from something proven rather
   than from nothing.
+
+
+## First deploys on the atomic script, 20 November 2026
+
+Three deploys ran back to back. **The site answered 200 on every check
+across all of them**, including one that failed.
+
+**The failure is the useful one.** The first deploy aborted about forty
+seconds in, in the `prebuild` link audit:
+
+```
+✗ Dead internal links (6)
+    .next.a/server/chunks/ssr/_0gjn3w4._.js  →  /solutions/secure-access-for-github/architecture/
+```
+
+The audit's `SKIP` set contained `".next"`. The atomic script builds
+into `.next.a` / `.next.b`, so neither name matched and the audit walked
+the **previous build's compiled JavaScript** — where every URL that
+build knew about is a string. The commit had removed that route, so the
+audit called it dead and `set -e` aborted the deploy.
+
+Introducing the atomic deploy created this. Any commit removing any
+route would have failed the next deploy the same way. Fixed by skipping
+anything starting with `.next` (and `.motion`).
+
+Under the previous in-place script this would have been another
+multi-hour outage during business hours, caused by a link audit. Instead
+`.next.a` kept serving and nothing outside noticed: 90 consecutive
+checks, all 200, across the 37 minutes before anyone looked.
+
+**Two monitoring lessons, both mine.** The watcher's failure pattern
+matched `Failed to compile|npm ERR|Type error` and the audit says
+`✗ Dead internal links`, so it polled a dead deploy for 37 minutes and
+reported a timeout. And launching the deploy and the watcher as one
+backgrounded compound command made the shell return 0 immediately,
+reporting a success that had not happened. Verify against production,
+not against an exit code.
