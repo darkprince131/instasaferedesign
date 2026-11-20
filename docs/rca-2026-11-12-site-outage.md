@@ -1,6 +1,7 @@
 # RCA — instasafe.com outage, 12 November 2026
 
-**Status:** resolved, with a temporary workaround still in place on the server
+**Status:** resolved. The atomic deploy script is live on the server as of
+2026-11-20, so the mechanism that caused both outages is gone.
 **Severity:** full site outage, ~3h25m
 **Author:** prepared from the deploy logs, pm2 logs and the server state
 
@@ -221,10 +222,24 @@ Two things the script also fixes, both hazards the old one carried:
 **`~/deploy.sh` on the box is still the OLD in-place script.** The new
 one is installed beside it as `~/deploy-atomic.sh`. Anyone who runs
 `~/deploy.sh` out of habit gets the old behaviour and the old outage.
-Swapping them is one command and is the next thing to do:
+**Done, 2026-11-20.** `~/deploy.sh` is now the atomic script, verified
+byte-identical to the reviewed `deploy/deploy.sh` in this repository
+(md5 `e458c1bb…`). The previous in-place script is kept beside it as
+`~/deploy.sh.in-place.bak`, and `~/deploy-atomic.sh` remains as the
+source copy. The swap is file copies only: pm2 was not restarted, the
+running process kept its two-day uptime and the site answered 200
+throughout.
+
+The live process was already serving from `.next.a`, so the next deploy
+builds into `.next.b` and switches onto it.
 
 ```bash
-ssh -i <pem> ubuntu@3.108.204.3   'cp ~/deploy.sh ~/deploy.sh.in-place.bak && cp ~/deploy-atomic.sh ~/deploy.sh'
+# what was run
+cp ~/deploy.sh ~/deploy.sh.in-place.bak
+cp ~/deploy-atomic.sh ~/deploy.sh && chmod +x ~/deploy.sh
+
+# to undo
+cp ~/deploy.sh.in-place.bak ~/deploy.sh
 ```
 
 ### Structural — move the build off the production box
