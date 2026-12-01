@@ -16,6 +16,7 @@ import {
 
 import { IzFinalCta } from "@/components/home2/IzFinalCta";
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
+import { AwardWall } from "./AwardWall";
 import { IzLogoMarquee } from "@/components/home2/IzLogoMarquee";
 import { IzNav } from "@/components/home2/IzNav";
 import { IzSideNav } from "@/components/home2/IzSideNav";
@@ -377,63 +378,6 @@ const LEDGER = [
    own white, so it sits on a plate that owns the white on both themes —
    same treatment as .ab-mark-plate above.
    ============================================================ */
-const WALL: { year: string; seasons: string[]; badges: { src: string; alt: string }[] }[] = [
-  {
-    year: "2025",
-    seasons: ["Winter", "Spring"],
-    badges: [
-      { src: "/awards/g2/spring-2025/high-performer-24338.svg", alt: "G2 High Performer, Spring 2025" },
-      { src: "/awards/g2/spring-2025/users-most-likely-to-recommend-24533.svg", alt: "G2 Users Most Likely To Recommend, Spring 2025" },
-      { src: "/awards/g2/winter-2025/best-relationship-22346.svg", alt: "G2 Best Relationship, Winter 2025" },
-      { src: "/awards/g2/winter-2025/easiest-to-use-22166.svg", alt: "G2 Easiest To Use, Winter 2025" },
-      /* not G2 — a review-site award of the same shape and the same
-         year. The artwork names its own issuer, so it needs no caption
-         to avoid being read as a G2 badge. */
-      { src: "/awards/review-sites/softwaresuggest-best-support-2025.webp", alt: "SoftwareSuggest Best Support, 2025" },
-    ],
-  },
-  {
-    year: "2024",
-    seasons: ["Winter", "Spring", "Summer", "Fall"],
-    badges: [
-      { src: "/awards/g2/fall-2024/high-performer-4187.svg", alt: "G2 High Performer, Fall 2024" },
-      { src: "/awards/g2/fall-2024/users-most-likely-to-recommend-4241.svg", alt: "G2 Users Most Likely To Recommend, Fall 2024" },
-      { src: "/awards/g2/summer-2024/momentum-leader-4016.svg", alt: "G2 Momentum Leader, Summer 2024" },
-      { src: "/awards/g2/spring-2024/best-relationship-enterprise-3769.svg", alt: "G2 Best Relationship Enterprise, Spring 2024" },
-      { src: "/awards/g2/winter-2024/best-support-3528.svg", alt: "G2 Best Support, Winter 2024" },
-    ],
-  },
-  {
-    year: "2023",
-    seasons: ["Winter", "Spring", "Summer", "Fall"],
-    badges: [
-      { src: "/awards/g2/fall-2023/high-performer-3385.svg", alt: "G2 High Performer, Fall 2023" },
-      { src: "/awards/g2/fall-2023/best-support-enterprise-3305.svg", alt: "G2 Best Support Enterprise, Fall 2023" },
-      { src: "/awards/g2/spring-2023/momentum-leader-2833.svg", alt: "G2 Momentum Leader, Spring 2023" },
-      { src: "/awards/g2/spring-2023/high-performer-enterprise-2769.svg", alt: "G2 High Performer Enterprise, Spring 2023" },
-      { src: "/awards/g2/winter-2023/easiest-admin-2571.svg", alt: "G2 Easiest Admin, Winter 2023" },
-    ],
-  },
-  {
-    year: "2022",
-    seasons: ["Winter", "Spring", "Summer", "Fall"],
-    badges: [
-      { src: "/awards/g2/fall-2022/best-support-2406.svg", alt: "G2 Best Support, Fall 2022" },
-      { src: "/awards/g2/fall-2022/easiest-setup-2446.svg", alt: "G2 Easiest Setup, Fall 2022" },
-      { src: "/awards/g2/fall-2022/easiest-to-use-2348.svg", alt: "G2 Easiest To Use, Fall 2022" },
-      { src: "/awards/g2/fall-2022/best-meets-requirements-2371.svg", alt: "G2 Best Meets Requirements, Fall 2022" },
-      /* the first one. Winter 2022 is where the unbroken run starts. */
-      { src: "/awards/g2/winter-2022/high-performer-1657.svg", alt: "G2 High Performer, Winter 2022" },
-    ],
-  },
-];
-
-/* Users Love Us is perpetual, not seasonal, so it sits outside the year
-   rows rather than being filed under whichever year it was granted.
-   Its SVG shipped with width/height and no viewBox — a viewBox matching
-   its own dimensions was added so it can scale inside the plate. No
-   colour and no path was touched. */
-const WALL_ONGOING = { src: "/awards/g2/additional-rewards/users-love-us.svg", alt: "G2 Users Love Us" };
 
 /* ---------- S11 · newsroom ----------
    Three real items out of lib/newsroom.ts rather than three invented
@@ -983,79 +927,7 @@ export function AboutPage() {
               High Performer, Momentum Leader and Users Love Us are all
               in the wall now, and the Deloitte mark is in the ledger, so
               the strip was showing the same four things twice. */}
-          <div className="ab-wall">
-            <div className="ab-wall-head">
-              <h3 className="ab-wall-h">Recognised. Season after season.</h3>
-              {/* LICENCE: the range ends at Spring 2025 and no total is
-                  printed. See the block comment on WALL. */}
-              <p className="ab-wall-note">
-                Fourteen consecutive G2 report seasons, Winter 2022 through Spring 2025. Every badge is a G2 report
-                InstaSafe placed in, scored on verified customer reviews rather than on a submission we wrote about
-                ourselves.
-              </p>
-            </div>
-
-            <ol className="ab-wall-rows">
-              {WALL.map((row) => (
-                <li key={row.year}>
-                  <div className="ab-wall-y">
-                    <span className="ab-wall-yn">{row.year}</span>
-                    {/* one season per line, no separators. At 88px the
-                        separated string wrapped mid-list and left every
-                        line ending on a stranded middot; stacked, the
-                        rail becomes the literal evidence for "season
-                        after season". */}
-                    <span className="ab-wall-ys">
-                      {row.seasons.map((sn) => (
-                        <i key={sn}>{sn}</i>
-                      ))}
-                    </span>
-                  </div>
-                  <ul className="ab-wall-b">
-                    {row.badges.map((b) => (
-                      <li key={b.src}>
-                        <span className="ab-badge-plate">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          {/* width/height are the artwork's own 92x106.
-                              Every G2 badge shares it, so the intrinsic
-                              ratio reserves the row height before a
-                              single file arrives and the lazy loads
-                              below the fold cost no reflow. */}
-                          <img src={b.src} alt={b.alt} width={92} height={106} loading="lazy" decoding="async" />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-              {/* the perpetual one, on the same rail so it is obviously
-                  part of the wall, with the outbound link occupying the
-                  four empty badge slots beside it rather than leaving a
-                  hole where the row runs short */}
-              <li className="ab-wall-row--ongoing">
-                <div className="ab-wall-y">
-                  <span className="ab-wall-yn">Ongoing</span>
-                  <span className="ab-wall-ys">
-                    <i>Not seasonal</i>
-                  </span>
-                </div>
-                <ul className="ab-wall-b">
-                  <li>
-                    <span className="ab-badge-plate">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={WALL_ONGOING.src} alt={WALL_ONGOING.alt} width={92} height={107} loading="lazy" decoding="async" />
-                    </span>
-                  </li>
-                </ul>
-                <p className="ab-wall-tail">
-                  Users Love Us is awarded once a product passes G2&apos;s review threshold, and it does not expire.
-                  <a className="ab-link" href="/awards/">
-                    See every award and recognition <ArrowUpRight weight="bold" aria-hidden="true" />
-                  </a>
-                </p>
-              </li>
-            </ol>
-          </div>
+          <AwardWall />
         </div>
       </section>
 

@@ -1,0 +1,590 @@
+/* ============================================================
+   trustcenter.css — the Trust Center (TrustCenter.tsx).
+
+   Tokens only. The document shelf, the detail list and the validity
+   pill live in trust.css, which loads with the Disclosure block; the
+   G2 wall styles come from about.css with AwardWall. Nothing is
+   duplicated here.
+
+   DENSITY IS THE DESIGN. A reviewer is scanning for a line to tick,
+   so control lines sit at --fs-body-sm and nothing drops below the
+   12px floor (docs/loud-type-rule.md). The hero is the exception and
+   is deliberately loud: it is the only part of this page written for
+   a person who has not decided to read yet.
+   ============================================================ */
+
+.iztc2 {
+  display: block;
+}
+
+/* ---------- the mono eyebrow, shared ---------- */
+.iztc-ey {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.iztc-ey i {
+  font-style: normal;
+  color: var(--orange-text);
+}
+
+/* ---------- hero ----------
+   Two columns, copy left and the engine emblem right, the same
+   composition the other hero pages use. The emblem is given a real
+   column rather than a decorative corner because at 400px it is the
+   thing that makes the page look built rather than filled in. */
+/* THE FIRST FOLD IS THE HERO AND THE RAIL, NOTHING ELSE. It was a
+   fixed --sp-12 top and --sp-section bottom, which on a 1000px screen
+   put the headline near the top with a long drop under it: asymmetric,
+   and the rail fell below the fold so the page looked like it had no
+   contents list. Sizing the hero to the viewport minus the site nav
+   and the rail centres the copy against the emblem and lands the rail
+   exactly on the fold line. --iztc-rail-h is the rail's own measured
+   height (44px link + two --sp-4 + its hairlines). */
+.iztc-hero {
+  --iztc-rail-h: 61px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--sp-12);
+  align-items: center;
+  min-height: calc(100svh - var(--nav-h, 66px) - var(--iztc-rail-h));
+  padding: var(--sp-10) 0;
+}
+.iztc-hero-copy {
+  min-width: 0;
+}
+.iztc-h1 {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+  color: var(--tx);
+}
+/* Display scale, so the bright accent clears 3:1 at this size and the
+   emphasis is colour only, never bold. */
+.iztc-h1 em {
+  font-style: normal;
+  color: var(--orange);
+}
+.iztc-hero-sub {
+  margin: var(--sp-6) 0 0;
+  max-width: 54ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.iztc-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+.iztc-hero-cta svg {
+  width: 1em;
+  height: 1em;
+}
+.iztc-hero-art {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-6);
+  min-width: 0;
+}
+.iztc-emblem {
+  width: min(100%, 420px);
+  height: auto;
+}
+/* The five signals the emblem is a picture of. They are a caption, so
+   they carry no information the sections below do not state. */
+.iztc-hero-art-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-5);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+/* ---------- the rail ----------
+   Sticky under the site nav. It is navigation over ONE document: it
+   scrolls the reader, it does not switch what exists. */
+.iztc-rail {
+  position: sticky;
+  top: var(--nav-h, 66px);
+  z-index: 3;
+  display: flex;
+  gap: var(--sp-6);
+  padding: 0 var(--sp-1);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.iztc-rail::-webkit-scrollbar {
+  display: none;
+}
+.iztc-raillink {
+  flex: 0 0 auto;
+  padding: var(--sp-4) var(--sp-1);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--tx-mute);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--dur-fast) var(--ease);
+}
+.iztc-raillink:hover {
+  color: var(--tx);
+}
+/* Current section. The accent is on the rule; the word changes weight
+   and colour too, so the state never rests on colour alone. */
+.iztc-raillink[aria-current="true"] {
+  color: var(--tx);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- sections ---------- */
+/* MARGIN, NOT PADDING, FOR THE RHYTHM. With the air as padding the
+   section BOX starts a full --sp-section above its own heading, so an
+   anchor jump obeyed scroll-margin and still left the heading 300px
+   down the viewport. As margin, the box top is the content top and
+   the jump lands where the reader expects. */
+.iztc-sec {
+  margin-top: var(--sp-section);
+  /* clears the site nav AND the sticky rail on an anchor jump */
+  scroll-margin-top: calc(var(--nav-h, 66px) + 72px);
+}
+.iztc-shead {
+  margin-bottom: var(--sp-8);
+  max-width: 68ch;
+}
+.iztc-shead h2 {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2-col);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  color: var(--tx);
+}
+.iztc-shead-sub {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.iztc-sub-h {
+  margin: var(--sp-12) 0 var(--sp-5);
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  color: var(--tx);
+}
+
+/* ---------- the tick ----------
+   Semantic green, always immediately before the words it confirms, so
+   nothing is carried by colour alone (WCAG 1.4.1). */
+.iztc-tick {
+  flex: 0 0 auto;
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--allow);
+}
+
+/* ---------- compliance marks ----------
+   SIX MARKS, AND THE COLUMN COUNT HAS TO DIVIDE SIX. auto-fit chose
+   five at 1024 and left the sixth alone on its own row with a hairline
+   running nowhere, so the counts are explicit: 6 / 3 / 2. */
+.iztc-marks2 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+.iztc-mark2 {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--sp-2);
+  padding: var(--sp-6) var(--sp-4);
+  text-align: center;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.iztc-mark2:nth-child(6n) {
+  border-right: 0;
+}
+.iztc-mark2-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68px;
+}
+.iztc-mark2-art img {
+  display: block;
+  height: var(--h, 48px);
+  width: auto;
+  max-width: 100%;
+}
+.iztc-mark2-art b {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx);
+}
+.iz[data-theme="dark"] .iztc-mark2-art img {
+  filter: brightness(0.95) contrast(1.05);
+}
+/* a black-ink wordmark (NIST) disappears on the dark surface */
+.iz[data-theme="dark"] .iztc-mark2[data-mono] .iztc-mark2-art img {
+  filter: invert(1) brightness(1.1);
+}
+.iztc-mark2-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--tx);
+}
+.iztc-mark2-kind {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+/* ---------- control cards ---------- */
+.iztc-ctrlgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: var(--sp-6);
+}
+.iztc-ctrl {
+  padding: var(--sp-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+.iztc-ctrl h3 {
+  margin: 0 0 var(--sp-5);
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-family: var(--body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+.iztc-ctrl h3 i {
+  font-style: normal;
+  color: var(--line-strong);
+}
+.iztc-ctrl h3 span {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.iztc-ctrl ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+.iztc-ctrl li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  font-size: var(--fs-body-sm);
+  line-height: 1.45;
+  color: var(--tx-dim);
+}
+
+/* ---------- framework table ---------- */
+.iztc-fw {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+  /* a long clause wraps rather than widening the table */
+  table-layout: fixed;
+}
+.iztc-fw th,
+.iztc-fw td {
+  padding: var(--sp-4) var(--sp-5);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+  min-width: 0;
+}
+.iztc-fw thead th {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--tx-mute);
+  background: var(--surface-2);
+}
+.iztc-fw tbody th {
+  width: 30%;
+  font-weight: 600;
+  color: var(--tx);
+}
+.iztc-fw td {
+  color: var(--tx-dim);
+}
+.iztc-fw tbody tr:last-child th,
+.iztc-fw tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.iztc-note {
+  margin: var(--sp-5) 0 0;
+  max-width: var(--measure);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---------- legal links ---------- */
+.iztc-legal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: var(--sp-4);
+}
+.iztc-legal li {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  min-width: 0;
+}
+.iztc-legal a,
+.iztc-legal b {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--tx);
+}
+.iztc-legal a {
+  color: var(--accent-text);
+}
+.iztc-legal a svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+.iztc-legal span {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--tx-dim);
+}
+
+/* ---------- FAQ ----------
+   <details>, so every answer is in the DOM for find-in-page and the
+   keyboard gets open and close for free. */
+.iztc-faq {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+.iztc-faq details + details {
+  border-top: 1px solid var(--line);
+}
+.iztc-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  min-height: 44px;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--tx);
+  cursor: pointer;
+  list-style: none;
+}
+.iztc-faq summary::-webkit-details-marker {
+  display: none;
+}
+.iztc-faq summary span {
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  position: relative;
+}
+.iztc-faq summary span::before,
+.iztc-faq summary span::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: var(--bw);
+  background: var(--tx-mute);
+}
+.iztc-faq summary span::after {
+  transform: rotate(90deg);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.iztc-faq details[open] summary span::after {
+  transform: rotate(0deg);
+}
+.iztc-faq p {
+  margin: 0;
+  padding: 0 var(--sp-6) var(--sp-6);
+  max-width: var(--measure);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---------- recognition ----------
+   AwardWall brings its own heading from /about-us; this page states
+   the point in its own section head above it, so the component's
+   margin-top would stack two gaps. */
+#recognition .ab-wall {
+  margin-top: 0;
+}
+
+/* ---------- disclosure and the stamp ---------- */
+.iztc-sec .iztc-disc {
+  padding: var(--sp-8);
+}
+.iztc-stamp2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-8);
+  margin: var(--sp-section) 0 0;
+  padding-top: var(--sp-5);
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.iztc-stamp2 a {
+  color: var(--accent-text);
+}
+
+@media (max-width: 1000px) {
+  /* Stacked, the copy and the emblem are taller than a phone viewport
+     on their own, so the fold-height floor would only ever stretch the
+     gap between them. Released. */
+  .iztc-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+    min-height: 0;
+    padding: var(--sp-8) 0 var(--sp-12);
+  }
+  /* the emblem leads on a narrow screen only if it is small enough to
+     not push the headline off the first fold */
+  .iztc-emblem {
+    width: min(100%, 320px);
+  }
+}
+
+@media (max-width: 900px) {
+  .iztc-marks2 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .iztc-mark2:nth-child(3n) {
+    border-right: 0;
+  }
+  .iztc-mark2:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--line);
+  }
+  .iztc-fw tbody th {
+    width: 38%;
+  }
+}
+
+@media (max-width: 720px) {
+  .iztc-marks2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .iztc-mark2:nth-child(2n + 1) {
+    border-right: 1px solid var(--line);
+  }
+  .iztc-mark2:nth-child(2n) {
+    border-right: 0;
+  }
+  .iztc-mark2:nth-child(-n + 4) {
+    border-bottom: 1px solid var(--line);
+  }
+  .iztc-rail {
+    gap: var(--sp-5);
+  }
+  .iztc-fw,
+  .iztc-fw thead,
+  .iztc-fw tbody,
+  .iztc-fw tr,
+  .iztc-fw th,
+  .iztc-fw td {
+    display: block;
+    width: auto;
+  }
+  /* the header row carries no content once the table is stacked */
+  .iztc-fw thead {
+    display: none;
+  }
+  .iztc-fw tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+  .iztc-fw tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .iztc-fw tbody th {
+    width: auto;
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* The page's own bottom air. The route mounts TrustCenter in an
+   .iz-section, and that class brings --sp-section of padding at both
+   ends — 140px of it above the hero, which is what pushed the fold
+   calculation down and left the rail below the viewport. `.iz` is
+   prepended so this out-specifies .iz-section rather than relying on
+   which sheet Next happens to emit last. */
+.iz .iztc-page {
+  padding-top: 0;
+  padding-bottom: var(--sp-section);
+}

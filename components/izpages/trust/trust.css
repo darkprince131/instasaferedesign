@@ -152,3 +152,161 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ============================================================
+   The document shelf (CertShelf.tsx) — books plus the fields a
+   book cannot hold. The grid is declared here rather than reusing
+   resources.css `.izbk-grid`, so the Trust Center does not pull in
+   the resource centre's whole sheet for one rule.
+   ============================================================ */
+.iztc-shelf {
+  list-style: none;
+  margin: var(--sp-8) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: var(--sp-12) var(--sp-6);
+  justify-items: center;
+}
+.iztc-shelf-item {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+/* The detail block sits at the book's own width, left-aligned, so the
+   label column lines up down the shelf. */
+.iztc-det {
+  width: 100%;
+  max-width: 290px;
+  text-align: left;
+}
+.iztc-det dl {
+  margin: var(--sp-4) 0 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+.iztc-det-row {
+  display: grid;
+  gap: var(--sp-1);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px dashed var(--line);
+}
+.iztc-det-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.iztc-det dt {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.iztc-det dd {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+  color: var(--tx);
+}
+.iztc-det-note {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---------- the validity pill ----------
+   STATE IS THE LEFT RULE, NOT THE TEXT. Accent on its own 10-12%
+   tint measures 2.80:1 and allow-green on --allow-bg 3.86:1, both
+   short of 4.5:1 at this size. So the colour carries on a 2px rule
+   and a dot (decoration, no information lost) and the words stay
+   --tx. See feedback_hub_routes_page_enumerates. */
+.iztc-pill {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-left: var(--bw-thick) solid var(--line-strong);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx);
+}
+.iztc-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--line-strong);
+}
+.iztc-pill[data-state="valid"] {
+  border-left-color: var(--allow);
+}
+.iztc-pill[data-state="valid"]::before {
+  background: var(--allow);
+}
+.iztc-pill[data-state="lapsed"] {
+  border-left-color: var(--accent);
+}
+.iztc-pill[data-state="lapsed"]::before {
+  background: var(--accent);
+}
+
+.iztc-shelf-foot {
+  margin: var(--sp-10) 0 0;
+  max-width: var(--measure);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+.iztc-shelf-foot a {
+  color: var(--accent-text);
+}
+
+/* ---------- the page stamp ---------- */
+.iztc-stamp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-10);
+  padding-top: var(--sp-5);
+  border-top: 1px dashed var(--line);
+}
+.iztc-stamp p {
+  margin: 0;
+  display: grid;
+  gap: var(--sp-1);
+}
+.iztc-stamp span {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+.iztc-stamp b,
+.iztc-stamp a {
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--tx);
+}
+.iztc-stamp a {
+  color: var(--accent-text);
+}
+
+@media (max-width: 720px) {
+  .iztc-shelf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+  .iztc-shelf-item .bc-book {
+    width: 100%;
+    max-width: 290px;
+  }
+}
