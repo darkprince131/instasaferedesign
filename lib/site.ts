@@ -420,15 +420,11 @@ const company: PageDef[] = [
     highlight: ["on", "GeM."],
     sub: "InstaSafe is listed on the Government e-Marketplace: on-premise zero trust built for PSUs, ministries and regulated public-sector buyers.",
   }),
-  P({
-    path: "/security",
-    kind: "company",
-    eyebrow: "Trust Center",
-    title: "Trust Center — Certifications & Compliance",
-    h1: "Security you can verify.",
-    highlight: ["You", "Can", "Verify."],
-    sub: "Certifications and alignment (ISO 27001, NIST SP 800-207, CSA SDP), compliance coverage and our responsible-disclosure policy.",
-  }),
+  /* /security left the registry when app/security landed: a path
+     cannot be both a real route and a generateStaticParams slug, and
+     the static segment wins silently. It is in BESPOKE in
+     app/sitemap.ts so the promotion did not withdraw it from the
+     sitemap, and it stays in ALREADY_INDEXED. */
 ];
 
 /* ───────────────────────── LEGAL ───────────────────────── */

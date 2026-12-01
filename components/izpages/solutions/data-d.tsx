@@ -11,7 +11,6 @@ import {
   Desktop,
   DownloadSimple,
   Eye,
-  FileText,
   Fingerprint,
   Funnel,
   Globe,
@@ -39,7 +38,6 @@ import type { SolutionBodies } from "./solutions-types";
 import { SebSimulator } from "@/components/izpages/seb/SebSimulator";
 import { LegalProse } from "@/components/izpages/legal/LegalProse";
 import { SitemapLinks } from "@/components/izpages/legal/SitemapLinks";
-import { TrustMarks, Disclosure } from "@/components/izpages/trust/TrustBlocks";
 import { GlossaryList } from "@/components/izpages/glossary/GlossaryList";
 import { ReportDownload } from "@/components/izpages/report/ReportDownload";
 
@@ -725,120 +723,6 @@ export const BODIES_D: SolutionBodies = {
     sections: [{ kind: "node", id: "pages", node: <SitemapLinks /> }],
   },
 
-  /* ═══════════════════════ TRUST CENTER ═══════════════════════ */
-  "/security": {
-    hero: {
-      eyebrow: "TRUST CENTER",
-      h1: "Security you can verify.",
-      highlight: "verify.",
-      sub: "The certifications, the standards the architecture is built to, the compliance clauses it evidences, and the way to tell us when something is wrong. Every claim on this page is one you can ask us to prove.",
-      secondary: { label: "Report a vulnerability", href: "#disclosure" },
-    },
-    sections: [
-      {
-        kind: "answer",
-        id: "posture",
-        variant: "proof",
-        eyebrow: "the posture",
-        heading: "Certified, aligned,",
-        headingEmphasis: "and checkable.",
-        answer:
-          "Trust in an access platform has two halves. One is external: an auditor has examined how InstaSafe runs and issued a certificate or a report, and the standard the product is built to is a public one. The other is architectural: the design itself removes whole classes of risk, and you can verify that on your own network with a packet capture rather than a promise. This page carries both, and the certificates, reports and architecture documents are available to customers and evaluators on request.",
-        points: [
-          { title: "ISO 27001:2013 certified.", body: "The information-security management system that runs InstaSafe is certified. The certificate is available on request." },
-          { title: "SOC 2 compliant.", body: "Controls examined against the AICPA trust services criteria. The report is shared under NDA." },
-          { title: "Built to NIST SP 800-207.", body: "The Zero Trust architecture standard describes a policy decision point, a policy enforcement point and a continuous evaluation loop. InstaSafe implements that model, with CSA Software-Defined Perimeter alignment alongside it." },
-          { title: "Privacy by architecture.", body: "Split plane: the control plane decides, the data plane carries, and application traffic never transits InstaSafe's machines. That is what makes the residency and privacy claims properties of the design." },
-        ],
-        slot: {
-          kind: "posture",
-          head: "Standing, 2026",
-          rows: [
-            { label: "ISO 27001:2013", ok: true, detail: "certified · certificate on request" },
-            { label: "SOC 2", ok: true, detail: "compliant · report under NDA" },
-            { label: "NIST SP 800-207", ok: true, detail: "architecture built to the standard" },
-            { label: "CSA SDP", ok: true, detail: "software-defined perimeter aligned" },
-            { label: "HIPAA · GDPR", ok: true, detail: "controls in place · GDPR ready" },
-            { label: "Data plane via InstaSafe", ok: false, detail: "never: split-plane by design" },
-          ],
-        },
-      },
-      { kind: "node", id: "marks", node: <TrustMarks /> },
-      {
-        kind: "ledger",
-        id: "coverage",
-        variant: "ledger",
-        heading: "Compliance coverage,",
-        emphasis: "clause by clause.",
-        sub: "The frameworks Indian and global buyers procure against, and what the platform evidences for each. The compliance solution page carries the mappings in full.",
-        label: "coverage _ frameworks",
-        rows: [
-          { key: "DPDP Act (India)", value: "Access minimisation and purpose-scoped access as policy objects; application data stays on your own paths." },
-          { key: "RBI / SEBI / IRDAI", value: "Access control, MFA, vendor-access oversight and audit trails; third-party session recording answers the outsourcing-oversight clauses directly." },
-          { key: "PCI DSS", value: "MFA, least privilege and access logging for the systems adjacent to cardholder data." },
-          { key: "HIPAA / GDPR", value: "Access minimisation, plus an accounting of who reached what and when." },
-          { key: "ISO 27001 / SOX", value: "Access-control and logging clauses evidenced from the console rather than reconstructed for the auditor." },
-          { key: "NIST SP 800-207", value: "The architecture itself, with CSA SDP alignment alongside it." },
-          { key: "CERT-In", value: "Log retention and incident-reporting expectations met from the same event store the platform already keeps." },
-        ],
-        footNote: "Framework mappings are engineering statements, not legal advice. Your auditor decides what satisfies a clause; the platform's job is to make the evidence exportable.",
-      },
-      {
-        kind: "keyed",
-        id: "architecture",
-        layout: "grid",
-        heading: "What the architecture",
-        emphasis: "removes.",
-        sub: "Six design decisions, each one closing a class of risk rather than detecting it.",
-        rows: [
-          { k: "SPLIT PLANE", Icon: Path, text: "Control plane and data plane are separate systems. Trust is established in one; data moves in the other, device to application, never through InstaSafe.", href: "/why-instasafe-zero-trust/" },
-          { k: "DROP-ALL GATEWAY", Icon: Prohibit, text: "The gateway drops every packet it has not been told to expect. Nothing on the internet can learn the address exists, let alone fingerprint it.", href: "/zero-trust-network-access/" },
-          { k: "SINGLE-PACKET AUTHORISATION", Icon: Key, text: "One signed message tells the gateway to expect one authenticated device. The door opens for that device, for that session, and stays dark to everyone else." },
-          { k: "PER-APPLICATION SESSIONS", Icon: LockKey, text: "Access is to the one application requested, never to the segment it lives on. Lateral movement has no path to travel.", href: "/zero-trust-application-access/" },
-          { k: "DEVICE TRUST", Icon: Fingerprint, text: "A device certificate binds the account to hardware you approved; posture checks decide whether that hardware is fit to open a session, and keep deciding during it.", href: "/zero-trust-features/device-posture-check/" },
-          { k: "THE RECORD", Icon: FileText, text: "Every decision (grant, refusal, step-up, revocation) writes an event with the person, the device and the context. It exports to your SIEM in the formats you already ingest.", href: "/platform/endpoint-controls/" },
-        ],
-      },
-      {
-        kind: "cards",
-        id: "deploy",
-        heading: "Deployed where your data",
-        emphasis: "has to live.",
-        cards: [
-          { Icon: Buildings, title: "On-premise and air-gapped", body: "Controller and gateways inside your own boundary, including estates with no route to the internet. The whole platform, not a connector." },
-          { Icon: Globe, title: "Cloud and hybrid", body: "The same policy engine wherever workloads land, in a data centre or a private or public cloud, so nothing forks when something moves." },
-          { Icon: Bank, title: "Sovereign procurement", body: "Listed on the Government e-Marketplace for ministries and PSUs that procure through GeM, with the on-premise design as the default." },
-          { Icon: Certificate, title: "Documents on request", body: "Certificates, the SOC 2 report, architecture documents and the pen-test summary are available to customers and evaluators under NDA." },
-        ],
-      },
-      { kind: "node", id: "disclosure", node: <Disclosure /> },
-      {
-        kind: "faq",
-        heading: "security at InstaSafe, answered.",
-        items: [
-          { q: "Can we see the certificates?", a: "Yes. The ISO 27001:2013 certificate, the SOC 2 report and the architecture documentation are shared with customers and with evaluators under NDA. Ask through sales or your account team." },
-          { q: "Does any of our traffic pass through InstaSafe?", a: "No. The control plane decides and the data plane carries: application traffic goes from the device to the application through your own gateway. You can verify it with a packet capture on your own network." },
-          { q: "How do you handle a vulnerability report?", a: "Privately, through the SafeHats program or security-team@instasafe.com. We acknowledge, triage, fix and credit. Reports that affect many users are recognised through the vulnerability rewards program." },
-          { q: "Which standards is the product built to?", a: "NIST SP 800-207, the Zero Trust architecture standard, with CSA Software-Defined Perimeter alignment. The platform is what those documents describe: a policy decision point, enforcement points and continuous evaluation." },
-        ],
-      },
-      {
-        kind: "related",
-        links: [
-          { title: "Compliance & Regulatory", href: "/solutions/compliance/", kind: "solution", desc: "The control mappings, and the evidence each one exports." },
-          { title: "Why InstaSafe", href: "/why-instasafe-zero-trust/", kind: "resource", desc: "The premise, the architecture, and what it costs an attacker." },
-          { title: "InstaSafe on GeM", href: "/instasafe-on-gem/", kind: "resource", desc: "Procure through the Government e-Marketplace." },
-          { title: "About Us", href: "/about-us/", kind: "resource", desc: "Who we are, where we are, and what we have shipped since 2012." },
-        ],
-      },
-      {
-        kind: "cta",
-        title: "Ask for the certificates. Then ask for the packet capture.",
-        emphasis: "the packet capture.",
-        sub: "A 30-minute walkthrough with the architecture on the table, plus the documents your security review needs, under NDA.",
-      },
-    ],
-  },
 
   /* ═══════════════════════ GLOSSARY ═══════════════════════ */
   "/glossary": {

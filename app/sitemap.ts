@@ -62,6 +62,10 @@ const BESPOKE = [
   "/resource-center",
   "/instasafe-newsroom",
   "/awards",
+  /* /security left the registry when app/security landed — same
+     trap as /about-us above. It is a live indexed URL, so without
+     this line the promotion would have withdrawn it. */
+  "/security",
   /* /blog is the live indexed index, now served by app/blog off the Ghost
      Content API. Individual posts stay on Ghost at /blog/<slug> and are
      not enumerated here. */

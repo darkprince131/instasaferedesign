@@ -9,9 +9,9 @@ import { TrustCenter } from "@/components/izpages/trust/TrustCenter";
 
 /* The shared stack, in the order every .iz page takes it: tokens,
    base, grid, then component sheets. bookcard.css is here because the
-   documents panel uses the resource centre's book card.
-   trust.css (the disclosure block) and trustcenter.css come in through
-   their own components' imports. */
+   documents section uses the resource centre's book card.
+   trust.css (the disclosure block), trustcenter.css and about.css
+   (the G2 wall, via AwardWall) come in through their own components. */
 import "@/components/home2/iz-system.css";
 import "@/components/home2/home2.css";
 import "@/components/home2/izgrid.css";
@@ -21,31 +21,23 @@ import "@/components/home2/bookcard.css";
 type Theme = "dark" | "paper";
 
 /* ============================================================
-   /dev/security — the Trust Center, before it is live.
+   The Trust Center's page shell: theme state, nav, footer.
 
-   The page carries [bracketed] inputs that only compliance, legal,
-   security and infrastructure can answer. Brackets on an indexed
-   trust page would be worse than missing sections, so this renders
-   here — noindex, outside the sitemap and outside the link audit —
-   until they are filled. The live /security still serves its old
-   prose body.
+   TrustCenter is wrapless by design — the caller owns the gutter.
+   See feedback_wrapless_components.
 
-   The brackets being VISIBLE is the point of this route. Do not
-   "tidy" them away; each one is a question with a named owner.
-
-   Nav and footer are mounted because two of the things worth
-   checking are relationships rather than blocks: the header card
-   against the site nav, and the sticky tab bar against it when the
-   page scrolls.
+   THE PAGE STILL CARRIES [BRACKETED] INPUTS. They are questions with
+   named owners, listed in docs/handover/trust-center-inputs-required
+   .docx, and they render visibly on purpose: a blank is safer than a
+   guess on a page whose whole job is being checkable. Do not "tidy"
+   them away — fill them, or delete the line they sit in.
    ============================================================ */
-export function SecurityDemo() {
+export function SecurityPage() {
   const [theme, setTheme] = useState<Theme>("paper");
 
   return (
     <div className={`iz ${izFontVars}`} data-theme={theme} data-system="orange">
       <IzNav theme={theme} onThemeChange={setTheme} />
-      {/* TrustCenter is wrapless by design — the caller owns the
-          gutter. See feedback_wrapless_components. */}
       <main className="iz-section iztc-page">
         <div className="iz-wrap">
           <TrustCenter />
