@@ -164,7 +164,7 @@
   --color-text-muted: var(--text-muted);
   --color-text-code: var(--text-code);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-mono: var(--font-mono-jb), ui-monospace, monospace;
 }
 
 * {
@@ -436,4 +436,12 @@ body {
   clip-path: none;
   outline: 2px solid #fff;
   outline-offset: -4px;
+}
+
+/* The self-hosted faces, named. @fontsource registers the families but
+   declares no custom properties, so the two variables the rest of the
+   sheet reads are set here, on <html>. See app/layout.tsx. */
+.iz-fontbase {
+  --font-inter: "Inter Variable";
+  --font-mono-jb: "JetBrains Mono Variable";
 }

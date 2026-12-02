@@ -35,51 +35,118 @@
   text-size-adjust: 100%;
 
   /* font wiring (next/font vars injected on the wrapper) */
-  --disp: var(--font-disp), "Geist", sans-serif;
-  --body: var(--font-body2), "Geist", sans-serif;
-  --mono: var(--font-mono2), "Geist Mono", ui-monospace, monospace;
+  /* The `geist` package's own variable names — see lib/iz-fonts.ts for
+     why these are self-hosted rather than next/font/google. */
+  --disp: var(--font-geist-sans), "Geist", sans-serif;
+  --body: var(--font-geist-sans), "Geist", sans-serif;
+  --mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
 
   /* display weight — replaces the old hardcoded 300 everywhere */
   --fw-disp: 600;
 
-  /* letter-spacing axes: hero = biggest heads, h2 = section heads, mono = labels */
-  --ls-hero: -0.02em;
-  --ls-h2: -0.015em;
-  --ls-h3: -0.01em;
+  /* letter-spacing axes: hero = biggest heads, h2 = section heads, mono = labels.
+     The 2026-11-26 LOUD pass pulled hero and h2 tighter: tracking that reads
+     as neutral at 44px reads as loose at 56px, and as a gap at 84px. */
+  --ls-hero: -0.028em;
+  --ls-h2: -0.022em;
+  --ls-h3: -0.014em;
   --ls-mono: 0.08em;
 
-  /* line-heights: hero heads, section heads, tight (cards/rows), readable body */
-  --lh-hero: 1.1;
-  --lh-h2: 1.15;
-  --lh-tight: 1.3;
-  --lh-body: 1.68;
+  /* line-heights: hero heads, section heads, tight (cards/rows), readable body.
+     Leading comes DOWN as size goes up — a 56px head on 1.15 leaves a band of
+     white between its own two lines wide enough to read as a paragraph break. */
+  --lh-hero: 1.04;
+  --lh-h2: 1.08;
+  --lh-tight: 1.28;
+  --lh-body: 1.6;
 
-  /* prose measure */
-  --measure: 65ch;
+  /* prose measure — in ch, so it tracks the body size. 65ch at 16px and 65ch
+     at 17px are different line lengths; 60ch at 17px is the old measure. */
+  --measure: 60ch;
 
-  /* type scale — fills the gaps between hero/h2 and body copy */
-  --fs-hero: clamp(42px, 5vw, 68px);
-  --fs-h2: clamp(30px, 3.6vw, 44px);
-  --fs-display: clamp(36px, 5vw, 54px);
-  --fs-stat: clamp(28px, 4vw, 44px);
-  --fs-h3: clamp(20px, 2vw, 24px);
-  --fs-lead: 18px;
-  --fs-body: 16px;
-  --fs-body-sm: 14.5px;
-  --fs-sm: 13.5px;
-  --fs-label: 12px;
-  --fs-mono: 11.5px;
-  --fs-mono-xs: 11px;
-  --fs-2xs: 10.5px;
-  --fs-3xs: 9.5px;
-  --fs-micro: 9px;
+  /* ============================================================
+     TYPE SCALE — raised sitewide 2026-11-26 ("make it louder").
+
+     The old scale topped out at a 68px hero and ran reading copy at
+     16/14.5, with a tail of 9–11px labels. Side by side with the
+     reference (zscaler.com, measured at a 1024 viewport: 96px hero,
+     48px section heads, 24px lead, 16px body, nothing under 12px)
+     every band of ours was one step small, and the complaint — "lots
+     of text are small throughout the website" — was literally true.
+
+     Two rules come out of this and both are load-bearing:
+
+     1. REACHING COPY GETS LOUD. Hero, section heads, leads, row names
+        and stat numerals all moved up a full step. A section head is
+        now 56px at 1440, not 44.
+
+     2. NOTHING READING-SIZED GOES UNDER 12px. The small tail is for
+        chrome inside simulated UI (console labels, diagram pins, axis
+        ticks) where miniature IS the depiction. Body copy, captions,
+        table cells, footer links and form labels take --fs-sm (14.5)
+        or above. The floor moved from 9px to 10px so even the chrome
+        tail is legible.
+     ============================================================ */
+  /* 84 was too much (user call, 26 Nov): at a 1440 viewport a one-word
+     page hero like "Phishing-resistant" became a slab before it became a
+     headline. 72 is the balance asked for — still well above the 68 it
+     started at in feel, because the leading and tracking came in with the
+     loud pass, without the top end looking unsightly. */
+  --fs-hero: clamp(42px, 5.2vw, 72px);
+  --fs-h2: clamp(32px, 4.2vw, 56px);
+  --fs-display: clamp(38px, 5.4vw, 68px);
+  --fs-stat: clamp(32px, 4.6vw, 56px);
+  /* A HEAD INSIDE A COLUMN OR PANEL, not across the wrap. --fs-h2 at 56px
+     is right full-bleed and wrong in a 450px half; before this token every
+     such head picked its own clamp — 24-32 in the capability deck, 26-38
+     in the with/without toggle, 23-31 in ProblemSolution, 30-42 in
+     ConsoleRow — four sizes for one rank, which is what read as
+     inconsistent once --fs-h2 jumped. One tier, one token. */
+  --fs-h2-col: clamp(28px, 3.3vw, 42px);
+  --fs-h3: clamp(21px, 2.3vw, 28px);
+  /* READ COPY IS THREE TIERS, PICKED BY WHAT THE READER IS DOING — not by
+     which component the text happens to sit in. That was the fault the
+     26 Nov review caught: the SAME job, "the paragraph under a section
+     head", was 22px on the live-device section and 15.5px on Integrations
+     and SSO. Six and a half points apart, on one page.
+
+       --fs-lead   the single paragraph directly under a section head.
+                   One to three lines, read at a glance, an invitation
+                   into the section. 22 was too loud for it; 20 is not.
+       --fs-prose  a running argument — two or more paragraphs somebody
+                   actually sits and reads. Integrations, SSO, the
+                   ConsoleRow bodies. 15.5 was treating an argument like
+                   a caption.
+       --fs-body   everything else that is read.
+
+     --fs-body-sm and below are UI copy: card chrome, panel rows, table
+     cells, anything inside a depicted interface. Prose never takes them. */
+  --fs-lead: clamp(18px, 1.4vw, 20px);
+  --fs-prose: clamp(17px, 1.25vw, 18px);
+  --fs-body: 17px;
+  --fs-body-sm: 15.5px;
+  --fs-sm: 14.5px;
+  --fs-label: 13px;
+  --fs-mono: 12.5px;
+  --fs-mono-xs: 12px;
+  --fs-2xs: 11.5px;
+  --fs-3xs: 10.5px;
+  --fs-micro: 10px;
+
+  /* Louder than --fs-hero on purpose, for the one standalone display on a
+     page (QaTriptych's opener) and for a stat that IS the section
+     (UnificationSlider's saving). Both used to be hardcoded at 76 and 60
+     with a comment claiming they beat the hero — true at a 68px hero,
+     false at 84. */
+  --fs-display-xl: clamp(44px, 6.4vw, 80px);
+  --fs-stat-xl: clamp(42px, 5.6vw, 66px);
 
   /* big numerals — pricing amounts, bento stat cells */
-  --fs-num: 46px;
-  --fs-num-sm: 40px;
+  --fs-num: 56px;
+  --fs-num-sm: 48px;
 
   /* wordmark */
-  --fs-mark: 19px;
+  --fs-mark: 20px;
 }
 
 /* ============================================================

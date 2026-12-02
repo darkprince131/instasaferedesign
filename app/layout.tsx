@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "@/components/help/help-widget.css";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
@@ -7,8 +6,16 @@ import { CONSENT_MODE_DEFAULT_SNIPPET } from "@/components/consent/consent-mode"
 import { IzHelpWidget } from "@/components/help/IzHelpWidget";
 import { PageContext } from "@/components/analytics/PageContext";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+/* SELF-HOSTED. These were next/font/google until 1 Dec 2026; that
+   loader is broken under `output: "export"` in Next 16.2.9 and the
+   export is how this site deploys. See lib/iz-fonts.ts for the full
+   error and why a plain `next build` does not reveal it. The
+   @fontsource packages are plain CSS with the files alongside, so
+   nothing is fetched at build time or at runtime. The family names
+   they register are mapped to --font-inter and --font-mono in
+   globals.css. */
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 
 /* APEX, NOT WWW. The live sitemap — the record of what Google actually
    has indexed — lists every URL as https://instasafe.com/..., with no
@@ -247,7 +254,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`} data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className="iz-fontbase" data-theme="dark" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
