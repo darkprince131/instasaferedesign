@@ -128,14 +128,19 @@ export function MfaPage() {
             <h1 className="iz-h1 mfa-hero-h1">
               <em className="mfa-nb">Phishing-resistant</em> MFA
             </h1>
+            {/* PLAIN WORDS (user call, 26 Nov). Both lines said the right
+                things in one breath each — "two or more proofs of identity",
+                "extends the same MFA to ... the network device console under
+                one access policy". Same facts, shorter sentences, words a
+                buyer uses: a second proof, the Windows login, network gear.
+                The "(MFA)" expansion stays — it is what the definition is
+                for. */}
             <p className="iz-lead mfa-hero-def">
-              Multi-factor authentication (MFA) protects access by asking for two or more proofs of identity at
-              sign-in.
+              Multi-factor authentication (MFA) asks for a second proof that you are you, not just a password.
             </p>
             <p className="mfa-hero-edge">
-              InstaSafe gives administrators and high-risk users security keys and passkeys that a fake login page
-              cannot fool, and extends the same MFA to every SaaS app, the Windows logon and the network device
-              console under one access policy.
+              Security keys and passkeys that a fake login page cannot fool. The same check on your SaaS apps, on the
+              Windows login and on your network gear — set once, in one place.
             </p>
             <div className="mfa-hero-cta">
               <Magnetic>

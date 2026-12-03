@@ -13,7 +13,8 @@
 .izig-body {
   margin: var(--sp-4) 0 0;
   max-width: 48ch;
-  font-size: var(--fs-body-sm);
+  /* three paragraphs of argument — prose, not card chrome */
+  font-size: var(--fs-prose);
   line-height: var(--lh-body);
   color: var(--tx-dim);
 }

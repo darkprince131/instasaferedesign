@@ -302,7 +302,7 @@
   margin: var(--sp-8) 0 0 auto;
   padding-right: var(--sp-4);
   text-align: left;
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-lead);
   line-height: var(--lh-body);
   color: var(--tx-dim);
 }
@@ -634,7 +634,7 @@
 .izpro-body {
   margin: 0;
   max-width: 54ch;
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-prose);
   line-height: var(--lh-body);
   color: var(--tx-mute);
 }

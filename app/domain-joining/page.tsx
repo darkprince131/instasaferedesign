@@ -46,6 +46,28 @@ export const metadata: Metadata = {
   description:
     "Join remote Windows devices to your Active Directory domain over ZTNA. Group policy reaches the whole fleet, and the domain controller keeps no public listener.",
   alternates: { canonical: "/domain-joining" },
+  /* THE SHARE CARD'S WORDS, NOT ONLY ITS PICTURE. app/layout.tsx states
+     a site-wide `openGraph` block and Next merges a parent's metadata
+     into any child that does not state its own, so without these fields
+     the headline beside this page's link read "InstaSafe ZTNA — Zero
+     Trust Access in One Console" and og:url pointed at the apex. The
+     image itself now comes from the opengraph-image.png beside this
+     file by Next's file convention; only the text and the URL have to
+     be said here. `twitter` REPLACES the parent block rather than
+     merging into it, which is why the card type is repeated. */
+  openGraph: {
+    title: "Remote Domain Joining",
+    description:
+      "Join remote Windows devices to Active Directory over ZTNA. Group policy reaches the whole fleet; the domain controller keeps no public listener.",
+    url: "/domain-joining",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Remote Domain Joining",
+    description:
+      "Domain-join a laptop that has never been in the office, without opening the domain controller to the internet.",
+  },
 };
 
 /* DomainJoinPage owns the `.iz` wrapper and the theme toggle state

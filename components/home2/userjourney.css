@@ -129,7 +129,7 @@
   place-items: center;
 }
 .uj-status i { width: 10px; height: 10px; border-radius: var(--r-pill); background: var(--tx-mute); }
-.uj-id-name { font-family: var(--disp); font-weight: 500; font-size: 19px; /* left hardcoded: exact tie between --fs-lead(18) and --fs-h3 min(20); intentionally not reusing --fs-mark (reserved for the wordmark) */ color: var(--tx); margin-top: 14px; }
+.uj-id-name { font-family: var(--disp); font-weight: 500; font-size: 20px; /* left hardcoded: sits under --fs-h3 min(21); not --fs-mark, which is the wordmark's */ color: var(--tx); margin-top: 14px; }
 .uj-id-mail { font-family: var(--mono); font-size: var(--fs-mono); color: var(--tx-mute); margin-top: 4px; }
 .uj-id-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 12px; }
 .uj-id-ad, .uj-id-off {

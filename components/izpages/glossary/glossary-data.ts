@@ -1,4 +1,12 @@
 /* ============================================================
+   ▸ 2026-10-05 ◂ SHADOWED, NOT DELETED. The original 96 term pages were
+   found alive in a second Ghost install at /glossary/ on the legacy box,
+   and Caddy now proxies /glossary and /glossary/* straight to it (see
+   deploy/Caddyfile and the note in lib/redirects.ts). Nothing below is
+   served while that rule stands. It is kept as the fallback for when
+   /glossary comes back to this app, so the premise stated in the next
+   paragraph — "the old term pages were not recoverable" — is obsolete.
+
    The Zero Trust glossary — every term the old site carried as its own
    /glossary/<slug> page, defined in one paragraph each, on one page.
 
@@ -25,23 +33,23 @@ export type GlossaryCat =
 
 export type GlossaryTerm = { slug: string; term: string; def: string; cat: GlossaryCat; to: string; toLabel: string };
 
-const MFA = { to: "/multifactor-authentication", toLabel: "Multi-Factor Authentication" };
-const SSO = { to: "/zero-trust-features/single-sign-on", toLabel: "Single Sign-On" };
-const IAM = { to: "/platform/iam", toLabel: "Identity & Access Management" };
-const CTX = { to: "/platform/contextual-access", toLabel: "Contextual Access" };
-const PAM = { to: "/solutions/privileged-access", toLabel: "Privileged Access" };
-const VPN = { to: "/solutions/vpn-alternative", toLabel: "VPN Alternative" };
-const ZTNA = { to: "/zero-trust-network-access", toLabel: "Zero Trust Network Access" };
-const ZT = { to: "/what-is-zero-trust", toLabel: "What is Zero Trust?" };
-const CLOUD = { to: "/solutions/secure-cloud-access", toLabel: "Secure Cloud Access" };
-const EP = { to: "/platform/endpoint-controls", toLabel: "Endpoint Controls" };
-const POST = { to: "/zero-trust-features/device-posture-check", toLabel: "Device Posture Check" };
-const SEB = { to: "/secure-enterprise-browser", toLabel: "Secure Enterprise Browser" };
-const VDI = { to: "/solutions/vdi-alternative", toLabel: "VDI Alternative" };
-const DEV = { to: "/solutions/devops-security", toLabel: "DevOps Security" };
-const COMP = { to: "/solutions/compliance", toLabel: "Compliance & Regulatory" };
-const BIND = { to: "/zero-trust-features/device-binding", toLabel: "Device Binding" };
-const TPA = { to: "/solutions/third-party-access", toLabel: "Third-Party & Vendor Access" };
+const MFA = { to: "/multifactor-authentication/", toLabel: "Multi-Factor Authentication" };
+const SSO = { to: "/zero-trust-features/single-sign-on/", toLabel: "Single Sign-On" };
+const IAM = { to: "/platform/iam/", toLabel: "Identity & Access Management" };
+const CTX = { to: "/platform/contextual-access/", toLabel: "Contextual Access" };
+const PAM = { to: "/solutions/privileged-access/", toLabel: "Privileged Access" };
+const VPN = { to: "/solutions/vpn-alternative/", toLabel: "VPN Alternative" };
+const ZTNA = { to: "/zero-trust-network-access/", toLabel: "Zero Trust Network Access" };
+const ZT = { to: "/what-is-zero-trust/", toLabel: "What is Zero Trust?" };
+const CLOUD = { to: "/solutions/secure-cloud-access/", toLabel: "Secure Cloud Access" };
+const EP = { to: "/platform/endpoint-controls/", toLabel: "Endpoint Controls" };
+const POST = { to: "/zero-trust-features/device-posture-check/", toLabel: "Device Posture Check" };
+const SEB = { to: "/secure-enterprise-browser/", toLabel: "Secure Enterprise Browser" };
+const VDI = { to: "/solutions/vdi-alternative/", toLabel: "VDI Alternative" };
+const DEV = { to: "/solutions/devops-security/", toLabel: "DevOps Security" };
+const COMP = { to: "/solutions/compliance/", toLabel: "Compliance & Regulatory" };
+const BIND = { to: "/zero-trust-features/device-binding/", toLabel: "Device Binding" };
+const TPA = { to: "/solutions/third-party-access/", toLabel: "Third-Party & Vendor Access" };
 
 const T = (slug: string, term: string, cat: GlossaryCat, link: { to: string; toLabel: string }, def: string): GlossaryTerm => ({
   slug,
@@ -128,7 +136,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   T("what-is-site-to-site-vpn", "Site-to-site VPN", "VPN, network & Zero Trust", VPN, "A permanent tunnel joining two networks, typically two offices or an office and a cloud. Reasonable between infrastructure; the wrong tool for people, who need an application, not a network."),
   T("what-is-a-vpn-passthrough", "VPN passthrough", "VPN, network & Zero Trust", VPN, "A router feature that lets VPN protocols traverse network address translation. A reminder that the traditional tunnel was designed around network plumbing, not identity."),
   T("what-is-remote-access-vpn", "Remote-access VPN", "VPN, network & Zero Trust", VPN, "The VPN a remote worker dials into to reach the office network. The file share, the internal app, the RDP host: Zero Trust access serves all of them without the network membership."),
-  T("what-is-always-on-vpn", "Always-on VPN", "VPN, network & Zero Trust", { to: "/zero-trust-features/always-on", toLabel: "Always-On Connectivity" }, "A tunnel that comes up when the device boots, before anyone logs in, so managed machines are always reachable by IT. The Zero Trust version does the same off a device certificate, with no network exposed."),
+  T("what-is-always-on-vpn", "Always-on VPN", "VPN, network & Zero Trust", { to: "/zero-trust-features/always-on/", toLabel: "Always-On Connectivity" }, "A tunnel that comes up when the device boots, before anyone logs in, so managed machines are always reachable by IT. The Zero Trust version does the same off a device certificate, with no network exposed."),
   T("overview-of-ztna-vs-vpn", "ZTNA vs VPN", "VPN, network & Zero Trust", VPN, "A VPN grants a network; ZTNA grants an application. That one difference decides lateral movement, internet exposure, latency and how hardware is bought. The comparison is architectural, not a feature list."),
   T("what-is-zero-trust", "Zero Trust", "VPN, network & Zero Trust", ZT, "A security model that assigns no implicit trust to any user or device, verifies every request continuously, and grants the least access the task needs. Not a product: a set of principles a platform enforces."),
   T("what-is-zero-trust-network-access-ztna", "Zero Trust Network Access (ZTNA)", "VPN, network & Zero Trust", ZTNA, "The access technology that implements Zero Trust for private applications: verify the person and the device, then connect them to the one application requested through a tunnel scoped to it. The network stays invisible."),

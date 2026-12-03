@@ -117,10 +117,17 @@ function CountUp({ to, suffix = "", prefix = "" }: { to: number; suffix?: string
 }
 
 /* ---------- data ---------- */
+/* The right-hand cell is a FACT, not a tally. "7 kinds of app",
+   "8 ways to sign in" and "6 extra methods" were counts standing in for
+   an argument — the listicle register docs/no-count-evidence-rule.md
+   rules out. Where the number is a real product spec (25 posture
+   checks, 202 event types, 7 export formats) it stays, because that is
+   a thing the console can be held to. Where it was only there to look
+   like proof, the cell says what the thing actually is instead. */
 const PILLARS = [
-  { name: "Get in without a VPN", desc: "Your team reaches work apps directly and safely — the network stays invisible to outsiders.", stat: ["7", "kinds of app"] },
-  { name: "One identity for everything", desc: "Use the accounts you already have, with InstaSafe deciding who's allowed where.", stat: ["8", "ways to sign in"] },
-  { name: "Stronger sign-in", desc: "Add a quick second check, so a stolen password on its own gets nobody in.", stat: ["6", "extra methods"] },
+  { name: "Get in without a VPN", desc: "Your team reaches work apps directly and safely — the network stays invisible to outsiders.", stat: ["any", "app, not just web"] },
+  { name: "One identity for everything", desc: "Use the accounts you already have, with InstaSafe deciding who's allowed where.", stat: ["your", "existing accounts"] },
+  { name: "Stronger sign-in", desc: "Add a quick second check, so a stolen password on its own gets nobody in.", stat: ["passkeys", "OTP, biometrics"] },
   { name: "Only safe devices", desc: "Every device is checked for safety before it's allowed anywhere near your apps.", stat: ["25", "device checks"] },
   { name: "Recorded for safety", desc: "Sensitive sessions are recorded, so there's always a clear, trustworthy trail.", stat: ["202", "things logged"] },
   { name: "See everything", desc: "Every login and every block shows up in the security tools you already use.", stat: ["7", "report formats"] },
@@ -279,9 +286,8 @@ export function Home2() {
             </h2>
           </div>
           <div className="iz-rows iz-reveal">
-            {PILLARS.map((p, i) => (
+            {PILLARS.map((p) => (
               <a key={p.name} href="/platform/" className="iz-row">
-                <span className="iz-row-i">{String(i + 1).padStart(2, "0")}</span>
                 <span className="iz-row-name">{p.name}</span>
                 <span className="iz-row-desc">{p.desc}</span>
                 <span className="iz-row-stat">
@@ -552,7 +558,7 @@ export function Home2() {
           { label: "Book a demo", href: "/book-a-demo/", Icon: CalendarCheck },
         ]}
         stats={[
-          { value: "7", label: "ways to export your logs" },
+          { value: "7", label: "export formats for your logs" },
           { value: "11", label: "reports out of the box" },
         ]}
       />

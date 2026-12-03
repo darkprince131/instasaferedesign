@@ -81,7 +81,7 @@
 
 /* ---- section header ---- */
 .iaw-sec-h { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.iaw-sec-title { font-family: var(--disp); font-weight: 600; font-size: 17px; /* left hardcoded: exact tie between --fs-body(16) and --fs-lead(18) */ color: var(--tx); letter-spacing: -0.01em; }
+.iaw-sec-title { font-family: var(--disp); font-weight: 600; font-size: var(--fs-body); /* was a hardcoded 17 tying body(16) to lead(18); body IS 17 now */ color: var(--tx); letter-spacing: -0.01em; }
 .iaw-badge-count { font-family: var(--mono); font-size: var(--fs-2xs); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 2px 8px; color: var(--tx-mute); }
 .iaw-btn-add {
   margin-left: auto; display: inline-flex; align-items: center; gap: 5px;

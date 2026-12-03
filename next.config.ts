@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-import { GLOSSARY_REDIRECTS, REDIRECTS } from "./lib/redirects";
+import { GLOSSARY_REDIRECTS, HOLD_REDIRECTS, REDIRECTS } from "./lib/redirects";
 
 /* THE PRIVATE PREVIEW BUILD. `NEXT_EXPORT=1 npm run build` emits a folder
    of flat HTML instead of a server build, which is the only thing GitLab
@@ -114,6 +114,24 @@ const nextConfig: NextConfig = {
                 { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
               ],
             },
+            /* A SHARED EXPOSURE-CHECK RESULT IS NOT A PAGE.
+               Every result rewrites the URL to ?domain=<whatever was
+               typed>, and those links get pasted into threads and
+               tickets, so they WILL be crawled. Left alone that is one
+               thin, near-identical page per domain anybody ever checked —
+               index bloat on a domain whose whole migration is being
+               judged on quality signals.
+
+               `follow` rather than `nofollow` on purpose: the links out
+               of a result (the fix section, the demo) are the ones worth
+               following. The canonical on the page points at the clean
+               URL as well; this is the half of it that a crawler obeys
+               before it has parsed any HTML. */
+            {
+              source: "/research/exposure-check/",
+              has: [{ type: "query" as const, key: "domain" }],
+              headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+            },
           ];
         },
         /* NOT FOR TAKING. The illustration files under these folders are
@@ -149,7 +167,7 @@ const nextConfig: NextConfig = {
              The glossary is a separate export only so the 96 dropped term
              URLs read as one block with one rationale; both arrays are the
              same shape and both are served here. */
-          return [...REDIRECTS, ...GLOSSARY_REDIRECTS];
+          return [...REDIRECTS, ...GLOSSARY_REDIRECTS, ...HOLD_REDIRECTS];
         },
       }),
 };

@@ -43,7 +43,7 @@
 .ww-toggle button.on-on { color: var(--btn-ink); background: var(--orange); }
 .ww-toggle button.on-on .led { background: var(--btn-ink); }
 
-.ww-head { font-family: var(--disp); font-weight: var(--fw-disp); font-size: clamp(26px, 3.4vw, 38px); /* left hardcoded: sits between --fs-h3(20-24) and --fs-h2(30-44), load-bearing for this toggle layout */ letter-spacing: var(--ls-h2); line-height: 1.12; margin: 22px 0 0; }
+.ww-head { font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-h2-col); /* a panel head, not a section head */ letter-spacing: var(--ls-h2); line-height: 1.12; margin: 22px 0 0; }
 .ww-head em { font-style: normal; font-weight: 400; color: var(--orange-text); }
 .ww-sub { color: var(--tx-dim); font-size: var(--fs-body); line-height: 1.55; max-width: 62ch; margin: 14px auto 0; min-height: 48px; }
 .ww-sub b { color: var(--tx); font-weight: 600; }

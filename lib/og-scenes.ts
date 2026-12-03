@@ -13,14 +13,6 @@
    the photographs rather than restoring the drawings. The drawn
    case-study scenes are superseded — see docs/og-scenes-brief.md. */
 export const SCENE_THUMB: Record<string, string> = {
-  /* ONE CARD FOR BOTH ROUTES. The GitLab and GitHub pages are the same
-     page served at two addresses, so they share a thumbnail: the two
-     marks stacked, each owning half the height, divided by the kit's
-     own dashed rule. The split IS the message — neither product is the
-     subtitle of the other. Both marks keep their own ink, because a
-     logo recoloured to the kit's palette stops being a logo. */
-  "/solutions/secure-access-for-github": "/og/scenes/gitlab-github.svg",
-  "/solutions/secure-access-for-gitlab": "/og/scenes/gitlab-github.svg",
   "/platform": "/og/scenes/platform.svg",
   "/solutions": "/og/scenes/solutions.svg",
   "/multifactor-authentication": "/og/scenes/multifactor-authentication.svg",
@@ -94,5 +86,14 @@ export const SCENE_THUMB: Record<string, string> = {
   "/ios-app-terms-of-use": "/og/scenes/ios-app-terms-of-use.svg",
   "/about-us": "/og/scenes/about-us.svg",
   "/sitemap": "/og/scenes/sitemap.svg",
+  "/support": "/og/scenes/support.svg",
+  "/conditional-access": "/og/scenes/conditional-access.svg",
+  "/academy": "/og/scenes/academy.svg",
+  "/domain-joining": "/og/scenes/domain-joining.svg",
+  "/login": "/og/scenes/login.svg",
+  "/partners": "/og/scenes/partners.svg",
+  "/vpn-alternative": "/og/scenes/vpn-alternative.svg",
   "/case-studies/zero-trust-for-life-insurance": "/case-studies/life-insurance/hero-og.jpg",
+  "/solutions/secure-access-for-github": "/og/scenes/gitlab-github.svg",
+  "/solutions/secure-access-for-gitlab": "/og/scenes/gitlab-github.svg",
 };

@@ -184,8 +184,8 @@ const TABS: TabDef[] = [
   {
     icon: Fingerprint,
     title: "Which methods",
-    desc: "Six methods, assigned per user group rather than one choice for the whole company.",
-    headline: "Six methods. Pick per group, not per company.",
+    desc: "Passkeys, hardware keys, OTP, biometrics — assigned per user group rather than one choice for the whole company.",
+    headline: "Pick the method per group, not per company.",
     body: [
       "Field staff on shared devices, engineers with hardware keys, and directors who will only ever tap a phone are not the same population. Assign the method per user group, and switch it without touching the applications.",
     ],

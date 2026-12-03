@@ -85,7 +85,8 @@
 .izlg-sub {
   margin: 0;
   max-width: 44ch;
-  font-size: var(--fs-body-sm);
+  /* the paragraph under the head — prose, not card chrome */
+  font-size: var(--fs-prose);
   line-height: var(--lh-body);
   color: var(--tx-dim);
 }

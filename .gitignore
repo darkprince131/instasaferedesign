@@ -58,3 +58,9 @@ scratchpad/
 # They name the customer and its employees and describe its security
 # configuration. The remote is a personal GitHub account; these stay local.
 docs/research/ca-transcripts-*.md
+
+# Business deliverables (decks, brochures, exports, RFP packs). Produced
+# here, but not part of the website build and not for a public mirror of
+# this repo. Kept out deliberately, not by oversight.
+/Claude outputs/
+.next-hold/

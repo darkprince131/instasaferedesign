@@ -1,0 +1,496 @@
+/* ============================================================
+   mailcompose.css — IzMailCompose only.
+
+   Imported by the component, not by a route, so the window travels
+   with its own sheet (the rule findlogin.css and support.css both
+   record).
+
+   TWO COLOUR WORLDS ON PURPOSE. The window itself is painted in a mail
+   client's own colours, as literals, and does NOT follow the site
+   theme: it is a picture of somebody else's application. Everything
+   around it — the caption, the annotation tags, the focus ring — is
+   site tokens, so the drawing sits inside the page instead of floating
+   on it. The one site colour that crosses the boundary is the accent,
+   which is what marks the parts, and it is the page talking, not the
+   mail client.
+
+   THE CHROME IS MEASURED, NOT APPROXIMATED. The title bar is a pale
+   tint with dark text, not a dark slab; the corners are 16px at the
+   top and square at the foot; the formatting rail is a rounded pill
+   with its own hairline separators, and the undo pair sits in a
+   second pill at the end of that row; Send is a split button with a
+   caret behind a divider. Those are the details that decide whether
+   a drawing of an application reads as that application or as a box.
+   ============================================================ */
+
+.izml {
+  margin: 0;
+  min-width: 0;
+}
+
+/* ---------- the window ---------- */
+
+.izml-win {
+  /* Mail-client literals. Do not tokenise these. */
+  --izml-ink: #1f1f1f;
+  --izml-dim: #444746;
+  --izml-soft: #5e5e5e;
+  --izml-line: #e1e3e1;
+  --izml-head: #f2f6fc;
+  --izml-rail: #f0f4f9;
+  --izml-send: #0b57d0;
+
+  position: relative;
+  display: grid;
+  overflow: visible; /* the annotation tags stand outside their rows */
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 15px;
+  color: var(--izml-ink);
+  background: #fff;
+  border-radius: 16px 16px 4px 4px;
+  box-shadow: 0 2px 6px rgba(16, 15, 13, 0.12), 0 14px 38px rgba(16, 15, 13, 0.18);
+}
+
+.izml-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 12px 16px;
+  color: var(--izml-ink);
+  background: var(--izml-head);
+  border-radius: 16px 16px 0 0;
+}
+
+.izml-bar-t {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+.izml-bar-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--izml-dim);
+}
+
+.izml-bar-ctl svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- the message being answered (reply mode) ---------- */
+
+.izml-thread {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  min-width: 0;
+  font-size: 13.5px;
+  color: var(--izml-dim);
+  background: #fafafa;
+  border-bottom: 1px solid var(--izml-line);
+}
+
+.izml-thread-ava {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #5f6368;
+  border-radius: 50%;
+}
+
+.izml-thread-txt {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.izml-thread-txt b {
+  flex: none;
+  color: var(--izml-ink);
+}
+
+.izml-thread-line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.izml-thread-when {
+  flex: none;
+  margin-left: auto;
+  font-size: 12.5px;
+}
+
+/* ---------- the header fields ---------- */
+
+.izml-fields {
+  padding: 0 16px;
+}
+
+.izml-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 0;
+  min-width: 0;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--izml-line);
+}
+
+.izml-k {
+  flex: none;
+  color: var(--izml-soft);
+}
+
+.izml-v {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.izml-row--subject .izml-v {
+  font-weight: 700;
+}
+
+/* The reply-all mark that stands where "To" would be: the one glyph
+   that says this message is going back onto a thread. */
+.izml-reply-mark {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  color: var(--izml-dim);
+}
+
+.izml-reply-mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+.izml-caret {
+  display: inline-flex;
+  align-self: center;
+  margin-left: auto;
+  color: var(--izml-soft);
+}
+
+.izml-caret svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- the body ---------- */
+
+.izml-body {
+  padding: 16px 16px 14px;
+}
+
+.izml-p {
+  margin: 0 0 12px;
+  line-height: 1.62;
+}
+
+.izml-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Gmail's collapsed quote: a short grey chip holding three dots. It is
+   what tells a reader the thread is still under the reply. */
+.izml-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 17px;
+  margin-top: 14px;
+  color: var(--izml-dim);
+  background: #e6e6e6;
+  border-radius: 4px;
+}
+
+.izml-quote svg {
+  width: 15px;
+  height: 15px;
+  transform: rotate(90deg);
+}
+
+/* ---------- the formatting rail ---------- */
+
+.izml-format {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 2px;
+  min-width: 0;
+  color: var(--izml-dim);
+}
+
+.izml-fmt,
+.izml-undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  background: var(--izml-rail);
+  border-radius: 20px;
+}
+
+/* The rail is furniture: it may be clipped on a narrow window rather
+   than wrap into a second line and start looking like content. */
+.izml-fmt {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.izml-undo {
+  margin-left: auto;
+  gap: 14px;
+}
+
+.izml-format svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.izml-fmt-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.izml-fmt-face svg,
+.izml-fmt-i svg:last-child {
+  width: 12px;
+  height: 12px;
+}
+
+.izml-fmt-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.izml-fmt-sep {
+  flex: none;
+  width: 1px;
+  height: 17px;
+  background: #d0d5dc;
+}
+
+/* ---------- the action row ---------- */
+
+.izml-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px 14px;
+  min-width: 0;
+}
+
+.izml-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 10px 14px 10px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--izml-send);
+  border-radius: 20px;
+}
+
+.izml-send svg {
+  width: 15px;
+  height: 15px;
+}
+
+.izml-send-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.izml-tools,
+.izml-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.izml-right {
+  margin-left: auto;
+  flex: none;
+}
+
+.izml-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--izml-dim);
+  border-radius: 50%;
+}
+
+.izml-tool svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* the one lit tool, the way a toggled format button stays pressed */
+.izml-tool--on {
+  background: #d3e3fd;
+  color: #0b57d0;
+}
+
+/* ---------- the annotated parts ----------
+   A marked run is a real button so a keyboard reaches it, but it has to
+   sit in the sentence as if it were text: no padding that changes the
+   line, no font of its own, no baseline shift. */
+
+.izml-part {
+  position: relative;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  /* Idle is a hint, not a highlighter. Eleven marked runs at a full
+     tint turned the message into a colouring book and buried the one
+     the pointer is actually on; the tint is what the pointer adds. */
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border: 0;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 2px;
+  cursor: help;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.izml-part:hover,
+.izml-part:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  border-bottom: 1.5px solid var(--accent);
+}
+
+/* The tag. It is positioned on the run itself, which is inline, so it
+   hangs off the FIRST line box when a run wraps — which is where the
+   eye already is. z-index keeps it over the row above; the window has
+   no overflow clip for exactly this reason. */
+.izml-part-tag {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: -2px;
+  z-index: 3;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+/* the little beak, so the tag belongs to the run under it */
+.izml-part-tag::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 11px;
+  border: 4px solid transparent;
+  border-top-color: var(--accent);
+  border-bottom: 0;
+}
+
+.izml-part:hover .izml-part-tag,
+.izml-part:focus-visible .izml-part-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.izml-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- caption ---------- */
+
+.izml-cap {
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+@media (max-width: 680px) {
+  .izml-win {
+    font-size: 14px;
+  }
+
+  .izml-fields,
+  .izml-body {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  /* On a phone the rail and the tool row are the first things to go:
+     they are furniture, and the window is being read, not operated. */
+  .izml-format {
+    display: none;
+  }
+
+  .izml-tools .izml-tool:nth-child(n + 5) {
+    display: none;
+  }
+
+  /* A nowrap tag runs off a 390px screen when its run sits in the
+     last third of a line. Narrow screens get a wrapping, capped tag:
+     two short lines inside the window beat one line outside it. */
+  .izml-part-tag {
+    font-size: 11px;
+    padding: 3px 6px;
+    white-space: normal;
+    max-width: min(200px, calc(100vw - 56px));
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izml-part,
+  .izml-part-tag {
+    transition: none;
+  }
+}

@@ -23,6 +23,28 @@ export const metadata: Metadata = {
   description:
     "Enter your work email to find your organisation's InstaSafe login page. Password, OTP, MFA and locked-account problems are handled by your own company's IT helpdesk.",
   alternates: { canonical: "/login" },
+  /* THE SHARE CARD'S WORDS, NOT ONLY ITS PICTURE. app/layout.tsx states
+     a site-wide `openGraph` block and Next merges a parent's metadata
+     into any child that does not state its own, so without these fields
+     the headline beside this page's link read "InstaSafe ZTNA — Zero
+     Trust Access in One Console" and og:url pointed at the apex. The
+     image itself now comes from the opengraph-image.png beside this
+     file by Next's file convention; only the text and the URL have to
+     be said here. `twitter` REPLACES the parent block rather than
+     merging into it, which is why the card type is repeated. */
+  openGraph: {
+    title: "Find Your InstaSafe Login",
+    description:
+      "Enter your work email to find your organisation's InstaSafe login page. Password and locked-account problems go to your own IT helpdesk.",
+    url: "/login",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Find Your InstaSafe Login",
+    description:
+      "Your company has its own InstaSafe address. This finds it.",
+  },
 };
 
 /* The FAQ, as structured data. These six are what an end user types into

@@ -1,0 +1,2212 @@
+/* ============================================================
+   InstaSafe partner page — stylesheet
+   Kit {{KIT_VERSION}}
+
+   THREE THINGS THIS FILE HAS TO SURVIVE
+   1. An unknown host stylesheet. Every rule is prefixed `.izp`,
+   the
+      reset block is prefixed `.izp.izp` so it outranks a host rule of
+      the same shape,
+   and nothing here touches html,
+   body or *.
+   2. An unknown column width. The breakpoints are CONTAINER queries,
+   not viewport queries: this page is as likely to sit in a 680px
+      WordPress content column as to own the viewport,
+   and a viewport
+      query would hand it a desktop layout in a narrow column. A
+      @supports fallback repeats the same two breakpoints as media
+      queries for browsers without container queries.
+   3. No network. No webfont,
+   no icon font,
+   no CDN — the type is the
+      platform's own UI stack. A partner's IT team can read the whole
+      kit in three files and host it anywhere.
+   ============================================================ */
+
+/* ---------- 1. TOKENS ---------- */
+.izp {
+  /* paper is the default: these pages live inside light partner sites */
+  --izp-bg: #f9f9f7;
+  --izp-bg-2: #f2f1ec;
+  --izp-surface: #ffffff;
+  --izp-surface-2: #f6f5f1;
+  --izp-line: rgba(20, 18, 12, 0.11);
+  --izp-line-strong: rgba(20, 18, 12, 0.17);
+  --izp-tx: #1b1a17;
+  --izp-tx-dim: #5c594f;
+  --izp-tx-mute: #6d6963;
+  --izp-accent: #f2480a;
+  /* white on #f2480a measures 3.68:1 — under AA for 15px button text.
+     This cut measures 4.86:1 and still reads as the brand orange. Fills,
+     strokes and diagrams keep --izp-accent. */
+  --izp-btn-bg: #d13a05;
+  /* #f2480a is 3.49:1 on paper — fine for display sizes, under AA for
+     body text. This darker cut measures 5.04:1 and is what `color:`
+     uses; fills and strokes keep the bright one. */
+  --izp-accent-tx: #c43a06;
+  --izp-ink-btn: #ffffff;
+  --izp-allow: #117048;
+  --izp-deny: #c32f46;
+  --izp-shadow: 0 1px 3px rgba(40, 30, 10, 0.06), 0 12px 28px -18px rgba(40, 30, 10, 0.35);
+
+  --izp-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --izp-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --izp-r: 10px;
+  --izp-r-sm: 6px;
+  --izp-dur: 0.22s;
+  --izp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* one spacing scale, 4px-based */
+  --izp-1: 4px;  --izp-2: 8px;  --izp-3: 12px; --izp-4: 16px;
+  --izp-5: 20px; --izp-6: 24px; --izp-8: 32px; --izp-10: 40px;
+  --izp-12: 48px; --izp-16: 64px;
+  --izp-sec: clamp(48px, 7cqi, 88px);
+  --izp-gutter: clamp(16px, 4cqi, 40px);
+  --izp-rail-w: 196px;
+
+  container-type: inline-size;
+  container-name: izp;
+  isolation: isolate;
+  position: relative;
+  z-index: 0;
+  background: var(--izp-bg);
+  color: var(--izp-tx);
+  font-family: var(--izp-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-align: start;
+  font-feature-settings: "kern" 1;
+}
+
+/* dark: opt in with data-izp-theme="dark", or let a standalone page
+   follow the reader's system setting. An embedded copy stays paper
+   unless the partner asks for dark,
+   because a dark block inside a
+   light page reads as a bug. */
+.izp[data-izp-theme="dark"],
+   [data-izp-theme="dark"] .izp {
+  --izp-bg: #0a0b0d;
+  --izp-bg-2: #0e0f12;
+  --izp-surface: #121417;
+  --izp-surface-2: #171a1e;
+  --izp-line: rgba(255, 255, 255, 0.08);
+  --izp-line-strong: rgba(255, 255, 255, 0.14);
+  --izp-tx: #f1f1f3;
+  --izp-tx-dim: #a1a1aa;
+  --izp-tx-mute: #9a9ba3;
+  --izp-accent: #ff6a2c;
+    --izp-btn-bg: #ff6a2c;
+  --izp-accent-tx: #ff8552;
+  --izp-ink-btn: #0a0b0d;
+  --izp-allow: #46d38a;
+  --izp-deny: #ff5c72;
+  --izp-shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-izp-theme="auto"] .izp {
+    --izp-bg: #0a0b0d;
+    --izp-bg-2: #0e0f12;
+    --izp-surface: #121417;
+    --izp-surface-2: #171a1e;
+    --izp-line: rgba(255, 255, 255, 0.08);
+    --izp-line-strong: rgba(255, 255, 255, 0.14);
+    --izp-tx: #f1f1f3;
+    --izp-tx-dim: #a1a1aa;
+    --izp-tx-mute: #9a9ba3;
+    --izp-accent: #ff6a2c;
+    --izp-btn-bg: #ff6a2c;
+    --izp-accent-tx: #ff8552;
+    --izp-ink-btn: #0a0b0d;
+    --izp-allow: #46d38a;
+    --izp-deny: #ff5c72;
+    --izp-shadow: none;
+  }
+}
+
+/* standalone page only — an embed must not paint the host's body */
+.izp-body { margin: 0; padding: 0; background: #f9f9f7; }
+@media (prefers-color-scheme: dark) {
+  html[data-izp-theme="auto"] .izp-body { background: #0a0b0d; }
+}
+
+/* ---------- 2. RESET (host-proof) ---------- */
+.izp :where(*, *::before, *::after) { box-sizing: border-box; }
+
+.izp :where(h1, h2, h3, h4, p, ul, ol, li, dl, dt, dd, figure, figcaption, table, caption, th, td, blockquote, hr, details, summary, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+  float: none;
+  list-style: none;
+  max-width: none;
+  min-width: 0;
+}
+.izp :where(table) { border-collapse: collapse; border-spacing: 0; width: 100%; }
+.izp :where(img, svg) { display: block; max-width: 100%; height: auto; border: 0; }
+.izp :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+.izp :where(a) {
+  color: inherit;
+  background: none;
+  text-decoration: none;
+  box-shadow: none;
+  border: 0;
+}
+.izp :where(summary) { display: block; cursor: pointer; list-style: none; }
+.izp :where(summary)::-webkit-details-marker { display: none; }
+.izp p,
+.izp li,
+.izp dd,
+.izp td,
+.izp th { overflow-wrap: break-word; }
+
+.izp :focus-visible {
+  outline: 2px solid var(--izp-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- 3. SHELL ---------- */
+.izp .izp-bar {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--izp-line);
+  background: var(--izp-bg);
+}
+.izp .izp-bar-in {
+  display: flex;
+  align-items: center;
+  gap: var(--izp-4);
+  flex-wrap: wrap;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--izp-3) var(--izp-gutter);
+}
+.izp .izp-brand { display: block; flex: 0 0 auto; }
+.izp .izp-brand-img { width: 132px; height: auto; }
+.izp .izp-brand-img--dark { display: none; }
+.izp[data-izp-theme="dark"] .izp-brand-img--light,
+[data-izp-theme="dark"] .izp .izp-brand-img--light { display: none; }
+.izp[data-izp-theme="dark"] .izp-brand-img--dark,
+[data-izp-theme="dark"] .izp .izp-brand-img--dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  html[data-izp-theme="auto"] .izp .izp-brand-img--light { display: none; }
+  html[data-izp-theme="auto"] .izp .izp-brand-img--dark { display: block; }
+}
+.izp .izp-bar-note {
+  flex: 1 1 auto;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--izp-tx-dim);
+  border-inline-start: 1px solid var(--izp-line);
+  padding-inline-start: var(--izp-4);
+}
+.izp .izp-bar-role {
+  display: block;
+  font-family: var(--izp-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+}
+
+.izp .izp-shell {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: var(--izp-gutter);
+}
+.izp .izp-main { min-width: 0; padding-bottom: var(--izp-16); }
+
+/* ---------- 4. THE INDEX ---------- */
+/* Narrow: a disclosure that stays in the flow and sticks to the top of
+   the scroll. Wide: the disclosure is forced open and becomes a column
+   that never closes,
+   which is the whole point of a docs index. */
+.izp-rail {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin-inline: calc(var(--izp-gutter) * -1);
+  padding: var(--izp-2) var(--izp-gutter);
+  background: color-mix(in srgb, var(--izp-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--izp-line);
+}
+.izp .izp-rail-h {
+  font-family: var(--izp-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+  display: none;
+}
+.izp .izp-rail-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--izp-2);
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.izp .izp-rail-sum-now::before {
+  content: "On this page — ";
+  font-weight: 400;
+  color: var(--izp-tx-mute);
+}
+.izp .izp-chev {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--izp-tx-mute);
+  transition: transform var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-rail-d[open] .izp-chev { transform: rotate(180deg); }
+.izp .izp-rail-list {
+  display: grid;
+  padding-block: var(--izp-2) var(--izp-4);
+  border-inline-start: 1px solid var(--izp-line);
+  margin-inline-start: 2px;
+}
+.izp .izp-rail-list a {
+  display: block;
+  padding: var(--izp-2) var(--izp-4);
+  margin-inline-start: -1px;
+  border-inline-start: 1px solid transparent;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--izp-tx-mute);
+  transition: color 0.16s ease-out, border-color 0.16s ease-out;
+}
+.izp .izp-rail-list a:hover { color: var(--izp-tx); }
+.izp .izp-rail-list a.is-on {
+  color: var(--izp-tx);
+  font-weight: 600;
+  border-inline-start-color: var(--izp-accent);
+}
+.izp .izp-rail-foot { display: none; }
+.izp .izp-rail-out {
+  font-size: 13px;
+  color: var(--izp-accent-tx);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* ---------- 5. TYPE ---------- */
+.izp .izp-sec {
+  padding-block: var(--izp-sec);
+  border-top: 1px dashed var(--izp-line);
+  scroll-margin-top: 72px;
+}
+.izp .izp-sec--open { border-top: 0; padding-top: var(--izp-10); }
+.izp .izp-kicker {
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+  margin-bottom: var(--izp-4);
+}
+.izp .izp-h1 {
+  font-size: clamp(30px, 5.4cqi, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.021em;
+  font-weight: 600;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+.izp .izp-h2 {
+  font-size: clamp(24px, 3.4cqi, 34px);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  text-wrap: balance;
+  max-width: 30ch;
+}
+.izp .izp-h3 {
+  font-size: clamp(17px, 1.8cqi, 19px);
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+  font-weight: 600;
+}
+.izp .izp-lead {
+  margin-top: var(--izp-5);
+  font-size: clamp(17px, 1.9cqi, 19px);
+  line-height: 1.55;
+  color: var(--izp-tx-dim);
+  max-width: 54ch;
+}
+.izp .izp-sub {
+  margin-top: var(--izp-4);
+  color: var(--izp-tx-dim);
+  max-width: 62ch;
+}
+.izp .izp-prose p { margin-top: var(--izp-4); max-width: 66ch; }
+.izp .izp-prose p:first-child { margin-top: 0; }
+.izp .izp-prose em { font-style: italic; color: var(--izp-tx); }
+.izp .izp-mono { font-family: var(--izp-mono); font-size: 0.92em; }
+
+.izp .izp-link {
+  color: var(--izp-accent-tx);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, var(--izp-accent) 45%, transparent);
+  transition: text-decoration-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-link:hover { text-decoration-color: currentColor; }
+.izp .izp-linkbtn {
+  color: var(--izp-accent-tx);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- 6. BUTTONS ---------- */
+.izp .izp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 var(--izp-6);
+  border-radius: 999px;
+  background: var(--izp-btn-bg);
+  color: var(--izp-ink-btn);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--izp-btn-bg) 55%, transparent);
+  transition: transform var(--izp-dur) var(--izp-ease),
+              box-shadow var(--izp-dur) var(--izp-ease),
+              background-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--izp-btn-bg) 65%, transparent);
+}
+.izp .izp-btn:active { transform: translateY(0); }
+.izp .izp-btn--sm { min-height: 44px; padding: 0 var(--izp-5); font-size: 14px; }
+.izp .izp-btn--ghost {
+  background: transparent;
+  color: var(--izp-tx);
+  border: 1px solid var(--izp-line-strong);
+  box-shadow: none;
+}
+.izp .izp-btn--ghost:hover {
+  background: var(--izp-surface-2);
+  border-color: var(--izp-tx-mute);
+  box-shadow: none;
+}
+.izp .izp-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--izp-3);
+  margin-top: var(--izp-6);
+}
+.izp .izp-icbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--izp-line);
+  color: var(--izp-tx-dim);
+  transition: color var(--izp-dur) var(--izp-ease),
+              border-color var(--izp-dur) var(--izp-ease),
+              background-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-icbtn svg { width: 16px; height: 16px; }
+.izp .izp-icbtn:hover { color: var(--izp-tx); border-color: var(--izp-tx-mute); background: var(--izp-surface-2); }
+.izp .izp-icbtn .izp-ic-pause { display: none; }
+.izp .izp-icbtn[aria-pressed="true"] .izp-ic-pause { display: block; }
+.izp .izp-icbtn[aria-pressed="true"] .izp-ic-play { display: none; }
+.izp .izp-icbtn[aria-pressed="true"] { color: var(--izp-accent-tx); border-color: color-mix(in srgb, var(--izp-accent) 50%, var(--izp-line)); }
+
+/* ---------- 7. OVERVIEW ---------- */
+.izp .izp-split {
+  display: grid;
+  gap: var(--izp-8);
+  margin-top: var(--izp-10);
+}
+.izp .izp-ledger {
+  align-self: start;
+  padding: var(--izp-5);
+  border: 1px solid var(--izp-line);
+  border-radius: var(--izp-r);
+  background: var(--izp-surface);
+  box-shadow: var(--izp-shadow);
+}
+.izp .izp-ledger-h {
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+  padding-bottom: var(--izp-3);
+  border-bottom: 1px solid var(--izp-line);
+}
+.izp .izp-ledger-l { display: grid; }
+.izp .izp-ledger-l li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--izp-4);
+  padding-block: var(--izp-3);
+  border-bottom: 1px dashed var(--izp-line);
+  font-size: 14.5px;
+}
+.izp .izp-ledger-l li:last-child { border-bottom: 0; padding-bottom: 0; }
+.izp .izp-ledger-l span { color: var(--izp-tx-dim); }
+.izp .izp-ledger-l a {
+  flex: 0 0 auto;
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--izp-accent-tx);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--izp-accent) 10%, transparent);
+  transition: background-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-ledger-l a:hover { background: color-mix(in srgb, var(--izp-accent) 20%, transparent); }
+
+/* ---------- 8. WHY NOW ---------- */
+.izp .izp-why { display: grid; gap: var(--izp-8); margin-top: var(--izp-8); }
+.izp .izp-why-item { padding-top: var(--izp-4); border-top: 2px solid var(--izp-tx); }
+.izp .izp-why-item:nth-child(2) { border-top-color: var(--izp-accent); }
+.izp .izp-why-item:nth-child(3) { border-top-color: var(--izp-line-strong); }
+.izp .izp-why-item p { margin-top: var(--izp-3); color: var(--izp-tx-dim); font-size: 15px; }
+
+/* ---------- 9. TABS ---------- */
+.izp .izp-tabs { margin-top: var(--izp-8); }
+.izp .izp-tablist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--izp-1);
+  border-bottom: 1px solid var(--izp-line);
+  padding-bottom: 1px;
+}
+.izp .izp-tablist::-webkit-scrollbar { display: none; }
+.izp .izp-tab {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--izp-2) var(--izp-4);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--izp-tx-mute);
+  transition: color var(--izp-dur) var(--izp-ease),
+              border-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-tab-n { font-size: 15px; font-weight: 600; }
+.izp .izp-tab-q { font-size: 12px; color: var(--izp-tx-mute); }
+.izp .izp-tab:hover { color: var(--izp-tx); }
+.izp .izp-tab[aria-selected="true"] {
+  color: var(--izp-tx);
+  border-bottom-color: var(--izp-accent);
+}
+.izp .izp-tab[aria-selected="true"] .izp-tab-q { color: var(--izp-accent-tx); }
+.izp .izp-panel { padding-top: var(--izp-6); }
+.izp .izp-panel-p { color: var(--izp-tx-dim); max-width: 66ch; }
+.izp .izp-dl {
+  display: grid;
+  gap: 0;
+  margin-block: var(--izp-6);
+  border-top: 1px solid var(--izp-line);
+}
+.izp .izp-dl > div {
+  display: grid;
+  gap: var(--izp-1);
+  padding-block: var(--izp-3);
+  border-bottom: 1px dashed var(--izp-line);
+}
+.izp .izp-dl dt {
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+}
+.izp .izp-dl dd { font-size: 15px; }
+
+/* ---------- 10. FLOW (the signature interactive) ---------- */
+.izp .izp-flow {
+  margin-top: var(--izp-8);
+  display: grid;
+  gap: var(--izp-6);
+  /* every piece of state on this component is one number */
+  --izp-s: 0;
+}
+
+.izp .izp-flow-svg { width: 100%; height: auto; }
+
+
+/* step → stage. Each step moves the packet one gate further and lights
+   the gates already passed; the door only opens at the last step. */
+
+
+.izp .izp-flow-steps { display: grid; gap: var(--izp-1); }
+.izp .izp-flow-btn {
+  display: grid;
+  gap: var(--izp-1);
+  width: 100%;
+  padding: var(--izp-3) var(--izp-4);
+  border-radius: var(--izp-r-sm);
+  border-inline-start: 2px solid var(--izp-line);
+  transition: background-color var(--izp-dur) var(--izp-ease),
+              border-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-flow-btn:hover { background: var(--izp-surface-2); }
+.izp .izp-flow-tag {
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+}
+.izp .izp-flow-txt { font-size: 14.5px; line-height: 1.55; color: var(--izp-tx-dim); }
+.izp .izp-flow-btn[aria-current="true"] {
+  background: var(--izp-surface);
+  border-inline-start-color: var(--izp-accent);
+  box-shadow: var(--izp-shadow);
+}
+.izp .izp-flow-btn[aria-current="true"] .izp-flow-tag { color: var(--izp-accent-tx); }
+.izp .izp-flow-btn[aria-current="true"] .izp-flow-txt { color: var(--izp-tx); }
+.izp .izp-flow-ctl {
+  display: flex;
+  align-items: center;
+  gap: var(--izp-2);
+  flex-wrap: wrap;
+}
+.izp .izp-flow-count {
+  font-family: var(--izp-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--izp-tx-mute);
+  margin-inline-start: var(--izp-2);
+}
+
+/* ---------- 11. SWAP (VPN ↔ Zero Trust) ---------- */
+.izp .izp-swap { margin-top: var(--izp-8); }
+.izp .izp-swap-ctl {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--izp-line);
+  border-radius: 999px;
+  background: var(--izp-surface-2);
+}
+.izp .izp-swap-btn {
+  min-height: 44px;
+  padding: 0 var(--izp-5);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--izp-tx-mute);
+  transition: color var(--izp-dur) var(--izp-ease), background-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-swap-btn[aria-checked="true"] {
+  background: var(--izp-surface);
+  color: var(--izp-tx);
+  box-shadow: var(--izp-shadow);
+}
+.izp .izp-swap-body { display: grid; gap: var(--izp-8); margin-top: var(--izp-6); }
+
+
+.izp .izp-swap-cols { min-width: 0; }
+.izp .izp-table { font-size: 14.5px; }
+.izp .izp-table-cap {
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+  padding-bottom: var(--izp-3);
+  text-align: start;
+}
+.izp .izp-table th,
+.izp .izp-table td {
+  padding: var(--izp-3) var(--izp-3);
+  border-bottom: 1px solid var(--izp-line);
+  vertical-align: top;
+  text-align: start;
+}
+.izp .izp-table thead th {
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+  border-bottom-color: var(--izp-line-strong);
+  white-space: nowrap;
+}
+.izp .izp-table tbody th { font-weight: 500; color: var(--izp-tx-dim); width: 42%; }
+.izp .izp-table tbody td { color: var(--izp-tx); }
+.izp .izp-swap[data-izp-mode="zt"] .izp-table tbody td { color: var(--izp-tx); font-weight: 500; }
+.izp .izp-swap-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--izp-5);
+  margin-top: var(--izp-5);
+  font-size: 14px;
+}
+
+/* ---------- 12. FIT FINDER ---------- */
+.izp .izp-fit { margin-top: var(--izp-6); }
+.izp .izp-chips { display: flex; flex-wrap: wrap; gap: var(--izp-2); }
+.izp .izp-chip {
+  min-height: 44px;
+  padding: 0 var(--izp-4);
+  border-radius: 999px;
+  border: 1px solid var(--izp-line);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--izp-tx-dim);
+  transition: color var(--izp-dur) var(--izp-ease),
+              border-color var(--izp-dur) var(--izp-ease),
+              background-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-chip:hover { color: var(--izp-tx); border-color: var(--izp-tx-mute); }
+.izp .izp-chip.is-on {
+  background: var(--izp-tx);
+  border-color: var(--izp-tx);
+  color: var(--izp-bg);
+}
+.izp .izp-fit-list { margin-top: var(--izp-6); border-top: 1px solid var(--izp-line); }
+.izp .izp-fit-row { border-bottom: 1px dashed var(--izp-line); }
+.izp .izp-fit-row[hidden] { display: none; }
+.izp .izp-fit-row a {
+  display: grid;
+  gap: var(--izp-1);
+  padding: var(--izp-4) var(--izp-3);
+  transition: background-color var(--izp-dur) var(--izp-ease),
+              padding-inline-start var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-fit-row a:hover { background: var(--izp-surface-2); padding-inline-start: var(--izp-5); }
+.izp .izp-fit-row strong { font-size: 15.5px; font-weight: 600; }
+.izp .izp-fit-row a:hover strong { color: var(--izp-accent-tx); }
+.izp .izp-fit-row span { font-size: 14px; color: var(--izp-tx-dim); }
+.izp .izp-fit-none { margin-top: var(--izp-5); color: var(--izp-tx-dim); }
+.izp .izp-fit-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--izp-5);
+  margin-top: var(--izp-6);
+  font-size: 14px;
+}
+
+/* ---------- 13. SPECS ---------- */
+.izp .izp-specs { margin-top: var(--izp-6); }
+.izp .izp-spec-dl { display: grid; gap: 0; border-top: 1px solid var(--izp-line); }
+.izp .izp-spec-dl > div {
+  display: grid;
+  gap: var(--izp-1);
+  padding-block: var(--izp-4);
+  border-bottom: 1px dashed var(--izp-line);
+}
+.izp .izp-spec-dl dt {
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+}
+.izp .izp-spec-dl dd { font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* ---------- 14. ROLLOUT ---------- */
+.izp .izp-roll { margin-top: var(--izp-6); }
+.izp .izp-roll-l { display: grid; gap: var(--izp-6); }
+.izp .izp-roll-l li { padding-inline-start: var(--izp-5); border-inline-start: 1px solid var(--izp-line); }
+.izp .izp-roll-k {
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--izp-accent-tx);
+}
+.izp .izp-roll-l p { margin-top: var(--izp-2); color: var(--izp-tx-dim); font-size: 15px; max-width: 60ch; }
+.izp .izp-roll-note {
+  margin-top: var(--izp-6);
+  padding: var(--izp-4);
+  border: 1px solid var(--izp-line);
+  border-radius: var(--izp-r);
+  background: var(--izp-surface-2);
+  font-size: 14.5px;
+  color: var(--izp-tx-dim);
+}
+
+/* ---------- 15. FAQ ---------- */
+.izp .izp-faq { margin-top: var(--izp-6); border-top: 1px solid var(--izp-line); }
+.izp .izp-q { border-bottom: 1px solid var(--izp-line); }
+.izp .izp-q > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--izp-4);
+  min-height: 56px;
+  padding-block: var(--izp-3);
+  font-size: 15.5px;
+  font-weight: 600;
+  transition: color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-q > summary:hover { color: var(--izp-accent-tx); }
+.izp .izp-q > summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-q[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.izp .izp-a { padding-bottom: var(--izp-5); }
+.izp .izp-a p { color: var(--izp-tx-dim); max-width: 66ch; }
+
+/* ---------- 16. TALK + FOOTER ---------- */
+.izp .izp-sec--talk { border-top: 1px solid var(--izp-line-strong); }
+.izp .izp-talk { display: grid; gap: var(--izp-8); }
+.izp .izp-talk-copy p { margin-top: var(--izp-4); color: var(--izp-tx-dim); max-width: 52ch; }
+.izp .izp-talk-links { display: grid; gap: 0; align-self: center; border-top: 1px solid var(--izp-line); }
+.izp .izp-talk-links li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--izp-4);
+  padding-block: var(--izp-3);
+  border-bottom: 1px dashed var(--izp-line);
+  font-size: 14.5px;
+}
+.izp .izp-talk-links a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--izp-accent) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.izp .izp-talk-links a:hover { color: var(--izp-accent-tx); }
+.izp .izp-talk-links span { color: var(--izp-tx-mute); font-size: 13px; text-align: end; }
+
+.izp .izp-foot {
+  padding-top: var(--izp-8);
+  border-top: 1px solid var(--izp-line);
+  display: grid;
+  gap: var(--izp-2);
+}
+.izp .izp-foot-p { font-size: 13.5px; color: var(--izp-tx-dim); }
+.izp .izp-foot-p .izp-link { margin-inline-start: var(--izp-3); }
+.izp .izp-foot-meta {
+  font-family: var(--izp-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--izp-tx-mute);
+}
+
+/* ---------- 17. PHONE DOCK (standalone only) ---------- */
+.izp .izp-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--izp-3);
+  padding: var(--izp-3) var(--izp-4);
+  padding-bottom: max(var(--izp-3), env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--izp-bg) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--izp-line);
+}
+.izp.izp--page .izp-dock { display: flex; }
+.izp .izp-dock-t { font-size: 14px; font-weight: 600; }
+.izp.izp--page .izp-main { padding-bottom: 92px; }
+
+/* ---------- 18. CONTAINER BREAKPOINTS ---------- */
+/* On a phone the bar CTA duplicates the dock pinned to the bottom of
+   the screen, so only the dock is kept there. */
+.izp .izp-bar .izp-btn { display: none; }
+
+@container izp (min-width: 680px) {
+  .izp .izp-tablist { display: flex; }
+  .izp .izp-bar .izp-btn { display: inline-flex; }
+  .izp .izp-split { grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr); gap: var(--izp-10); }
+  .izp .izp-why { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--izp-6); }
+  .izp .izp-flow { grid-template-columns: minmax(0, 1fr); }
+  .izp .izp-swap-body { grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr); }
+  .izp .izp-talk { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr); gap: var(--izp-10); }
+  .izp .izp-dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--izp-8); }
+  .izp .izp-spec-dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--izp-10); }
+  .izp .izp-roll-l { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .izp .izp-foot { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  .izp.izp--page .izp-dock { display: none; }
+  .izp.izp--page .izp-main { padding-bottom: var(--izp-16); }
+}
+
+@container izp (min-width: 900px) {
+  /* the index becomes a column and stops being a disclosure */
+  .izp .izp-shell {
+    display: grid;
+    grid-template-columns: var(--izp-rail-w) minmax(0, 1fr);
+    gap: var(--izp-10);
+    align-items: start;
+  }
+  .izp .izp-rail {
+    position: sticky;
+    top: var(--izp-6);
+    margin: 0;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border-bottom: 0;
+    display: grid;
+    gap: var(--izp-3);
+    max-height: calc(100vh - var(--izp-12));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: var(--izp-10);
+  }
+  .izp .izp-rail-h { display: block; }
+  .izp .izp-rail-sum { display: none; }
+  .izp .izp-rail-foot { display: block; }
+  .izp .izp-rail-list { padding-block: 0; }
+  
+}
+
+/* Container queries are 2023 baseline; a browser without them still
+   needs a readable page,
+   so the same two breakpoints repeat as media
+   queries. Viewport width is a worse proxy than container width,
+   but
+   it is the only one those browsers have. */
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .izp .izp-tablist { display: flex; }
+    .izp .izp-bar .izp-btn { display: inline-flex; }
+    .izp .izp-split { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: var(--izp-10); }
+    .izp .izp-why { grid-template-columns: repeat(3, 1fr); }
+    .izp .izp-swap-body { grid-template-columns: 0.9fr 1.1fr; }
+    .izp .izp-talk { grid-template-columns: 1fr 0.85fr; }
+    .izp .izp-dl,
+    .izp .izp-spec-dl { grid-template-columns: repeat(2, 1fr); column-gap: var(--izp-8); }
+    .izp .izp-roll-l { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .izp .izp-shell { display: grid; grid-template-columns: var(--izp-rail-w) minmax(0, 1fr); gap: var(--izp-10); align-items: start; }
+    .izp .izp-rail { position: sticky; top: var(--izp-6); margin: 0; padding-block: var(--izp-10); background: none; border-bottom: 0; }
+    .izp .izp-rail-h { display: block; }
+    .izp .izp-rail-sum { display: none; }
+    .izp .izp-rail-foot { display: block; }
+  }
+}
+
+/* ---------- 19. MOTION, PRINT ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .izp * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .izp .izp-btn:hover { transform: none; }
+}
+
+@media print {
+  .izp .izp-dock,
+  .izp .izp-rail,
+  .izp .izp-flow-ctl { display: none !important; }
+  .izp { background: #fff; color: #000; }
+  .izp .izp-sec { break-inside: avoid; padding-block: 16px; }
+  .izp .izp-q { break-inside: avoid; }
+  .izp .izp-a { display: block !important; }
+}
+
+/* ============================================================
+   20. IMAGERY AND THE PIECES BUILT AROUND IT  (kit v1.1)
+
+   Everything below exists because the page now carries the site's own
+   artwork — the isometric scenes from public/og/scenes, the customer
+   marks, the standards badges — instead of drawings invented for it.
+   Rules are written `.izp .izp-x`, two classes, same as the rest of
+   the file; see the note at the top about why.
+   ============================================================ */
+
+/* ---------- 20a. THE MARK, EXTRUDED ----------
+   A medallion made from one SVG: the script stacks copies of it along
+   Z inside a perspective box, so the logo gains a real edge instead of
+   a painted-on bevel. Depth comes from brightness on the back layers;
+   the front layer is untouched brand art.
+
+   With JavaScript off there is one flat mark and the hero still works,
+   which is why the extrusion is built by script rather than shipped as
+   twenty <img> tags in the markup. */
+.izp .izp-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: var(--izp-4);
+  perspective: 900px;
+  perspective-origin: 50% 45%;
+}
+.izp .izp-medal-stage {
+  width: min(300px, 62vw);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  /* the script writes these two; CSS owns everything else */
+  transform: rotateX(var(--izp-rx, -12deg)) rotateY(var(--izp-ry, 22deg));
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+.izp .izp-medal-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.izp .izp-medal-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* every copy behind the front one is a slice of the edge */
+.izp .izp-medal-face--slice {
+  filter: brightness(var(--izp-slice-b, 0.6)) saturate(0.85);
+}
+.izp .izp-medal-floor {
+  position: absolute;
+  bottom: 6px;
+  width: min(260px, 54vw);
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    color-mix(in srgb, var(--izp-tx) 26%, transparent) 0%,
+    transparent 70%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.izp[data-izp-theme="dark"] .izp-medal-floor,
+[data-izp-theme="dark"] .izp .izp-medal-floor { opacity: 0.55; }
+
+.izp .izp-hero {
+  display: grid;
+  gap: var(--izp-8);
+  padding-block: var(--izp-10) var(--izp-12);
+  align-items: center;
+}
+.izp .izp-hero-copy { min-width: 0; }
+
+/* ---------- 20b. FIGURES ---------- */
+.izp .izp-figure {
+  margin: 0;
+  border: 1px solid var(--izp-line);
+  border-radius: var(--izp-r);
+  background: var(--izp-surface);
+  overflow: hidden;
+  box-shadow: var(--izp-shadow);
+}
+.izp .izp-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #f7f4ef; /* the paper the scenes are drawn on, so there is no flash */
+}
+.izp .izp-figure figcaption {
+  padding: var(--izp-3) var(--izp-4);
+  border-top: 1px dashed var(--izp-line);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--izp-tx-dim);
+}
+.izp .izp-figure--wide { margin-top: var(--izp-10); }
+.izp .izp-figure--photo { margin-top: var(--izp-8); }
+/* The scenes are drawn on warm paper. On a dark page they would be a
+   torch in a dark room, so they are seated on their own card and let
+   down a little rather than inverted — inverting isometric line art
+   turns the orange muddy. */
+.izp[data-izp-theme="dark"] .izp-figure img,
+[data-izp-theme="dark"] .izp .izp-figure img { filter: brightness(0.92) contrast(1.02); }
+@media (prefers-color-scheme: dark) {
+  html[data-izp-theme="auto"] .izp .izp-figure img { filter: brightness(0.92) contrast(1.02); }
+}
+
+/* ---------- 20c. BAND + FEATURE ROWS ---------- */
+.izp .izp-band {
+  margin-top: var(--izp-16);
+  padding-block: var(--izp-3);
+  border-top: 1px solid var(--izp-tx);
+  border-bottom: 1px solid var(--izp-line);
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--izp-tx);
+}
+.izp .izp-feat { display: grid; gap: var(--izp-6); align-items: center; }
+.izp .izp-feat-copy { min-width: 0; }
+.izp .izp-feat-copy > p { margin-top: var(--izp-4); color: var(--izp-tx-dim); max-width: 58ch; }
+.izp .izp-points { margin-top: var(--izp-5); display: grid; gap: var(--izp-3); }
+.izp .izp-points li {
+  padding-inline-start: var(--izp-5);
+  position: relative;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--izp-tx-dim);
+  max-width: 58ch;
+}
+.izp .izp-points li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 10px;
+  height: 1.5px;
+  background: var(--izp-accent);
+}
+.izp .izp-points strong { color: var(--izp-tx); font-weight: 600; }
+.izp .izp-feat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--izp-5);
+  margin-top: var(--izp-5);
+  font-size: 14px;
+}
+
+/* ---------- 20d. MINI CARDS ("also in the console") ---------- */
+.izp .izp-mini {
+  display: grid;
+  gap: var(--izp-4);
+  margin-top: var(--izp-8);
+}
+.izp .izp-mini > li {
+  border: 1px solid var(--izp-line);
+  border-radius: var(--izp-r);
+  background: var(--izp-surface);
+  overflow: hidden;
+  transition: border-color var(--izp-dur) var(--izp-ease),
+              box-shadow var(--izp-dur) var(--izp-ease),
+              transform var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-mini > li:hover {
+  border-color: color-mix(in srgb, var(--izp-accent) 45%, var(--izp-line));
+  box-shadow: var(--izp-shadow);
+  transform: translateY(-2px);
+}
+.izp .izp-mini a { display: grid; gap: var(--izp-2); }
+.izp .izp-mini img {
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--izp-line);
+  background: #f7f4ef;
+}
+.izp .izp-mini strong {
+  padding-inline: var(--izp-4);
+  padding-top: var(--izp-2);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.izp .izp-mini a:hover strong { color: var(--izp-accent-tx); }
+.izp .izp-mini span {
+  padding-inline: var(--izp-4);
+  padding-bottom: var(--izp-4);
+  font-size: 14px;
+  color: var(--izp-tx-dim);
+}
+.izp[data-izp-theme="dark"] .izp-mini img,
+[data-izp-theme="dark"] .izp .izp-mini img { filter: brightness(0.92) contrast(1.02); }
+@media (prefers-color-scheme: dark) {
+  html[data-izp-theme="auto"] .izp .izp-mini img { filter: brightness(0.92) contrast(1.02); }
+}
+
+/* ---------- 20e. FLOW, WITHOUT A DRAWING ----------
+   The five checks are a track of gates that fill as the step advances:
+   a progress indicator, not an illustration of a network. */
+.izp .izp-flow-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--izp-1);
+  margin-bottom: var(--izp-5);
+}
+.izp .izp-flow-track li {
+  display: grid;
+  gap: var(--izp-2);
+  padding-top: var(--izp-2);
+}
+.izp .izp-flow-track li::before {
+  content: "";
+  height: 4px;
+  border-radius: 2px;
+  background: var(--izp-line-strong);
+  transition: background-color 0.35s var(--izp-ease);
+}
+.izp .izp-flow-track span {
+  font-family: var(--izp-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.izp .izp-flow[data-izp-step="1"] li[data-izp-dot="0"]::before,
+.izp .izp-flow[data-izp-step="2"] li[data-izp-dot="0"]::before,
+.izp .izp-flow[data-izp-step="2"] li[data-izp-dot="1"]::before,
+.izp .izp-flow[data-izp-step="3"] li[data-izp-dot="0"]::before,
+.izp .izp-flow[data-izp-step="3"] li[data-izp-dot="1"]::before,
+.izp .izp-flow[data-izp-step="3"] li[data-izp-dot="2"]::before,
+.izp .izp-flow[data-izp-step="4"] li::before {
+  background: var(--izp-accent);
+}
+.izp .izp-flow[data-izp-step="0"] li[data-izp-dot="0"] span,
+.izp .izp-flow[data-izp-step="1"] li[data-izp-dot="1"] span,
+.izp .izp-flow[data-izp-step="2"] li[data-izp-dot="2"] span,
+.izp .izp-flow[data-izp-step="3"] li[data-izp-dot="3"] span,
+.izp .izp-flow[data-izp-step="4"] li[data-izp-dot="4"] span {
+  color: var(--izp-tx);
+  font-weight: 600;
+}
+
+/* ---------- 20f. SWAP + FIT, WITH REAL PICTURES ---------- */
+.izp .izp-figure--swap { align-self: start; }
+/* ---------- 20g. LOGO WALLS ----------
+   Customer marks arrive in whatever colour their brand uses. Drawn as
+   one ink they read as a wall; drawn as nineteen brand palettes they
+   read as a sponsor board at a conference. */
+.izp .izp-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--izp-5) var(--izp-6);
+  align-items: center;
+  margin-top: var(--izp-6);
+  padding-block: var(--izp-5);
+  border-block: 1px solid var(--izp-line);
+}
+.izp .izp-logos li { display: grid; place-items: center; min-height: 34px; }
+.izp .izp-logos img {
+  max-width: 100%;
+  max-height: 30px;
+  width: auto;
+  object-fit: contain;
+  /* The site's own recipe for a wall of unrelated brand palettes
+     (components/home2/izlogomarquee.css): greyscale on paper, then
+     greyscale-and-invert on dark, so every mark lands on one tone.
+     The blend mode is not decoration — several of these files ship
+     with an opaque white rectangle baked in instead of transparency,
+     and multiply on paper (screen on dark) drops that rectangle to
+     the surface underneath without re-cutting anyone's asset. */
+  filter: grayscale(1) contrast(0.86) brightness(0.72);
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  transition: filter var(--izp-dur) var(--izp-ease), opacity var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-logos li:hover img { opacity: 1; filter: grayscale(1) contrast(0.9) brightness(0.55); }
+.izp[data-izp-theme="dark"] .izp-logos img,
+[data-izp-theme="dark"] .izp .izp-logos img {
+  filter: grayscale(1) invert(1) contrast(0.9) brightness(1.05);
+  mix-blend-mode: screen;
+}
+.izp[data-izp-theme="dark"] .izp-logos li:hover img,
+[data-izp-theme="dark"] .izp .izp-logos li:hover img {
+  filter: grayscale(1) invert(1) contrast(0.95) brightness(1.25);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-izp-theme="auto"] .izp .izp-logos img {
+    filter: grayscale(1) invert(1) contrast(0.9) brightness(1.05);
+    mix-blend-mode: screen;
+  }
+  html[data-izp-theme="auto"] .izp .izp-logos li:hover img {
+    filter: grayscale(1) invert(1) contrast(0.95) brightness(1.25);
+  }
+}
+/* standards and review badges keep their own colour — a certification
+   mark recoloured is a certification mark misused */
+.izp .izp-logos--sm {
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--izp-4);
+  border-block: 0;
+  padding-block: 0;
+  margin-top: var(--izp-4);
+}
+.izp .izp-logos--sm img { max-height: 46px; filter: none; mix-blend-mode: normal; opacity: 0.95; }
+.izp .izp-logos--sm li:hover img { filter: none; opacity: 1; }
+.izp .izp-proof-2 { display: grid; gap: var(--izp-8); margin-top: var(--izp-8); }
+.izp .izp-proof-2 h3 { margin-bottom: var(--izp-1); }
+
+/* ---------- 20h. THE INDEX, NOW WITH A GROUP ---------- */
+.izp .izp-rail-grp > span {
+  display: block;
+  padding: var(--izp-3) var(--izp-4) var(--izp-1);
+  font-family: var(--izp-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+}
+.izp .izp-rail-grp ul { display: grid; }
+.izp .izp-rail-grp a { padding-inline-start: var(--izp-6); font-size: 13.5px; }
+
+/* ---------- 20i. WIDE ---------- */
+@container izp (min-width: 680px) {
+  .izp .izp-hero { grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr); gap: var(--izp-10); }
+  .izp .izp-feat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--izp-10); }
+  .izp .izp-feat .izp-figure { order: 0; }
+  .izp .izp-feat--flip .izp-figure { order: 2; }
+  .izp .izp-feat .izp-figure--photo { grid-column: 1 / -1; order: 3; }
+  .izp .izp-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .izp .izp-proof-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--izp-10); }
+  .izp .izp-flow-track span { font-size: 10.5px; }
+}
+@container izp (min-width: 900px) {
+  .izp .izp-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .izp .izp-medal-stage { width: min(340px, 30cqi); }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .izp .izp-hero { grid-template-columns: 1.25fr 0.75fr; gap: var(--izp-10); }
+    .izp .izp-feat { grid-template-columns: 1fr 1fr; gap: var(--izp-10); }
+    .izp .izp-feat--flip .izp-figure { order: 2; }
+    .izp .izp-mini { grid-template-columns: repeat(2, 1fr); }
+    .izp .izp-proof-2 { grid-template-columns: repeat(2, 1fr); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izp .izp-medal-stage { transition: none; }
+  .izp .izp-mini > li:hover { transform: none; }
+}
+
+/* ============================================================
+   21. THE EVALUATION BLOCKS  (kit v1.2)
+
+   This page is read by a CIO, a CEO and whoever is running the
+   procurement, in that order of patience. These blocks exist so each
+   of them finds their own answer without reading the other two's:
+   a five-line case at the top, a head-to-head section, an evidence
+   pack of documents, and the commercial route. Every one of them
+   ends in a link back to instasafe.com, which is the whole point of
+   the page being on a partner's site at all.
+   ============================================================ */
+
+/* ---------- 21a. THE CASE ---------- */
+.izp .izp-case {
+  display: grid;
+  gap: 0;
+  margin-top: var(--izp-8);
+  border-top: 1px solid var(--izp-line);
+  counter-reset: izpcase;
+}
+.izp .izp-case > li {
+  padding-block: var(--izp-5);
+  border-bottom: 1px solid var(--izp-line);
+  display: grid;
+  gap: var(--izp-2);
+}
+.izp .izp-case p { color: var(--izp-tx-dim); max-width: 68ch; }
+.izp .izp-case a { justify-self: start; font-size: 14px; }
+
+/* ---------- 21b. HEAD TO HEAD ---------- */
+.izp .izp-vs { display: grid; gap: var(--izp-8); margin-top: var(--izp-8); }
+.izp .izp-vs-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--izp-line);
+}
+.izp .izp-vs-list > li { border-bottom: 1px dashed var(--izp-line); }
+.izp .izp-vs-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--izp-4);
+  padding: var(--izp-3) var(--izp-2);
+  transition: background-color var(--izp-dur) var(--izp-ease),
+              padding-inline-start var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-vs-list a:hover { background: var(--izp-surface-2); padding-inline-start: var(--izp-4); }
+.izp .izp-vs-list strong { font-size: 15.5px; font-weight: 600; }
+.izp .izp-vs-list a:hover strong { color: var(--izp-accent-tx); }
+.izp .izp-vs-list span {
+  flex: 0 0 auto;
+  font-family: var(--izp-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+}
+.izp .izp-vs-side {
+  align-self: start;
+  padding: var(--izp-5);
+  border: 1px solid var(--izp-line);
+  border-radius: var(--izp-r);
+  background: var(--izp-surface);
+  box-shadow: var(--izp-shadow);
+}
+.izp .izp-vs-q { display: grid; gap: var(--izp-4); margin-top: var(--izp-4); }
+.izp .izp-vs-q > li {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--izp-tx-dim);
+  padding-inline-start: var(--izp-5);
+  border-inline-start: 2px solid var(--izp-accent);
+}
+.izp .izp-vs-q strong { display: block; color: var(--izp-tx); font-weight: 600; }
+
+/* ---------- 21c. CASE STUDIES ---------- */
+.izp .izp-cases {
+  display: grid;
+  gap: 0;
+  margin-top: var(--izp-6);
+  border-top: 1px solid var(--izp-line);
+}
+.izp .izp-cases > li { border-bottom: 1px dashed var(--izp-line); }
+.izp .izp-cases a {
+  display: grid;
+  gap: 2px;
+  padding: var(--izp-4) var(--izp-2);
+  transition: background-color var(--izp-dur) var(--izp-ease),
+              padding-inline-start var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-cases a:hover { background: var(--izp-surface-2); padding-inline-start: var(--izp-4); }
+.izp .izp-cases strong { font-size: 15.5px; font-weight: 600; }
+.izp .izp-cases a:hover strong { color: var(--izp-accent-tx); }
+.izp .izp-cases span { font-size: 14px; color: var(--izp-tx-dim); }
+
+/* ---------- 21d. EVIDENCE PACK ---------- */
+.izp .izp-docs { display: grid; gap: var(--izp-8); margin-top: var(--izp-8); }
+.izp .izp-doc-col { min-width: 0; }
+.izp .izp-doc-l {
+  display: grid;
+  gap: 0;
+  margin-top: var(--izp-3);
+  border-top: 1px solid var(--izp-line);
+}
+.izp .izp-doc-l > li { border-bottom: 1px dashed var(--izp-line); }
+.izp .izp-doc-l a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--izp-3);
+  padding-block: var(--izp-3);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--izp-tx-dim);
+  transition: color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-doc-l a:hover { color: var(--izp-accent-tx); }
+.izp .izp-doc-l span {
+  flex: 0 0 auto;
+  font-family: var(--izp-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--izp-tx-mute);
+}
+
+/* ---------- 21e. PROCUREMENT ---------- */
+.izp .izp-buy { display: grid; gap: var(--izp-8); margin-top: var(--izp-6); }
+.izp .izp-buy-col > p { margin-top: var(--izp-3); color: var(--izp-tx-dim); max-width: 60ch; }
+
+/* ---------- 21f. WIDE ---------- */
+@container izp (min-width: 680px) {
+  .izp .izp-vs { grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr); gap: var(--izp-10); }
+  .izp .izp-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--izp-8) var(--izp-10); }
+  .izp .izp-buy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--izp-10); }
+  .izp .izp-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--izp-8); }
+  .izp .izp-case > li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  .izp .izp-case h3 { grid-column: 1; }
+  .izp .izp-case p { grid-column: 1; }
+  .izp .izp-case a { grid-column: 2; grid-row: 1; justify-self: end; }
+}
+@container izp (min-width: 900px) {
+  .izp .izp-docs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .izp .izp-vs { grid-template-columns: 1fr 0.8fr; gap: var(--izp-10); }
+    .izp .izp-docs { grid-template-columns: repeat(3, 1fr); gap: var(--izp-8); }
+    .izp .izp-buy { grid-template-columns: repeat(2, 1fr); gap: var(--izp-10); }
+    .izp .izp-cases { grid-template-columns: repeat(2, 1fr); column-gap: var(--izp-8); }
+  }
+}
+
+/* ============================================================
+   22. THE BUYING BLOCKS  (kit v1.3)
+
+   A reseller page is read in two passes: what is it, then how do I
+   buy it. These carry the second pass — the supply table an evaluator
+   would otherwise draw by hand, the checklist that turns a vague
+   enquiry into a quote, and the partner's own case for being the one
+   who sells it.
+   ============================================================ */
+
+/* ---------- 22a. THE SUPPLY TABLE ----------
+   Three columns of prose will not fit a phone, so the table scrolls
+   sideways inside its own box rather than pushing the page wide. */
+.izp .izp-tablewrap {
+  margin-top: var(--izp-8);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--izp-line);
+  border-radius: var(--izp-r);
+  background: var(--izp-surface);
+}
+.izp .izp-table--supply { min-width: 560px; font-size: 14.5px; }
+.izp .izp-table--supply th,
+.izp .izp-table--supply td { padding: var(--izp-3) var(--izp-4); }
+.izp .izp-table--supply thead th {
+  position: sticky;
+  top: 0;
+  background: var(--izp-surface);
+  z-index: 1;
+}
+.izp .izp-table--supply tbody th { width: 30%; font-weight: 600; color: var(--izp-tx); }
+.izp .izp-table--supply tbody td { color: var(--izp-tx-dim); }
+.izp .izp-table--supply tbody tr:last-child th,
+.izp .izp-table--supply tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- 22b. THE CHECKLIST ---------- */
+.izp .izp-check {
+  display: grid;
+  gap: 0;
+  margin-top: var(--izp-6);
+  border-top: 1px solid var(--izp-line);
+}
+.izp .izp-check > li {
+  padding-block: var(--izp-4);
+  padding-inline-start: var(--izp-6);
+  border-bottom: 1px dashed var(--izp-line);
+  position: relative;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--izp-tx-dim);
+  max-width: 72ch;
+}
+.izp .izp-check > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 1.35em;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--izp-accent);
+  border-radius: 3px;
+}
+.izp .izp-check strong { display: block; color: var(--izp-tx); font-weight: 600; }
+
+/* ---------- 22c. WHY THROUGH THE PARTNER ---------- */
+.izp .izp-why {
+  display: grid;
+  gap: var(--izp-5);
+  margin-top: var(--izp-8);
+}
+.izp .izp-why > li {
+  padding-top: var(--izp-4);
+  border-top: 2px solid var(--izp-line-strong);
+  display: grid;
+  gap: var(--izp-2);
+}
+.izp .izp-why > li:first-child { border-top-color: var(--izp-accent); }
+.izp .izp-why strong { font-size: 15.5px; font-weight: 600; }
+.izp .izp-why span { font-size: 14.5px; line-height: 1.55; color: var(--izp-tx-dim); }
+
+@container izp (min-width: 680px) {
+  .izp .izp-why { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--izp-6) var(--izp-8); }
+  .izp .izp-check { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--izp-8); }
+}
+@container izp (min-width: 900px) {
+  .izp .izp-why { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .izp .izp-why { grid-template-columns: repeat(4, 1fr); gap: var(--izp-6); }
+    .izp .izp-check { grid-template-columns: repeat(2, 1fr); column-gap: var(--izp-8); }
+  }
+}
+
+/* ============================================================
+   23. THE CONSOLE, DRAWN IN HTML  (kit v1.4)
+
+   An isometric drawing tells a CIO that somebody hired an
+   illustrator. A console tells them what their admin will be
+   looking at on Monday. These blocks are the product UI rebuilt in
+   plain HTML and CSS: no screenshot to go stale, no image to
+   download, and it stays sharp on any display.
+
+   It carries its own dark palette rather than the page tokens,
+   because the console is dark in both themes on instasafe.com and a
+   product UI that flips with the page reads as a mock-up of a
+   mock-up. Sample data only: no real customer, user or host name
+   appears here, and the caption says it is representative.
+   ============================================================ */
+.izp .izp-con {
+  --c-bg: #0a0b0d;
+  --c-side: #0e0f12;
+  --c-surface: #121417;
+  --c-surface-2: #171a1e;
+  --c-line: rgba(255, 255, 255, 0.09);
+  --c-tx: #f1f1f3;
+  --c-dim: #a1a1aa;
+  --c-mute: #83848d;
+  --c-accent: #ff6a2c;
+  --c-allow: #46d38a;
+  --c-deny: #ff5c72;
+
+  margin: 0;
+  border: 1px solid var(--izp-line);
+  border-radius: var(--izp-r);
+  overflow: hidden;
+  background: var(--c-bg);
+  color: var(--c-tx);
+  box-shadow: var(--izp-shadow);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ---------- window chrome ---------- */
+.izp .izp-con-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--izp-2);
+  padding: var(--izp-2) var(--izp-3);
+  background: var(--c-side);
+  border-bottom: 1px solid var(--c-line);
+}
+.izp .izp-con-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+.izp .izp-con-path {
+  margin-inline-start: var(--izp-2);
+  font-family: var(--izp-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--c-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.izp .izp-con-body { display: grid; grid-template-columns: 1fr; }
+.izp .izp-con-side { display: none; }
+.izp .izp-con-main { padding: var(--izp-3); display: grid; gap: var(--izp-3); min-width: 0; }
+
+/* ---------- sidebar ---------- */
+.izp .izp-con-side ul { display: grid; gap: 1px; padding: var(--izp-2); }
+.izp .izp-con-side li {
+  padding: 7px var(--izp-3);
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--c-dim);
+  white-space: nowrap;
+}
+.izp .izp-con-side li.is-on {
+  background: var(--c-surface-2);
+  color: var(--c-tx);
+  box-shadow: inset 2px 0 0 var(--c-accent);
+}
+
+/* ---------- KPI row ---------- */
+.izp .izp-con-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--izp-2);
+}
+.izp .izp-con-kpi {
+  padding: var(--izp-3);
+  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  background: var(--c-surface);
+  display: grid;
+  gap: 2px;
+}
+.izp .izp-con-kpi b {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.izp .izp-con-kpi span {
+  font-family: var(--izp-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+.izp .izp-con-kpi i { font-style: normal; font-size: 10.5px; color: var(--c-allow); }
+
+/* ---------- activity bars ----------
+   24 hours of allowed traffic. The height of each bar is one custom
+   property on the element, which is data, not styling: a chart
+   library would be three hundred kilobytes to draw this. */
+.izp .izp-con-panel {
+  padding: var(--izp-3);
+  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  background: var(--c-surface);
+}
+.izp .izp-con-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--izp-3);
+  margin-bottom: var(--izp-3);
+}
+.izp .izp-con-h strong { font-size: 12px; font-weight: 600; }
+.izp .izp-con-h em {
+  font-style: normal;
+  font-family: var(--izp-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+.izp .izp-con-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 56px;
+}
+.izp .izp-con-bars li {
+  flex: 1 1 0;
+  min-width: 0;
+  height: calc(var(--h, 50) * 1%);
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--c-accent) 35%, transparent),
+    var(--c-accent));
+}
+
+/* ---------- access log ---------- */
+.izp .izp-con-log { display: grid; }
+.izp .izp-con-log li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--izp-2);
+  padding-block: 7px;
+  border-bottom: 1px solid var(--c-line);
+}
+.izp .izp-con-log li:last-child { border-bottom: 0; }
+.izp .izp-con-log b {
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--c-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.izp .izp-con-log b u { text-decoration: none; color: var(--c-tx); }
+.izp .izp-con-chip {
+  font-family: var(--izp-mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.izp .izp-con-chip--allow { color: var(--c-allow); background: rgba(70, 211, 138, 0.14); }
+.izp .izp-con-chip--deny { color: var(--c-deny); background: rgba(255, 92, 114, 0.14); }
+
+/* ---------- policy builder ---------- */
+.izp .izp-con-rule { display: grid; gap: var(--izp-2); }
+.izp .izp-con-rule > li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--izp-3);
+  padding: var(--izp-2) var(--izp-3);
+  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  background: var(--c-surface);
+}
+.izp .izp-con-kw {
+  font-family: var(--izp-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+.izp .izp-con-rule p { font-size: 12px; color: var(--c-dim); }
+.izp .izp-con-rule p u { text-decoration: none; color: var(--c-tx); font-weight: 500; }
+.izp .izp-con-then {
+  grid-template-columns: 44px minmax(0, 1fr);
+  border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-line));
+  background: color-mix(in srgb, var(--c-accent) 9%, var(--c-surface));
+}
+.izp .izp-con-then .izp-con-kw { color: var(--c-accent); }
+
+/* ---------- checks list ---------- */
+.izp .izp-con-checks { display: grid; gap: 1px; }
+.izp .izp-con-checks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--izp-2);
+  padding-block: 6px;
+  font-size: 11.5px;
+  color: var(--c-dim);
+  border-bottom: 1px solid var(--c-line);
+}
+.izp .izp-con-checks li:last-child { border-bottom: 0; }
+.izp .izp-con-checks s { text-decoration: none; color: var(--c-allow); font-family: var(--izp-mono); font-size: 10px; }
+.izp .izp-con-checks s.is-fail { color: var(--c-deny); }
+
+.izp .izp-con-cap {
+  margin-top: var(--izp-2);
+  font-family: var(--izp-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--izp-tx-mute);
+}
+
+/* ---------- 23b. OUTCOME ROWS ----------
+   The problem these solve: a buyer scanning for "do they do MFA" will
+   not read ten full sentences, and the sentences are what make the
+   claims mean anything. So each row says it twice. The left column is
+   the word they are scanning for, set in mono so the ten of them line
+   up as a list you can read vertically in three seconds. The sentence
+   keeps the same word inside it, in the accent colour, which is how
+   headings mark their key phrase everywhere else on the site. */
+.izp .izp-outcomes {
+  display: grid;
+  gap: 0;
+  margin-top: var(--izp-8);
+  border-top: 1px solid var(--izp-line);
+}
+.izp .izp-outcomes > li { border-bottom: 1px solid var(--izp-line); }
+.izp .izp-outcomes a {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-areas:
+    "ic tag"
+    "ti ti"
+    "su su";
+  gap: 2px var(--izp-3);
+  align-items: center;
+  padding: var(--izp-4) var(--izp-2);
+  transition: background-color var(--izp-dur) var(--izp-ease),
+              padding-inline-start var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-outcomes a:hover { background: var(--izp-surface-2); padding-inline-start: var(--izp-4); }
+
+.izp .izp-o-ic {
+  grid-area: ic;
+  display: grid;
+  place-items: center;
+  color: var(--izp-tx-mute);
+  transition: color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-o-ic svg { width: 20px; height: 20px; }
+.izp .izp-outcomes a:hover .izp-o-ic { color: var(--izp-accent); }
+
+.izp .izp-o-tag {
+  grid-area: tag;
+  font-family: var(--izp-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--izp-tx-dim);
+  align-self: center;
+  transition: color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-outcomes a:hover .izp-o-tag { color: var(--izp-accent-tx); }
+.izp .izp-outcomes strong {
+  grid-area: ti;
+  margin-top: var(--izp-2);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.izp .izp-outcomes strong em {
+  font-style: normal;
+  color: var(--izp-accent-tx);
+}
+.izp .izp-outcomes a:hover strong { color: var(--izp-tx); }
+.izp .izp-o-sub {
+  grid-area: su;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--izp-tx-dim);
+}
+
+@container izp (min-width: 680px) {
+  /* the tag becomes a column of its own, so the ten keywords stack into
+     a list the eye can run down without reading a word of prose */
+  .izp .izp-outcomes a {
+    grid-template-columns: 22px 116px minmax(0, 1fr);
+    grid-template-areas:
+      "ic tag ti"
+      "ic tag su";
+    align-items: start;
+    column-gap: var(--izp-4);
+  }
+  .izp .izp-o-ic { margin-top: 2px; }
+  .izp .izp-o-tag { margin-top: 3px; }
+  .izp .izp-outcomes strong { margin-top: 0; }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .izp .izp-outcomes a {
+      grid-template-columns: 22px 116px minmax(0, 1fr);
+      grid-template-areas:
+        "ic tag ti"
+        "ic tag su";
+      align-items: start;
+      column-gap: var(--izp-4);
+    }
+    .izp .izp-outcomes strong { margin-top: 0; }
+  }
+}
+
+/* ---------- 23c. COMPLIANCE TABLE ---------- */
+.izp .izp-table--map { min-width: 620px; font-size: 14px; }
+.izp .izp-table--map th,
+.izp .izp-table--map td { padding: var(--izp-3) var(--izp-4); vertical-align: top; }
+.izp .izp-table--map tbody th { width: 26%; font-weight: 600; color: var(--izp-tx); }
+.izp .izp-table--map tbody td { color: var(--izp-tx-dim); }
+.izp .izp-table--map tbody td:last-child { font-size: 13.5px; }
+
+/* ---------- 23d. WIDE ---------- */
+@container izp (min-width: 680px) {
+  .izp .izp-con--dash .izp-con-body { grid-template-columns: 136px minmax(0, 1fr); }
+  .izp .izp-con-side { display: block; background: var(--c-side); border-inline-end: 1px solid var(--c-line); }
+  .izp .izp-con-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .izp .izp-con-main { padding: var(--izp-4); gap: var(--izp-4); }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .izp .izp-con--dash .izp-con-body { grid-template-columns: 136px minmax(0, 1fr); }
+    .izp .izp-con-side { display: block; background: var(--c-side); border-inline-end: 1px solid var(--c-line); }
+    .izp .izp-con-kpis { grid-template-columns: repeat(4, 1fr); }
+  }
+}
+
+/* The VPN comparison lost its illustration: the table is the argument, and
+   a picture beside it was decoration. The caption stays, because the script
+   rewrites it when the toggle flips, so it is live content. */
+.izp .izp-swap-body--flat { display: block; }
+.izp .izp-swap-note {
+  margin-bottom: var(--izp-5);
+  padding-inline-start: var(--izp-4);
+  border-inline-start: 2px solid var(--izp-accent);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--izp-tx-dim);
+  max-width: 68ch;
+}
+
+/* A console without a sidebar (the policy view, the posture view) must not
+   inherit the dashboard's sidebar track, or its content lands in a 136px
+   column and wraps one word per line. */
+.izp .izp-con-body { grid-template-columns: minmax(0, 1fr); }
+
+/* console beside prose: the console needs the wider half */
+.izp .izp-split--con { gap: var(--izp-8); }
+@container izp (min-width: 680px) {
+  .izp .izp-split--con { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: var(--izp-10); }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .izp .izp-split--con { grid-template-columns: 1.12fr 0.88fr; gap: var(--izp-10); }
+  }
+}
+
+/* ============================================================
+   24. CONSOLE IN DAYLIGHT + A SCROLLBAR WORTH LOOKING AT (v1.5)
+   ============================================================ */
+
+/* ---------- 24a. THE CONSOLE FOLLOWS THE PAGE ----------
+   It was dark in both themes, which is how the console ships on
+   instasafe.com. On a paper page that made three black slabs in the
+   middle of the reading, so it now takes the page's own light
+   surfaces and only goes dark when the page does. The semantic
+   colours are the paper-safe cuts: #117048 and #c32f46 both clear
+   4.5:1 on white, which the dark-theme greens do not. */
+.izp .izp-con {
+  --c-bg: #f3f2ee;
+  --c-side: #eceae4;
+  --c-surface: #ffffff;
+  --c-surface-2: #f6f5f1;
+  --c-line: rgba(20, 18, 12, 0.12);
+  --c-tx: #1b1a17;
+  --c-dim: #5c594f;
+  --c-mute: #6d6963;
+  --c-accent: #f2480a;
+  --c-allow: #117048;
+  --c-deny: #c32f46;
+}
+.izp .izp-con-chip--allow { color: var(--c-allow); background: rgba(17, 112, 72, 0.12); }
+.izp .izp-con-chip--deny { color: var(--c-deny); background: rgba(195, 47, 70, 0.1); }
+.izp .izp-con-kpi i { color: var(--c-dim); }
+.izp .izp-con-side li.is-on { background: #ffffff; }
+
+/* the dark page keeps the dark console */
+.izp[data-izp-theme="dark"] .izp-con,
+[data-izp-theme="dark"] .izp .izp-con {
+  --c-bg: #0a0b0d;
+  --c-side: #0e0f12;
+  --c-surface: #121417;
+  --c-surface-2: #171a1e;
+  --c-line: rgba(255, 255, 255, 0.09);
+  --c-tx: #f1f1f3;
+  --c-dim: #a1a1aa;
+  --c-mute: #83848d;
+  --c-accent: #ff6a2c;
+  --c-allow: #46d38a;
+  --c-deny: #ff5c72;
+}
+.izp[data-izp-theme="dark"] .izp-con-chip--allow,
+[data-izp-theme="dark"] .izp .izp-con-chip--allow { background: rgba(70, 211, 138, 0.14); }
+.izp[data-izp-theme="dark"] .izp-con-chip--deny,
+[data-izp-theme="dark"] .izp .izp-con-chip--deny { background: rgba(255, 92, 114, 0.14); }
+.izp[data-izp-theme="dark"] .izp-con-side li.is-on,
+[data-izp-theme="dark"] .izp .izp-con-side li.is-on { background: #171a1e; }
+@media (prefers-color-scheme: dark) {
+  html[data-izp-theme="auto"] .izp .izp-con {
+    --c-bg: #0a0b0d;
+    --c-side: #0e0f12;
+    --c-surface: #121417;
+    --c-surface-2: #171a1e;
+    --c-line: rgba(255, 255, 255, 0.09);
+    --c-tx: #f1f1f3;
+    --c-dim: #a1a1aa;
+    --c-mute: #83848d;
+    --c-accent: #ff6a2c;
+    --c-allow: #46d38a;
+    --c-deny: #ff5c72;
+  }
+  html[data-izp-theme="auto"] .izp .izp-con-chip--allow { background: rgba(70, 211, 138, 0.14); }
+  html[data-izp-theme="auto"] .izp .izp-con-chip--deny { background: rgba(255, 92, 114, 0.14); }
+  html[data-izp-theme="auto"] .izp .izp-con-side li.is-on { background: #171a1e; }
+}
+
+/* window dots read as a control on light chrome, not three grey holes */
+.izp .izp-con-dot { background: rgba(20, 18, 12, 0.16); }
+.izp[data-izp-theme="dark"] .izp-con-dot,
+[data-izp-theme="dark"] .izp .izp-con-dot { background: rgba(255, 255, 255, 0.18); }
+@media (prefers-color-scheme: dark) {
+  html[data-izp-theme="auto"] .izp .izp-con-dot { background: rgba(255, 255, 255, 0.18); }
+}
+
+/* ---------- 24b. THE RAIL'S SCROLLBAR ----------
+   The index is a scroll container, so Windows drew it the system
+   scrollbar: seventeen grey pixels of 2009 sitting between the index
+   and the page. Firefox gets `scrollbar-width: thin`, everything else
+   gets the WebKit pseudo-elements. The thumb is the page's own line
+   colour, it has no track behind it, and it only reaches full strength
+   while the pointer is in the rail. */
+.izp .izp-rail {
+  scrollbar-width: thin;
+  /* invisible until you reach for it: no reserved gutter, no grey
+     channel sitting beside the index while nobody is scrolling */
+  scrollbar-color: transparent transparent;
+}
+.izp .izp-rail:hover,
+.izp .izp-rail:focus-within {
+  scrollbar-color: color-mix(in srgb, var(--izp-tx) 26%, transparent) transparent;
+}
+.izp .izp-rail::-webkit-scrollbar { width: 6px; }
+.izp .izp-rail::-webkit-scrollbar-track { background: transparent; }
+.izp .izp-rail::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+.izp .izp-rail:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--izp-tx) 28%, transparent);
+}
+.izp .izp-rail::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--izp-accent) 70%, var(--izp-tx));
+}
+
+/* the supply and mapping tables scroll sideways on narrow screens; give
+   them the same treatment so no system scrollbar lands mid-page */
+.izp .izp-tablewrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--izp-line-strong) transparent;
+}
+.izp .izp-tablewrap::-webkit-scrollbar { height: 6px; }
+.izp .izp-tablewrap::-webkit-scrollbar-track { background: transparent; }
+.izp .izp-tablewrap::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--izp-tx) 14%, transparent);
+  border-radius: 999px;
+}
+.izp .izp-tablewrap:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--izp-tx) 28%, transparent);
+}
+
+/* ============================================================
+   25. THE WALKTHROUGH, REBUILT (v1.6)
+
+   It used to sit beside a diagram, so at desktop width it kept a
+   column the diagram no longer occupies: half the section was blank
+   paper with a list of steps crammed into the other half. The five
+   steps now run across the full measure, three up on a wide screen,
+   and the controls stopped being three identical round buttons with
+   icons in them. Play is a labelled control, because "what does this
+   triangle do" is not a question worth leaving on the page.
+   ============================================================ */
+.izp .izp-flow { grid-template-columns: minmax(0, 1fr); gap: var(--izp-5); }
+
+.izp .izp-flow-steps { gap: var(--izp-2); }
+.izp .izp-flow-btn {
+  height: 100%;
+  align-content: start;
+  border: 1px solid var(--izp-line);
+  border-inline-start-width: 2px;
+  border-radius: var(--izp-r-sm);
+  background: var(--izp-surface);
+}
+.izp .izp-flow-btn[aria-current="true"] {
+  border-color: color-mix(in srgb, var(--izp-accent) 35%, var(--izp-line));
+  border-inline-start-color: var(--izp-accent);
+}
+
+/* ---------- the play control ---------- */
+.izp .izp-flow-ctl { gap: var(--izp-3); }
+.izp .izp-flow-play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--izp-3);
+  min-height: 44px;
+  padding: 0 var(--izp-5) 0 var(--izp-4);
+  border: 1px solid var(--izp-line-strong);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--izp-tx);
+  transition: border-color var(--izp-dur) var(--izp-ease),
+              background-color var(--izp-dur) var(--izp-ease);
+}
+.izp .izp-flow-play:hover { background: var(--izp-surface-2); border-color: var(--izp-tx-mute); }
+/* play is a CSS triangle, pause is two bars; they swap on the pressed
+   state, so there is no icon font and no second svg to keep in sync */
+.izp .izp-flow-play-ic {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--izp-accent);
+}
+.izp .izp-flow-play[aria-pressed="true"] .izp-flow-play-ic { display: none; }
+.izp .izp-flow-pause-ic { display: none; gap: 3px; }
+.izp .izp-flow-pause-ic i { width: 3px; height: 12px; background: var(--izp-accent); border-radius: 1px; }
+.izp .izp-flow-play[aria-pressed="true"] .izp-flow-pause-ic { display: inline-flex; }
+.izp .izp-flow-arrows { display: inline-flex; gap: var(--izp-2); margin-inline-start: auto; }
+.izp .izp-flow-count { margin-inline-start: 0; }
+
+@container izp (min-width: 680px) {
+  .izp .izp-flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container izp (min-width: 900px) {
+  .izp .izp-flow { grid-template-columns: minmax(0, 1fr); }
+  .izp .izp-flow-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 760px) {
+    .izp .izp-flow { grid-template-columns: 1fr; }
+    .izp .izp-flow-steps { grid-template-columns: repeat(3, 1fr); }
+  }
+}
+
+/* ---------- 26. MAPPING TABLES ON A PHONE ----------
+   Three columns of prose cannot be read in a 343px box, and a sideways
+   scrollbar on the section that answers "where does it run" is the
+   wrong place to make somebody work. Below the breakpoint each row
+   becomes a block: the row header is the title, and every cell says
+   which column it came from. */
+@container izp (max-width: 679px) {
+  .izp .izp-table--map { min-width: 0; }
+  .izp .izp-table--map thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .izp .izp-table--map tbody tr {
+    display: block;
+    padding-block: var(--izp-4);
+    border-bottom: 1px solid var(--izp-line);
+  }
+  .izp .izp-table--map tbody tr:last-child { border-bottom: 0; }
+  .izp .izp-table--map tbody th,
+  .izp .izp-table--map tbody td { display: block; width: auto; padding: 0; border: 0; }
+  .izp .izp-table--map tbody th { font-size: 16px; margin-bottom: var(--izp-2); }
+  .izp .izp-table--map tbody td { margin-top: var(--izp-3); }
+  .izp .izp-table--map tbody td::before {
+    content: attr(data-l);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--izp-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--izp-tx-mute);
+  }
+}
+
+/* ---------- 27. THE COMPARISON OPENS ON OUR ANSWER ----------
+   It used to start on the VPN column, which meant the first thing a
+   reader saw on a page about InstaSafe was a description of somebody
+   else's product. It now starts here, and flipping the toggle shows
+   what the same six questions return on a VPN, in the colour that
+   state deserves. The red is the paper-safe deny token (#c32f46,
+   around 5:1 on this surface), not a decorative alert red. */
+.izp .izp-swap[data-izp-mode="vpn"] .izp-table tbody td {
+  color: var(--izp-deny);
+  background: color-mix(in srgb, var(--izp-deny) 6%, transparent);
+  font-weight: 500;
+}
+.izp .izp-swap[data-izp-mode="vpn"] .izp-table thead th[data-izp-col] {
+  color: var(--izp-deny);
+}
+.izp .izp-swap[data-izp-mode="vpn"] .izp-swap-note {
+  border-inline-start-color: var(--izp-deny);
+  color: var(--izp-tx);
+}
+/* a mark in the cell, so the state is not carried by colour alone */
+.izp .izp-swap[data-izp-mode="vpn"] .izp-table tbody td::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: var(--izp-2);
+  border-radius: 50%;
+  background: var(--izp-deny);
+  vertical-align: 1px;
+}
+.izp .izp-swap[data-izp-mode="zt"] .izp-table tbody td { color: var(--izp-tx); font-weight: 500; }
+
+/* the VPN button says what it is before you press it */
+.izp .izp-swap-btn--warn[aria-checked="true"] {
+  color: var(--izp-deny);
+  box-shadow: var(--izp-shadow), inset 0 -2px 0 0 var(--izp-deny);
+}

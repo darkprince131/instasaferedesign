@@ -107,13 +107,13 @@
   justify-content: flex-start;
   text-align: center;
   /* NB: percentage padding resolves against the box's WIDTH, not height. */
-  padding: 5.5% 2.2cqw 0;
+  padding: 4.2% 2.2cqw 0;
 }
 /* soft vertical gradient so type clears the corridor with no hard box */
 .ihp-copy::before {
   content: "";
   position: absolute;
-  inset: -12% -6% -46% -6%;
+  inset: -14% -6% -58% -6%;
   z-index: -1;
   background: linear-gradient(
     to bottom,
@@ -129,7 +129,7 @@
 
 .ihp-eyebrow {
   font-family: var(--mono);
-  font-size: clamp(9.5px, 0.72cqw, 12.5px);
+  font-size: clamp(10.5px, 0.84cqw, 14px);
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -139,8 +139,17 @@
   margin: 0.7em 0 0;
   font-family: var(--disp);
   font-weight: var(--fw-disp);
-  font-size: clamp(24px, 2.5cqw, 46px);
-  line-height: 1.06;
+  /* THE HERO IS EXPERIENCED, NOT READ (user call, 26 Nov). It was pushed
+     to 3.6cqw (~52px at 1440) to stop it rendering smaller than the section
+     heads under it, and that was the wrong fix: this headline sits inside
+     the doorway plate, and the plate is a picture. Type that fights the
+     picture for the eye wins nothing — the copy panel runs out, the
+     sub-head slides onto the corridor, and the composition the plate was
+     traced for comes apart. Back to 3.15cqw (~45px at 1440). It reads
+     quieter than --fs-h2 on purpose. The loud scale governs the text you
+     stop and read; it does not govern artwork. */
+  font-size: clamp(27px, 3.15cqw, 58px);
+  line-height: 1.02;
   letter-spacing: -0.03em;
   color: var(--tx);
   text-wrap: balance;
@@ -162,9 +171,9 @@
 .iz[data-theme="paper"] .ihp-ghost { color: var(--tx); }
 .ihp-sub {
   margin: 0.85em 0 0;
-  max-width: 38ch;
+  max-width: 42ch;
   font-family: var(--body);
-  font-size: clamp(12px, 0.93cqw, 16px);
+  font-size: clamp(13.5px, 1.06cqw, 18px);
   line-height: 1.55;
   color: var(--tx-dim);
   text-wrap: pretty;
@@ -182,7 +191,7 @@
   border-radius: var(--r-pill);
   padding: 0.75em 1.5em;
   font-family: var(--body);
-  font-size: clamp(12.5px, 0.88cqw, 15px);
+  font-size: clamp(13.5px, 1.02cqw, 17px);
   font-weight: 600;
   border: 1px solid transparent;
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
@@ -479,11 +488,21 @@
     top: calc(var(--p-copy-t) + 3.4%);
   }
   .ihp-h1 { margin-top: 0; }
+  /* THE PHONE HERO IS LEFT ALONE (user call, 26 Nov). The loud pass raised
+     these — eyebrow 10.5→11.5, h1 26-34→30-42, sub 14→16, btn 14→15 — and
+     the phone plate has no room to give: the stack is absolutely positioned
+     inside the door's upper panel (--p-copy-t..--p-copy-b), so a taller
+     stack does not push anything down, it runs out the bottom of the panel
+     and over the corridor. The sub-head was the part that showed. These are
+     the original sizes, and the phone hero is not part of the loud scale.
+     The scrim is restored with them: the deeper fade belongs to the desktop
+     plate, where the copy block genuinely got taller. */
   .ihp-eyebrow { font-size: 10.5px; letter-spacing: 0.16em; }
   .ihp-h1 { font-size: clamp(26px, 7vw, 34px); }
   .ihp-sub { font-size: 14px; }
   .ihp-btn { font-size: 14px; padding: 0.8em 1.4em; }
   .ihp-ghost { font-size: 10.5px; }
+  .ihp-copy::before { inset: -12% -6% -46% -6%; }
 
   /* Centring the frame on the text panel pushes the plate's reader (14.83%)
      outside the visible crop, so it cannot serve as the control here — the

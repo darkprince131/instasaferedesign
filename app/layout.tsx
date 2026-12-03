@@ -194,7 +194,13 @@ const jsonLd = {
           "@type": "ContactPoint",
           telephone: "+91-844-844-8548",
           contactType: "customer support",
-          url: "https://support.instasafe.com/",
+          /* The page, not the portal. /support carries the portal link,
+             the mailbox and the helpline together, and sends end users to
+             their own IT helpdesk for the things only it can fix — which
+             is the answer most people arriving on this contact point
+             actually need. Added 2026-11-26 with the page. */
+          url: `${SITE_URL}/support`,
+          email: "support@instasafe.com",
           availableLanguage: "English",
         },
       ],

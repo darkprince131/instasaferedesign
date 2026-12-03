@@ -136,7 +136,8 @@ export function MfaHeroScene() {
 }
 
 /* ============================================================
-   Six ways to verify — the reference's set, confirmed by the user.
+   The verification methods — the reference's set, confirmed by the user.
+   The label above them carries no count: docs/no-count-evidence-rule.md.
    Whether SMS and email OTP count as one method or two is a framing
    choice rather than a claim, so the strip splits them: six equal
    cells read better than five plus a compound one.
@@ -155,7 +156,7 @@ export function MfaHeroCells() {
   return (
     <div className="mfah-ways">
       <div className="iz-wrap">
-        <span className="mfah-mono mfah-dim mfah-ways-h">Six ways to verify</span>
+        <span className="mfah-mono mfah-dim mfah-ways-h">Ways to verify</span>
         <div className="mfah-ways-grid">
           {METHODS.map((m) => (
             <div className="mfah-way" key={m.t}>

@@ -126,10 +126,19 @@ export function IzFooterGrid() {
           </div>
 
           <div className="izfg-proof">
+            {/* THIS CELL HEADS A WALL OF CERTIFICATIONS AND AWARDS, so it has
+                to be about being checked by outsiders. It used to read
+                "Checked before access · 25 device checks · re-evaluated
+                during the session" — a product feature, standing at the top
+                of a grid of audit marks it explained none of. The page had
+                already said 25 device checks twice by then (the capability
+                rows and the stat band), so nothing is lost by moving it out.
+                Named marks only: ISO 27001 and the AICPA SOC badge are the
+                two certifications in the grid below. */}
             <div className="izfg-cell izfg-stat">
-              <span className="izfg-cell-head">Checked before access</span>
-              <b>25 device checks</b>
-              <span className="izfg-stat-sub">re-evaluated during the session, not just at login</span>
+              <span className="izfg-cell-head">Independently assessed</span>
+              <b>ISO 27001 · AICPA SOC</b>
+              <span className="izfg-stat-sub">certified by outside auditors, not self-declared</span>
             </div>
             <div className="izfg-cell izfg-stat">
               <span className="izfg-cell-head">Built to</span>

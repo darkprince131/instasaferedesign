@@ -5,6 +5,7 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { IzNav } from "@/components/home2/IzNav";
+import { IzSideNav } from "@/components/home2/IzSideNav";
 import { izFontVars } from "@/lib/iz-fonts";
 
 import { PartnerForm } from "./PartnerForm";
@@ -58,6 +59,24 @@ const HERO_STATS = [
   "Bengaluru-built, deployed on five continents",
 ];
 
+/* THE RAIL'S CONTENTS. The sections had heading ids for
+   aria-labelledby but no ids of their own, so there was nothing to
+   link to; they gained them in the same change as this list, because
+   a contents rail is the only thing that needs them. The hero and the
+   closing band are not listed: one is where the reader starts and the
+   other is a single sentence. */
+const ANCHORS = [
+  { id: "why", label: "Why now" },
+  { id: "tracks", label: "Partner tracks" },
+  { id: "enablement", label: "What you get" },
+  { id: "arguments", label: "The arguments" },
+  { id: "deals", label: "Where deals start" },
+  { id: "ecosystem", label: "Who already sells it" },
+  { id: "join", label: "How to join" },
+  { id: "faq", label: "Questions" },
+  { id: "apply", label: "Apply" },
+];
+
 export function PartnersPage() {
   const [theme, setTheme] = useState<Theme>("paper");
   useEffect(() => {
@@ -91,6 +110,8 @@ export function PartnersPage() {
           `object-position: bottom` is load-bearing. The top of the plate
           is empty sleeve taper, so a short viewport crops there; cropping
           from the centre would cut the fingers off. */}
+      <IzSideNav items={ANCHORS} />
+
       <section className="ptr-hero iz-railed">
         <div className="iz-wrap">
           <div className="ptr-herowrap">
@@ -136,7 +157,7 @@ export function PartnersPage() {
       </section>
 
       {/* ---------- S2 · why now ---------- */}
-      <section className="ptr-clocks iz-railed" aria-labelledby="ptr-clocks-title">
+      <section className="ptr-clocks iz-railed" id="why" aria-labelledby="ptr-clocks-title">
         <div className="iz-wrap">
           <p className="ptr-eyebrow">Why now</p>
           <h2 id="ptr-clocks-title" className="ptr-h2">
@@ -163,7 +184,7 @@ export function PartnersPage() {
       </section>
 
       {/* ---------- S3 · the four tracks ---------- */}
-      <section className="ptr-tracks iz-railed" aria-labelledby="ptr-tracks-title">
+      <section className="ptr-tracks iz-railed" id="tracks" aria-labelledby="ptr-tracks-title">
         <div className="iz-wrap">
           <p className="ptr-eyebrow">The tracks</p>
           <h2 id="ptr-tracks-title" className="ptr-h2">
@@ -223,7 +244,7 @@ export function PartnersPage() {
       </section>
 
       {/* ---------- S4 · enablement ---------- */}
-      <section className="ptr-enable iz-railed" aria-labelledby="ptr-enable-title">
+      <section className="ptr-enable iz-railed" id="enablement" aria-labelledby="ptr-enable-title">
         <div className="iz-wrap">
           <p className="ptr-eyebrow">Enablement</p>
           <h2 id="ptr-enable-title" className="ptr-h2">
@@ -242,7 +263,7 @@ export function PartnersPage() {
       </section>
 
       {/* ---------- S5 · what you carry into the room ---------- */}
-      <section className="ptr-args iz-railed" aria-labelledby="ptr-args-title">
+      <section className="ptr-args iz-railed" id="arguments" aria-labelledby="ptr-args-title">
         <div className="iz-wrap">
           <p className="ptr-eyebrow">What you carry into the room</p>
           <h2 id="ptr-args-title" className="ptr-h2">
@@ -273,7 +294,7 @@ export function PartnersPage() {
       <PartnerObjections />
 
       {/* ---------- S7 · where the deals are ---------- */}
-      <section className="ptr-deals iz-railed" aria-labelledby="ptr-deals-title">
+      <section className="ptr-deals iz-railed" id="deals" aria-labelledby="ptr-deals-title">
         <div className="iz-wrap">
           <p className="ptr-eyebrow">Where the deals are</p>
           <h2 id="ptr-deals-title" className="ptr-h2">
@@ -308,7 +329,7 @@ export function PartnersPage() {
       </section>
 
       {/* ---------- S8 · ecosystem ---------- */}
-      <section className="ptr-eco iz-railed" aria-labelledby="ptr-eco-title">
+      <section className="ptr-eco iz-railed" id="ecosystem" aria-labelledby="ptr-eco-title">
         <div className="iz-wrap">
           <p className="ptr-eyebrow">On record</p>
           <h2 id="ptr-eco-title" className="ptr-h2">
@@ -389,7 +410,7 @@ export function PartnersPage() {
       </section>
 
       {/* ---------- S9 · how to join ---------- */}
-      <section className="ptr-join iz-railed" aria-labelledby="ptr-join-title">
+      <section className="ptr-join iz-railed" id="join" aria-labelledby="ptr-join-title">
         <div className="iz-wrap">
           <p className="ptr-eyebrow">How to join</p>
           <h2 id="ptr-join-title" className="ptr-h2">
@@ -418,7 +439,7 @@ export function PartnersPage() {
       </section>
 
       {/* ---------- S10 · FAQ ---------- */}
-      <section className="ptr-faq iz-railed" aria-labelledby="ptr-faq-title">
+      <section className="ptr-faq iz-railed" id="faq" aria-labelledby="ptr-faq-title">
         <div className="iz-wrap">
           <p className="ptr-eyebrow">Partner FAQ</p>
           <h2 id="ptr-faq-title" className="ptr-h2">

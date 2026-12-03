@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PAGES } from "@/lib/site";
-import { REDIRECT_SOURCES } from "@/lib/redirects";
+import { REDIRECT_SOURCES, SECURITY_HOLD } from "@/lib/redirects";
 import { isIndexable } from "@/lib/indexable";
 
 /* Emitted once at build time — required by `output: "export"`, and true
@@ -57,6 +57,22 @@ const BESPOKE = [
   "/zero-trust-features/single-sign-on/login-race",
   "/platform",
   "/platform/iam",
+  /* THE SAME TRAP, SPRUNG FIVE MORE TIMES. Every path below was an
+     indexable page carrying BOTH a nav link and a footer link while
+     the sitemap said nothing about it — the strongest internal links
+     the site has, pointing at URLs Google was never told to fetch.
+
+     The cause is the one /about-us and /security already record: a
+     page that gains its own app/<route>/ folder leaves lib/site.ts,
+     app/sitemap.ts walks that registry, and nothing fails when the
+     entry disappears. It is silent by construction, which is why
+     audit-links.mjs now fails the build on it rather than leaving the
+     next promotion to be caught by eye. */
+  "/platform/contextual-access",
+  "/platform/endpoint-controls",
+  "/careers",
+  "/contact-us",
+  "/partners",
   "/solutions",
   "/vpn-alternative",
   "/resource-center",
@@ -81,6 +97,11 @@ const BESPOKE = [
      queries it answers ("cybersecurity training", "zero trust training")
      have never had a page on this site to rank. */
   "/academy",
+  /* Support. A new URL, advertised from day one for the same reason
+     /login is: "InstaSafe support" is a query the site has never had a
+     page for, and the people typing it are customers who end up in the
+     demo form instead. */
+  "/support",
   /* Conditional access. Built standalone for a separate domain and
      carried no site furniture, but it is linked from the mega menu and
      the footer now, so it is a page of this site and has to be
@@ -108,6 +129,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
      registry still carries the old /platform/* paths on purpose — they
      are what the redirects are FROM. */
   const seen = new Set<string>(["/", ...REDIRECT_SOURCES]);
+
+  /* While the Trust Centre is held back, /security answers a 307 on
+     that environment and a sitemap is a list of canonical URLs, not of
+     redirect sources — the same rule the seed above applies to every
+     other 308. The BESPOKE entry stays where it is: the hold is one
+     environment variable, and the day it comes off the sitemap has to
+     advertise this URL again without anybody editing a list. */
+  if (SECURITY_HOLD) seen.add("/security");
 
   const rows: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },

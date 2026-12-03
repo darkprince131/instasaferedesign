@@ -54,6 +54,29 @@ instasafe.com, www.instasafe.com {
 		}
 	}
 
+	# ---- /glossary/: the SECOND Ghost install on the legacy box ----
+	# A separate Ghost site (5.89) mounted at /glossary/, holding 96 term
+	# pages with their own images, tags, RSS and sitemaps. It never stopped
+	# running; the relaunch simply stopped routing to it, so every term URL
+	# fell through to the Next app and 404'd (and so did the Ghost admin at
+	# /glossary/ghost/). Unlike /blog, Ghost owns the INDEX here too — new
+	# terms are posted in Ghost and must appear without a code change — so
+	# this matches bare /glossary as well, which shadows the Next page of
+	# the same path. Same Report-Only CSP as /blog: Ghost's own theme pulls
+	# third-party scripts this repo does not control.
+	@glossary path /glossary /glossary/*
+	handle @glossary {
+		header X-Frame-Options SAMEORIGIN
+		header Content-Security-Policy-Report-Only "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; frame-ancestors 'self'"
+		reverse_proxy https://172.31.28.21 {
+			header_up Host instasafe.com
+			transport http {
+				tls
+				tls_server_name instasafe.com
+			}
+		}
+	}
+
 	# ---- /docs/: now served by this app, not the legacy box ----
 	# The 27 PDFs moved into public/docs/ on 17 Sep 2026 (SELF_HOSTED =
 	# true in lib/resource-center.ts). These 301s keep the old
@@ -147,7 +170,7 @@ instasafe.com, www.instasafe.com {
 	handle_errors {
 		@legacydown {
 			expression {err.status_code} in [502, 503, 504]
-			path /blog/*
+			path /blog/* /glossary /glossary/*
 		}
 		header @legacydown Retry-After "1800"
 		header @legacydown X-Frame-Options SAMEORIGIN

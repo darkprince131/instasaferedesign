@@ -116,7 +116,7 @@
 
 /* ---- stat + table below ---- */
 .uni-stat { display: flex; align-items: baseline; gap: 14px; justify-content: center; margin: 30px 0 6px; flex-wrap: wrap; }
-.uni-stat .big { font-family: var(--disp); font-weight: var(--fw-disp); font-size: clamp(40px, 6vw, 60px); /* left hardcoded: intentionally larger than --fs-hero(42-68), a standalone stat display */ letter-spacing: var(--ls-hero); color: var(--orange-text); }
+.uni-stat .big { font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-stat-xl); /* a standalone stat display, louder than --fs-stat and than the hero */ letter-spacing: var(--ls-hero); color: var(--orange-text); }
 .uni-stat .lbl { font-size: var(--fs-body-sm); color: var(--tx-dim); max-width: 24ch; }
 
 @media (max-width: 720px) {

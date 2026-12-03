@@ -17,6 +17,7 @@ import {
 import { izFontVars } from "@/lib/iz-fonts";
 import { IzNav } from "@/components/home2/IzNav";
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
+import { IzSideNav } from "@/components/home2/IzSideNav";
 import type { Phase } from "./CondAccessGlass";
 import { CondAccessBelt } from "./CondAccessBelt";
 import { CondAccessHero } from "./CondAccessHero";
@@ -46,18 +47,40 @@ import {
   WHAT,
 } from "./condaccess-data";
 
+/* THE RAIL'S CONTENTS. Section ids, in page order, with labels short
+   enough for the slide-out panel. #glass and #belt are set pieces
+   rather than sections — they carry no heading a reader could be
+   looking for — so they are not listed; jumping into the middle of a
+   scrubbed animation lands on a frame, not on an argument. */
+const ANCHORS = [
+  { id: "problem", label: "The gap" },
+  { id: "what", label: "What it is" },
+  { id: "paths", label: "Three paths" },
+  { id: "source", label: "Management enrolment" },
+  { id: "gateway", label: "Without an agent" },
+  { id: "suites", label: "Where it applies" },
+  { id: "underneath", label: "The named rules" },
+  { id: "cases", label: "Use cases" },
+  { id: "outcomes", label: "What changes" },
+  { id: "rollout", label: "Rollout" },
+  { id: "specs", label: "Specifications" },
+  { id: "faq", label: "Questions" },
+];
+
 /* ============================================================
-   /conditional-access — a DEDICATED, STANDALONE page.
+   /conditional-access — a long feature page, built standalone.
 
-   NO SITE FURNITURE. No nav, no mega menu, no side nav, no related
-   rail, no footer grid. Those carry dozens of hrefs into
-   instasafe.com and every one would be a cross-domain link the day
-   this moves. A slim bar, two CTAs, a short footer.
+   SITE FURNITURE, AFTER ALL. It was built with none: no nav, no mega
+   menu, no side nav, no footer grid, because each carries dozens of
+   hrefs into instasafe.com and every one would have been a
+   cross-domain link the day the page moved to its own domain.
 
-   That is also why it does not use IzSectionIndex or IzSideNav, which
-   the MFA and SSO pages gained: both are shared site components. The
-   reader who is comparing three products this afternoon is served by
-   the spec sheet at #specs instead, which travels.
+   It did not move. It is linked from the mega menu and the footer, so
+   readers arrive from inside the site and the isolation only cost
+   them the way back. The shared nav and footer grid went in first;
+   IzSideNav follows for the same reason — this is one of the longest
+   pages on the site, and the reader who came for one of the three
+   paths had no way to reach it but scrolling past the other two.
 
    ------------------------------------------------------------
    THE PAGE IS ABOUT THE CONDITION, NOT ABOUT ONE SUITE.
@@ -172,6 +195,10 @@ export function CondAccessPage() {
       <IzNav theme={theme} onThemeChange={onThemeChange} overlay overlayInk="light" />
 
       <CondAccessHero />
+
+      {/* The rail appears once the first anchored section crosses the
+          reading line, so it never sits over the plate hero. */}
+      <IzSideNav items={ANCHORS} />
 
       {/* ──────────────── FACT STRIP ──────────────── */}
       <section className="ca-sec ca-sec-strip">
@@ -406,27 +433,50 @@ export function CondAccessPage() {
           <div className="ca-head ca-head-wide">
             <span className="iz-ey">Where it applies</span>
             <h2 className="ca-h2">
-              The mechanism has <em>nothing suite-specific in it</em>
+              Same decision, <em>whichever suite holds the mail</em>
             </h2>
             <p className="ca-sub">
-              Most of these conversations start with whichever suite holds the mail, because that is
+              Most of these conversations start with the suite the mail lives in, because that is
               where the data is. What sits behind the decision changes nothing about how the
               decision is made.
             </p>
           </div>
-          <div className="ca-suites">
+          {/* ONE READING ORDER PER ROW.
+              This was a two-column grid with three children in it, so
+              the name landed top-left, the claim top-right and the
+              caveats back down on the left under the name: the reader
+              crossed the row twice and the caveats wrapped in a narrow
+              column that was never meant to hold them. Now the left
+              rail only IDENTIFIES the destination — mark, name, kind —
+              and everything to be read is one column beside it. */}
+          <ol className="ca-suites">
             {SUITES.map((s) => (
-              <article key={s.id}>
-                <h3>{s.name}</h3>
-                <p className="ca-suite-body">{s.body}</p>
-                <ul>
-                  {s.notes.map((n) => (
-                    <li key={n}>{n}</li>
-                  ))}
-                </ul>
-              </article>
+              <li key={s.id}>
+                <div className="ca-suite-id">
+                  <span className={`ca-suite-mark${s.logo ? "" : " is-glyph"}`} aria-hidden="true">
+                    {s.logo ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img src={`/logos/integrations/${s.logo}.svg`} alt="" loading="lazy" decoding="async" />
+                    ) : (
+                      <b>{s.glyph}</b>
+                    )}
+                  </span>
+                  <div>
+                    <h3>{s.name}</h3>
+                    <span className="ca-suite-kind">{s.kind}</span>
+                  </div>
+                </div>
+                <div className="ca-suite-text">
+                  <p className="ca-suite-body">{s.body}</p>
+                  <ul>
+                    {s.notes.map((n) => (
+                      <li key={n}>{n}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

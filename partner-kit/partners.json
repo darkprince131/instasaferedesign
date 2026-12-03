@@ -1,0 +1,44 @@
+{
+  "$comment": [
+    "One entry per partner or distributor. `slug` becomes utm_source and the",
+    "zip filename, so it is the thing we read in GA4 — keep it stable once a",
+    "partner has published the page. `pageUrl` is where the partner will host",
+    "it; it only feeds the canonical tag and the JSON-LD, so a best guess is",
+    "fine and can be corrected on the next build.",
+    "Add a partner, run `npm run partner-kit`, send them the zip."
+  ],
+  "defaults": {
+    "medium": "partner",
+    "campaign": "partner-page",
+    "base": "https://instasafe.com"
+  },
+  "partners": [
+    {
+      "slug": "znetlive",
+      "name": "ZNetLive",
+      "site": "https://www.znetlive.com/",
+      "pageUrl": "https://www.znetlive.com/instasafe/",
+      "region": "India",
+      "contact": "https://www.znetlive.com/contact-us/",
+      "note": "Existing InstaSafe page is live at /instasafe/ — this kit replaces its body copy."
+    },
+    {
+      "slug": "fruxtech",
+      "name": "Frux Technologies",
+      "site": "https://fruxtech.com/",
+      "pageUrl": "https://fruxtech.com/technology/zero-trust-identity",
+      "region": "India",
+      "contact": "mailto:sales@fruxtech.com",
+      "note": "Currently lists InstaSafe on a shared Zero Trust / identity page."
+    },
+    {
+      "slug": "example-partner",
+      "name": "Example Distribution",
+      "site": "https://example.com/",
+      "pageUrl": "https://example.com/instasafe/",
+      "region": "your region",
+      "contact": "mailto:sales@example.com",
+      "note": "Template row. Copy it, change the five fields, delete this one."
+    }
+  ]
+}

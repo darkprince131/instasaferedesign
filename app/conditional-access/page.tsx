@@ -47,6 +47,29 @@ export const metadata: Metadata = {
   },
   description:
     "Make the device answer before the application opens. Establish it by binding, by management enrolment or by agent posture, and apply the same condition to Microsoft 365, Google Workspace and any SAML application.",
+  alternates: { canonical: "/conditional-access" },
+  /* THE SHARE CARD'S WORDS, NOT ONLY ITS PICTURE. app/layout.tsx states
+     a site-wide `openGraph` block and Next merges a parent's metadata
+     into any child that does not state its own, so without these fields
+     the headline beside this page's link read "InstaSafe ZTNA — Zero
+     Trust Access in One Console" and og:url pointed at the apex. The
+     image itself now comes from the opengraph-image.png beside this
+     file by Next's file convention; only the text and the URL have to
+     be said here. `twitter` REPLACES the parent block rather than
+     merging into it, which is why the card type is repeated. */
+  openGraph: {
+    title: "Conditional Access",
+    description:
+      "Make the device answer before the application opens — by binding, by management enrolment, or by agent posture.",
+    url: "/conditional-access",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Conditional Access",
+    description:
+      "The device answers for itself before the application opens. Three ways to establish it, one condition.",
+  },
 };
 
 /* THE SAME QUESTIONS THE PAGE SHOWS, in the same order and with the

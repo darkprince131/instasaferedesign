@@ -170,10 +170,6 @@ export const OG_CARD: Record<string, { image: string; alt: string }> = {
     image: "/og/pages/instasafe-zero-trust-pricing.png",
     alt: "A ledger sheet on a plinth with one line lit and ticked and four point-product lines struck through.",
   },
-  "/security": {
-    image: "/og/pages/security.png",
-    alt: "A vault door with a spoked hub stands on a plinth with three sealed certificate sheets leaning at its foot.",
-  },
   "/what-is-zero-trust": {
     image: "/og/pages/what-is-zero-trust.png",
     alt: "A doorway with a lit threshold, three check lamps for identity, device and context standing before it, and the connection starting only on the far side.",

@@ -91,6 +91,10 @@
 .izae-tab:hover { background: var(--surface-2); }
 .izae-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 
+/* the tab's own index <s> went with the 01..06 numbers (no-index-numbers
+   rule); these two rules are kept harmless rather than deleted in case a
+   future tab carries a real mark in that slot. */
+
 /* the open control is marked by an edge, not a tint — the tint is
    the hover state and the two must not read the same */
 .izae-tab.on {
@@ -194,7 +198,7 @@
 }
 .izae-lede {
   margin: 0;
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-prose);
   line-height: var(--lh-body);
   color: var(--tx-dim);
 }
@@ -485,9 +489,12 @@
   justify-content: center;
   gap: var(--sp-2);
   margin-top: auto;
-  /* sp-3/fs-sm: the proof column is ~245px at 1280 and "See ZTNA
-     architecture" broke to two lines at the wider padding */
-  padding: var(--sp-3);
+  /* The proof column is ~245px at 1280 and "See ZTNA architecture" breaks
+     to two lines the moment the label outgrows it — it did at the wider
+     padding, and again when the 2026-11-26 scale took --fs-sm from 13.5 to
+     14.5. Block padding keeps the pill's height; inline padding is what the
+     label is competing with, so that is what gives. */
+  padding: var(--sp-3) var(--sp-2);
   border: var(--bw) solid color-mix(in srgb, var(--accent) 45%, var(--line));
   border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--accent) 6%, transparent);

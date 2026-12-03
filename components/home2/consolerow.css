@@ -16,7 +16,14 @@
 .cr-row.reverse .cr-console { order: 1; }
 
 .cr-text .iz-ey { margin-bottom: 14px; }
-.cr-lead { color: var(--tx-dim); font-size: 17px; /* left hardcoded: exact tie between --fs-body(16) and --fs-lead(18) */ line-height: 1.6; max-width: 42ch; margin: var(--sp-4) 0 0; }
+/* A HALF-COLUMN HEAD IS NOT A FULL-BLEED HEAD. --fs-h2 went to 56px in
+   the 2026-11-26 loud pass, which is right across a 1144 wrap and wrong
+   in a 450px column — "For the applications a browser can't open." broke
+   into four ragged lines against the console. --fs-h2-col is that tier,
+   shared with the capability deck, the with/without toggle and
+   ProblemSolution so one rank is one size. */
+.cr-text .iz-h2 { font-size: var(--fs-h2-col); }
+.cr-lead { color: var(--tx-dim); font-size: var(--fs-prose); /* a running argument in a half column */ line-height: 1.6; max-width: 42ch; margin: var(--sp-4) 0 0; }
 .cr-lead + .cr-lead { margin-top: var(--sp-4); }
 
 /* spec grammar: mono term on a hairline, value beside it. Same

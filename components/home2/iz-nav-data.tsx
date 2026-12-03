@@ -35,6 +35,7 @@ import {
   IdentificationCard,
   Key,
   Laptop,
+  Lifebuoy,
   Lightning,
   LinkedinLogo,
   Lock,
@@ -417,7 +418,17 @@ export const PANES: Pane[] = [
           { t: "Events & Meetups", d: "Meetups, roundtables and conference sessions, upcoming and past", href: "https://meetups.instasafe.com/events", Icon: CalendarDots, ext: true },
           { t: "Partner Program", d: "Resell, integrate or deliver InstaSafe with us", href: "/partners/", Icon: Handshake },
           { t: "Careers", d: "Open roles, straight from our recruiting system", href: "/careers/", Icon: Briefcase, tag: "Hiring" },
-          { t: "Contact Us", d: "Sales, support, media, and the three offices", href: "/contact-us/", Icon: Envelope },
+          { t: "Contact Us", d: "Sales, media, and the three offices", href: "/contact-us/", Icon: Envelope },
+          /* SUPPORT SITS BESIDE CONTACT US, and the row above lost the
+             word "support" in the same change. The two are different
+             errands and the nav was answering only one of them: Contact
+             Us goes to the CRM, which is where an existing customer
+             with a locked account ended up — as a false lead, while the
+             thing they wanted (the portal, support@, the helpline) was
+             reachable only from the help widget or the demo form's
+             already-a-user branch. The footer has carried this link
+             since /support shipped; the mega menu had not. */
+          { t: "Support", d: "The portal, support@instasafe.com and the emergency helpline", href: "/support/", Icon: Lifebuoy },
           { t: "InstaSafe on GeM", d: "Procure through the Government e-Marketplace", href: "/instasafe-on-gem/", Icon: Bank },
         ],
       },

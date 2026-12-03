@@ -23,6 +23,28 @@ export const metadata: Metadata = {
   description:
     "India's Zero Trust refresh is a partner-led cycle. Four tracks, registered deals, MSSP multi-tenancy, and a demo that finishes the technical evaluation in the first call.",
   alternates: { canonical: "/partners" },
+  /* THE SHARE CARD'S WORDS, NOT ONLY ITS PICTURE. app/layout.tsx states
+     a site-wide `openGraph` block and Next merges a parent's metadata
+     into any child that does not state its own, so without these fields
+     the headline beside this page's link read "InstaSafe ZTNA — Zero
+     Trust Access in One Console" and og:url pointed at the apex. The
+     image itself now comes from the opengraph-image.png beside this
+     file by Next's file convention; only the text and the URL have to
+     be said here. `twitter` REPLACES the parent block rather than
+     merging into it, which is why the card type is repeated. */
+  openGraph: {
+    title: "InstaSafe Partner Program",
+    description:
+      "Reseller, MSSP, referral and alliance tracks, registered deals, MSSP multi-tenancy, and a demo that finishes the technical evaluation in the first call.",
+    url: "/partners",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "InstaSafe Partner Program",
+    description:
+      "Sell Zero Trust the way you already sell: reseller, MSSP, referral or alliance.",
+  },
 };
 
 /* The partner FAQ, as structured data. The six questions are the ones a

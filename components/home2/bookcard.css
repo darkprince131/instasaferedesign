@@ -56,7 +56,7 @@
 .bc-title em { font-style: normal; color: var(--orange-text); }
 
 .bc-divider { height: 1px; margin: 0 var(--sp-5); }
-.bc-sub { padding: 0 var(--sp-5); margin-top: 10px; font-family: var(--mono); font-size: 8.5px; /* left hardcoded: below --fs-micro(9px), deliberate book-spine micro-label */ font-weight: 500; letter-spacing: var(--ls-mono); text-transform: uppercase; }
+.bc-sub { padding: 0 var(--sp-5); margin-top: 10px; font-family: var(--mono); font-size: 9.5px; /* left hardcoded: below --fs-micro(10px), deliberate book-spine micro-label */ font-weight: 500; letter-spacing: var(--ls-mono); text-transform: uppercase; }
 
 .bc-cover { padding: var(--sp-3) var(--sp-5) 0; }
 .bc-cover img,
@@ -102,7 +102,7 @@
 .bc-foot {
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 20px 18px; margin-top: auto;
-  font-family: var(--mono); font-size: 8px; /* left hardcoded: below --fs-micro(9px), deliberate book-footer micro-label */ font-weight: 500; letter-spacing: 0.08em;
+  font-family: var(--mono); font-size: 9.5px; /* left hardcoded: below --fs-micro(10px), deliberate book-footer micro-label */ font-weight: 500; letter-spacing: 0.08em;
 }
 
 /* ---- the frosted pocket lip ---- */

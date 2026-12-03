@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en" data-izp-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstaSafe Zero Trust: ZTNA, MFA, SSO and privileged access | {{PARTNER_NAME}}</title>
+<meta name="description" content="InstaSafe Zero Trust supplied in {{PARTNER_REGION}} by {{PARTNER_NAME}}. ZTNA, phishing-resistant MFA, single sign-on, device posture and privileged access in one console. Specifications, comparisons, case studies and documents for your evaluation.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{{PARTNER_PAGE_URL}}">
+<meta property="og:title" content="InstaSafe Zero Trust, supplied by {{PARTNER_NAME}}">
+<meta property="og:description" content="ZTNA, MFA, SSO, device posture and privileged access in one console. Everything you need to evaluate it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/scenes/platform.svg">
+<link rel="stylesheet" href="assets/instasafe-partner.css">
+<!-- JSON-LD: ties this page to the InstaSafe product entity and names the
+     reseller, so search engines read it as a distributor page rather than a
+     duplicate of instasafe.com. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "InstaSafe Zero Trust",
+  "category": "Zero Trust Network Access (ZTNA)",
+  "url": "https://instasafe.com/",
+  "description": "Zero Trust access control: identity, device, network and application checked on every request, with no network exposed to the internet.",
+  "brand": { "@type": "Brand", "name": "InstaSafe", "url": "https://instasafe.com/" },
+  "offers": {
+    "@type": "Offer",
+    "seller": { "@type": "Organization", "name": "{{PARTNER_NAME}}", "url": "{{PARTNER_SITE}}" },
+    "availability": "https://schema.org/InStock",
+    "areaServed": "{{PARTNER_REGION}}",
+    "url": "{{PARTNER_PAGE_URL}}"
+  }
+}
+</script>
+</head>
+<body class="izp-body">
+<!-- IZP:EMBED-START -->
+<!-- ============================================================
+     InstaSafe partner page for {{PARTNER_NAME}}
+     Kit {{KIT_VERSION}} · generated {{GENERATED}}
+
+     Everything is scoped under .izp. No framework, no build step, no
+     external request: drop the folder on a server and it renders.
+     Every illustration is the same artwork instasafe.com uses for that
+     feature, so a reader who follows a link lands on a page that looks
+     like where they came from. See README.md.
+     ============================================================ -->
+<div class="izp izp--page" data-izp-partner="{{PARTNER_SLUG}}">
+
+  <!-- ---------- co-brand bar ---------- -->
+  <header class="izp-bar">
+    <div class="izp-bar-in">
+      <a class="izp-brand" href="{{L:/|topbar-logo}}" aria-label="InstaSafe home">
+        <img class="izp-brand-img izp-brand-img--light" src="assets/instasafe-lockup.svg" alt="InstaSafe" width="160" height="52">
+        <img class="izp-brand-img izp-brand-img--dark" src="assets/instasafe-lockup-white.svg" alt="InstaSafe" width="160" height="52">
+      </a>
+      <p class="izp-bar-note"><span class="izp-bar-role">Authorised partner</span> {{PARTNER_NAME}}</p>
+      <a class="izp-btn izp-btn--sm" href="{{L:/book-a-demo|topbar-cta}}">Book a demo</a>
+    </div>
+  </header>
+
+  <div class="izp-shell">
+
+    <!-- ---------- the index ---------- -->
+    <nav class="izp-rail" aria-labelledby="izp-rail-h">
+      <p class="izp-rail-h" id="izp-rail-h">On this page</p>
+      <!-- open by default: with JavaScript off, the index is a visible list of
+           anchors. The script collapses it on narrow screens, where twenty rows
+           before the first word is the wrong trade. -->
+      <details class="izp-rail-d" open>
+        <summary class="izp-rail-sum">
+          <span class="izp-rail-sum-now">Contents</span>
+          <svg class="izp-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <ul class="izp-rail-list">
+          <li><a href="#izp-outcomes">What you can put in place</a></li>
+          <li><a href="#izp-deploy">Where it runs</a></li>
+          <li><a href="#izp-console">What your team looks at</a></li>
+          <li class="izp-rail-grp"><span>Identity</span>
+            <ul>
+              <li><a href="#izp-sso">Single sign-on</a></li>
+              <li><a href="#izp-mfa">MFA, and where it applies</a></li>
+              <li><a href="#izp-conditional">Conditional access</a></li>
+              <li><a href="#izp-users">Joiners and leavers</a></li>
+            </ul>
+          </li>
+          <li class="izp-rail-grp"><span>Access</span>
+            <ul>
+              <li><a href="#izp-remote">Remote access without a VPN</a></li>
+              <li><a href="#izp-browser">Browser-only access</a></li>
+            </ul>
+          </li>
+          <li class="izp-rail-grp"><span>Data and proof</span>
+            <ul>
+              <li><a href="#izp-data">Keeping data in the session</a></li>
+              <li><a href="#izp-compliance">Mapped to your audits</a></li>
+              <li><a href="#izp-audit">The evidence</a></li>
+            </ul>
+          </li>
+          <li><a href="#izp-supply">What it replaces</a></li>
+          <li><a href="#izp-more">Also in the console</a></li>
+          <li><a href="#izp-flow">How one request is handled</a></li>
+          <li class="izp-rail-grp"><span>Evaluating it</span>
+            <ul>
+              <li><a href="#izp-vpn">Against your VPN</a></li>
+              <li><a href="#izp-fit">Named use cases</a></li>
+              <li><a href="#izp-proof">Who runs it today</a></li>
+              <li><a href="#izp-cases">Deployments to ask about</a></li>
+              <li><a href="#izp-docs">Documents</a></li>
+              <li><a href="#izp-specs">Specifications</a></li>
+            </ul>
+          </li>
+          <li class="izp-rail-grp"><span>Buying it</span>
+            <ul>
+              <li><a href="#izp-ready">Before you ask for a quote</a></li>
+              <li><a href="#izp-price">Price and renewals</a></li>
+              <li><a href="#izp-rollout">Rollout, week by week</a></li>
+              <li><a href="#izp-partner">Why through {{PARTNER_NAME}}</a></li>
+            </ul>
+          </li>
+          <li><a href="#izp-faq">Questions</a></li>
+          <li><a href="#izp-talk">Talk to us</a></li>
+        </ul>
+      </details>
+      <p class="izp-rail-foot">
+        <a class="izp-rail-out" href="{{L:/platform|rail-platform}}">Full platform docs<span aria-hidden="true"> ↗</span></a>
+      </p>
+    </nav>
+
+    <main class="izp-main">
+
+      <!-- ============ HERO ============ -->
+      <section class="izp-hero" id="izp-top">
+        <div class="izp-hero-copy">
+          <p class="izp-kicker">Authorised partner · {{PARTNER_REGION}}</p>
+          <h1 class="izp-h1">InstaSafe Zero Trust, supplied by {{PARTNER_NAME}}</h1>
+          <p class="izp-lead">ZTNA, multi-factor authentication, single sign-on, device posture and
+            privileged access. One console, one agent, one policy engine, one supplier. This page has
+            what you need to evaluate it, and links to everything it does not.</p>
+          <div class="izp-cta-row">
+            <a class="izp-btn" href="{{L:/book-a-demo|hero-primary}}">Book a demo</a>
+            <a class="izp-btn izp-btn--ghost" href="{{L:/platform|hero-secondary}}">Read the platform docs</a>
+          </div>
+        </div>
+
+        <!-- The mark, extruded. One SVG, stacked by the script into layers
+             inside a 3D container; with JavaScript off it stays a flat
+             logo, which is a perfectly good hero. -->
+        <div class="izp-medal" data-izp-medal aria-hidden="true">
+          <div class="izp-medal-stage">
+            <div class="izp-medal-stack" data-izp-medal-stack>
+              <img class="izp-medal-face" src="assets/instasafe-mark.svg" alt="" width="320" height="320" draggable="false">
+            </div>
+          </div>
+          <div class="izp-medal-floor"></div>
+        </div>
+      </section>
+
+      <!-- ============ OUTCOMES ============ -->
+      <section class="izp-sec" id="izp-outcomes">
+        <h2 class="izp-h2">What you can put in place</h2>
+        <p class="izp-sub">Nine things people buy this to do. Read the left column if you are
+          scanning, the sentence if you are not. Each one opens the page that covers it properly.</p>
+        <ul class="izp-outcomes">
+          <li><a href="{{L:/multifactor-authentication|out-mfa}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5l6 2.6v4.6c0 3.5-2.4 6.6-6 7.8-3.6-1.2-6-4.3-6-7.8V5.1z"/><path d="M8.6 10.2l1.7 1.7 3.4-3.4"/></svg></span>
+            <span class="izp-o-tag">MFA</span>
+            <strong>Put <em>MFA</em> on everything, including the Windows login</strong>
+            <span class="izp-o-sub">Security keys, passkeys, TOTP and push. On web apps, on RDP and SSH, and at the desktop sign-in screen.</span>
+          </a></li>
+          <li><a href="{{L:/zero-trust-features/single-sign-on|out-sso}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="10" r="3.2"/><path d="M9.2 10h8.3M13 7.2V10M16.6 7.8V10"/></svg></span>
+            <span class="izp-o-tag">SSO</span>
+            <strong>One <em>sign-in</em> for every application</strong>
+            <span class="izp-o-sub">SaaS and the private apps behind your firewall, on the identity provider you already run.</span>
+          </a></li>
+          <li><a href="{{L:/platform/contextual-access|out-conditional}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h4.5l3 5.5 3 5.5H19"/><path d="M4 15.5h4.5l2.2-4"/><circle cx="17" cy="4.5" r="1.6"/><circle cx="17" cy="15.5" r="1.6"/></svg></span>
+            <span class="izp-o-tag">Conditional access</span>
+            <strong>Allow access only on the right <em>device, place and hour</em></strong>
+            <span class="izp-o-sub">Policies are read on every request, so access narrows the moment the context does.</span>
+          </a></li>
+          <li><a href="{{L:/vpn-alternative|out-vpn}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="10" rx="1.4"/><path d="M12 10h6m-2.4-2.6L18 10l-2.4 2.6"/></svg></span>
+            <span class="izp-o-tag">ZTNA</span>
+            <strong>Retire the remote-access <em>VPN</em></strong>
+            <span class="izp-o-sub">A tunnel per application, with the gateway invisible to the internet.</span>
+          </a></li>
+          <li><a href="{{L:/clientless-remote-access|out-webvpn}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><path d="M2.6 7.6h14.8M5.4 5.8h.01M7.6 5.8h.01"/></svg></span>
+            <span class="izp-o-tag">WebVPN</span>
+            <strong>Give contractors <em>browser-only</em> access</strong>
+            <span class="izp-o-sub">No agent on their machine, scoped to the applications you name.</span>
+          </a></li>
+          <li><a href="{{L:/solutions/data-loss-prevention|out-dlp}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2.8h6l3.5 3.4v10.4a.6.6 0 0 1-.6.6H5.5a.6.6 0 0 1-.6-.6V3.4a.6.6 0 0 1 .6-.6z"/><path d="M7.4 11.4h5.2M9 8.8l3.6 5.2"/></svg></span>
+            <span class="izp-o-tag">DLP</span>
+            <strong>Stop <em>downloads, copy and screenshots</em> in sensitive apps</strong>
+            <span class="izp-o-sub">Clipboard, download, print and screen capture, set per application.</span>
+          </a></li>
+          <li><a href="{{L:/solutions/privileged-access-management|out-pam}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><circle cx="10" cy="10" r="2.4"/></svg></span>
+            <span class="izp-o-tag">PAM</span>
+            <strong>Record what <em>administrators</em> do</strong>
+            <span class="izp-o-sub">SSH, RDP and database sessions brokered and recorded, with no standing credentials handed out.</span>
+          </a></li>
+          <li><a href="{{L:/solutions/compliance|out-compliance}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.2h7.2L16 6.8v10H5z"/><path d="M7.6 9.4h5M7.6 12.2h3.2"/><path d="M12.6 14.2l1.4 1.4 2.6-2.8"/></svg></span>
+            <span class="izp-o-tag">Audit</span>
+            <strong>Answer an <em>auditor</em> without starting a project</strong>
+            <span class="izp-o-sub">Access records per user, per application, per device, exported to your SIEM.</span>
+          </a></li>
+          <li><a href="{{L:/solutions/identity-governance-and-administration|out-iga}}">
+            <span class="izp-o-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.4" r="2.8"/><path d="M4.8 16.2c.8-2.6 2.8-4 5.2-4s4.4 1.4 5.2 4"/></svg></span>
+            <span class="izp-o-tag">Lifecycle</span>
+            <strong>Close a leaver's access <em>everywhere, once</em></strong>
+            <span class="izp-o-sub">Joiners and leavers through your directory. Disabling someone ends the sessions they have open.</span>
+          </a></li>
+        </ul>
+      </section>
+
+
+      <!-- ============ DEPLOYMENT MODELS ============ -->
+      <section class="izp-sec" id="izp-deploy">
+        <h2 class="izp-h2">Where it runs is your decision</h2>
+        <p class="izp-sub">The control plane is the part a security committee asks about first. It can
+          sit with us, with you, or in both places while an estate is being brought together.</p>
+
+        <div class="izp-tablewrap">
+          <table class="izp-table izp-table--map">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">What sits where</th>
+                <th scope="col">Usually chosen when</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cloud</th>
+                <td data-l="What sits where">InstaSafe runs the control plane. Gateways sit in your network and your clouds,
+                  next to the applications they front. Your traffic goes from your user to your
+                  application and not through us.</td>
+                <td data-l="Usually chosen when">Most deployments. Nothing to rack, and new sites are a gateway rather than a
+                  project.</td>
+              </tr>
+              <tr>
+                <th scope="row">On-premise</th>
+                <td data-l="What sits where">Controller and gateways both inside your own data centre, under your operations
+                  team, with no dependency on a hosted service.</td>
+                <td data-l="Usually chosen when">A regulator, a board or a tender will not accept a hosted control plane. This is
+                  how a government enterprise runs it today.</td>
+              </tr>
+              <tr>
+                <th scope="row">Hybrid</th>
+                <td data-l="What sits where">Gateways spread across data centres and clouds under one console, or a
+                  self-hosted controller for the regulated estate alongside the hosted one for
+                  everything else.</td>
+                <td data-l="Usually chosen when">One part of the business is regulated and the rest is not, or two estates are
+                  being merged and neither is moving this year.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="izp-fit-more">
+          <a class="izp-link" href="{{L:/case-studies/Zero-trust-On-Premise-for-Government-enterprises|deploy-onprem}}">The on-premise deployment, written up</a>
+          <a class="izp-link" href="{{L:/why-instasafe-zero-trust|deploy-arch}}">How the split plane works</a>
+          <a class="izp-link" href="{{L:/platform|deploy-platform}}">Platform overview</a>
+        </p>
+      </section>
+
+      <!-- ============ CONSOLE ============ -->
+      <section class="izp-sec" id="izp-console">
+        <h2 class="izp-h2">What your team looks at on Monday</h2>
+        <p class="izp-sub">One console for access, identity, devices and session records. Your admin
+          learns one tool, and the answer to "who reached what" is in the same place as the policy
+          that allowed it.</p>
+
+        <div class="izp-split izp-split--con">
+          <figure class="izp-figure izp-figure--bare">
+            <div class="izp-con izp-con--dash" role="img" aria-label="InstaSafe console dashboard showing four gateways online, 1,247 users connected, 775 registered devices, 142 denied attempts today, a 24-hour access chart, and a live access log with allowed and denied entries.">
+              <div class="izp-con-bar">
+                <span class="izp-con-dot"></span><span class="izp-con-dot"></span><span class="izp-con-dot"></span>
+                <span class="izp-con-path">console / dashboard</span>
+              </div>
+              <div class="izp-con-body">
+                <nav class="izp-con-side">
+                  <ul>
+                    <li class="is-on">Dashboard</li>
+                    <li>Users</li>
+                    <li>Devices</li>
+                    <li>Applications</li>
+                    <li>Policies</li>
+                    <li>Sessions</li>
+                    <li>Reports</li>
+                  </ul>
+                </nav>
+                <div class="izp-con-main">
+                  <ul class="izp-con-kpis">
+                    <li class="izp-con-kpi"><span>Gateways</span><b>4 / 4</b><i>all online</i></li>
+                    <li class="izp-con-kpi"><span>Users online</span><b>1,247</b><i>of 1,423</i></li>
+                    <li class="izp-con-kpi"><span>Devices</span><b>775</b><i>registered</i></li>
+                    <li class="izp-con-kpi"><span>Denied today</span><b>142</b><i>policy refusals</i></li>
+                  </ul>
+                  <div class="izp-con-panel">
+                    <div class="izp-con-h"><strong>Access activity</strong><em>last 24 hours</em></div>
+                    <ul class="izp-con-bars">
+                      <li style="--h:18"></li><li style="--h:24"></li><li style="--h:16"></li><li style="--h:12"></li>
+                      <li style="--h:9"></li><li style="--h:14"></li><li style="--h:28"></li><li style="--h:46"></li>
+                      <li style="--h:72"></li><li style="--h:88"></li><li style="--h:96"></li><li style="--h:82"></li>
+                      <li style="--h:90"></li><li style="--h:100"></li><li style="--h:98"></li><li style="--h:86"></li>
+                      <li style="--h:94"></li><li style="--h:88"></li><li style="--h:76"></li><li style="--h:62"></li>
+                      <li style="--h:48"></li><li style="--h:34"></li><li style="--h:26"></li><li style="--h:20"></li>
+                    </ul>
+                  </div>
+                  <div class="izp-con-panel">
+                    <div class="izp-con-h"><strong>Access log</strong><em>live</em></div>
+                    <ul class="izp-con-log">
+                      <li><b><u>user.01</u> · Database</b><span class="izp-con-chip izp-con-chip--allow">allowed</span></li>
+                      <li><b><u>user.02</u> · SSH, server-a</b><span class="izp-con-chip izp-con-chip--allow">allowed</span></li>
+                      <li><b><u>unknown device</u> · RDP, host-b</b><span class="izp-con-chip izp-con-chip--deny">denied</span></li>
+                      <li><b><u>user.03</u> · Web app</b><span class="izp-con-chip izp-con-chip--allow">allowed</span></li>
+                      <li><b><u>external IP</u> · File share</b><span class="izp-con-chip izp-con-chip--deny">denied</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="izp-con-cap">Representative view. Sample data, no customer names.</figcaption>
+          </figure>
+
+          <div class="izp-prose">
+            <p>Everything on this page is administered from here. Policies are written per group,
+              devices are approved or suspended in one list, and every session appears in the log
+              with the policy that decided it.</p>
+            <p>Reports come out as CSV or straight into your SIEM in any of seven formats, which is
+              usually what an audit request turns into two weeks later.</p>
+            <p class="izp-feat-links">
+              <a class="izp-link" href="{{L:/platform|con-platform}}">Platform overview</a>
+              <a class="izp-link" href="{{L:/solutions/idam-reporting-and-analytics|con-reporting}}">Reporting</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ IDENTITY ============ -->
+      <p class="izp-band" id="izp-identity">Identity: who gets in, and how they prove it</p>
+
+      <section class="izp-sec" id="izp-sso">
+        <h2 class="izp-h2">Single sign-on</h2>
+        <p class="izp-sub">One sign-in, then the applications that person is entitled to, including
+          the private ones behind the gateway. Keep the identity provider you already pay for.</p>
+        <ul class="izp-points">
+          <li><strong>SaaS and private apps on the same sign-in.</strong> A SAML or OIDC application
+            that never touches the internet still opens without a second password.</li>
+          <li><strong>Your directory stays where it is.</strong> Entra ID, Okta, Google Workspace, AD
+            and LDAP upstream. Kerberos on domain-joined Windows, and on macOS.</li>
+          <li><strong>No identity provider at all?</strong> InstaSafe can be one, which is how most
+            mid-size deployments start.</li>
+        </ul>
+        <p class="izp-feat-links">
+          <a class="izp-link" href="{{L:/zero-trust-features/single-sign-on|feat-sso}}">Single sign-on</a>
+          <a class="izp-link" href="{{L:/solutions/idam-directory-sync|feat-dirsync}}">Directory sync</a>
+        </p>
+      </section>
+
+      <section class="izp-sec" id="izp-mfa">
+        <h2 class="izp-h2">Multi-factor authentication, and where it applies</h2>
+        <p class="izp-sub">The question is rarely whether a product has MFA. It is where you can
+          actually enforce it.</p>
+        <div class="izp-tablewrap">
+          <table class="izp-table izp-table--supply">
+            <thead>
+              <tr><th scope="col">Where</th><th scope="col">What is asked for</th><th scope="col">Why it comes up</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Web and SaaS applications</th><td>Security key, passkey, TOTP, push, OTP</td><td>The common case, and where phishing happens</td></tr>
+              <tr><th scope="row">Windows sign-in screen</th><td>Factor before the desktop loads</td><td>A stolen laptop password stops being enough</td></tr>
+              <tr><th scope="row">RDP and SSH sessions</th><td>Factor at the jump point</td><td>Administrators are the accounts attackers want</td></tr>
+              <tr><th scope="row">Applications wired to AD or LDAP</th><td>Factor enforced at the directory</td><td>Older apps that cannot be modified</td></tr>
+              <tr><th scope="row">VPN replacement and network access</th><td>Factor before the tunnel opens</td><td>Nothing is reachable until the person proves who they are</td></tr>
+              <tr><th scope="row">Step-up during a session</th><td>Second factor when risk changes</td><td>An unusual country, hour or device mid-session</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="izp-feat-links">
+          <a class="izp-link" href="{{L:/multifactor-authentication|feat-mfa}}">Phishing-resistant MFA</a>
+          <a class="izp-link" href="{{L:/multifactor-authentication/windows-login|feat-winlogin}}">Windows logon</a>
+          <a class="izp-link" href="{{L:/solutions/idam-multi-factor-authentication|feat-idam-mfa}}">MFA in the identity suite</a>
+        </p>
+      </section>
+
+      <section class="izp-sec" id="izp-conditional">
+        <h2 class="izp-h2">Conditional access</h2>
+        <p class="izp-sub">A policy is read as a sentence: who, on what, from where, at what hour,
+          with which factor, and what happens then. Every request is read against it, including the ones
+          that come an hour after sign-in.</p>
+
+        <div class="izp-split izp-split--con">
+          <figure class="izp-figure izp-figure--bare">
+            <div class="izp-con izp-con--policy" role="img" aria-label="A policy in the console: if the user is in the Finance group, on a compliant and bound device, in India, between 09:00 and 20:00, with a security key, then allow access to the finance applications and record the session.">
+              <div class="izp-con-bar">
+                <span class="izp-con-dot"></span><span class="izp-con-dot"></span><span class="izp-con-dot"></span>
+                <span class="izp-con-path">console / policies / finance-apps</span>
+              </div>
+              <div class="izp-con-body">
+                <div class="izp-con-main">
+                  <ul class="izp-con-rule">
+                    <li><span class="izp-con-kw">If</span><p>group is <u>Finance</u></p></li>
+                    <li><span class="izp-con-kw">And</span><p>device is <u>bound and compliant</u></p></li>
+                    <li><span class="izp-con-kw">And</span><p>country is <u>India</u></p></li>
+                    <li><span class="izp-con-kw">And</span><p>time is <u>09:00 to 20:00</u></p></li>
+                    <li><span class="izp-con-kw">And</span><p>factor is <u>security key or passkey</u></p></li>
+                    <li class="izp-con-then"><span class="izp-con-kw">Then</span><p>allow <u>Finance apps</u>, record the session, block downloads</p></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <figcaption class="izp-con-cap">Representative view. 21 policy combinations are available.</figcaption>
+          </figure>
+
+          <div class="izp-prose">
+            <p>The same conditions cover the cases people usually raise on the call. Contractors get
+              access only in working hours. The finance team reaches the payments system only from a
+              bound laptop. Nobody reaches the ERP from outside the country unless you say so.</p>
+            <p>Risk changes the answer while the session is open. Twelve triggers feed the score,
+              including impossible travel and posture drift, and four responses are available: ask
+              for another factor, restrict the session, raise an alert, or end it.</p>
+            <p class="izp-feat-links">
+              <a class="izp-link" href="{{L:/platform/contextual-access|feat-contextual}}">Contextual access</a>
+              <a class="izp-link" href="{{L:/platform/trust-engine|feat-engine}}">How the decision is made</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="izp-sec" id="izp-users">
+        <h2 class="izp-h2">User access, joiners and leavers</h2>
+        <p class="izp-sub">The access review somebody has to produce every quarter, and the
+          offboarding that has to close every console.</p>
+        <ul class="izp-points">
+          <li><strong>Entitlement by group.</strong> Add someone to a group in the directory you
+            already maintain and their applications appear. Nothing is granted per person by hand.</li>
+          <li><strong>Leavers close once.</strong> Disabling the account ends the sessions that are open
+            at that moment, which is what people expect disabling an account to mean.</li>
+          <li><strong>Reviews come out as a list.</strong> Who can reach which application, and who
+            did, for the period the auditor asked about.</li>
+        </ul>
+        <p class="izp-feat-links">
+          <a class="izp-link" href="{{L:/solutions/identity-governance-and-administration|feat-iga}}">Identity governance</a>
+          <a class="izp-link" href="{{L:/solutions/idam-lifecycle-management|feat-lifecycle}}">Lifecycle management</a>
+          <a class="izp-link" href="{{L:/solutions/idam-user-management|feat-users}}">User management</a>
+        </p>
+      </section>
+
+      <!-- ============ ACCESS ============ -->
+      <p class="izp-band" id="izp-access">Access: getting people to the right thing, and nothing else</p>
+
+      <section class="izp-sec" id="izp-remote">
+        <h2 class="izp-h2">Remote access without a VPN</h2>
+        <p class="izp-sub">A concentrator has to answer the internet to do its job, which is why its
+          login page is on every scanner's list. This gateway drops everything until a request has
+          passed the checks.</p>
+        <div class="izp-split izp-split--con">
+          <div class="izp-prose">
+            <p>Each authorised session gets its own encrypted tunnel to one application. The network
+              behind it is never exposed, so a compromised session has nowhere to move to. Thick
+              clients, SSH, RDP, VNC and databases work, because the tunnel is built at the IP layer
+              and not bolted onto a web proxy.</p>
+            <p>Device posture is read before the tunnel opens, and the machine is checked against the
+              rules you set. Being on the corporate network earns a machine nothing here.</p>
+            <p class="izp-feat-links">
+              <a class="izp-link" href="{{L:/zero-trust-network-access|feat-ztna}}">Zero Trust Network Access</a>
+              <a class="izp-link" href="{{L:/zero-trust-features/device-posture-check|feat-posture}}">Posture checks</a>
+              <a class="izp-link" href="{{L:/zero-trust-features/device-binding|feat-binding}}">Device binding</a>
+            </p>
+          </div>
+          <figure class="izp-figure izp-figure--bare">
+            <div class="izp-con" role="img" aria-label="Device posture check in the console: antivirus active, firewall enabled, disk encryption on, OS version current, domain joined and MDM enrolled all pass, while screen lock policy fails.">
+              <div class="izp-con-bar">
+                <span class="izp-con-dot"></span><span class="izp-con-dot"></span><span class="izp-con-dot"></span>
+                <span class="izp-con-path">console / devices / win-laptop-44</span>
+              </div>
+              <div class="izp-con-body">
+                <div class="izp-con-main">
+                  <div class="izp-con-panel">
+                    <div class="izp-con-h"><strong>Posture check</strong><em>on every request</em></div>
+                    <ul class="izp-con-checks">
+                      <li>Antivirus active<s>pass</s></li>
+                      <li>Firewall enabled<s>pass</s></li>
+                      <li>Disk encryption on<s>pass</s></li>
+                      <li>OS version current<s>pass</s></li>
+                      <li>Domain joined<s>pass</s></li>
+                      <li>MDM enrolled<s>pass</s></li>
+                      <li>Screen lock policy<s class="is-fail">fail</s></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="izp-con-cap">Representative view. 25 check types, 144 named rules.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="izp-sec" id="izp-browser">
+        <h2 class="izp-h2">Browser-only access for people you do not manage</h2>
+        <p class="izp-sub">Contractors, auditors, vendors, agents and anyone on a device your MDM has
+          never seen. WebVPN-style access from a browser tab, with controls that stay on.</p>
+        <ul class="izp-points">
+          <li><strong>No agent to install.</strong> Web apps, RDP and SSH open in the browser, scoped
+            to the applications you name.</li>
+          <li><strong>Controls travel with the session.</strong> Downloads, clipboard, printing and
+            screen capture are set per application.</li>
+          <li><strong>Often replaces a VDI estate.</strong> Where VDI was bought mainly to control
+            access, this does that job without the desktops underneath.</li>
+        </ul>
+        <p class="izp-feat-links">
+          <a class="izp-link" href="{{L:/clientless-remote-access|feat-clientless}}">Clientless access</a>
+          <a class="izp-link" href="{{L:/secure-enterprise-browser|feat-seb}}">Secure enterprise browser</a>
+          <a class="izp-link" href="{{L:/solutions/third-party-access|feat-third}}">Third-party access</a>
+          <a class="izp-link" href="{{L:/solutions/vdi-alternative|feat-vdi}}">VDI alternative</a>
+        </p>
+      </section>
+
+      <!-- ============ DATA ============ -->
+      <p class="izp-band" id="izp-databand">Data: what can leave, and what cannot</p>
+
+      <section class="izp-sec" id="izp-data">
+        <h2 class="izp-h2">Keeping data inside the session</h2>
+        <p class="izp-sub">Access control decides who opens the application. These decide what they
+          can take out of it, which is usually the question the board asks second.</p>
+        <div class="izp-tablewrap">
+          <table class="izp-table izp-table--supply">
+            <thead>
+              <tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Download and upload</th><td>Blocked, allowed, or allowed for named groups</td><td>Customer records and source code</td></tr>
+              <tr><th scope="row">Clipboard</th><td>Copy and paste in or out of the session is refused</td><td>Card data, patient records</td></tr>
+              <tr><th scope="row">Screen capture and recording</th><td>The screen goes blank to capture tools</td><td>Anything a screenshot would leak</td></tr>
+              <tr><th scope="row">Printing</th><td>Print is withheld per application</td><td>Policy documents, statements</td></tr>
+              <tr><th scope="row">Watermarking</th><td>The user's identity sits over the session</td><td>Deterrence where a photo of the screen is the risk</td></tr>
+              <tr><th scope="row">Session recording</th><td>The session is recorded and kept for replay</td><td>Administrators, vendors, anything privileged</td></tr>
+              <tr><th scope="row">Web filtering</th><td>Categories and sites allowed or refused per group</td><td>Shared machines, kiosks, call floors</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="izp-feat-links">
+          <a class="izp-link" href="{{L:/solutions/data-loss-prevention|feat-dlp}}">Data loss prevention</a>
+          <a class="izp-link" href="{{L:/platform/endpoint-controls|feat-endpoint}}">Endpoint and session controls</a>
+          <a class="izp-link" href="{{L:/solutions/instasafe-secure-web-gateway|feat-swg}}">Secure web gateway</a>
+          <a class="izp-link" href="{{L:/solutions/website-traffic-filtering|feat-filter}}">Web filtering</a>
+        </p>
+      </section>
+
+      <!-- ============ PROOF ============ -->
+      <p class="izp-band" id="izp-proveband">Proof: what you can show when someone asks</p>
+
+      <section class="izp-sec" id="izp-compliance">
+        <h2 class="izp-h2">Mapped to what you are audited against</h2>
+        <p class="izp-sub">InstaSafe is a control, not a certificate. What it gives you is the thing
+          an assessor asks for next: the control switched on, and the record that proves it was.</p>
+        <div class="izp-tablewrap">
+          <table class="izp-table izp-table--map">
+            <thead>
+              <tr><th scope="col">What you are held to</th><th scope="col">What you switch on</th><th scope="col">What you can show</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">RBI cyber security framework</th>
+                <td data-l="What you switch on">MFA on all remote and privileged access, device checks before access, recorded administrator sessions</td>
+                <td data-l="What you can show">Session records per user, application and device, exported to your SIEM</td>
+              </tr>
+              <tr>
+                <th scope="row">DPDP Act</th>
+                <td data-l="What you switch on">Least-privilege access to systems holding personal data, download and clipboard controls on them</td>
+                <td data-l="What you can show">Who opened a system holding personal data, when, and what left the session</td>
+              </tr>
+              <tr>
+                <th scope="row">ISO 27001 access control</th>
+                <td data-l="What you switch on">Role-based policies, joiner and leaver through the directory, brokered privileged access</td>
+                <td data-l="What you can show">Access review exports and the policy list per group</td>
+              </tr>
+              <tr>
+                <th scope="row">PCI DSS</th>
+                <td data-l="What you switch on">MFA into the cardholder environment, per-application access instead of a flat network</td>
+                <td data-l="What you can show">Every session into scoped applications, with the policy that allowed it</td>
+              </tr>
+              <tr>
+                <th scope="row">HIPAA and health data</th>
+                <td data-l="What you switch on">Access limited by role, screen capture and download withheld on record systems</td>
+                <td data-l="What you can show">Session records and the controls applied to each application</td>
+              </tr>
+              <tr>
+                <th scope="row">SOX and financial reporting</th>
+                <td data-l="What you switch on">Segregation of duties by group policy, recorded access to ERP and SAP</td>
+                <td data-l="What you can show">Who could reach the finance systems, and who did</td>
+              </tr>
+              <tr>
+                <th scope="row">Cyber insurance questionnaires</th>
+                <td data-l="What you switch on">Phishing-resistant MFA, device posture, privileged session recording</td>
+                <td data-l="What you can show">A report per control, instead of a signed statement of intent</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="izp-fit-more">
+          <a class="izp-link" href="{{L:/resource-center|comp-guide}}">The compliance guide</a>
+          <a class="izp-link" href="{{L:/resource-center|comp-rbi}}">RBI framework</a>
+          <a class="izp-link" href="{{L:/solutions/compliance|comp-page}}">Compliance page</a>
+        </p>
+      </section>
+
+      <section class="izp-sec" id="izp-audit">
+        <h2 class="izp-h2">The evidence itself</h2>
+        <ul class="izp-points">
+          <li><strong>202 event types.</strong> Sign-ins, policy decisions, posture results, session
+            starts and ends, administrator actions.</li>
+          <li><strong>11 report types, 7 SIEM formats.</strong> Splunk, QRadar, ArcSight and the rest
+            take it directly, so the evidence lands in the system your team already watches.</li>
+          <li><strong>Session replay where it matters.</strong> Privileged sessions can be watched
+            back, which is a different thing from a log line saying someone connected.</li>
+        </ul>
+        <p class="izp-feat-links">
+          <a class="izp-link" href="{{L:/solutions/idam-reporting-and-analytics|audit-reporting}}">Reporting and analytics</a>
+          <a class="izp-link" href="{{L:/resource-center|audit-visibility}}">Logging in detail</a>
+        </p>
+      </section>
+
+      <!-- ============ SUPPLY TABLE ============ -->
+      <section class="izp-sec" id="izp-supply">
+        <h2 class="izp-h2">What this replaces on your renewal list</h2>
+        <p class="izp-sub">The table most evaluations end up drawing by hand.</p>
+        <div class="izp-tablewrap">
+          <table class="izp-table izp-table--supply">
+            <thead>
+              <tr>
+                <th scope="col">What it is</th>
+                <th scope="col">What it replaces</th>
+                <th scope="col">Who asks for it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/zero-trust-network-access|sup-ztna}}">ZTNA</a></th>
+                <td>Remote-access VPN, SSL VPN concentrators</td>
+                <td>Infrastructure, when the VPN comes up for renewal</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/zero-trust-application-access|sup-ztaa}}">Application access</a></th>
+                <td>Published web portals, reverse proxies</td>
+                <td>Application owners who cannot put an app on the internet</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/multifactor-authentication|sup-mfa}}">Multi-factor authentication</a></th>
+                <td>A separate MFA subscription</td>
+                <td>Security, and whoever signs the cyber insurance form</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/zero-trust-features/single-sign-on|sup-sso}}">Single sign-on</a></th>
+                <td>Per-application passwords, a second IdP bill</td>
+                <td>The helpdesk, counting password resets</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/platform/iam|sup-iam}}">Identity and lifecycle</a></th>
+                <td>Joiner and leaver spreadsheets</td>
+                <td>HR and IT, at offboarding</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/zero-trust-features/device-posture-check|sup-posture}}">Device posture and binding</a></th>
+                <td>Trusting that the laptop is patched</td>
+                <td>Security, and the auditor after them</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/solutions/privileged-access|sup-pam}}">Privileged access</a></th>
+                <td>Jump hosts, shared admin credentials</td>
+                <td>Infrastructure and the audit committee</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/secure-enterprise-browser|sup-seb}}">Secure browser and clientless access</a></th>
+                <td>VDI seats bought to control contractors</td>
+                <td>Procurement, when the VDI renewal lands</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/solutions/data-loss-prevention|sup-dlp}}">Session and data controls</a></th>
+                <td>Trusting that nothing is copied or screenshotted</td>
+                <td>Risk and compliance</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="izp-link" href="{{L:/solutions/idam-reporting-and-analytics|sup-reporting}}">Logging and reporting</a></th>
+                <td>Pulling logs out of every application separately</td>
+                <td>Audit, usually with a deadline</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ MORE ============ -->
+      <section class="izp-sec" id="izp-more">
+        <h2 class="izp-h2">Also in the console</h2>
+        <p class="izp-sub">These ship with the platform and carry no separate licence. Worth
+          naming on the call, because they are usually the next question after the ZTNA one.</p>
+        <ul class="izp-mini">
+          <li>
+            <a href="{{L:/platform/iam|more-iam}}">
+              <img src="assets/scenes/iam.svg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+              <strong>Identity and lifecycle</strong>
+              <span>Sync with AD, LDAP, Entra ID, Google Workspace and Microsoft 365. Add a joiner to a group and their applications appear.</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{L:/zero-trust-features/always-on|more-alwayson}}">
+              <img src="assets/scenes/always-on.svg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+              <strong>Always-on access</strong>
+              <span>The agent connects before the user asks, so a laptop that boots in a hotel is already under policy.</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{L:/secure-enterprise-browser|more-seb}}">
+              <img src="assets/scenes/secure-browser.svg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+              <strong>Secure enterprise browser</strong>
+              <span>A managed browser session on an unmanaged machine, with downloads, clipboard and screen capture under policy.</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{L:/solutions/pam-privilege-password-manager|more-vault}}">
+              <img src="assets/scenes/clientless.svg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+              <strong>Privileged password vault</strong>
+              <span>Shared administrator credentials held in one place and never handed out in plain text.</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{L:/solutions/idam-reporting-and-analytics|more-reporting}}">
+              <img src="assets/scenes/reporting.svg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+              <strong>Logging and reporting</strong>
+              <span>202 event types, 11 report types, 7 SIEM export formats. Who opened what, when, and from where, as an export.</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{L:/integrations|more-integrations}}">
+              <img src="assets/scenes/integrations.svg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+              <strong>Integrations</strong>
+              <span>The identity, endpoint and SIEM tools you already run, connected to instead of replaced.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ FLOW ============ -->
+      <section class="izp-sec" id="izp-flow">
+        <h2 class="izp-h2">How one request is handled</h2>
+        <p class="izp-sub">Five checks, in milliseconds, with the gateway shut until the last one
+          passes. Step through it.</p>
+
+        <div class="izp-flow" data-izp-flow data-izp-step="0">
+          <ol class="izp-flow-track" aria-hidden="true">
+            <li data-izp-dot="0"><span>Request</span></li>
+            <li data-izp-dot="1"><span>Identity</span></li>
+            <li data-izp-dot="2"><span>Device</span></li>
+            <li data-izp-dot="3"><span>Context</span></li>
+            <li data-izp-dot="4"><span>Connect</span></li>
+          </ol>
+
+          <ol class="izp-flow-steps">
+            <li class="izp-flow-step">
+              <button type="button" class="izp-flow-btn" data-izp-goto="0" aria-current="true">
+                <span class="izp-flow-tag">Request</span>
+                <span class="izp-flow-txt">Someone asks for an application. Nothing on your network
+                  has answered yet. The assets sit dark behind a gateway that drops everything.</span>
+              </button>
+            </li>
+            <li class="izp-flow-step">
+              <button type="button" class="izp-flow-btn" data-izp-goto="1">
+                <span class="izp-flow-tag">Identity</span>
+                <span class="izp-flow-txt">The controller checks your directory and applies the
+                  authentication profile for that person's group, including the factor you set.</span>
+              </button>
+            </li>
+            <li class="izp-flow-step">
+              <button type="button" class="izp-flow-btn" data-izp-goto="2">
+                <span class="izp-flow-tag">Device</span>
+                <span class="izp-flow-txt">Posture is read from the machine: OS, patching, antivirus,
+                  firewall, encryption. The device certificate is matched against the binding record.</span>
+              </button>
+            </li>
+            <li class="izp-flow-step">
+              <button type="button" class="izp-flow-btn" data-izp-goto="3">
+                <span class="izp-flow-tag">Context</span>
+                <span class="izp-flow-txt">Location, IP range, time of day and behaviour are scored.
+                  Anything unusual raises risk, and risk can ask for another factor or refuse.</span>
+              </button>
+            </li>
+            <li class="izp-flow-step">
+              <button type="button" class="izp-flow-btn" data-izp-goto="4">
+                <span class="izp-flow-tag">Connect</span>
+                <span class="izp-flow-txt">Only now does the gateway open, for one tunnel between this
+                  device and this application. The network is never exposed. The session is logged,
+                  and for privileged access, recorded.</span>
+              </button>
+            </li>
+          </ol>
+
+          <div class="izp-flow-ctl">
+            <button type="button" class="izp-flow-play" data-izp-play aria-pressed="false">
+              <span class="izp-flow-play-ic" aria-hidden="true"></span>
+              <span class="izp-flow-pause-ic" aria-hidden="true"><i></i><i></i></span>
+              <span class="izp-flow-play-tx" data-izp-play-label>Play the sequence</span>
+            </button>
+            <p class="izp-flow-count" aria-live="polite" data-izp-count>Step 1 of 5 · Request</p>
+            <span class="izp-flow-arrows">
+              <button type="button" class="izp-icbtn" data-izp-prev aria-label="Previous step">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="izp-icbtn" data-izp-next aria-label="Next step">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VPN ============ -->
+      <section class="izp-sec" id="izp-vpn">
+        <h2 class="izp-h2">Against the VPN you run today</h2>
+        <p class="izp-sub">The answers below are InstaSafe's. Switch the toggle to see what the same
+          six questions return on a remote-access VPN.</p>
+
+        <div class="izp-swap" data-izp-swap data-izp-mode="zt">
+          <div class="izp-swap-ctl" role="radiogroup" aria-label="Compare access models">
+            <button type="button" class="izp-swap-btn" role="radio" aria-checked="true" data-izp-mode-btn="zt">InstaSafe Zero Trust</button>
+            <button type="button" class="izp-swap-btn izp-swap-btn--warn" role="radio" aria-checked="false" data-izp-mode-btn="vpn">Remote-access VPN</button>
+          </div>
+
+          <div class="izp-swap-body izp-swap-body--flat">
+            <p class="izp-swap-note" data-izp-cap>A Zero Trust session reaches the one application it
+                was authorised for. The rest of the estate never answers, so there is no login page
+                on the internet to find.</p>
+
+            <div class="izp-swap-cols">
+              <table class="izp-table">
+                <caption class="izp-table-cap">Six questions, two answers</caption>
+                <thead>
+                  <tr><th scope="col">Question</th><th scope="col" data-izp-col>InstaSafe Zero Trust</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">What answers the internet?</th><td data-izp-cell="exposure">Nothing. Assets stay dark behind a drop-all gateway</td></tr>
+                  <tr><th scope="row">What does one session reach?</th><td data-izp-cell="reach">One application, over one tunnel, for one session</td></tr>
+                  <tr><th scope="row">Is the device checked?</th><td data-izp-cell="device">Every request, against 25 check types and the binding record</td></tr>
+                  <tr><th scope="row">Access for a contractor</th><td data-izp-cell="third">Named access to the apps they need, on their own device</td></tr>
+                  <tr><th scope="row">What does the audit trail show?</th><td data-izp-cell="audit">Per-session records across 202 event types, 7 SIEM formats</td></tr>
+                  <tr><th scope="row">Removing someone</th><td data-izp-cell="revoke">Disabling the user ends the sessions they have open</td></tr>
+                </tbody>
+              </table>
+              <p class="izp-swap-foot">
+                <a class="izp-link" href="{{L:/zero-trust-vs-vpn|swap-vs-vpn}}">Zero Trust compared with a VPN</a>
+                <a class="izp-link" href="{{L:/vpn-alternative|swap-vpn-alt}}">Replacing a VPN estate</a>
+              </p>
+            </div>
+          </div>
+      </section>
+
+      <!-- ============ SOLUTIONS ============ -->
+      <section class="izp-sec" id="izp-fit">
+        <h2 class="izp-h2">Named use cases</h2>
+        <p class="izp-sub">The same platform, named for the problem it was bought to fix. Pick what
+          the customer said on the call. The page behind it carries the detail.</p>
+
+
+        <div class="izp-fit" data-izp-fit>
+          <div class="izp-chips" role="group" aria-label="Filter use cases">
+            <button type="button" class="izp-chip is-on" data-izp-tag="all" aria-pressed="true">Everything</button>
+            <button type="button" class="izp-chip" data-izp-tag="workforce" aria-pressed="false">Workforce</button>
+            <button type="button" class="izp-chip" data-izp-tag="thirdparty" aria-pressed="false">Third parties</button>
+            <button type="button" class="izp-chip" data-izp-tag="privileged" aria-pressed="false">Privileged and infra</button>
+            <button type="button" class="izp-chip" data-izp-tag="compliance" aria-pressed="false">Compliance</button>
+          </div>
+
+          <ul class="izp-fit-list" data-izp-fit-list>
+            <li class="izp-fit-row" data-izp-tags="workforce compliance">
+              <a href="{{L:/solutions/hybrid-work|fit-hybrid}}">
+                <strong>Staff work from home, cafés and client sites</strong>
+                <span>One agent, the same policy wherever the laptop is.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="workforce">
+              <a href="{{L:/solutions/secure-remote-access|fit-sra}}">
+                <strong>The VPN is slow at peak hours</strong>
+                <span>Tunnels per application instead of every packet through one box.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="thirdparty">
+              <a href="{{L:/solutions/third-party-access|fit-third}}">
+                <strong>Vendors need two internal applications</strong>
+                <span>Give them those two, on their own device, with the session recorded.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="thirdparty workforce">
+              <a href="{{L:/solutions/byod|fit-byod}}">
+                <strong>Personal devices are already in use</strong>
+                <span>Browser access with clipboard, download and screen controls per app.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="privileged">
+              <a href="{{L:/solutions/privileged-access|fit-pam}}">
+                <strong>Admins reach servers through a jump host</strong>
+                <span>SSH, RDP and VNC under the same policy engine, recorded.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="privileged">
+              <a href="{{L:/solutions/database-access|fit-db}}">
+                <strong>Developers hold standing database credentials</strong>
+                <span>Brokered sessions, logged, without handing out a password.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="privileged">
+              <a href="{{L:/solutions/devops-security|fit-devops}}">
+                <strong>Build servers and repositories face the internet</strong>
+                <span>Source control and CI behind the gateway instead of behind a password.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="workforce privileged">
+              <a href="{{L:/solutions/legacy-apps|fit-legacy}}">
+                <strong>An application that cannot be modernised</strong>
+                <span>Thick clients and old protocols get the same access control as a web app.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="compliance">
+              <a href="{{L:/solutions/compliance|fit-compliance}}">
+                <strong>An auditor wants evidence</strong>
+                <span>Session records across 202 event types, exportable in 7 SIEM formats.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="compliance thirdparty">
+              <a href="{{L:/solutions/mergers-acquisitions|fit-ma}}">
+                <strong>Two companies, one week, no shared domain</strong>
+                <span>Grant access across estates without merging directories first.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="workforce compliance">
+              <a href="{{L:/solutions/vdi-alternative|fit-vdi}}">
+                <strong>VDI exists only to control access</strong>
+                <span>A secure workspace browser does that without the desktop estate under it.</span>
+              </a>
+            </li>
+            <li class="izp-fit-row" data-izp-tags="privileged compliance">
+              <a href="{{L:/solutions/secure-cloud-access|fit-cloud}}">
+                <strong>Cloud consoles are behind a password only</strong>
+                <span>AWS, Azure and GCP consoles behind identity and posture checks.</span>
+              </a>
+            </li>
+          </ul>
+          <p class="izp-fit-none" data-izp-fit-none hidden>Nothing under that filter. <button type="button" class="izp-linkbtn" data-izp-tag-reset>Show everything</button></p>
+          <p class="izp-fit-more">
+            <a class="izp-link" href="{{L:/solutions|fit-all-solutions}}">All solution pages</a>
+            <a class="izp-link" href="{{L:/case-studies|fit-cases}}">Customer stories</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ PROOF ============ -->
+      <section class="izp-sec" id="izp-proof">
+        <h2 class="izp-h2">Who runs it today</h2>
+        <p class="izp-sub">Named on instasafe.com. Banks, insurers, manufacturers and logistics
+          operators, mostly in India.</p>
+        <ul class="izp-logos" aria-label="Customers">
+          {{LOGOS_CUSTOMERS}}
+        </ul>
+        <div class="izp-proof-2">
+          <div>
+            <h3 class="izp-h3">Standards and programmes</h3>
+            <ul class="izp-logos izp-logos--sm" aria-label="Compliance and standards">
+              {{LOGOS_COMPLIANCE}}
+            </ul>
+            <p class="izp-feat-links"><a class="izp-link" href="{{L:/security|proof-security}}">Our own security posture</a></p>
+          </div>
+          <div>
+            <h3 class="izp-h3">Reviewed by the people using it</h3>
+            <ul class="izp-logos izp-logos--sm" aria-label="Review badges">
+              {{LOGOS_RATINGS}}
+            </ul>
+            <p class="izp-feat-links"><a class="izp-link" href="{{L:/awards|proof-awards}}">Recognition and awards</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CASE STUDIES ============ -->
+      <section class="izp-sec" id="izp-cases">
+        <h2 class="izp-h2">Deployments to ask about</h2>
+        <p class="izp-sub">Written up on instasafe.com, by sector. If one looks like your estate, ask
+          for that customer on the call, and ask what their rollout actually took.</p>
+        <ul class="izp-cases">
+          <li><a href="{{L:/case-studies/Zero-trust-for-banking|case-banking}}"><strong>Private sector banking</strong><span>Branch and remote access without a VPN estate</span></a></li>
+          <li><a href="{{L:/case-studies/zero-trust-for-life-insurance|case-insurance}}"><strong>Life insurance</strong><span>Agents and field staff on devices the company does not manage</span></a></li>
+          <li><a href="{{L:/case-studies/Zero-trust-for-IT-sector|case-it}}"><strong>IT and business process management</strong><span>Client-isolated access for delivery teams</span></a></li>
+          <li><a href="{{L:/case-studies/Zero-trust-for-logistics|case-logistics}}"><strong>Air express, cargo and logistics</strong><span>Many sites, thin links, one policy</span></a></li>
+          <li><a href="{{L:/case-studies/Zero-trust-for-SAP-Access|case-sap}}"><strong>SAP access</strong><span>A thick client that cannot go on the internet</span></a></li>
+          <li><a href="{{L:/case-studies/Zero-trust-for-ERP-Access|case-erp}}"><strong>ERP access</strong><span>Manufacturing, with contractors in the mix</span></a></li>
+          <li><a href="{{L:/case-studies/Zero-trust-On-Premise-for-Government-enterprises|case-gov}}"><strong>Government, on-premise</strong><span>Deployed inside the customer's own data centre</span></a></li>
+          <li><a href="{{L:/case-studies/Zero-trust-for-real-estate|case-realestate}}"><strong>Residential real estate</strong><span>Site offices, shared devices, high churn</span></a></li>
+        </ul>
+        <p class="izp-fit-more"><a class="izp-link" href="{{L:/case-studies|cases-all}}">All case studies</a></p>
+      </section>
+
+      <!-- ============ DOCUMENTS ============ -->
+      <section class="izp-sec" id="izp-docs">
+        <h2 class="izp-h2">Documents</h2>
+        <p class="izp-sub">What exists, sorted by who in the room needs it. Each one opens the
+          resource centre on instasafe.com, where the current version is kept. Ask for the ones you
+          want and they arrive by email.</p>
+
+        <div class="izp-docs">
+          <div class="izp-doc-col">
+            <h3 class="izp-h3">For the board and the CXO</h3>
+            <ul class="izp-doc-l">
+              <li><a href="{{L:/resource-center|doc-brochure}}">Company brochure<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-intro}}">Introduction to InstaSafe Zero Trust<span>Request</span></a></li>
+              <li><a href="{{L:/the-state-of-zero-trust-security-2023|doc-state}}">The State of Zero Trust Security<span>Report</span></a></li>
+              <li><a href="{{L:/awards|doc-awards}}">Awards and analyst recognition<span>Page</span></a></li>
+            </ul>
+          </div>
+          <div class="izp-doc-col">
+            <h3 class="izp-h3">For IT and security</h3>
+            <ul class="izp-doc-l">
+              <li><a href="{{L:/resource-center|doc-datasheet}}">Zero Trust Access datasheet<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-routing}}">Direct-routed and cloud-routed ZTNA<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-mfa}}">Multi-factor authentication whitepaper<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-visibility}}">Logging and reporting<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-sap}}">SAP application access<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-o365}}">Microsoft 365 access<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-autopilot}}">Windows Autopilot and hybrid Entra join<span>Request</span></a></li>
+            </ul>
+          </div>
+          <div class="izp-doc-col">
+            <h3 class="izp-h3">For compliance and audit</h3>
+            <ul class="izp-doc-l">
+              <li><a href="{{L:/resource-center|doc-compliance}}">Meeting regulatory requirements<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-rbi}}">RBI cybersecurity framework<span>Request</span></a></li>
+              <li><a href="{{L:/resource-center|doc-bfsi}}">Securing financial institutions<span>Request</span></a></li>
+              <li><a href="{{L:/security|doc-security}}">Our own security posture<span>Page</span></a></li>
+              <li><a href="{{L:/privacy-policy|doc-privacy}}">Privacy policy and data handling<span>Page</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="izp-fit-more">
+          <a class="izp-link" href="{{L:/resource-center|docs-all}}">The whole library: 27 documents, 6 webinars, 9 product videos</a>
+        </p>
+      </section>
+
+      <!-- ============ SPECS ============ -->
+      <section class="izp-sec" id="izp-specs">
+        <h2 class="izp-h2">Specifications</h2>
+        <p class="izp-sub">What a technical evaluator asks for on the first call. Quote these as they
+          stand.</p>
+        <div class="izp-specs">
+          <dl class="izp-spec-dl">
+            <div><dt>Application types</dt><dd>7: FQDN, WEB, RDP, SSH, VNC, DB, secure workspace</dd></div>
+            <div><dt>Database drivers</dt><dd>PostgreSQL, MSSQL, SQL Server generally available; Oracle and Elasticsearch in beta</dd></div>
+            <div><dt>Authentication</dt><dd>8 auth profiles, 6 MFA methods, 3 user providers</dd></div>
+            <div><dt>Auth protocols</dt><dd>SAML 2.0, OAuth, OpenID Connect, RADIUS, TACACS+, JWT, CAS</dd></div>
+            <div><dt>Directory sync</dt><dd>Active Directory, LDAP, Entra ID, Google Workspace, Microsoft 365</dd></div>
+            <div><dt>Device checks</dt><dd>25 types, 144 named rules, 1,500 and more OS and device combinations</dd></div>
+            <div><dt>Access policies</dt><dd>21 combinations of identity, device, location and time</dd></div>
+            <div><dt>Risk engine</dt><dd>12 trigger types, 4 automatic responses</dd></div>
+            <div><dt>Logging</dt><dd>202 event types, 11 report types, 7 SIEM export formats</dd></div>
+            <div><dt>Client platforms</dt><dd>Windows, macOS, Linux, mobile apps, clientless browser mode</dd></div>
+            <div><dt>Architecture</dt><dd>Split plane. InstaSafe runs the control plane; customer traffic goes user to app</dd></div>
+            <div><dt>Standards</dt><dd>NIST SP 800-207 and CSA SDP. Used in PCI DSS, HIPAA, GDPR, SOX and ISO 27001 programmes</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ BUYING ============ -->
+      <p class="izp-band" id="izp-buying">Buying it</p>
+
+      <!-- READY -->
+      <section class="izp-sec" id="izp-ready">
+        <h2 class="izp-h2">Before you ask for a quote</h2>
+        <p class="izp-sub">Five answers make the difference between a number in two days and three
+          rounds of email. None of them need a project to produce.</p>
+        <ul class="izp-check">
+          <li><strong>How many people, and in what groups?</strong> Staff, contractors, vendors and
+            administrators are usually licensed differently, so a rough split is enough to start.</li>
+          <li><strong>Which applications, and of what kind?</strong> Web apps, SAP or another thick
+            client, RDP and SSH targets, databases. The count matters less than the kinds.</li>
+          <li><strong>What directory do you run?</strong> Active Directory, Entra ID, Google
+            Workspace, LDAP, or nothing yet. Any of these is fine; the answer changes the rollout, not
+            the price.</li>
+          <li><strong>Who is on an unmanaged device?</strong> Anybody who cannot take an agent needs
+            browser access, which is worth saying early.</li>
+          <li><strong>Is there a regulator in the room?</strong> RBI, IRDAI, SEBI or an ISO 27001
+            audit changes which reports you will want from day one.</li>
+        </ul>
+        <div class="izp-cta-row">
+          <a class="izp-btn" href="{{PARTNER_CONTACT}}">Send this to {{PARTNER_NAME}}</a>
+          <a class="izp-btn izp-btn--ghost" href="{{L:/book-a-demo|ready-demo}}">Book a demo first</a>
+        </div>
+      </section>
+
+      <!-- PRICE -->
+      <section class="izp-sec" id="izp-price">
+        <h2 class="izp-h2">Price and renewals</h2>
+        <div class="izp-buy">
+          <div class="izp-buy-col">
+            <h3 class="izp-h3">How it is priced</h3>
+            <p>Per named user, on an annual subscription, with the band set by volume and term.
+              {{PARTNER_NAME}} prices against your actual requirement, so the figure you get is for
+              your user count, your applications and your term.</p>
+            <p>Worth reading alongside the rate: MFA, single sign-on, session recording, privileged
+              access and reporting are part of the platform, so there is nothing further to add to
+              the licence later.
+              <a class="izp-link" href="{{L:/platform|price-platform}}">What is included</a></p>
+          </div>
+          <div class="izp-buy-col">
+            <h3 class="izp-h3">Renewals and growth</h3>
+            <p>Users are added mid-term as you need them. Renewal goes through {{PARTNER_NAME}}, with
+              the usage from your own console in front of both of you, so the conversation starts
+              from what you used, not from last year’s order.</p>
+            <p>For central and state government, PSUs and public sector banks, InstaSafe is listed on
+              GeM, so a procurement route already exists.
+              <a class="izp-link" href="{{L:/instasafe-on-gem|price-gem}}">InstaSafe on GeM</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROLLOUT -->
+      <section class="izp-sec" id="izp-rollout">
+        <h2 class="izp-h2">Rollout, week by week</h2>
+        <div class="izp-roll">
+          <ol class="izp-roll-l">
+            <li><span class="izp-roll-k">Week one</span><p>A pilot group, one gateway, the applications
+              that hurt most. Nothing is switched off. The VPN stays up beside it.</p></li>
+            <li><span class="izp-roll-k">Then, by team</span><p>Policies are written per group rather
+              than per person, so adding the next team is an assignment and not a project.</p></li>
+            <li><span class="izp-roll-k">When you are ready</span><p>Migrated users come off the VPN.
+              It is switched off once nobody is left on it, and you pick the date.</p></li>
+          </ol>
+          <p class="izp-roll-note">No hardware, and no network redesign. The gateway is software next
+            to the applications it fronts, wherever you decided to put the controller.</p>
+        </div>
+      </section>
+
+      <!-- PARTNER -->
+      <section class="izp-sec" id="izp-partner">
+        <h2 class="izp-h2">Why through {{PARTNER_NAME}}</h2>
+        <p class="izp-sub">One supplier, paperwork you have already approved, and people who have seen
+          your estate. InstaSafe engineering sits behind them from the pilot call onwards.</p>
+        <ul class="izp-why">
+          <li><strong>One supplier, one invoice</strong><span>Bought on your existing terms with
+            {{PARTNER_NAME}}, in {{PARTNER_REGION}}, with no new vendor onboarding.</span></li>
+          <li><strong>First line nearby</strong><span>Support starts with the team that knows your
+            applications, in your working hours.</span></li>
+          <li><strong>Engineering behind it</strong><span>InstaSafe engineers are on the pilot call from
+            day one, with the partner team.</span></li>
+          <li><strong>A pilot on your own applications</strong><span>Not a sandbox with sample data.
+            Your apps, your directory, your devices, with the VPN still running.</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="izp-sec" id="izp-faq">
+        <h2 class="izp-h2">Questions buyers ask</h2>
+        <div class="izp-faq">
+          <details class="izp-q">
+            <summary>Does our data pass through InstaSafe?</summary>
+            <div class="izp-a"><p>No. The architecture is split-plane. InstaSafe runs the control
+              plane that makes the access decision, and your traffic flows between your user and your
+              application. <a class="izp-link" href="{{L:/why-instasafe-zero-trust|faq-why}}">Why that matters</a>.</p></div>
+          </details>
+          <details class="izp-q">
+            <summary>Where is the control plane, and can it sit with us?</summary>
+            <div class="izp-a"><p>It is hosted by default. For organisations that cannot accept that,
+              InstaSafe has been deployed end to end inside the customer's own data centre, including
+              for government.
+              <a class="izp-link" href="{{L:/case-studies/Zero-trust-On-Premise-for-Government-enterprises|faq-onprem}}">The on-premise case study</a>.</p></div>
+          </details>
+          <details class="izp-q">
+            <summary>Do we have to replace our identity provider?</summary>
+            <div class="izp-a"><p>No. InstaSafe syncs with Active Directory, LDAP, Entra ID, Google
+              Workspace and Microsoft 365, and federates with upstream providers over SAML and OIDC.
+              If a customer has no directory at all, there is one built in.</p></div>
+          </details>
+          <details class="izp-q">
+            <summary>Is the MFA phishing-resistant, or just a code?</summary>
+            <div class="izp-a"><p>Both are available, and the difference is worth stating on the call.
+              A security key or passkey checks the domain before it answers, so a relayed sign-in
+              fails. A six-digit code can be read out to whoever asked for it. Codes and push stay
+              for handsets that cannot carry a key.
+              <a class="izp-link" href="{{L:/multifactor-authentication|faq-mfa}}">MFA in detail</a>.</p></div>
+          </details>
+          <details class="izp-q">
+            <summary>What about applications that are not web apps?</summary>
+            <div class="izp-a"><p>Thick clients, SSH, RDP, VNC and databases are first-class. The
+              tunnel is established at the IP layer, which is what those protocols need.
+              <a class="izp-link" href="{{L:/solutions/legacy-apps|faq-legacy}}">Legacy application access</a>.</p></div>
+          </details>
+          <details class="izp-q">
+            <summary>Can a contractor get access without installing an agent?</summary>
+            <div class="izp-a"><p>Yes. Browser access covers unmanaged devices, with clipboard,
+              download, screen capture and recording policy applied per application.
+              <a class="izp-link" href="{{L:/clientless-remote-access|faq-clientless}}">Clientless access</a>.</p></div>
+          </details>
+          <details class="izp-q">
+            <summary>How do we move off the VPN without a weekend outage?</summary>
+            <div class="izp-a"><p>You do not cut over. The gateway runs beside the VPN, a pilot group
+              moves first, and teams follow as their applications are published. The VPN is switched
+              off when it has no users left.
+              <a class="izp-link" href="{{L:/vpn-alternative|faq-migrate}}">Replacing a VPN estate</a>.</p></div>
+          </details>
+          <details class="izp-q">
+            <summary>What does an auditor get out of it?</summary>
+            <div class="izp-a"><p>Session records across 202 event types, 11 report types and 7 SIEM
+              formats. Who reached which application, from which device, in what posture, and what
+              they did inside a privileged session.
+              <a class="izp-link" href="{{L:/resource-center|faq-compliance}}">The compliance guide</a>.</p></div>
+          </details>
+          <details class="izp-q">
+            <summary>Is this bought from {{PARTNER_NAME}} or from InstaSafe?</summary>
+            <div class="izp-a"><p>From {{PARTNER_NAME}} in {{PARTNER_REGION}}. Commercials, invoicing
+              and first-line support sit with them, with InstaSafe engineering behind it. Start with
+              the demo and both teams will be on the call.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="izp-sec izp-sec--talk" id="izp-talk">
+        <div class="izp-talk">
+          <div class="izp-talk-copy">
+            <h2 class="izp-h2">See it against your own applications</h2>
+            <p>A demo is a working console and your own questions. Half an hour is usually enough to
+              know whether this fits.</p>
+            <div class="izp-cta-row">
+              <a class="izp-btn" href="{{L:/book-a-demo|talk-primary}}">Book a demo</a>
+              <a class="izp-btn izp-btn--ghost" href="{{PARTNER_CONTACT}}">Talk to {{PARTNER_NAME}}</a>
+            </div>
+          </div>
+          <ul class="izp-talk-links">
+            <li><a href="{{L:/|talk-home}}">instasafe.com</a><span>The product site</span></li>
+            <li><a href="{{L:/platform|talk-platform}}">Platform overview</a><span>Every part, in detail</span></li>
+            <li><a href="{{L:/case-studies|talk-cases}}">Case studies</a><span>Banks, insurers, logistics, IT</span></li>
+            <li><a href="{{L:/resource-center|talk-resources}}">Resource centre</a><span>Guides and datasheets</span></li>
+            <li><a href="{{L:/instasafe-on-gem|talk-gem}}">On GeM</a><span>For government and PSU buyers</span></li>
+            <li><a href="{{L:/contact-us|talk-contact}}">Contact InstaSafe</a><span>If you would rather ask us directly</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="izp-foot">
+        <p class="izp-foot-p">
+          InstaSafe Zero Trust is supplied in {{PARTNER_REGION}} by {{PARTNER_NAME}}.
+          Product information &copy; {{YEAR}} InstaSafe Technologies.
+          <a class="izp-link" href="{{L:/privacy-policy|foot-privacy}}">Privacy</a>
+          <a class="izp-link" href="{{L:/terms-and-conditions|foot-terms}}">Terms</a>
+        </p>
+        <p class="izp-foot-meta">Partner page kit {{KIT_VERSION}} · {{GENERATED}}</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ---------- phone CTA, standalone only ---------- -->
+  <div class="izp-dock" data-izp-dock>
+    <span class="izp-dock-t">InstaSafe Zero Trust</span>
+    <a class="izp-btn izp-btn--sm" href="{{L:/book-a-demo|dock-cta}}">Book a demo</a>
+  </div>
+</div>
+<script src="assets/instasafe-partner.js" defer></script>
+<!-- IZP:EMBED-END -->
+</body>
+</html>

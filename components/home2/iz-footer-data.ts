@@ -208,6 +208,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
          the same reason both are here. */
       { label: "Academy", href: "/academy/" },
       { label: "Contact Us", href: "/contact-us/" },
+      /* Added 2026-11-26 with /support. Beside Contact Us on purpose:
+         the two are the same question asked by different people, and a
+         customer who needs the portal or the helpline should not have to
+         decide which of them means "already paying". */
+      { label: "Support", href: "/support/" },
       { label: "InstaSafe on GeM", href: "/instasafe-on-gem/" },
       { label: "Careers", href: "/careers/", badge: "We're hiring" },
     ],

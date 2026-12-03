@@ -43,11 +43,16 @@ const LINKS = [
     href: "mailto:sales@instasafe.com",
     Icon: ChatCircleDots,
   },
+  /* Points at /support rather than straight into the portal, changed
+     2026-11-26 when that page shipped. The portal is one of three routes
+     and the wrong one for an emergency (a queue) or for an end user whose
+     password their own helpdesk holds; /support puts all three in front
+     of them, the helpline included, and still opens the portal in one
+     click. This is the only chassis link the widget adds. */
   {
     label: "Contact support",
-    href: "https://support.instasafe.com/portal/en/home",
+    href: "/support/",
     Icon: LifebuoyIcon,
-    external: true,
   },
 ];
 

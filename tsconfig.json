@@ -10,6 +10,11 @@
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+    /* The exposure-check engine is imported BOTH by Next and by plain
+       `node --test`, and node ESM needs the extension to resolve a file.
+       Safe here only because `noEmit` is true: nothing is emitted that
+       could carry a .ts specifier into a build output. */
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -33,7 +38,11 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    ".next.check/types/**/*.ts",
+    ".next.check/dev/types/**/*.ts",
+    ".next.wpcheck/types/**/*.ts",
+    ".next.wpcheck/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

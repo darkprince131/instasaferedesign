@@ -17,9 +17,9 @@
 /* ---------------- LEFT ---------------- */
 .fx-left { padding: 30px 30px 26px; display: flex; flex-direction: column; }
 .fx-ey { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: var(--ls-mono); color: var(--tx-mute); }
-.fx-title { font-family: var(--disp); font-weight: var(--fw-disp); font-size: clamp(26px, 3.4vw, 36px); /* left hardcoded: sits between --fs-h3(20-24) and --fs-h2(30-44), load-bearing for this split layout */ line-height: var(--lh-h2); letter-spacing: var(--ls-h2); margin: 14px 0 0; color: var(--tx); }
+.fx-title { font-family: var(--disp); font-weight: var(--fw-disp); font-size: var(--fs-h2-col); /* a split-panel head, not a section head */ line-height: var(--lh-h2); letter-spacing: var(--ls-h2); margin: 14px 0 0; color: var(--tx); }
 .fx-title em { font-style: normal; font-weight: 400; color: var(--orange-text); }
-.fx-lead { color: var(--tx-dim); font-size: var(--fs-body-sm); line-height: 1.55; margin: 14px 0 0; max-width: 42ch; }
+.fx-lead { color: var(--tx-dim); font-size: var(--fs-lead); line-height: 1.55; margin: 14px 0 0; max-width: 42ch; }
 .fx-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
 .fx-stat { font-family: var(--mono); font-size: var(--fs-mono-xs); color: var(--tx-mute); }
 

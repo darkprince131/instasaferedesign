@@ -64,7 +64,7 @@
   margin: 0;
   max-width: 46ch;
   color: var(--tx-dim);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-lead);
   line-height: var(--lh-body);
 }
 

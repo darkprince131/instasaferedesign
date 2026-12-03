@@ -46,7 +46,7 @@
 .lf-big-body { padding: 16px 18px 14px; }
 .lf-stats { display: flex; gap: 18px; margin-bottom: 6px; }
 .lf-stat { font-family: var(--mono); font-size: var(--fs-label); color: var(--tx-mute); }
-.lf-stat b { font-family: var(--disp); font-weight: 600; font-size: 19px; /* left hardcoded: exact tie between --fs-lead(18) and --fs-h3 min(20) */ color: var(--allow); margin-right: 5px; letter-spacing: -0.01em; }
+.lf-stat b { font-family: var(--disp); font-weight: 600; font-size: 20px; /* left hardcoded: sits under --fs-h3 min(21) */ color: var(--allow); margin-right: 5px; letter-spacing: -0.01em; }
 .lf-stat.deny b { color: var(--deny); }
 .lf-stat.warn b { color: #8f5d0e /* text amber: was #d98a1f, 2.48:1 on its tint; this is 4.82:1 */; }
 

@@ -29,7 +29,7 @@
 }
 
 .pst-body-txt {
-  font-size: var(--fs-body-sm); line-height: 1.72; color: var(--tx-dim);
+  font-size: var(--fs-prose); line-height: 1.72; color: var(--tx-dim);
   margin: 0 0 26px; max-width: 46ch;
 }
 
@@ -118,7 +118,7 @@
   display: grid; grid-template-columns: 1.1fr 0.85fr 0.7fr 36px;
   gap: var(--sp-2); padding: 3px 0 7px; margin-bottom: 2px;
   border-bottom: 1px solid var(--line);
-  font-family: var(--mono); font-size: 8.5px; /* left hardcoded: below --fs-micro(9px), deliberate micro table-header label */ letter-spacing: 0.1em;
+  font-family: var(--mono); font-size: 9.5px; /* left hardcoded: below --fs-micro(10px), deliberate micro table-header label */ letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--tx-mute);
 }
 .pst-th-row {

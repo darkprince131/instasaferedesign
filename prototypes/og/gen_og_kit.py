@@ -1315,7 +1315,7 @@ def solve_scene(fn):
 # file's PAGES at the same time as somebody else. Missing modules are
 # skipped, so the kit still builds while a lane is mid-flight.
 EXT_MODULES = ("scenes_solutions", "scenes_industries", "scenes_company",
-               "scenes_pages2")
+               "scenes_pages2", "scenes_pages3", "scenes_pages4")
 
 
 def all_pages():

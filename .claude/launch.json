@@ -13,6 +13,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8123", "--directory", "prototypes"],
       "port": 8123
+    },
+    {
+      "name": "partner-kit",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8124", "--directory", "dist/partner-kit"],
+      "port": 8124
     }
   ]
 }

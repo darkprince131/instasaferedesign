@@ -62,7 +62,7 @@
 /* ---- VARIANT B: text-top / media-bottom ---- */
 .fc.v-text { padding: 18px 18px 18px; }
 .fc-head { padding: 4px 2px 16px; }
-.fc-h { font-family: var(--disp); font-weight: 500; font-size: 17px; /* left hardcoded: exact tie between --fs-body(16) and --fs-lead(18) */ letter-spacing: -0.01em; color: var(--tx); margin: 0 0 var(--sp-2); }
+.fc-h { font-family: var(--disp); font-weight: 500; font-size: var(--fs-body); /* was a hardcoded 17 tying body(16) to lead(18); body IS 17 now */ letter-spacing: -0.01em; color: var(--tx); margin: 0 0 var(--sp-2); }
 .fc.v-text .fc-desc { margin: 0; }
 .fc-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; font-size: var(--fs-sm); font-weight: 500; color: var(--orange-text); }
 .fc-link:hover { text-decoration: underline; }

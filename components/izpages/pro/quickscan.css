@@ -20,7 +20,7 @@
 .izqs-lead {
   margin: var(--sp-4) 0 0;
   max-width: 54ch;
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-lead);
   line-height: var(--lh-body);
   color: var(--tx-dim);
 }

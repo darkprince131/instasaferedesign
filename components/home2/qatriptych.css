@@ -15,7 +15,7 @@
   color: var(--tx-mute); border: 1px solid var(--line-strong); border-radius: var(--r-xs); padding: 4px 10px;
 }
 .qa-h1 {
-  font-family: var(--disp); font-weight: 400; font-size: clamp(40px, 6.5vw, 76px); /* left hardcoded: intentionally larger than --fs-hero(42-68), the biggest display size in the system */ line-height: 0.96;
+  font-family: var(--disp); font-weight: 400; font-size: var(--fs-display-xl); /* the biggest display in the system — and it has to STAY bigger than --fs-hero, which is why it is a token now */ line-height: 0.96;
   letter-spacing: var(--ls-hero); text-transform: uppercase; margin: var(--sp-4) 0 0; color: var(--tx);
 }
 .qa-h1 em { font-style: normal; color: var(--orange-text); text-shadow: 0 0 32px color-mix(in srgb, var(--orange) 55%, transparent); }
@@ -112,7 +112,7 @@
 .qa-av.app svg { width: 18px; height: 18px; }
 .qa-mhead { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: 5px; }
 .qa-mhead .nm { font-size: var(--fs-sm); font-weight: 600; color: var(--tx); }
-.qa-mhead .badge { font-family: var(--mono); font-size: 8.5px; /* left hardcoded: below --fs-micro(9px), deliberate micro badge label */ font-weight: 600; letter-spacing: 0.08em; color: var(--orange-text); border: 1px solid color-mix(in srgb, var(--orange) 40%, var(--line-strong)); border-radius: var(--r-2xs); padding: 1px 4px; }
+.qa-mhead .badge { font-family: var(--mono); font-size: 9.5px; /* left hardcoded: below --fs-micro(10px), deliberate micro badge label */ font-weight: 600; letter-spacing: 0.08em; color: var(--orange-text); border: 1px solid color-mix(in srgb, var(--orange) 40%, var(--line-strong)); border-radius: var(--r-2xs); padding: 1px 4px; }
 .qa-mhead .tm { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--tx-mute); }
 .qa-mbody { font-size: var(--fs-sm); line-height: 1.55; color: var(--tx-dim); }
 .qa-mbody b { color: var(--tx); font-weight: 600; }

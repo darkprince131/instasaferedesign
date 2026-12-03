@@ -82,7 +82,7 @@
   margin: 0;
   max-width: 46ch;
   color: var(--tx-dim);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-lead);
   line-height: var(--lh-body);
 }
 
@@ -190,7 +190,7 @@
   margin: 0;
   padding-left: calc(34px + var(--sp-4));
   color: var(--tx-dim);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-prose);
   line-height: var(--lh-body);
   max-width: 44ch;
   opacity: 0;

@@ -146,6 +146,25 @@ export const REDIRECTS: Redirect[] = [
 /* ============================================================
    THE GLOSSARY — 96 term pages the relaunch dropped.
 
+   ▸ 2026-10-05 ◂ THIS WHOLE LIST IS NOW DORMANT, AND THE PARAGRAPH
+   BELOW IT WAS WRONG. The 96 pages were never lost. They live in a
+   SECOND Ghost install (5.89) mounted at /glossary/ on the same legacy
+   box as the blog — which is why the blog's Content API shows no
+   glossary tag and no glossary posts: different site, different
+   database. That install never stopped running; the relaunch simply
+   stopped routing to it, so every term URL fell through to this app.
+   Caddy now proxies /glossary and /glossary/* to it (see
+   deploy/Caddyfile, the @glossary block), so none of the redirects
+   below are ever reached — Caddy answers first. Ghost owns the index
+   too, so the one-page term list in components/izpages/glossary/ is
+   shadowed and unreachable while that rule stands. Keep both: they are
+   the fallback if /glossary ever comes back to this app, which is the
+   plan once the legacy box is retired. A full export of all 96 posts
+   (html + plaintext + feature images + tags) is in
+   `Claude outputs/glossary-ghost-export-2026-10-05.json`.
+
+   --- what follows described the situation before that discovery ---
+
    They lived in a Ghost install mounted at /glossary/ and are not in
    the Ghost instance this site now reads: the Content API returns no
    glossary tag and no glossary posts, so there is nothing left to
@@ -328,3 +347,36 @@ export const GLOSSARY_REDIRECTS: Redirect[] = [
 export const REDIRECT_SOURCES: ReadonlySet<string> = new Set(
   [...REDIRECTS, ...GLOSSARY_REDIRECTS].map((r) => r.source)
 );
+
+/* ============================================================
+   THE TRUST CENTRE IS HELD BACK FROM PRODUCTION. Set by env, so it
+   is one variable on the app box and nothing else in the world.
+
+   WHY. components/izpages/trust/trust-data.ts states its own rule:
+   a bracket is an unanswered question and the page renders it
+   visibly so nothing ships half-known. Roughly fifty of them are
+   still unanswered — "[CONFIRM: 27001:2013 or 27001:2022]", the
+   certifying body, the audit window, the sub-processor list — and
+   /security is the page a procurement reviewer opens FIRST. The
+   file header said this body was "not wired to the live /security
+   route until they are filled". It is wired now, so the hold has to
+   live somewhere else, and this is it.
+
+   WHY 307 AND NOT 404. The URL is indexed and ranks for "InstaSafe
+   trust center", which is a name procurement searches by. A 404
+   spends that. A temporary redirect keeps the URL, serves a reader
+   the company credentials on /about-us, and tells Google nothing has
+   moved permanently. `permanent: false` is a 307 in Next, not a 302;
+   either is temporary and 307 also preserves the method.
+
+   TO LIFT IT: fill the brackets in trust-data.ts, then remove
+   IZ_SECURITY_HOLD from the box's .env.local and deploy. Nothing in
+   this repository has to change, and no other environment is
+   affected — the Netlify review build and every local build run
+   without the variable and serve the page in full.
+   ============================================================ */
+export const SECURITY_HOLD = process.env.IZ_SECURITY_HOLD === "1";
+
+export const HOLD_REDIRECTS: Redirect[] = SECURITY_HOLD
+  ? [{ source: "/security", destination: "/about-us/", permanent: false }]
+  : [];

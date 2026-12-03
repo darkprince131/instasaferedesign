@@ -548,7 +548,7 @@
   max-width: 62ch;
   margin-top: var(--sp-5);
   color: var(--tx-dim);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-prose);
   line-height: var(--lh-body);
 }
 .izans-long-body p { margin: 0 0 var(--sp-3); text-wrap: pretty; }

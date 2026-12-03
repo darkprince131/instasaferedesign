@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle, LockSimple } from "@phosphor-icons/react";
 
 import { BookCard } from "@/components/home2/BookCard";
+import { IzSideNav } from "@/components/home2/IzSideNav";
 import { DocPlate } from "@/components/izresources/BookCoverArt";
 import { MechanismEmblem } from "@/components/dev/MechanismEmblem";
 import { AwardWall } from "@/components/izpages/about/AwardWall";
@@ -182,48 +182,15 @@ function DocShelf() {
 /* ---------------- the page ---------------- */
 
 export function TrustCenter() {
-  const [active, setActive] = useState<string>(NAV[0].id);
-  const rail = useRef<HTMLElement>(null);
-
-  /* Scroll-spy, not routing. The rail reports where the reader IS; it
-     never moves them anywhere the browser's own anchor jump would not.
-     rootMargin pulls the trip line down under the sticky nav and the
-     rail itself, so a section counts as current once its heading is
-     actually on screen rather than when its top edge enters the
-     viewport behind the chrome. */
-  useEffect(() => {
-    const secs = NAV.map((n) => document.getElementById(n.id)).filter((el): el is HTMLElement => Boolean(el));
-    if (!secs.length) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (seen[0]) setActive(seen[0].target.id);
-      },
-      { rootMargin: "-140px 0px -65% 0px", threshold: 0 },
-    );
-    secs.forEach((s) => io.observe(s));
-    return () => io.disconnect();
-  }, []);
-
-  /* Keep the current item in view on a phone, where the rail scrolls
-     sideways and the active item is otherwise off the left edge.
-
-     THIS MOVES THE RAIL, NOT THE PAGE. scrollIntoView({inline:
-     "nearest"}) was the obvious call and it was wrong: it scrolls
-     every scrollable ancestor including the document, so it landed
-     mid-flight during a smooth anchor jump, cancelled it, and left
-     the reader two sections short of the link they had clicked.
-     Setting scrollLeft touches the rail's own overflow box only. */
-  useEffect(() => {
-    const box = rail.current;
-    const el = box?.querySelector<HTMLAnchorElement>(`[data-for="${active}"]`);
-    if (!box || !el) return;
-    if (box.scrollWidth <= box.clientWidth) return;
-    const left = el.offsetLeft - box.offsetLeft;
-    const right = left + el.offsetWidth;
-    if (left < box.scrollLeft) box.scrollLeft = left - 16;
-    else if (right > box.scrollLeft + box.clientWidth) box.scrollLeft = right - box.clientWidth + 16;
-  }, [active]);
+  /* THE RAIL IS A SHARED COMPONENT NOW. This page used to carry its
+     own: a horizontal strip of links under the hero, with an
+     IntersectionObserver scroll-spy and a second effect that nudged
+     the strip's own scrollLeft so the current item stayed in view on a
+     phone. It worked, and it was still the wrong shape — it spent a
+     full band of vertical space and read as a second opaque bar under
+     the site nav, which is the reasoning written up in IzSideNav
+     itself. IzSideNav costs no layout, carries the same seven ids, and
+     is the rail every other long page on the site now uses. */
 
   return (
     <div className="iztc2">
@@ -273,20 +240,7 @@ export function TrustCenter() {
         </div>
       </header>
 
-      {/* ---------- the rail ---------- */}
-      <nav className="iztc-rail" aria-label="On this page" ref={rail}>
-        {NAV.map((n) => (
-          <a
-            key={n.id}
-            href={`#${n.id}`}
-            data-for={n.id}
-            className="iztc-raillink"
-            aria-current={active === n.id ? "true" : undefined}
-          >
-            {n.label}
-          </a>
-        ))}
-      </nav>
+      <IzSideNav items={NAV} />
 
       {/* ---------- certifications ---------- */}
       <section className="iztc-sec" id="certifications" aria-labelledby="certifications-h">

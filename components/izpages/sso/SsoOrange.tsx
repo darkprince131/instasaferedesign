@@ -377,14 +377,19 @@ export function SsoOrange() {
             <h1 className="iz-h1 izsso-h1">
               <em className="izsso-keep">Single sign-on</em> for cloud and private apps
             </h1>
+            {/* PLAIN WORDS (user call, 26 Nov). "with one set of credentials"
+                and "apps that never touch the internet" are accurate and are
+                not how anyone says it. The claims are unchanged — one
+                sign-in, MFA and device checked there, SaaS plus private apps
+                plus the Windows desktop, one policy, works behind an existing
+                IdP — in shorter sentences. */}
             <p className="iz-lead izsso-def">
-              Single sign-on (SSO) lets people sign in once, with one set of credentials, and open every application
-              they are allowed to use.
+              Single sign-on (SSO) lets people sign in once and open every app they are allowed to use.
             </p>
             <p className="izsso-edge">
-              InstaSafe checks MFA and the device at that one sign-in, then carries it to your SaaS apps, to internal
-              apps that never touch the internet, and to the Windows desktop — under one access policy. Already run
-              Microsoft Entra ID or Okta? InstaSafe works behind it.
+              One sign-in, checked for MFA and a safe device. It opens your SaaS apps, your internal apps that are not
+              on the internet, and the Windows desktop — under one policy. Already on Entra ID or Okta? InstaSafe
+              works behind them.
             </p>
             <div className="iz-hero-cta">
               <Magnetic>

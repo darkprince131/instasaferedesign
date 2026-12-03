@@ -119,6 +119,15 @@ export const SHIPPED: ReadonlySet<string> = new Set([
   /* Conditional access. Linked from the mega menu and the footer, so the
      link audit needs it here and the sitemap gate has to pass it. */
   "/conditional-access",
+  /* Promoted 2026-11-26, the day it shipped. /support is the second
+     query this site never answered for existing customers, after
+     "InstaSafe login": the support portal was reachable only from the
+     help widget or the demo form's already-a-user branch, so people
+     searching for support arrived in the sales CRM. Finished rather
+     than scaffolded — the portal, the mailbox and the helpline are all
+     real — and the footer has to be allowed to link it, which the link
+     audit gates on this list. */
+  "/support",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

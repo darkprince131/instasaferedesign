@@ -214,6 +214,14 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* The strip is two mono labels, nowrap + ellipsis, sharing one row. At
+   --fs-mono-xs 12 (it was 11) "same user · same target" runs 8px past its
+   half of a 390px phone and loses its last word to the ellipsis. The
+   tracking is what gives: 0.08em over 23 characters is ~22px of air, more
+   than the overflow, and the labels keep their size. */
+@media (max-width: 480px) {
+  .izp-foot { letter-spacing: 0.03em; gap: var(--sp-2); }
+}
 .izp-foot span:last-child {
   text-transform: none;
   letter-spacing: 0;

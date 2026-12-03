@@ -1650,7 +1650,7 @@
    ============================================================ */
 @media (max-width: 1280px) {
   .cag {
-    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
   }
   .cag-trace {
     grid-column: 1 / -1;
@@ -2501,47 +2501,112 @@
    more than the headline. A card grid would make them look like three
    equivalent options to pick between, which is the wrong reading. */
 .ca-suites {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   gap: 0;
   border-top: var(--bw) solid var(--line-strong);
 }
-.ca-suites article {
+/* ONE COLUMN OF READING PER ROW. The previous rule put three children
+   into a two-column grid, which sent the name to the top left, the
+   claim to the top right and the caveats back to the left underneath
+   the name, in a 0.8fr column never sized to hold them. The left rail
+   now only identifies the destination; everything to be read sits in
+   a single column beside it. */
+.ca-suites > li {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(24px, 4vw, 64px);
-  padding: var(--sp-10) 0;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 72px);
+  padding: var(--sp-8) 0;
   border-bottom: var(--bw) dashed var(--line);
+}
+
+/* the label rail — looked at, not read */
+.ca-suite-id {
+  display: flex;
+  align-items: flex-start;
+  align-self: start;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+.ca-suite-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+}
+.ca-suite-mark img {
+  max-width: 24px;
+  max-height: 24px;
+  width: auto;
+  height: auto;
+}
+/* a protocol has no brand to show, so it gets its name set in mono
+   rather than a broken-image box */
+.ca-suite-mark.is-glyph b {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  color: var(--accent-text);
+}
+/* the brand marks are drawn for paper; on dark they are knocked out,
+   the same treatment as .izig-logo img in izintegrationgrid.css */
+.iz[data-theme="dark"] .ca-suite-mark img,
+.iz .iz-inverted .ca-suite-mark img {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
 }
 .ca-suites h3 {
   margin: 0;
   font-family: var(--disp);
-  font-size: var(--fs-h3);
+  font-size: var(--fs-h3-sm, var(--fs-h3));
   font-weight: 500;
   letter-spacing: var(--ls-h3);
   line-height: var(--lh-tight);
 }
+.ca-suite-kind {
+  display: block;
+  margin-top: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.ca-suite-text {
+  min-width: 0;
+  display: grid;
+  gap: var(--sp-5);
+}
 .ca-suite-body {
-  margin: 0 0 var(--sp-5);
+  margin: 0;
   color: var(--tx-dim);
   font-size: var(--fs-body);
   line-height: 1.66;
 }
-.ca-suites ul {
+.ca-suite-text ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: var(--sp-4);
 }
-.ca-suites li {
+.ca-suite-text li {
   position: relative;
   padding-left: var(--sp-6);
-  font-size: var(--fs-body);
+  font-size: var(--fs-body-sm);
   line-height: 1.62;
   color: var(--tx-dim);
 }
 /* a rule rather than a tick: these are caveats, not features */
-.ca-suites li::before {
+.ca-suite-text li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -2626,11 +2691,11 @@
 }
 
 @media (max-width: 900px) {
-  .ca-suites article,
+  .ca-suites > li,
   .ca-cases {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ca-suites article {
+  .ca-suites > li {
     gap: var(--sp-5);
   }
   .ca-specs > div {

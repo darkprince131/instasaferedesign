@@ -582,5 +582,61 @@
     "file": "sitemap.svg",
     "h1": "Sitemap",
     "slug": "/sitemap"
+  },
+  {
+    "alt": "A single support ticket stands on a plinth with a perforated tear line and one orange bar marking its owner, two blank sheets leaning behind it, and a headset on a smaller plinth set back to one side.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Company",
+    "file": "support.svg",
+    "h1": "Support",
+    "slug": "/support"
+  },
+  {
+    "alt": "A laptop stands on a plinth beside an upright condition card whose first two rows are ticked and whose third is marked with an orange bar, one orange route running from the device to the card, and three chips reading BIND, MDM and AGENT along the plinth's front edge.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Platform",
+    "file": "conditional-access.svg",
+    "h1": "Conditional Access",
+    "slug": "/conditional-access"
+  },
+  {
+    "alt": "A certificate stands on a plinth with two blank sheets leaning behind it and a ribbon badge on a smaller plinth set back to one side, with chips reading LEARN and CERTIFY on the front edge.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Company",
+    "file": "academy.svg",
+    "h1": "Academy",
+    "slug": "/academy"
+  },
+  {
+    "alt": "A laptop on a plinth joined by one orange route to a directory tower on a second plinth, with a ghosted, crossed-out laptop floating above the line and no route of its own.",
+    "comp": "FLOW",
+    "eyebrow": "Platform",
+    "file": "domain-joining.svg",
+    "h1": "Domain Joining",
+    "slug": "/domain-joining"
+  },
+  {
+    "alt": "An upright card on a plinth showing a search field with a magnifying glass, one result row marked with an orange bar and two ghosted rows beneath it.",
+    "comp": "PEDESTAL",
+    "eyebrow": "Company",
+    "file": "login.svg",
+    "h1": "Find Your Login",
+    "slug": "/login"
+  },
+  {
+    "alt": "The InstaSafe mark on a raised panel in the centre with two smaller partner plinths either side, one orange route running inward from each, and chips reading RESELL, MSSP and REFER along the front edge.",
+    "comp": "HUB",
+    "eyebrow": "Company",
+    "file": "partners.svg",
+    "h1": "Partner Program",
+    "slug": "/partners"
+  },
+  {
+    "alt": "A ghosted, crossed-out network estate on one side of a dashed line and a single lit application console on the other, joined by one orange route.",
+    "comp": "SPLIT",
+    "eyebrow": "Solutions",
+    "file": "vpn-alternative.svg",
+    "h1": "VPN Alternative",
+    "slug": "/vpn-alternative"
   }
 ]

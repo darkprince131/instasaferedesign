@@ -70,7 +70,6 @@ type Proof = { Icon: Icon; title: string; body: string };
 
 type Control = {
   id: string;
-  n: string;
   /** switcher */
   tab: string;
   tabSub: string;
@@ -96,7 +95,6 @@ type Control = {
 const CONTROLS: Control[] = [
   {
     id: "vpn",
-    n: "01",
     tab: "Replace your VPN",
     tabSub: "No more VPN",
     Icon: ShieldCheck,
@@ -139,7 +137,6 @@ const CONTROLS: Control[] = [
   },
   {
     id: "identity",
-    n: "02",
     tab: "One identity",
     tabSub: "Accounts",
     Icon: IdentificationCard,
@@ -184,7 +181,6 @@ const CONTROLS: Control[] = [
   },
   {
     id: "sso",
-    n: "03",
     tab: "One login",
     tabSub: "Single sign-on",
     Icon: SignIn,
@@ -228,7 +224,6 @@ const CONTROLS: Control[] = [
   },
   {
     id: "mfa",
-    n: "04",
     tab: "Stronger sign-in",
     tabSub: "Extra check",
     Icon: Fingerprint,
@@ -272,7 +267,6 @@ const CONTROLS: Control[] = [
   },
   {
     id: "policy",
-    n: "05",
     tab: "Smart rules",
     tabSub: "Access rules",
     Icon: Crosshair,
@@ -318,7 +312,6 @@ const CONTROLS: Control[] = [
   },
   {
     id: "coverage",
-    n: "06",
     tab: "Works everywhere",
     tabSub: "Coverage",
     Icon: Globe,
@@ -457,7 +450,7 @@ export function IzAccessEngine({
   kicker = "The InstaSafe access engine_",
   title = (
     <>
-      One system. <mark>Six security controls.</mark>
+      One system. <mark>Every control in one place.</mark>
     </>
   ),
   sub = "Everything you need for secure, zero trust access — in one platform.",
@@ -500,10 +493,7 @@ export function IzAccessEngine({
                 </span>
                 <span className="izae-tab-t">
                   <b>{c.tab}</b>
-                  <em>
-                    <s aria-hidden="true">{c.n}</s>
-                    {c.tabSub}
-                  </em>
+                  <em>{c.tabSub}</em>
                 </span>
               </button>
             );

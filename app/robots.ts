@@ -31,15 +31,25 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: { userAgent: "*", allow: "/" },
-    /* TWO SITEMAPS, because the corpus lives in two places. sitemap.ts
+    /* THREE SITEMAPS, because the corpus lives in three places. sitemap.ts
        enumerates the Next routes; the 330 blog posts are Ghost's, served
        through the /blog/* proxy, and Ghost maintains their sitemap
        itself. That file was reachable but unannounced — Google only knew
        about the posts because the same sitemap had been submitted by
        hand in Search Console years ago, which is a dependency on one
        person's console entry rather than on the site. Naming it here
-       makes the site self-describing again. */
-    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/blog/sitemap.xml`],
+       makes the site self-describing again.
+
+       /glossary/sitemap.xml (added 2026-10-05) is a SECOND, separate
+       Ghost install holding the 96 term pages, proxied the same way. Its
+       URLs answered 404 for weeks and now answer 200 again, so announcing
+       its sitemap is how they get recrawled rather than waiting for
+       Google to retry pages it had started dropping. */
+    sitemap: [
+      `${SITE_URL}/sitemap.xml`,
+      `${SITE_URL}/blog/sitemap.xml`,
+      `${SITE_URL}/glossary/sitemap.xml`,
+    ],
     host: SITE_URL,
   };
 }

@@ -27,6 +27,28 @@ export const metadata: Metadata = {
   description:
     "Learn and certify on InstaSafe: learning paths for administrators, deployment engineers and auditors, hands-on labs, and the Certified Associate, Professional and Expert exams.",
   alternates: { canonical: "/academy" },
+  /* THE SHARE CARD'S WORDS, NOT ONLY ITS PICTURE. app/layout.tsx states
+     a site-wide `openGraph` block and Next merges a parent's metadata
+     into any child that does not state its own, so without these fields
+     the headline beside this page's link read "InstaSafe ZTNA — Zero
+     Trust Access in One Console" and og:url pointed at the apex. The
+     image itself now comes from the opengraph-image.png beside this
+     file by Next's file convention; only the text and the URL have to
+     be said here. `twitter` REPLACES the parent block rather than
+     merging into it, which is why the card type is repeated. */
+  openGraph: {
+    title: "InstaSafe Academy",
+    description:
+      "Learning paths for administrators, deployment engineers and auditors, hands-on labs, and the InstaSafe certification ladder.",
+    url: "/academy",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "InstaSafe Academy",
+    description:
+      "Training and certification for the people who run InstaSafe day to day.",
+  },
 };
 
 /* Breadcrumb in the shape every other bespoke page on this site uses,

@@ -954,7 +954,7 @@
 .izso-head .izso-sub {
   margin: var(--sp-4) 0 0;
   max-width: 62ch;
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-lead);
   line-height: var(--lh-body);
   color: var(--tx-dim);
   text-wrap: pretty;

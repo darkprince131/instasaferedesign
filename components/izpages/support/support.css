@@ -1,0 +1,1629 @@
+/* ============================================================
+   support.css — /support only.
+
+   Imported by IzSupport.tsx rather than by the route, because CSS on
+   this site is per-route and a component that ever travels has to carry
+   its own sheet (the lesson answers.css and findlogin.css both record).
+
+   Every colour is a system token, so both themes come for free. Anchors
+   state their own `color` on the anchor itself: `.iz a` is a
+   single-class selector and wins over anything declared on a container.
+
+   Type comes from the tokens, nothing local: `--fs-hero` for the h1,
+   `--fs-h2` for section heads, `--fs-lead` for the paragraph under a
+   head, `--fs-prose` for the two cells that are actually read, and the
+   small tail only for card chrome. See docs/loud-type-rule.md.
+   ============================================================ */
+
+/* ---------- shared band furniture ---------- */
+
+.izsp-eyebrow {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izsp-h1 {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-hero);
+  letter-spacing: var(--ls-hero);
+  line-height: var(--lh-hero);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+/* Display scale only needs 3:1, so the brand orange is correct on an
+   h1 — the same exception home2.css makes. */
+.izsp-h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.izsp-h2 {
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-h2);
+  line-height: var(--lh-h2);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+.izsp-lede {
+  margin: var(--sp-5) 0 0;
+  max-width: 62ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izsp-sub {
+  margin: var(--sp-5) 0 0;
+  max-width: 66ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---------- the stage: the three routes ----------
+   No hero art. Someone whose access is down is not browsing, and
+   anything above the phone number is in their way. */
+
+.izsp-stage {
+  padding: clamp(96px, 11vw, 132px) 0 var(--sp-section);
+}
+
+/* ============================================================
+   HERO, PHOTOGRAPHIC — the support desk, one screen tall
+
+   Same contract as the /careers hero (careers.css): the picture is
+   one desk at midday and at night, so the theme swap IS the subject
+   rather than two unrelated pictures. Both plates render and CSS
+   hides the wrong one, which is what ThemedImage does everywhere else
+   on this site. Picking in JS paints the day plate on the server and
+   swaps after hydration, and on a full-viewport photograph that flash
+   is the first thing a visitor sees. The cost, taken knowingly: both
+   files download, about 46KB the pair at 960w.
+   ============================================================ */
+
+.izsp-stage--shot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* One screen, less the nav that sits in flow above it. `svh`, not
+     `vh`: on a phone `vh` is the height with the toolbar retracted,
+     which puts the bottom of the room under the browser chrome on
+     first paint. */
+  min-height: calc(100svh - var(--nav-h, 66px));
+  /* The copy sits HIGH. The top of the frame is ceiling and glass and
+     everything below it is the desk, the chair and the person, so a
+     vertically centred block lands on the busiest band there is. */
+  padding-block: clamp(64px, 9vh, 116px) 0;
+  overflow: hidden;
+}
+
+.izsp-shot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.izsp-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* The plate is 16:9 and the hero is whatever the window is, so the
+     frame crops rather than letterboxes. Anchored just above centre
+     keeps the headset — which is the subject — in shot on a tall
+     viewport instead of sliding under the cards. */
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+/* The scrim. One rule for both themes because it is built from
+   `--bg`: near-white over an already bright ceiling on paper, deeper
+   black on dark. Either way the copy sits on the page's own
+   background colour rather than on whatever the photograph is doing
+   behind it, which is what makes the contrast ratio a known quantity.
+
+   STOPS ARE MEASURED, NOT GUESSED. Worst-pixel contrast under each
+   text rect, sampled off a canvas that redraws the plate with the same
+   cover crop and fills the same gradient over it:
+
+                     1240px paper   1240px dark   390px paper
+     eyebrow             4.82          6.81          4.96
+     h1                 13.80         15.25         16.08
+     lede                5.05          6.61          6.59
+
+   The eyebrow is the tightest line, not the lede — it is mono, small
+   and `--tx-dim`, and it sits highest, where the day plate's window
+   wall is brightest. A ramp one step lighter (0.78 at 34%) put the
+   paper lede at 4.14, under the 4.5 floor. Re-measure both themes at
+   both widths if these stops move.
+
+   No separate phone ramp, unlike /careers. There the copy wrapped
+   down into the busiest band; here the hero grows when the three
+   cards stack, so the copy stays in the top third and the desktop
+   ramp measures BETTER on a phone than on a desktop. */
+.izsp-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--bg) 86%, transparent) 36%,
+    color-mix(in srgb, var(--bg) 38%, transparent) 55%,
+    transparent 73%
+  );
+}
+
+/* The swap, scoped to `.iz` so it can only fire inside the themed
+   root. */
+.iz[data-theme="dark"] .izsp-shot-paper,
+.iz[data-theme="paper"] .izsp-shot-dark {
+  display: none;
+}
+
+.izsp-stage--shot .iz-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+/* Centred over the picture. Left-aligned copy on a full-bleed
+   photograph leaves the right half of the frame doing nothing, and
+   the picture's own subject is already right of centre. */
+.izsp-stage-in {
+  max-width: 46rem;
+  margin-inline: auto;
+  /* `margin-top: auto` on the bar pushes it to the foot of the frame,
+     which leaves no gap at all on a short laptop screen: the lede ends
+     and the glass starts. This is the floor under the copy. */
+  margin-bottom: clamp(var(--sp-10), 7vh, 80px);
+  text-align: center;
+}
+
+.izsp-stage--shot .izsp-h1,
+.izsp-stage--shot .izsp-lede {
+  max-width: 100%;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+/* ---------- the hero on a phone ----------
+   Screen-tall stops working once the three cards stack: the hero grows
+   to about 1100px, the scrim's 73% reaches past the first card, and
+   the only part of the room still visible is hidden behind them. The
+   picture is simply wasted.
+
+   So on a phone the plate is a BAND at the top rather than the whole
+   section: copy over it, cards in normal flow underneath. The copy
+   block takes a min-height so it fills the band and the cards start
+   below it. */
+@media (max-width: 720px) {
+  .izsp-stage--shot {
+    min-height: 0;
+    padding-block: clamp(56px, 8vh, 96px) 0;
+  }
+
+  .izsp-shot {
+    inset: 0 0 auto;
+    height: 70svh;
+  }
+
+  /* A phone crops the 16:9 plate hard, and a centred crop cuts the
+     headset — the one thing in the picture that says "support" — off
+     the right edge. 64% keeps the headset and the boom mic in frame;
+     18% drops the subject's head clear of the headline instead of
+     letting it sit behind the words. */
+  .izsp-shot img {
+    object-position: 64% 18%;
+  }
+
+  /* 70svh less the section's own top padding and the band of picture
+     that should stay visible under the last line of the lede. */
+  .izsp-stage-in {
+    min-height: calc(70svh - 190px);
+  }
+
+  .izsp-stage--shot .izsp-routes {
+    margin-block: var(--sp-8) 0;
+  }
+
+  /* The phone crop puts the subject's dark head and headset directly
+     behind the lede, which sits at 30–49% of the band. Against the
+     desktop ramp the lede measured 2.11 on paper and 3.37 on dark —
+     both well under the floor. Holding 0.90 to 50% and 0.46 to 66%
+     clears it:
+
+                       390 paper   390 dark
+       eyebrow            4.95       6.85
+       h1                14.71      16.45
+       lede               5.41       6.84
+
+     One step lighter (0.88 at 46%) drops the paper lede to 4.31, so
+     this is close to the floor rather than generous. */
+  .izsp-shot::after {
+    background: linear-gradient(
+      to bottom,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 90%, transparent) 50%,
+      color-mix(in srgb, var(--bg) 46%, transparent) 66%,
+      transparent 84%
+    );
+  }
+}
+
+/* ---------- the three routes, as ONE bar ----------
+   These were three separate cards and they read as three boxes
+   dropped on a photograph: nine borders, nine corners and three
+   surfaces competing with the room behind them. One bar instead —
+   a single surface, a single radius, hairline rules between the
+   cells. The picture runs behind it and the bar sits ON the picture
+   rather than hiding it.
+
+   It is translucent with a blur, which is why the cells carry no
+   fields of their own: a tint inside a translucent panel is two
+   layers of glass and reads as a smear. The emergency cell is marked
+   by its label and its rule, not by a box. */
+.izsp-stage--shot .izsp-routes {
+  margin-block: auto 0;
+  margin-bottom: var(--sp-section);
+}
+
+.izsp-routes {
+  display: grid;
+  /* minmax(min(260px, 100%), 1fr), not 1fr: an unbroken address like
+     support.instasafe.com would otherwise set the track floor and the
+     grid would paint past its column. */
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  /* The separators are DRAWN BY THE GAP, not by borders on the cells.
+     A `border-inline-start` on every cell but the first is correct
+     while the bar is one row and wrong the moment auto-fit wraps: on
+     a phone it puts a vertical rule down the left of each stacked
+     cell. A one-pixel gap over a line-coloured bar draws the right
+     rule in both directions, however many columns survive. */
+  gap: var(--bw);
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+  overflow: hidden;
+  background: var(--line);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+
+.iz a.izsp-route {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--sp-2);
+  padding: var(--sp-5) clamp(var(--sp-4), 1.8vw, var(--sp-5));
+  min-width: 0;
+  color: var(--tx);
+  text-decoration: none;
+  /* 95%, not the 86% this started at. Worst-pixel contrast of the
+     "Open the portal" link through the glass measured 3.85 on paper
+     at 86% and 4.46 at 92% — both under the floor. 95% clears it
+     (paper go 4.75, kind 5.00; dark 5.83 / 6.24) and still lets the
+     room move behind it. The blur only averages the backdrop, so the
+     unblurred measurement is the conservative one. */
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.iz a.izsp-route:hover {
+  background: var(--surface);
+}
+
+.iz a.izsp-route:focus-visible {
+  outline: none;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* Icon and label on one line. The icon is a bare glyph now, not a
+   tile: a tinted tile inside a translucent bar is a third layer of
+   surface for something that is only a signpost. */
+.izsp-route-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.izsp-route-ico {
+  display: inline-flex;
+  flex: none;
+  color: var(--tx-dim);
+}
+
+.izsp-route-ico svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* The METHOD is the heading, not the address. A visitor is choosing
+   between a portal, an email and a phone call; the address is the
+   detail they need once they have chosen, and the link under it
+   already carries them there. This was the other way round, with
+   support@instasafe.com set at display size and the word "Email" in
+   small mono above it. */
+.izsp-route-kind {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: clamp(16px, 1.25vw, 18px);
+  letter-spacing: var(--ls-h3);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+
+/* The address, now a detail under its heading. Mono because it IS a
+   machine address, and `anywhere` stays as the floor: the longest
+   value is support@instasafe.com, which has no break opportunity of
+   its own and will break mid-word on a narrow phone rather than not
+   at all. */
+.izsp-route-val {
+  font-family: var(--mono);
+  /* `--fs-mono`, not `--fs-mono-xs`. The xs step computes to 12px,
+     which is the floor of the loud type scale, and one of these
+     values is a phone number somebody reads off a screen while their
+     access is down. */
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  line-height: var(--lh-tight);
+  color: var(--tx-dim);
+  overflow-wrap: anywhere;
+}
+
+.izsp-route-p {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izsp-route-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  font-family: var(--body);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.izsp-route-go svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.iz a.izsp-route:hover .izsp-route-go svg {
+  transform: translate(2px, -2px);
+}
+
+/* The helpline is the exception on the bar, not a third equal cell: a
+   number used for routine questions stops being an emergency number.
+
+   It is marked by COLOUR, not by an edge. This carried a 3px accent
+   rule along its top and that is the side-tab tell — a thick coloured
+   border down one side of a card — whatever the comment beside it
+   claimed. The other two cells now wear a dim glyph and a dim label,
+   so the one accent pair on the bar is the helpline, and the mark
+   costs no geometry at all. */
+.iz a.izsp-route--urgent .izsp-route-ico,
+.iz a.izsp-route--urgent .izsp-route-kind {
+  color: var(--accent-text);
+}
+
+/* The phone rules live HERE, after the bar they override, not up in
+   the hero's own media block: same specificity, so source order is
+   what decides, and from up there every one of them lost. */
+@media (max-width: 720px) {
+  /* ---------- the routes are three BUTTONS on a phone ----------
+     The bar is a comparison: three methods side by side, each with
+     its address and a line about when to use it. On a phone they
+     stack, and a stack of three descriptions is not a comparison any
+     more — it is a page of prose between the visitor and the thing
+     they came to do. So the phone gets the actions only: the method's
+     glyph and its call to action, one tap each.
+
+     `display: none` takes the hidden parts out for a screen reader
+     too, and that is the right call here: the link text that remains
+     ("Call the helpline") names its destination on its own, and the
+     address is what the tap resolves to anyway. */
+  .izsp-routes {
+    gap: var(--sp-3);
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .izsp-route-kind,
+  .izsp-route-val,
+  .izsp-route-p {
+    display: none;
+  }
+
+  .iz a.izsp-route {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-4) var(--sp-5);
+    border: var(--bw) solid var(--line-strong);
+    border-radius: var(--r-sm);
+  }
+
+  .izsp-route-top {
+    flex: none;
+  }
+
+  .izsp-route-ico svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .izsp-route-go {
+    flex: 1;
+    justify-content: space-between;
+    margin-top: 0;
+    font-size: var(--fs-body);
+    color: var(--tx);
+  }
+
+  /* The helpline is the one filled button. On a phone the tap IS the
+     call, so the emergency route stops being a marked cell and
+     becomes the obvious thing to press. */
+  .iz a.izsp-route--urgent {
+    color: #0a0b0d;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .iz a.izsp-route--urgent:hover,
+  .iz a.izsp-route--urgent:focus-visible {
+    background: var(--accent);
+  }
+
+  /* Dark ink on the orange, in BOTH themes, rather than
+     `--btn-ink`. That token is white on paper, and white on this
+     orange measures 3.68 — the pairing the site's own primary button
+     uses, and under the 4.5 floor for a label at body size. Dark ink
+     clears it on both accents: paper 5.35, dark 6.89. */
+  .iz a.izsp-route--urgent .izsp-route-ico,
+  .iz a.izsp-route--urgent .izsp-route-go {
+    color: #0a0b0d;
+  }
+
+}
+
+/* ---------- who fixes what ---------- */
+
+.izsp-split {
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.izsp-split-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--sp-6) clamp(var(--sp-6), 4vw, 56px);
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+}
+
+.izsp-cell {
+  padding-top: var(--sp-5);
+  min-width: 0;
+  border-top: var(--bw) solid var(--line-strong);
+}
+
+.izsp-cell-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+
+.izsp-cell-p {
+  margin: var(--sp-4) 0 0;
+  max-width: 54ch;
+  font-size: var(--fs-prose);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.iz a.izsp-cell-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+  font-family: var(--body);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--tx);
+  text-decoration: none;
+  border-bottom: var(--bw) solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.iz a.izsp-cell-link:hover {
+  color: var(--accent-text);
+  border-color: currentColor;
+}
+
+.izsp-cell-link svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* ---------- what a ticket needs ---------- */
+
+.izsp-ticket {
+  padding: var(--sp-section) 0;
+}
+
+/* The copy is full-bleed again now that the list has moved down beside
+   the message, so the head takes the full display size. */
+.izsp-ticket-copy {
+  max-width: 62ch;
+}
+
+/* The list and the message it produces. 1040px for the same reason the
+   escalation row uses it: under that the window loses the width that
+   makes it read as a window. */
+.izsp-ticket-in {
+  display: grid;
+  gap: clamp(var(--sp-8), 5vw, 64px);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+}
+
+@media (min-width: 1040px) {
+  .izsp-ticket-in {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+}
+
+.izsp-ticket-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.izsp-ticket-list li {
+  padding: var(--sp-4) 0;
+  font-size: var(--fs-prose);
+  line-height: var(--lh-body);
+  color: var(--tx);
+  border-top: var(--bw) solid var(--line);
+}
+
+.izsp-ticket-list li:last-child {
+  border-bottom: var(--bw) solid var(--line);
+}
+
+/* ---------- everything that is not support ----------
+   One line, at the end, for the three visitors who are on the wrong
+   page: the admin who wants more licences, the buyer who is still
+   evaluating, and the engineer who wanted the docs. */
+
+.izsp-else {
+  padding: 0 0 var(--sp-section);
+}
+
+.izsp-else-p {
+  margin: 0;
+  padding-top: var(--sp-6);
+  max-width: 78ch;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  border-top: var(--bw) solid var(--line);
+}
+
+.iz a.izsp-else-link {
+  color: var(--tx);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.iz a.izsp-else-link:hover {
+  color: var(--accent-text);
+}
+
+/* The stage starts higher on a phone: the first route has to land inside
+   the first screen for someone whose access is down. */
+@media (max-width: 640px) {
+  .izsp-stage {
+    padding-top: var(--sp-12);
+  }
+
+  .izsp-h1 {
+    font-size: clamp(34px, 8.6vw, 44px);
+  }
+
+  .izsp-lede {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-body);
+  }
+
+  .izsp-routes {
+    margin-top: var(--sp-8);
+  }
+
+  .iz a.izsp-route {
+    padding: var(--sp-5) var(--sp-4);
+    border-radius: var(--r-sm);
+  }
+}
+
+/* ============================================================
+   SECTIONS ADDED 2026-12-02 — severity, escalation, the library.
+
+   The page used to end three screens in: the routes, the split, the
+   ticket checklist. What it never said was the thing a customer most
+   needs to know before they type, which is what severity to raise it at
+   and what happens if nothing moves. Both are published practice (the
+   severity and escalation posts on /blog), so the page states them here
+   rather than leaving them two clicks away in an article.
+
+   No new tokens. Everything below reuses the band furniture already
+   above it, and every grid track is minmax(0, …) or
+   minmax(min(px, 100%), …) — the rule the mobile pass wrote down after
+   the 0fr padding leak.
+   ============================================================ */
+
+/* ---------- severity ---------- */
+
+.izsp-sev {
+  padding: var(--sp-section) 0;
+}
+
+.izsp-sev-rows {
+  display: grid;
+  gap: 0;
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+  border-top: var(--bw) solid var(--line-strong);
+}
+
+/* One row per level. Three tracks on a wide screen, one on a phone, and
+   the stacked version keeps the dt labels: a row that has lost its
+   header has to say what its own numbers are. */
+.izsp-sev-row {
+  display: grid;
+  gap: var(--sp-4);
+  padding: clamp(var(--sp-5), 2.2vw, var(--sp-8)) 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: var(--bw) solid var(--line);
+}
+
+@media (min-width: 960px) {
+  .izsp-sev-row {
+    gap: clamp(var(--sp-6), 3vw, var(--sp-10));
+    grid-template-columns: 176px minmax(0, 1.45fr) minmax(0, 0.95fr);
+    align-items: start;
+  }
+}
+
+.izsp-sev-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+/* The level is the one piece of type on the row that has to be findable
+   from across the page, so it carries display weight and the accent.
+   Display scale only needs 3:1, the same exception the h1 takes. And
+   these are names, not an index: docs/no-index-numbers-rule.md bans
+   01/02/03, not P1. */
+.izsp-sev-p {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.izsp-sev-name {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.izsp-sev-mean {
+  min-width: 0;
+}
+
+.izsp-sev-mean-p {
+  margin: 0;
+  font-size: var(--fs-prose);
+  line-height: var(--lh-body);
+  color: var(--tx);
+}
+
+.izsp-sev-act {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izsp-sev-act b {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  color: var(--tx);
+}
+
+.iz a.izsp-sev-tel {
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+/* dt above dd, not beside it: the values are short and the labels are
+   long, and a two-column definition list at this width leaves the label
+   column wrapping while the value column sits empty. */
+.izsp-sev-meta {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+  min-width: 0;
+}
+
+/* Mark in its own column, label and value stacked beside it. The mark
+   column is fixed so the three labels start on one edge however wide
+   the marks draw. */
+.izsp-sev-meta > div {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  min-width: 0;
+}
+
+.izsp-sev-meta dt {
+  grid-column: 2;
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--tx-dim);
+}
+
+.izsp-sev-meta dd {
+  grid-column: 2;
+  margin: 2px 0 0;
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+
+/* ---------- the three facts, drawn ---------- */
+
+.izsmk {
+  grid-row: span 2;
+  display: block;
+  width: 34px;
+  height: 24px;
+  /* aligns the mark's optical centre with the label's cap height
+     rather than with the top of the two-line block */
+  margin-top: 1px;
+  color: var(--tx-dim);
+}
+
+/* Explicit height, not `auto`. The site sets a height on bare svg
+   elements, which wins over the viewBox ratio and collapses the mark
+   to a couple of pixels. */
+.izsmk-svg {
+  display: block;
+  width: 34px;
+  height: 24px;
+}
+
+/* An unreached dot stays an outline rather than fading out, because
+   the field has to read as six of which some are lit — not as a count
+   that shortens from row to row. */
+.izsmk-dot {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.izsmk-dot.is-on {
+  fill: var(--accent);
+  stroke: var(--accent);
+  opacity: 1;
+}
+
+/* The one line on the site that concedes to a contract. It is small on
+   purpose and it is never dropped: the timelines above are the support
+   desk working targets, and a customer with a signed SLA must not read
+   them as theirs. */
+.izsp-note {
+  margin: var(--sp-6) 0 0;
+  max-width: 74ch;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---------- escalation ---------- */
+
+.izsp-esc {
+  padding: var(--sp-section) 0;
+  background: var(--bg-2);
+}
+
+.izsp-ladder {
+  display: grid;
+  gap: 0;
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A rung, not a numbered step: the rungs already have names ("Level 1")
+   and a second set of digits beside them would read as one number, which
+   is the mistake docs/no-index-numbers-rule.md was written about. */
+.izsp-rung {
+  display: grid;
+  gap: var(--sp-2) clamp(var(--sp-5), 3vw, var(--sp-10));
+  padding: var(--sp-5) 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: var(--bw) solid var(--line-strong);
+}
+
+.izsp-rung:last-child {
+  border-bottom: var(--bw) solid var(--line-strong);
+}
+
+@media (min-width: 900px) {
+  .izsp-rung {
+    grid-template-columns: 168px minmax(0, 1.9fr);
+    align-items: baseline;
+  }
+
+  .izsp-rung-when {
+    grid-column: 2;
+  }
+}
+
+.izsp-rung-k {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.izsp-rung-who {
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-h3);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+
+.izsp-rung-when {
+  max-width: 68ch;
+  font-size: var(--fs-prose);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izsp-esc-when {
+  display: grid;
+  gap: var(--sp-8) clamp(var(--sp-6), 4vw, 56px);
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+.izsp-esc-col {
+  min-width: 0;
+}
+
+.izsp-esc-list {
+  display: grid;
+  gap: var(--sp-4);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.izsp-esc-list li {
+  position: relative;
+  padding-left: var(--sp-6);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* A drawn mark rather than a glyph: a tick and a cross as characters
+   render in whatever emoji face the OS has and arrive pre-coloured. The
+   bar is 2px of the right token and reads at any size. */
+.izsp-esc-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.izsp-esc-list--yes li::before {
+  background: var(--accent);
+}
+
+.izsp-esc-list--no li::before {
+  background: var(--line-strong);
+}
+
+/* ---------- the library ---------- */
+
+.izsp-lib {
+  padding: var(--sp-section) 0;
+}
+
+.izsp-lib-grid {
+  display: grid;
+  gap: var(--sp-4);
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.iz a.izsp-lib-card {
+  display: grid;
+  /* icon, kind, value, body, cta: the body takes the slack so three
+     cards of different lengths still line their links up. */
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: var(--sp-3);
+  padding: clamp(var(--sp-5), 2.4vw, var(--sp-6));
+  min-width: 0;
+  color: var(--tx);
+  text-decoration: none;
+  background: var(--surface);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.iz a.izsp-lib-card:hover {
+  background: var(--surface-2);
+  border-color: var(--tx-dim);
+}
+
+.iz a.izsp-lib-card:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.iz a.izsp-lib-card:hover .izsp-route-go svg {
+  transform: translate(2px, -2px);
+}
+
+.izsp-lib-val {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: clamp(19px, 1.5vw, 22px);
+  letter-spacing: var(--ls-h3);
+  line-height: var(--lh-tight);
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 640px) {
+  .izsp-sev-row {
+    padding: var(--sp-5) 0;
+  }
+
+  .izsp-sev-meta {
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+    gap: var(--sp-4);
+  }
+
+  .iz a.izsp-lib-card {
+    padding: var(--sp-5) var(--sp-4);
+    border-radius: var(--r-sm);
+  }
+}
+
+/* ============================================================
+   2026-12-03 — the escalation section as a drawing.
+
+   Three changes, all in this block: the section head becomes a
+   two-column row, the ladder gains the rising columns beside it, and
+   "How to escalate so it lands" becomes a rule column beside the
+   message those rules produce.
+   ============================================================ */
+
+/* ---------- a head and its argument, side by side ---------- */
+
+/* 2026-12-03: this was a two-column head. It is stacked now, at every
+   width. A head beside its own sub makes the top of a section two
+   things to read at once, and the sub's measure is capped instead so
+   the single column does not run to the full rail. */
+.izsp-esc-head {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.izsp-esc-head .izsp-sub {
+  max-width: 72ch;
+}
+
+/* The sub in a column owns no top margin: the grid gap is the spacing,
+   and a margin on a grid child shows up only on the stacked layout, as
+   one gap too many. */
+.izsp-sub.izsp-sub--col {
+  margin-top: 0;
+  max-width: 58ch;
+}
+
+/* ---------- the ladder and the rise ---------- */
+
+.izsp-esc-main {
+  display: grid;
+  gap: clamp(var(--sp-8), 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+  align-items: center;
+}
+
+/* 1040px, not 900: the rung rows are themselves two columns from 900
+   up, and squeezing them into 60% of the wrap at that width left the
+   168px rung label beside a four-word measure. */
+@media (min-width: 1040px) {
+  .izsp-esc-main {
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.52fr);
+  }
+}
+
+.izsp-esc-main .izsp-ladder {
+  margin-top: 0;
+}
+
+/* ---------- the rising columns ----------
+   Faces are mixed from --tx and --surface so one drawing serves both
+   themes, but the MIX IS NOT SYMMETRIC: on paper the light is the
+   surface and ink is the shadow, and on the dark theme that is the
+   other way round. Two sets of percentages, one geometry. The light
+   comes from the upper left in both, which is the only thing that
+   makes the block read as a solid rather than three flat shapes. */
+
+.izrr {
+  --izrr-top: color-mix(in srgb, var(--tx) 4%, var(--surface));
+  --izrr-f1: color-mix(in srgb, var(--tx) 13%, var(--surface));
+  --izrr-f2: color-mix(in srgb, var(--tx) 27%, var(--surface));
+  --izrr-side: color-mix(in srgb, var(--tx) 40%, var(--surface));
+  --izrr-ground: color-mix(in srgb, var(--tx) 24%, transparent);
+
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.iz[data-theme="dark"] .izrr {
+  --izrr-top: color-mix(in srgb, var(--tx) 32%, var(--surface));
+  --izrr-f1: color-mix(in srgb, var(--tx) 21%, var(--surface));
+  --izrr-f2: color-mix(in srgb, var(--tx) 9%, var(--surface));
+  --izrr-side: color-mix(in srgb, var(--tx) 4%, var(--surface));
+  --izrr-ground: color-mix(in srgb, #000 55%, transparent);
+}
+
+/* 300 x 470 in the viewBox: the portrait the section asked for, kept
+   by `height: auto` at every width. */
+.izrr-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  overflow: visible;
+}
+
+.izrr-ground ellipse {
+  fill: var(--izrr-ground);
+}
+
+/* The light travels: one column at a time, left to right, forever. The
+   cycle is 5.4s and each column holds the light for a third of it, so
+   nothing ever reads as two rungs at once — which is the rule the
+   section states in words three paragraphs up. */
+.izrr-lit,
+.izrr-bloom {
+  opacity: 0;
+  animation: izrr-travel 5.4s linear infinite;
+  animation-delay: calc(var(--i) * 1.8s);
+}
+
+.izrr-bloom {
+  animation-name: izrr-travel-bloom;
+}
+
+@keyframes izrr-travel {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes izrr-travel-bloom {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.42;
+  }
+  26% {
+    opacity: 0.42;
+  }
+  33% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- how to escalate: rules beside the message ---------- */
+
+.izsp-esc-how {
+  /* was a measure-width block; it is a full-width row now */
+  margin: clamp(var(--sp-12), 6vw, 80px) 0 0;
+  max-width: none;
+  padding-top: clamp(var(--sp-8), 4vw, var(--sp-12));
+  border-top: var(--bw) solid var(--line-strong);
+}
+
+.izsp-how-h {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--disp);
+  font-weight: var(--fw-disp);
+  font-size: var(--fs-h2-col);
+  letter-spacing: var(--ls-h2);
+  line-height: var(--lh-h2);
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+/* The window is capped and centred rather than stretched: a compose
+   window three columns wide stops looking like a compose window. */
+.izsp-how-mail,
+.izsp-ticket-mail {
+  min-width: 0;
+  max-width: 620px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* The window is a grid child now, so the gap is its spacing. The
+   margin only ever showed up on the stacked layout, as one gap too
+   many between the rules and the message. */
+.izsp-how-mail {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .izrr-svg {
+    max-width: 240px;
+  }
+}
+
+/* The light is decorative and it never stops, so it is the first thing
+   to go: a loop in the corner of the eye is exactly what a reduced
+   motion setting is asking about. One column stays lit so the drawing
+   still says which rung is which. */
+@media (prefers-reduced-motion: reduce) {
+  .izrr-lit,
+  .izrr-bloom {
+    animation: none;
+  }
+
+  .izrr-col:first-of-type .izrr-lit {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   2026-12-03 — marks: severity, the five rules, and the two sides.
+
+   Three sets of drawn marks, all of them built from the same two
+   greys and the one accent, so a reader going down the page sees one
+   hand rather than three icon sets bought separately.
+   ============================================================ */
+
+/* ---------- severity: loudness, drawn ----------
+   The mark stands left of the level it belongs to, same size on every
+   row, so the four rows sort themselves before a word is read. */
+
+/* The mark and the level never break apart: at 128px the wider rows
+   wrapped "P1 CRITICAL" under the mark while "P4 LOW" stayed beside
+   it, and four rows that disagree about their own shape is worse than
+   one wider column. */
+.izsp-sev-tag {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.izsp-sev-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+  min-width: 0;
+}
+
+.izsev {
+  display: inline-flex;
+  flex: none;
+}
+
+.izsev-svg {
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+}
+
+/* ONLY P1 MOVES. A page with four pulsing marks on it has no loudest
+   one, which is the single thing this family exists to say. The pulse
+   is slow, small and never fully fades: it is a mark, not an alarm. */
+.izsev--p1 .izsev-ring--2 {
+  transform-origin: 50% 50%;
+  animation: izsev-pulse 3.4s var(--ease-out) infinite;
+}
+
+@keyframes izsev-pulse {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.34;
+  }
+  55% {
+    transform: scale(1.1);
+    opacity: 0.08;
+  }
+  100% {
+    transform: scale(0.86);
+    opacity: 0.34;
+  }
+}
+
+/* ---------- who fixes what: two sides, drawn apart ----------
+   The cells used to be the same object twice, and a reader had to
+   finish both paragraphs to learn which one was theirs. Now the one
+   that belongs to the customer is an outlined, unfilled card, and
+   ours is the filled one with the accent rule: ours is the side you
+   are standing on when you read this page. */
+
+.izsp-cell {
+  padding: var(--sp-6) 0 0;
+  border-top: var(--bw) solid var(--line-strong);
+}
+
+.izsp-cell-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.izsp-cell-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+}
+
+.izsp-cell-ico svg {
+  width: 19px;
+  height: 19px;
+}
+
+.izsp-cell-kicker {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+
+.izsp-cell--yours {
+  padding: var(--sp-6) clamp(var(--sp-5), 2.4vw, var(--sp-6));
+  border: var(--bw) dashed var(--line-strong);
+  border-radius: var(--r-md);
+}
+
+.izsp-cell--yours .izsp-cell-ico {
+  color: var(--tx-dim);
+  background: color-mix(in srgb, var(--tx) 8%, transparent);
+}
+
+.izsp-cell--yours .izsp-cell-kicker {
+  color: var(--tx-dim);
+}
+
+/* The accent rule sits INSIDE the card rather than on its top border.
+   A thick border on a rounded box bends into the corner radius and
+   tapers, which reads as a rendering fault; an inset bar keeps a flat
+   rule with flat ends and leaves the card's own hairline intact. */
+.izsp-cell--ours {
+  position: relative;
+  padding: calc(var(--sp-6) + var(--sp-4)) clamp(var(--sp-5), 2.4vw, var(--sp-6)) var(--sp-6);
+  background: var(--surface);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+
+.izsp-cell--ours::before {
+  content: "";
+  position: absolute;
+  top: var(--sp-5);
+  left: clamp(var(--sp-5), 2.4vw, var(--sp-6));
+  width: 56px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.izsp-cell--ours .izsp-cell-ico {
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.izsp-cell--ours .izsp-cell-kicker {
+  color: var(--accent-text);
+}
+
+/* ---------- the five rules, as cards ---------- */
+
+.izsp-sub.izsp-sub--tight {
+  margin-top: var(--sp-4);
+  max-width: 64ch;
+}
+
+.izsp-how-in {
+  display: grid;
+  gap: clamp(var(--sp-8), 5vw, 64px);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(var(--sp-8), 4vw, var(--sp-12)) 0 0;
+}
+
+/* Same breakpoint and same split as .izsp-ticket-in: the two sections
+   are the same move (the rule on the left, the message it is about on
+   the right) and they have to line up when read one after the other. */
+@media (min-width: 1040px) {
+  .izsp-how-in {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+}
+
+.izsp-how-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.izsp-how-list li {
+  padding: var(--sp-4) 0;
+  font-size: var(--fs-prose);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  border-top: var(--bw) solid var(--line);
+}
+
+.izsp-how-list li:last-child {
+  border-bottom: var(--bw) solid var(--line);
+}
+
+/* The rule itself stays full-strength and the reason behind it drops a
+   step, so the five rules can be read on their own down the left edge
+   without reading the five sentences after them. */
+.izsp-how-k {
+  font-weight: 600;
+  color: var(--tx);
+}
+
+/* ---------- the library marks ---------- */
+
+.izlm {
+  --izlm-ink: var(--tx);
+  --izlm-soft: color-mix(in srgb, var(--tx) 26%, transparent);
+
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+.izlm-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* docs — a page slides out of the manual to the right and goes back
+   in. It travels behind the cover, which is why the cover is drawn
+   after it and filled rather than left open. */
+.izlm-docs-page {
+  animation: izlm-page 5.2s ease-in-out infinite;
+}
+
+@keyframes izlm-page {
+  0%,
+  12% {
+    transform: translateX(-11px);
+  }
+  44%,
+  66% {
+    transform: translateX(0);
+  }
+  94%,
+  100% {
+    transform: translateX(-11px);
+  }
+}
+
+/* play — the mark gives one beat, then the line under it fills. */
+.izlm-play-tri {
+  transform-origin: 29px 27px;
+  animation: izlm-tri 5.2s var(--ease-out) infinite;
+}
+
+@keyframes izlm-tri {
+  0%,
+  6% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.22);
+  }
+  22%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+.izlm-play-bar {
+  transform-origin: 7px 50%;
+  animation: izlm-bar 5.2s var(--ease-out) infinite;
+}
+
+@keyframes izlm-bar {
+  0%,
+  10% {
+    transform: scaleX(0);
+  }
+  78%,
+  92% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* article — a reading band goes down the lines and starts again. */
+.izlm-article-band {
+  animation: izlm-band 5.2s ease-in-out infinite;
+}
+
+@keyframes izlm-band {
+  0%,
+  8% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  16% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+  46% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  76% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+/* Each mark's resting state is the one it is drawn in, so stopping the
+   animation leaves a correct picture rather than a half-turned page:
+   the manual open, the play mark at rest with its line empty, and the
+   reading band hidden. */
+@media (prefers-reduced-motion: reduce) {
+  .izsev--p1 .izsev-ring--2,
+  .izlm-docs-page,
+  .izlm-play-tri,
+  .izlm-play-bar,
+  .izlm-article-band {
+    animation: none;
+  }
+
+  .izlm-docs-page {
+    transform: translateX(-11px);
+  }
+
+  .izlm-play-bar {
+    transform: scaleX(0);
+  }
+
+  .izlm-article-band {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .izsev-svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .izlm,
+  .izlm-svg {
+    width: 44px;
+    height: 44px;
+  }
+}

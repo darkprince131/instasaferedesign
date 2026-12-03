@@ -173,16 +173,36 @@ export const GATEWAY: ReadonlyArray<{ k: string; d: string }> = [
   },
 ];
 
-/* ── the suites, as destinations ─────────────────────────────── */
+/* ── the suites, as destinations ─────────────────────── */
+/* Each row is a DESTINATION the condition is enforced in front of.
+   Three fields exist only so the row can be read without reading it:
+
+   `kind`  one word for what this row is, so a suite is not confused
+           with a protocol before a sentence has been read.
+   `logo`  a file in /public/logos/integrations, without .svg. The
+           square brand mark, never a wordmark: the plate is 40px and
+           google-workspace.svg is 7.8:1, which renders as a hairline
+           — the same trap documented in IzIntegrationGrid.
+   `glyph` stands in where there is no brand to show, because
+           "anything that speaks SAML" is a protocol, not a product.
+
+   `body` is the row's claim; `notes` are the caveats that make it
+   honest. They render in ONE column beside the label, never one
+   below and one to the right of it. */
 export const SUITES: ReadonlyArray<{
   id: string;
   name: string;
+  kind: string;
+  logo: string | null;
+  glyph?: string;
   body: string;
   notes: readonly string[];
 }> = [
   {
     id: "m365",
     name: "Microsoft 365",
+    kind: "Suite",
+    logo: "microsoft-365",
     body: "Federate a domain and every product in the tenant inherits the condition, because they all inherit the sign-in. Outlook, Teams, SharePoint and the rest need no individual integration and none of them quietly stays outside it.",
     notes: [
       "Federation is configured for a domain, not for a handful of people. That is Microsoft's rule, and it is why an evaluation starts on a secondary domain rather than the one payroll reads mail on.",
@@ -192,6 +212,8 @@ export const SUITES: ReadonlyArray<{
   {
     id: "workspace",
     name: "Google Workspace",
+    kind: "Suite",
+    logo: "google",
     body: "The same arrangement over SAML: the console becomes the identity provider for the domain, and sign-in is settled there before mail opens. Access can be refused for a person, a device, or a device in the wrong state.",
     notes: [
       "Google Workspace does not offer SCIM provisioning, so people are onboarded in bulk rather than synchronised continuously. Worth knowing before a large rollout, because it decides who maintains the list.",
@@ -201,6 +223,9 @@ export const SUITES: ReadonlyArray<{
   {
     id: "saml",
     name: "Anything else that speaks SAML",
+    kind: "Protocol",
+    logo: null,
+    glyph: "SAML",
     body: "The mechanism has nothing suite-specific in it. Any application that accepts a SAML assertion can sit behind the same decision, alongside private applications reached over the gateway.",
     notes: [
       "Support is a protocol question rather than a catalogue question: if it speaks SAML, it can be put behind this.",

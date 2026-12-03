@@ -508,8 +508,8 @@
     min-height: 78px;
   }
   /* The two written stats are sentences, not marks — half a phone width
-     wraps "re-evaluated during the session, not just at login" to four
-     lines. They take the full row; only the artwork pairs up. */
+     wraps a line like "certified by outside auditors, not self-declared"
+     to four lines. They take the full row; only the artwork pairs up. */
   .izfg-stat {
     grid-column: 1 / -1;
     padding: var(--sp-5);
