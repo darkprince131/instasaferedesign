@@ -140,6 +140,23 @@ export const REDIRECTS: Redirect[] = [
      root path to redirect there. No trailing slash on this destination:
      it is a file, and Next's trailing-slash rule skips /.well-known/. */
   { source: "/security.txt", destination: "/.well-known/security.txt", permanent: true },
+
+  /* APP LINKS. Android and iOS both fetch an association file to decide
+     whether this domain may hand credentials to the InstaSafe app, and
+     both look for it under /.well-known/. The bare root paths are what
+     older builds of the apps ask for, so they redirect to the real file
+     rather than 404 and silently break autofill. Same no-trailing-slash
+     reason as security.txt above: these are files.
+
+     These two lived as an uncommitted edit on the production box until
+     2026-12-04 — the next deploy that reset the tree would have taken
+     the redirects out from under the apps. */
+  { source: "/assetlinks.json", destination: "/.well-known/assetlinks.json", permanent: true },
+  {
+    source: "/apple-app-site-association",
+    destination: "/.well-known/apple-app-site-association",
+    permanent: true,
+  },
 ];
 
 

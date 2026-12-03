@@ -128,6 +128,10 @@ export const SHIPPED: ReadonlySet<string> = new Set([
      real — and the footer has to be allowed to link it, which the link
      audit gates on this list. */
   "/support",
+  /* Exposure Check: a tool URL with queries of its own. Off this list
+     between 2026-11-20 and 2026-12-04, while the route existed only in
+     the working tree and production answered 404. */
+  "/research/exposure-check",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

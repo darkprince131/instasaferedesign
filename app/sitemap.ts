@@ -108,6 +108,11 @@ const BESPOKE = [
      advertised like one. A nav link to a URL the sitemap withholds is
      the worst of both. */
   "/conditional-access",
+  /* Exposure Check. Pulled from this list on 2026-11-20 because the
+     sitemap was advertising a URL production answered 404 for — the
+     route was still untracked work. The route ships in the same commit
+     as this line, so the withdrawal ends here. */
+  "/research/exposure-check",
 ];
 
 const PRIORITY: Record<string, number> = {

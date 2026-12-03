@@ -103,6 +103,7 @@ const EXTRA: { head: string; links: { label: string; href: string }[] }[] = [
       { label: "VPN alternative", href: "/vpn-alternative/" },
       { label: "Conditional access", href: "/conditional-access/" },
       { label: "Find your login page", href: "/login/" },
+      { label: "Check what you expose", href: "/research/exposure-check/" },
       { label: "Windows logon MFA", href: "/multifactor-authentication/windows-login/" },
       { label: "SSO, timed against a password", href: "/zero-trust-features/single-sign-on/login-race/" },
     ],

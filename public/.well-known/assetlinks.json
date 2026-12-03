@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.instasafe.isa",
+      "sha256_cert_fingerprints": 
+      ["F1:5E:78:1E:83:15:82:E0:1A:99:B6:97:AB:24:0F:44:DE:ED:AF:BC:2F:24:47:5F:63:82:42:8D:F9:D7:CA:85"]
+    }
+  }
+]
+
