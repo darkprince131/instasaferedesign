@@ -8,6 +8,9 @@ import { CondAccessPage } from "@/components/izpages/condaccess/CondAccessPage";
    the whole dependency list, which is the point. */
 import "@/components/home2/iz-system.css";
 import "@/components/home2/home2.css";
+/* the shared nav and footer grid bring their own sheets */
+import "@/components/home2/izgrid.css";
+import "@/components/home2/izfootergrid.css";
 import "@/components/izpages/condaccess/condaccess.css";
 import "@/components/izpages/condaccess/condaccess-hero.css";
 import "@/components/izpages/condaccess/condaccess-glass.css";

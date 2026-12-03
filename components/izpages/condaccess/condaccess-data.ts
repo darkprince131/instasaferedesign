@@ -57,7 +57,7 @@
 
 /* ── the hero fact strip ─────────────────────────────────────── */
 export const STRIP: ReadonlyArray<{ n: string; k: string }> = [
-  { n: "Three", k: "ways to establish the device, used together or alone" },
+  { n: "Device", k: "established by binding, by management enrolment, or by agent posture" },
   { n: "Any", k: "application that speaks SAML, whichever suite it belongs to" },
   { n: "Before", k: "the session exists, not after it has opened" },
 ];
@@ -358,7 +358,7 @@ export const FAQ: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: "What about devices with nothing installed at all?",
-    a: "Three conditions are still enforceable at the gateway: a known serial number, a trusted address range and a permitted location. Fewer checks are available this way than with the agent, which is the honest trade-off for installing nothing. Device posture specifically needs the agent.",
+    a: "A known serial number, a trusted address range and a permitted location are all still enforceable at the gateway. Fewer checks are available this way than with the agent, which is the honest trade-off for installing nothing. Device posture specifically needs the agent.",
   },
   {
     q: "What exactly counts as compliant?",

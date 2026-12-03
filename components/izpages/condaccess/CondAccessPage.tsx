@@ -15,6 +15,8 @@ import {
 } from "@phosphor-icons/react";
 
 import { izFontVars } from "@/lib/iz-fonts";
+import { IzNav } from "@/components/home2/IzNav";
+import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import type { Phase } from "./CondAccessGlass";
 import { CondAccessBelt } from "./CondAccessBelt";
 import { CondAccessHero } from "./CondAccessHero";
@@ -84,7 +86,9 @@ import {
 type Theme = "dark" | "paper";
 
 const DEMO = "/book-a-demo/";
-const SALES = "/contact/";
+/* /contact/ is a 404. The live page is /contact-us/, which is what the
+   footer and every other CTA on the site use. */
+const SALES = "/contact-us/";
 
 export function CondAccessPage() {
   const [theme, setTheme] = useState<Theme>("paper");
@@ -94,42 +98,11 @@ export function CondAccessPage() {
       setTheme(t === "dark" ? "dark" : "paper");
     } catch {}
   }, []);
-  const flip = () => {
-    const next: Theme = theme === "dark" ? "paper" : "dark";
+  const onThemeChange = useCallback((next: Theme) => {
     setTheme(next);
     try {
       localStorage.setItem("is-theme", next);
     } catch {}
-  };
-
-  /* THE BAR CROSSES A BLACK HERO AND THEN PAPER, so it reports where
-     it is and takes its colours from that. */
-  const [overHero, setOverHero] = useState(true);
-  useEffect(() => {
-    const hero = document.querySelector(".cah");
-    if (!hero) return;
-
-    /* the plate runs UNDER the bar, so the bar's height is measured
-       and handed to CSS rather than assumed: it is set by the lockup
-       and the gutter padding, not by a constant */
-    const bar = document.querySelector(".ca-bar") as HTMLElement | null;
-    const measure = () => {
-      if (!bar) return;
-      document.documentElement.style.setProperty("--ca-bar-h", `${Math.round(bar.offsetHeight)}px`);
-    };
-    measure();
-    const bro = bar ? new ResizeObserver(measure) : null;
-    if (bar && bro) bro.observe(bar);
-
-    const io = new IntersectionObserver((es) => setOverHero(es[0]?.isIntersecting ?? false), {
-      rootMargin: "-58px 0px 0px 0px",
-      threshold: 0,
-    });
-    io.observe(hero);
-    return () => {
-      io.disconnect();
-      bro?.disconnect();
-    };
   }, []);
 
   const [phase, setPhase] = useState<Phase>("idle");
@@ -182,36 +155,21 @@ export function CondAccessPage() {
 
   return (
     <div className={`iz ca ${izFontVars}`} data-theme={theme} data-system="orange">
-      {/* ──────────────── SLIM BAR ──────────────── */}
-      <header className="ca-bar" data-over={overHero ? "hero" : undefined}>
-        <div className="ca-bar-in">
-          <a href="https://www.instasafe.com/" className="ca-lockup" aria-label="InstaSafe">
-            <img
-              src={
-                theme === "dark" || overHero
-                  ? "/brand/instasafe-lockup-white.svg"
-                  : "/brand/instasafe-lockup-black.svg"
-              }
-              alt="InstaSafe"
-              width={132}
-              height={26}
-            />
-          </a>
-          <div className="ca-bar-right">
-            <button
-              type="button"
-              className="ca-theme"
-              onClick={flip}
-              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            >
-              {theme === "dark" ? <Sun size={15} weight="fill" /> : <Moon size={15} weight="fill" />}
-            </button>
-            <a href={DEMO} className="iz-btn iz-btn-pri iz-btn-sm" data-cta="conditional_access_bar">
-              Book a demo
-            </a>
-          </div>
-        </div>
-      </header>
+      {/* THE SHARED NAV, OVER THE PLATE.
+          This page used to carry a bespoke slim bar, because it was
+          built to be lifted onto its own domain and site furniture
+          would not travel. It is linked from the mega menu and the
+          footer now, so a reader arrives here from the site and needs
+          the way back that every other page gives them.
+
+          `overlay` + `overlayInk="light"` is the industry-hero
+          arrangement: transparent with white ink over the dark plate,
+          solid once scrolled. It replaces the hand-rolled bar, its
+          IntersectionObserver and the measured --ca-bar-h that pulled
+          the hero up underneath it — .iz-nav-overlay is fixed, so it
+          takes no layout space and the plate starts at the top on its
+          own. */}
+      <IzNav theme={theme} onThemeChange={onThemeChange} overlay overlayInk="light" />
 
       <CondAccessHero />
 
@@ -237,7 +195,7 @@ export function CondAccessPage() {
           <div className="ca-head">
             <span className="iz-ey">What a sign-in proves</span>
             <h2 className="ca-h2">
-              Three things a valid credential <em>cannot tell you</em>
+              What a valid credential <em>cannot tell you</em>
             </h2>
           </div>
           <div className="ca-gaps">
@@ -350,8 +308,9 @@ export function CondAccessPage() {
               A rule about a device needs <em>a device it recognises</em>
             </h2>
             <p className="ca-sub">
-              There are three ways to get one, and which you use is decided by whose hardware it is
-              rather than by preference. Most estates need more than one: a managed laptop and a
+              It comes from binding, from management enrolment, or from an agent reading the
+              machine's state, and which you use is decided by whose hardware it is rather than by
+              preference. Most estates need more than one: a managed laptop and a
               contractor's own machine cannot be established the same way, and refusing the
               contractor outright is how a policy gets switched off by a frustrated executive.
             </p>
@@ -413,7 +372,7 @@ export function CondAccessPage() {
           <div className="ca-head">
             <span className="iz-ey">Nothing on the device</span>
             <h2 className="ca-h2">
-              Three conditions that need <em>no agent and no enrolment</em>
+              Serial number, address range, location. <em>Nothing installed.</em>
             </h2>
             <p className="ca-sub">
               Auditors, a board member on a personal tablet, a contractor for one afternoon: the
@@ -584,7 +543,7 @@ export function CondAccessPage() {
           <div className="ca-head">
             <span className="iz-ey">What changes</span>
             <h2 className="ca-h2">
-              Four things, one of which is <em>an inventory you did not have</em>
+              What changes, including <em>an inventory you did not have</em>
             </h2>
           </div>
           <div className="ca-gaps ca-gaps-4">
@@ -689,13 +648,7 @@ export function CondAccessPage() {
         </div>
       </section>
 
-      <footer className="ca-foot">
-        <div className="ca-wrap ca-foot-in">
-          <span>InstaSafe Technologies</span>
-          <span className="ca-foot-sep" aria-hidden="true" />
-          <span>Conditional access for managed, bound and unmanaged devices</span>
-        </div>
-      </footer>
+      <IzFooterGrid />
     </div>
   );
 }

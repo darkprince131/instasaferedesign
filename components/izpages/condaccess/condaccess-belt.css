@@ -346,7 +346,9 @@
 }
 .cab-badge-label {
   font-family: var(--body);
-  font-size: 11.5px;
+  /* the floor is 12px for anything a visitor reads; this is page
+     chrome, not the simulated screen inside the machine */
+  font-size: var(--fs-label);
   color: var(--tx-mute);
 }
 .cab-badge-pill {
@@ -374,7 +376,7 @@
   padding: 0 12px 0 10px;
   background: #ffe1d3;
   color: #d9430f;
-  font-size: 11px;
+  font-size: var(--fs-mono-xs);
 }
 .cab-pct[data-bad="yes"] {
   background: color-mix(in srgb, var(--deny) 22%, #fff);
