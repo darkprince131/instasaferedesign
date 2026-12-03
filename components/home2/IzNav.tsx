@@ -61,7 +61,6 @@ function LoginCard({ compact = false }: { compact?: boolean }) {
           className={`iz-login-card is-${p.accent}${compact ? " is-compact" : ""}`}
           href={p.href}
         >
-          <span className="iz-login-art">{p.art}</span>
           <b className="iz-login-name">{p.name}</b>
           <span className="iz-login-desc">{p.desc}</span>
           <span className="iz-login-go" aria-hidden="true">Log in →</span>
@@ -332,7 +331,7 @@ export function IzNav({
   return (
     <header
       ref={headerRef}
-      className={`iz-nav${overlay ? " iz-nav-overlay" : ""}${overlay && overlayInk === "light" ? " is-lightink" : ""}${solid || menu ? " is-solid" : ""}${open ? " is-open" : ""}`}
+      className={`iz-nav${overlay ? " iz-nav-overlay" : ""}${overlay && overlayInk === "light" ? " is-lightink" : ""}${solid || menu || login ? " is-solid" : ""}${open ? " is-open" : ""}`}
       onMouseLeave={closeMenu}
     >
       <div className="iz-wrap iz-nav-in">
@@ -343,7 +342,7 @@ export function IzNav({
           href="/"
           className="iz-mark"
           aria-label="InstaSafe home"
-          data-theme={overlay && overlayInk === "light" ? (solid || menu || open ? theme : "dark") : undefined}
+          data-theme={overlay && overlayInk === "light" ? (solid || menu || open || login ? theme : "dark") : undefined}
         >
           <Logo height={44} />
         </a>

@@ -25,7 +25,13 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  min-height: clamp(560px, 92svh, 900px);
+  /* FULL VIEWPORT. It was clamp(560px, 92svh, 900px): the 900px ceiling
+     left a strip of the next section showing on any window taller than
+     that, and 92svh left a gap on every other. The nav is fixed and
+     takes no layout space, so the plate owns the whole first screen.
+     The floor stays, for a short laptop window where 100svh would crush
+     the copy. */
+  min-height: max(560px, 100svh);
   display: grid;
   align-items: center;
   background: #06070a;

@@ -479,9 +479,15 @@
   top: calc(100% + 14px);
   right: 0;
   display: grid;
-  grid-template-columns: repeat(2, 236px);
-  gap: var(--sp-3);
-  padding: var(--sp-3);
+  /* THE PORTALS TAKE THE LEAST ROOM THEY CAN. Two 236px squares with an
+     illustration each made the dropdown the tallest thing on the page,
+     and the visitor who does not know which product their company
+     bought — the one this menu exists for — had to read past both of
+     them to find the line that answers it. The cards are now rows, the
+     panel is about half as deep, and the weight is on the find link. */
+  grid-template-columns: repeat(2, 168px);
+  gap: var(--sp-2);
+  padding: var(--sp-2);
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-md);
@@ -500,8 +506,12 @@
    would otherwise set the colour. */
 .iz a.iz-login-find {
   grid-column: 1 / -1;
-  padding: var(--sp-3);
-  font-size: var(--fs-sm);
+  /* THE REASON THIS MENU EXISTS. An end user of a customer has never
+     been told which product their company bought, so the line that
+     answers it gets more room than either card, not less. */
+  display: block;
+  padding: var(--sp-4) var(--sp-3);
+  font-size: var(--fs-body-sm);
   line-height: 1.45;
   color: var(--tx-dim);
   text-decoration: none;
@@ -510,7 +520,15 @@
   border-radius: var(--r-sm);
   transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.iz a.iz-login-find b { color: var(--tx); font-weight: 600; }
+.iz a.iz-login-find b {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--disp);
+  font-size: var(--fs-h3-sm, 17px);
+  color: var(--tx);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
 .iz a.iz-login-find:hover { border-color: var(--orange-text); color: var(--tx); }
 .iz a.iz-login-find:hover b { color: var(--orange-text); }
 
@@ -521,13 +539,19 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  aspect-ratio: 1 / 1;
-  padding: var(--sp-4);
+  gap: 1px;
+  /* no aspect-ratio: the card is as tall as its three lines */
+  padding: var(--sp-3);
   border: 1px solid var(--line-strong);
+  /* THE ACCENT CARRIES THE DIFFERENCE now that the scenes are gone.
+     A bar down the leading edge in the product's own colour, plus the
+     name in it: orange for ZTA, purple for i365, the same pairing the
+     scenes used. Visible without being read. */
+  border-left: 3px solid var(--lg-accent);
   border-radius: var(--r-sm);
   background: var(--bg);
-  transition: border-color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
 }
 .iz-login-card.is-purple { --lg-accent: #652c8f; }
 .iz[data-theme="dark"] .iz-login-card.is-purple { --lg-accent: #b18cff; }
@@ -607,21 +631,16 @@
    square. Without them the flex item's automatic minimum size is the
    uncropped scene, that beats the card's aspect-ratio, and the cards
    grow into portraits. */
-.iz-login-art {
-  color: var(--lg-accent);
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: calc(var(--sp-4) * -1) -8px var(--sp-1);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-}
-.iz-login-art svg { width: 100%; height: auto; flex: none; display: block; }
+/* the portal scenes were removed from the dropdown and the sheet:
+   .iz-login-art no longer renders. iz-login-scenes.tsx still holds
+   the geometry if it is ever wanted somewhere with room for it. */
 /* 22px display type was inheriting the body's 1.68 leading and eating
    13px of the art's room for a single word */
-.iz-login-name { font-family: var(--disp); font-size: 22px; line-height: 1.1; font-weight: 650; letter-spacing: -0.01em; color: var(--lg-accent); }
-.iz-login-desc { font-size: var(--fs-sm); line-height: 1.4; color: var(--tx-dim); }
+.iz-login-name { font-family: var(--disp); font-size: 19px; line-height: 1.15; font-weight: 650; letter-spacing: -0.01em; color: var(--lg-accent); }
+.iz-login-desc { font-size: var(--fs-label); line-height: 1.35; color: var(--tx-dim); }
 .iz-login-go { font-family: var(--mono); font-size: var(--fs-mono-xs); line-height: 1.25; letter-spacing: var(--ls-mono); color: var(--tx-mute); margin-top: var(--sp-2); }
+/* the accent reaches the whole card on hover, not just its edge */
+.iz-login-card:hover { background: color-mix(in srgb, var(--lg-accent) 7%, var(--bg)); }
 .iz-login-card:hover .iz-login-go { color: var(--lg-accent); }
 
 /* ---- mobile sheet ---- */
@@ -632,12 +651,6 @@
   margin: var(--sp-4) 0 0;
 }
 .iz-login-card.is-compact { aspect-ratio: auto; padding: var(--sp-3); }
-/* The sheet card is free to grow, so the scene runs uncropped at the
-   card's own width — 96px of a scene this dense was a smudge. */
-.iz-login-card.is-compact .iz-login-art {
-  overflow: visible;
-  margin: calc(var(--sp-3) * -1) calc(var(--sp-3) * -1) var(--sp-1);
-}
 
 /* desktop-only dropdown; the sheet carries the cards on mobile */
 @media (max-width: 920px) {
