@@ -1509,6 +1509,23 @@
 }
 .izso--tech { --izdn-w: 168px; }
 
+/* THE RAIL LEAVES WHEN THE FOOTER ARRIVES — see IzDocNav.tsx. Visibility
+   as well as opacity, so the links underneath are reachable by keyboard
+   and not just visible. */
+.izdn.is-away {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s var(--ease-out), visibility 0s linear 0.18s;
+}
+.izdn {
+  transition: opacity 0.18s var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .izdn,
+  .izdn.is-away { transition: none; }
+}
+
 /* THE PAGE MAKES ROOM; THE RAIL DOES NOT STEAL IT.
 
    First attempt put the rail in the existing left gutter. At 1440

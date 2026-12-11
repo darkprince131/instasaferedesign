@@ -34,7 +34,7 @@ const result = {
       cls: "VPN",
       clsLabel: "Remote access / VPN gateway",
       bucket: "REMOVES",
-      bucketLabel: "InstaSafe removes this",
+      bucketLabel: "Can come off the internet",
       bucketClaim: "…",
       confidence: "high",
       evidence: ["set-cookie matches SVPNCOOKIE"],
@@ -87,9 +87,9 @@ test("no response content survives the record", () => {
 
 test("the headline leads with the REMOVES count", () => {
   const h = headlineFor({ removes: 4, depends: 1, notOurs: 1, unidentified: 2 });
-  assert.equal(h.head, "4 surfaces InstaSafe would remove.");
-  assert.ok(h.sub.includes("1 more depends on who needs it."));
-  assert.ok(h.sub.includes("1 is not ours to fix."));
+  assert.equal(h.head, "4 of these can come off the internet.");
+  assert.ok(h.sub.includes("1 more depends on who signs in there."));
+  assert.ok(h.sub.includes("1 is meant to be public."));
   /* Eight findings in total, and the number eight appears nowhere: a
      total implies we act on all of it. */
   assert.ok(!`${h.head} ${h.sub}`.includes("8"));
@@ -97,19 +97,19 @@ test("the headline leads with the REMOVES count", () => {
 
 test("one surface is singular", () => {
   const h = headlineFor({ removes: 1, depends: 0, notOurs: 0, unidentified: 0 });
-  assert.equal(h.head, "1 surface InstaSafe would remove.");
+  assert.equal(h.head, "1 of these can come off the internet.");
 });
 
 test("zero REMOVES says so rather than inflating", () => {
   const h = headlineFor({ removes: 0, depends: 2, notOurs: 1, unidentified: 0 });
-  assert.equal(h.head, "Nothing here that ZTNA would remove.");
-  assert.ok(h.sub.includes("2 more depend on who needs it."));
-  assert.ok(h.sub.includes("1 is not ours to fix."));
+  assert.equal(h.head, "Nothing here only your own people use.");
+  assert.ok(h.sub.includes("2 more depend on who signs in there."));
+  assert.ok(h.sub.includes("1 is meant to be public."));
 });
 
 test("unidentified prompts are named as uncounted", () => {
   const h = headlineFor({ removes: 2, depends: 0, notOurs: 0, unidentified: 3 });
-  assert.ok(h.sub.includes("not counted"));
+  assert.ok(h.sub.includes("Not counted"));
 });
 
 /* ---------- the page copy still says what the store does ---------- */

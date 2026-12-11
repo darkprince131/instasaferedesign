@@ -13,7 +13,26 @@ import "@/components/home2/home2.css";
    one bloom come from the site's system rather than from a second copy
    of it in this page's own sheet. */
 import "@/components/home2/izgrid.css";
+import "@/components/scaffold/scaffold.css";
+import "@/components/dev/mechanism-emblem.css";
 import "@/components/home2/iz-backdrops.css";
+/* The site furniture this page now runs: the nav bar, the floating
+   scroll rail and the footer grid. A page that renders IzFooterGrid
+   without izfootergrid.css gets an unstyled list of every link on the
+   site, which is the loudest version of this trap. */
+import "@/components/home2/iznav.css";
+/* The technical-page layout: IzDocNav's rail and the `.izso--tech`
+   inset that makes room for it, shared with the GitLab and USB pages
+   rather than copied. */
+import "@/components/izpages/solutions/solutions.css";
+import "@/components/home2/izfootergrid.css";
+/* IzAnswerStrip's sheet, and the answer-art sheet its drawing inherits
+   from. answers.css is per-route on this site, so a page that renders
+   an explainer without importing both gets an unstyled block and a
+   blank illustration — the trap the outcomes pages hit twice. */
+import "@/components/home2/iznewblocks.css";
+import "@/components/izoutcomes/illustrations.css";
+import "@/components/izanswer/answers.css";
 import "@/components/izpages/exposure/exposure.css";
 
 /* ============================================================

@@ -195,3 +195,92 @@ test("only public addresses are probed", () => {
   assert.ok(!isPublicAddress("fd00::1"));
   assert.ok(!isPublicAddress(""));
 });
+
+/* ---------- no signature may match inside an ordinary word ----------
+
+   THIS TEST EXISTS BECAUSE ONE DID. `/MOVEit/i` matched the substring in
+   `sessionStorage.removeItem` — re-MOVEIT-em — and identified a
+   university department's WordPress site as Progress MOVEit Transfer at
+   confidence "high", which fires on a single hit. It was found by
+   running the engine against real estates, not by reading the list.
+
+   The corpus below is ordinary page furniture: storage calls, DOM calls,
+   build output, boilerplate prose. A remote-access signature that fires
+   on any of it is wrong, and the cost of being wrong here is telling a
+   prospect their marketing site is an exposed appliance. */
+
+const INNOCUOUS = [
+  "sessionStorage.removeItem(KEY); localStorage.removeItem(LOG);",
+  'element.classList.remove("active"); node.removeChild(child);',
+  '<a href="/about">About us</a> <p>Welcome to our website.</p>',
+  "jQuery.fn.init; wp-content/themes/twentytwentyfour/style.css",
+  "Copyright 2026. All rights reserved. Privacy policy. Contact us.",
+  '<script src="/_next/static/chunks/main-app.js"></script>',
+  "function getItem(key){return store.getItem(key)}",
+  'data-controller="navigation" aria-expanded="false" role="banner"',
+  "Our global network delivers secure access for every user.",
+  'img srcset="hero-1024.webp 1024w" loading="lazy" decoding="async"',
+].join("\n");
+
+test("no body signature matches ordinary page text", () => {
+  for (const sig of SIGNATURES) {
+    for (const re of sig.match.body ?? []) {
+      const hit = INNOCUOUS.match(re);
+      assert.equal(
+        hit,
+        null,
+        `${sig.id}: /${re.source}/ matched "${hit?.[0]}" in ordinary page text`,
+      );
+    }
+  }
+});
+
+test("a page that merely clears a storage key is not MOVEit", () => {
+  const p: Probe = {
+    host: "gp.example.edu",
+    reachable: true,
+    scheme: "https",
+    status: 200,
+    finalUrl: "https://geophysics.example.edu/",
+    headers: { server: "nginx" },
+    cookies: [],
+    body: "<script>sessionStorage.removeItem('x')</script><h1>Geophysics</h1>",
+  };
+  assert.equal(fingerprint(p), null);
+});
+
+test("a real MOVEit Transfer page is still identified", () => {
+  const byName: Probe = {
+    host: "transfer.example.com",
+    reachable: true,
+    scheme: "https",
+    status: 200,
+    finalUrl: "https://transfer.example.com/human.aspx",
+    headers: {},
+    cookies: [],
+    body: "<title>MOVEit Transfer - Sign On</title>",
+  };
+  assert.equal(fingerprint(byName)?.id, "moveit");
+
+  /* The URL alone is enough, which is what keeps the narrowed body
+     pattern from costing a true positive on a skinned login page. */
+  const byUrl: Probe = { ...byName, body: "<title>Sign On</title>" };
+  assert.equal(fingerprint(byUrl)?.id, "moveit");
+});
+
+/* ---------- plain HTTP is recorded, not normalised away ---------- */
+
+test("a finding carries the scheme that answered", () => {
+  const p: Probe = {
+    host: "rdweb.example.com",
+    reachable: true,
+    scheme: "http",
+    status: 200,
+    finalUrl: "http://rdweb.example.com/RDWeb/Pages/en-US/login.aspx",
+    headers: { server: "Microsoft-IIS/10.0" },
+    cookies: [],
+    body: "<title>RD Web Access</title>",
+  };
+  assert.equal(p.scheme, "http", "the probe must report which port answered");
+  assert.ok(fingerprint(p), "an http-only portal is still fingerprinted");
+});

@@ -20,28 +20,36 @@ export const BUCKETS: Record<
   Bucket,
   { label: string; claim: string; tone: "primary" | "neutral" | "muted" }
 > = {
+/* THE SUBJECT OF EVERY LABEL IS THE CUSTOMER, NOT US.
+
+   These used to read "InstaSafe removes this", which lands as InstaSafe
+   taking something away from you — a vendor doing something to your
+   estate. The GitLab page never makes that mistake: it says "Hide
+   self-hosted servers" and "Take GitLab and GitHub off the internet".
+   The customer acts, the customer gains, and the product is how. Same
+   facts, and nobody reads it as a threat. */
   REMOVES: {
-    label: "InstaSafe removes this",
+    label: "Can come off the internet",
     claim:
-      "Only your own people need to reach this. Behind ZTNA it stops having a public address at all.",
+      "Only your own people sign in here. Behind ZTNA it keeps working for them and stops answering everybody else.",
     tone: "primary",
   },
   DEPENDS: {
-    label: "Depends who needs it",
+    label: "Depends who signs in",
     claim:
-      "If only employees use this, ZTNA removes it. If customers or partners sign in here, it has to stay reachable, and that part is not ours to fix.",
+      "Staff only, and this can come off the internet too. If customers or partners sign in here, it stays public — that is the job it does.",
     tone: "neutral",
   },
   NOT_OURS: {
-    label: "Not ours to fix",
+    label: "Meant to be public",
     claim:
-      "This has to be publicly reachable to do its job. We are flagging it for completeness, not selling against it.",
+      "This needs a public address to do its job. Listed so the picture is complete.",
     tone: "muted",
   },
   UNIDENTIFIED: {
-    label: "Unidentified",
+    label: "Not identified",
     claim:
-      "A credential prompt we could not attribute to a product. Worth a look internally; we are not counting it as a finding.",
+      "Something here asks for a password and we will not guess the product. Worth a look. Not counted.",
     tone: "muted",
   },
 };
@@ -363,7 +371,7 @@ export const SIGNATURES: Signature[] = [
   },
 
   /* ---------- bucket: DEPENDS — the audience decides whether we can claim
-     it. Employees only and ZTNA removes it; customers or partners sign in
+     it. Staff only and it can come off the internet; customers or partners sign in
      here and it stays, and we say so. */
 
   {
@@ -389,7 +397,17 @@ export const SIGNATURES: Signature[] = [
     cls: "FILE",
     bucket: "DEPENDS",
     confidence: "high",
-    match: { body: [/MOVEit/i], finalUrl: [/human\.aspx/i] },
+    /* THE BARE PRODUCT NAME WAS A LIABILITY. `/MOVEit/i` matches the
+       substring inside `sessionStorage.removeItem` — re-MOVEIT-em — so
+       any page whose JavaScript clears a storage key was identified as
+       Progress MOVEit Transfer at confidence "high", which fires on a
+       single hit. It was caught against a real university department
+       site. A product name short enough to live inside an ordinary word
+       needs the word that follows it, or a token nobody else uses. */
+    match: {
+      body: [/MOVEit\s*(Transfer|DMZ|Automation|Cloud)/i, /MOVEitISAPI/i],
+      finalUrl: [/human\.aspx/i],
+    },
     context:
       "MOVEit Transfer was the entry point for one of the largest mass-exploitation events on record.",
   },

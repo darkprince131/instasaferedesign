@@ -444,3 +444,194 @@
    eye lands on the verdict before it reads a single check */
 .iz-ans--plat .apf-dec-chip { fill: var(--orange); }
 .iz-ans--plat .apf-dec .a-glyph { stroke: var(--btn-ink); stroke-width: 1.7; }
+
+/* ============================================================
+   AnswerPatchedDoor's surfaces (.iz-ans--door).
+
+   A wall with a door in it, drawn three times. The panels are
+   deliberately identical: the reader is meant to compare them, so
+   anything that differs between two panels is doing argumentative
+   work and everything else must not move.
+
+   THE PANEL FILL IS LOAD-BEARING. This figure sits on a page that
+   carries the site's macro lattice, and without an opaque surface the
+   grid rails read straight through the drawing — which is what the
+   first cut shipped. .ad-panel is that surface.
+   ============================================================ */
+
+.iz-ans--door .ad-panel {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1.1;
+}
+.iz-ans--door .ad-title {
+  fill: var(--surface-2);
+}
+.iz-art.iz-ans--door .ad-title-t {
+  fill: var(--tx-dim);
+  letter-spacing: 0.14em;
+}
+.iz-art.iz-ans--door .ad-cap {
+  fill: var(--tx);
+  letter-spacing: 0.08em;
+}
+.iz-ans--door .ad-cap-ink .a-glyph {
+  stroke: var(--accent);
+}
+
+/* ---------- the public side ----------
+   Discs, not bare glyphs. At 10px a stick figure on a white field is
+   a smudge; on a filled disc at 20px it reads as a person from across
+   the room, which is the test. */
+.iz-ans--door .ad-who {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+  stroke-width: 1.1;
+}
+.iz-ans--door .ad-who-ink .a-glyph {
+  stroke: var(--tx-dim);
+}
+
+/* ---------- the reach ----------
+   IDENTICAL in panels one and two. That is the point of the figure:
+   you changed the lock, and this line did not move. */
+.iz-ans--door .ad-reach {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.iz-ans--door .ad-reach-head {
+  fill: var(--accent);
+  stroke: none;
+}
+.iz-ans--door .ad-reach-dead {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+}
+/* Red, and deliberately so. The cross sits on the CALLERS' line, not
+   on the gateway: it marks their attempt failing, which is the good
+   outcome, and the green strip directly under it says so. */
+.iz-ans--door .ad-no line {
+  stroke: var(--deny);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* ---------- the wall and the door ---------- */
+.iz-ans--door .ad-wall {
+  fill: var(--tx);
+}
+/* NOT --surface: that is the panel's own fill, so the door vanished
+   into the card behind it and only its outline survived. It has to be
+   a material of its own. */
+.iz-ans--door .ad-door {
+  fill: color-mix(in srgb, var(--tx) 9%, var(--surface));
+  stroke: var(--tx);
+  stroke-width: 1.6;
+}
+/* the one thing that changes between panel one and panel two */
+.iz-ans--door .ad-door--new {
+  fill: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  stroke: var(--accent);
+}
+/* THE OLD LOCK IS MUTED, NOT RED. A red lock reads as "this host is
+   exploitable", and nothing on this page is allowed to say that. The
+   red in this figure is on reachability, which is the only claim the
+   tool makes. */
+/* --tx-dim, not --tx-mute: mute does not clear AA anywhere on this
+   site, and this is the lock the reader is meant to compare against
+   the orange one. */
+.iz-ans--door .ad-lock-old .a-glyph {
+  stroke: var(--tx-dim);
+}
+.iz-ans--door .ad-lock-new .a-glyph {
+  stroke: var(--accent);
+}
+
+/* ---------- panel three: who is still getting in ---------- */
+.iz-ans--door .ad-in {
+  fill: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+.iz-ans--door .ad-in-ink .a-glyph {
+  stroke: var(--accent);
+}
+
+/* ---------- the three words that carry the argument ---------- */
+.iz-art.iz-ans--door .ad-foot {
+  fill: var(--tx);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- the verdict strips ----------
+   Two the same, then a break. Read as a row of three, the repetition
+   is the finding. */
+.iz-ans--door .ad-strip--no {
+  fill: var(--deny-bg);
+}
+.iz-ans--door .ad-strip--ok {
+  fill: var(--allow-bg);
+}
+.iz-art.iz-ans--door .ad-strip-t {
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+.iz-art.iz-ans--door .ad-strip-t--no {
+  fill: var(--deny);
+}
+.iz-art.iz-ans--door .ad-strip-t--ok {
+  fill: var(--allow);
+}
+
+.iz[data-theme="paper"] .iz-ans--door .ad-panel {
+  filter: drop-shadow(0 6px 14px rgba(24, 18, 10, 0.08));
+}
+.iz-ans--door .ad-knob {
+  fill: var(--tx-dim);
+}
+.iz-ans--door .ad-knob--new {
+  fill: var(--accent);
+}
+
+/* One drawing, two arrangements. Three across while there is room for
+   three across; three down once there is not. Only one is ever in the
+   accessibility tree — the stacked copy is aria-hidden, so a screen
+   reader gets the description once. */
+/* 900, measured, not guessed. The page's measure caps at 810px, which
+   puts the wide layout at 0.84 and its labels at 12.7px. Below roughly
+   900 the measure starts tracking the viewport again: at 800 the
+   figure is 700 wide and the labels fall to 10.9px, under the site's
+   12px floor. So the wide layout runs exactly as far as it stays
+   legible, and stacks from there. */
+.iz-ans--door.ad-tall { display: none; }
+@media (max-width: 900px) {
+  .iz-ans--door.ad-wide { display: none; }
+  .iz-ans--door.ad-tall {
+    display: block;
+    /* CAP IT. `.iz-art` is width:100%, and the stacked drawing is only
+       320 units wide, so on a 880px tablet it stretched to 2.4x and
+       put 15px labels on screen at 37px. A drawing scaled up is as
+       wrong as one scaled down; this holds it near 1:1 and centres
+       what is left. */
+    max-width: 380px;
+    margin-inline: auto;
+  }
+}
+
+/* THE STACKED COPY OPTS OUT OF THE PHONE FLOOR. That floor exists for
+   art drawn at ~720 units and shown in a narrow column, where the
+   whole drawing scales to about 0.44 and 15px would land at 7px. The
+   stacked layout is drawn at 320 units and renders at ~0.97, so the
+   floor does not rescue it — it doubles it, and 15px type came out at
+   22px and overran the panels. Drawn near 1:1, it needs its real
+   sizes. */
+@container (max-width: 430px) {
+  .iz-art.iz-ans.ad-tall .an-sm {
+    font-size: 15px;
+  }
+  .iz-art.iz-ans.ad-tall .an-tight {
+    font-size: 13px;
+  }
+}

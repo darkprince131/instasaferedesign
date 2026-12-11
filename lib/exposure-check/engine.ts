@@ -2,8 +2,9 @@
  * lib/exposure-check/engine.ts — the Exposure Check engine.
  *
  * DOES:   DNS-over-HTTPS discovery, certificate-transparency enrichment,
- *         ONE unauthenticated GET per live host, product fingerprinting,
- *         bucket classification.
+ *         ONE unauthenticated GET per live host over HTTPS — and, only
+ *         where nothing answered there, ONE more over plain HTTP —
+ *         product fingerprinting, bucket classification.
  *
  * NEVER:  port scans, path enumeration, payloads, auth attempts,
  *         vulnerability assertions.
@@ -23,6 +24,7 @@
 
 import { lookup as dnsLookup } from "node:dns";
 import { Resolver } from "node:dns/promises";
+import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
 import type { LookupFunction } from "node:net";
 
@@ -62,6 +64,15 @@ export const CONFIG = {
 export interface Probe {
   host: string;
   reachable: boolean;
+  /**
+   * Which of the two default web ports answered.
+   *
+   * "http" IS ITSELF PART OF THE FINDING. A login page that answers on
+   * plain HTTP is not a lesser exposure than one on HTTPS — the
+   * credentials it asks for cross the network in clear text. The result
+   * says so rather than quietly normalising it away.
+   */
+  scheme?: "https" | "http";
   status?: number;
   finalUrl?: string;
   headers?: Record<string, string>;
@@ -84,6 +95,12 @@ export interface Finding {
   evidence: string[];
   server: string | null;
   finalUrl: string;
+  /**
+   * Whether the credential prompt answered over TLS or in clear text.
+   * Shown on the card, because a login page on plain HTTP sends what it
+   * collects across the network unencrypted, and that is worth one line.
+   */
+  scheme: "https" | "http";
 }
 
 export interface CheckResult {
@@ -241,7 +258,12 @@ export async function runCheck(domain: string): Promise<CheckResult> {
 
   const probes = await Promise.all(hosts.map((h) => probe(h)));
   const live = probes.filter((p) => p.reachable);
-  trace.push(`${live.length} reachable over https`);
+  const clear = live.filter((p) => p.scheme === "http").length;
+  trace.push(
+    clear === 0
+      ? `${live.length} reachable over https`
+      : `${live.length} reachable — ${clear} of them answering on plain http`,
+  );
 
   /* --- 5. fingerprint, plus the post-probe SaaS check ---------------- */
   const findings: Finding[] = [];
@@ -275,6 +297,7 @@ export async function runCheck(domain: string): Promise<CheckResult> {
       evidence: sig.evidence,
       server: p.headers?.["server"] ?? null,
       finalUrl: p.finalUrl ?? `https://${p.host}/`,
+      scheme: p.scheme ?? "https",
     });
   }
 
@@ -504,7 +527,17 @@ async function certificateTransparency(domain: string): Promise<string[]> {
  * evidence: `/remote/login` and `+CSCOE+` identify a product on their own.
  */
 export async function probe(host: string): Promise<Probe> {
-  let url = `https://${host}/`;
+  /* HTTPS FIRST, ALWAYS, and plain HTTP only where nothing answered on
+     443 at all. Not "where 443 answered badly" — a 403 from a WAF, a 500
+     or an empty 200 are all answers, and retrying them on 80 would be
+     two requests for one host with nothing gained. */
+  const secure = await walk(host, "https");
+  if (secure.reachable) return secure;
+  return walk(host, "http");
+}
+
+async function walk(host: string, scheme: "https" | "http"): Promise<Probe> {
+  let url = `${scheme}://${host}/`;
 
   for (let hop = 0; hop <= CONFIG.MAX_REDIRECTS; hop++) {
     const res = await getOnce(url);
@@ -529,6 +562,11 @@ export async function probe(host: string): Promise<Probe> {
     return {
       host,
       reachable: true,
+      /* The scheme the walk ENDED on, not the one it started on: a
+         portal on 443 that redirects down to 80, and an http host that
+         redirects up to https, are both things that happen, and the
+         result should say where the credential prompt actually is. */
+      scheme: url.startsWith("http://") ? "http" : "https",
       status: res.status,
       finalUrl: url,
       headers: res.headers,
@@ -555,11 +593,22 @@ function getOnce(url: string): Promise<RawResponse | null> {
       resolve(null);
       return;
     }
-    /* Only ever https, and only ever the root path of the host named in
-       the discovery step. A Location header cannot walk this into a path
-       enumeration: the path we request is whatever the host told us to,
-       one hop at a time, which is what a browser does. */
-    if (target.protocol !== "https:") {
+    /* THE TWO DEFAULT WEB PORTS, AND NOTHING ELSE. 443 first, then 80
+       only where 443 said nothing at all. That is not a port scan: it is
+       the pair of ports a browser itself tries when you type a bare
+       hostname, and it is still one request to the root path per port.
+       Every other port stays out of reach, and so does every other
+       scheme — a Location header pointing at ftp:// or file:// ends the
+       walk here rather than being followed.
+
+       WHY HTTP HAD TO BE ADDED. Without it the tool is blind to exactly
+       the host it exists to find. An RD Web page or a router console
+       published on port 80 answered nobody, and the domain came back
+       "unconfirmed" — which a visitor reads as "nothing found". A
+       credential prompt in clear text is a worse exposure than the same
+       prompt over TLS, not a smaller one. */
+    const https = target.protocol === "https:";
+    if (!https && target.protocol !== "http:") {
       resolve(null);
       return;
     }
@@ -571,14 +620,19 @@ function getOnce(url: string): Promise<RawResponse | null> {
       resolve(value);
     };
 
-    const req = httpsRequest(
+    const send = https ? httpsRequest : httpRequest;
+    /* TLS options only mean anything on the https path, and node:http
+       throws nothing for them but ignores them, so keep them off it. */
+    const tls = https
+      ? { servername: target.hostname, rejectUnauthorized: false } // see the note above
+      : {};
+    const req = send(
       {
         hostname: target.hostname,
-        port: target.port ? Number(target.port) : 443,
+        port: target.port ? Number(target.port) : https ? 443 : 80,
         path: `${target.pathname}${target.search}`,
         method: "GET",
-        servername: target.hostname,
-        rejectUnauthorized: false, // see the note above this function
+        ...tls,
         headers: {
           "user-agent": CONFIG.UA,
           accept: "text/html,application/xhtml+xml",
@@ -631,10 +685,18 @@ function getOnce(url: string): Promise<RawResponse | null> {
     );
 
     req.on("timeout", () => {
+      if (process.env.EXPOSURE_DEBUG) console.error("[probe] timeout " + url);
       req.destroy();
       done(null);
     });
-    req.on("error", () => done(null));
+    /* A dead host is the ordinary case here, not an exception, so the
+       error is swallowed. EXPOSURE_DEBUG=1 surfaces it, which is the
+       only way to tell "nothing is listening" apart from "our own
+       request was wrong" while tuning. */
+    req.on("error", (e: NodeJS.ErrnoException) => {
+      if (process.env.EXPOSURE_DEBUG) console.error("[probe] " + (e.code ?? e.message) + " " + url);
+      done(null);
+    });
     req.end();
   });
 }

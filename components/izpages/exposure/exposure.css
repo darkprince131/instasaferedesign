@@ -22,7 +22,6 @@
    ============================================================ */
 
 .xc {
-  --xc-nav: 252px;
   --xc-measure: 860px;
 
   background: var(--bg);
@@ -48,118 +47,33 @@
    The bloom is on the hero section only, not on the wrapper. Inset over
    a page this long it would sit behind body copy for thousands of
    pixels, and an accent wash behind small text costs contrast. */
+/* THE BLOOM SAT ON THE HEADLINE AND ENDED IN A LINE.
+
+   At 50% / 0% / 80% the wash was a peach ellipse centred over the H1
+   and the lede — which iz-backdrops.css warns against in as many words,
+   because an accent wash behind body copy costs contrast — and it was
+   still coloured where `inset: 0` clipped it at the section's bottom
+   edge, so it finished on a visible horizontal band rather than fading
+   out.
+
+   Now it is small, pushed into the top-right corner and up out of the
+   frame, at half the system's default strength. It lights the corner
+   behind the tag row, it is gone long before the section ends, and no
+   word of the headline sits on it. */
 .xc #check {
-  --bloom-x: 50%;
-  --bloom-y: 0%;
-  --bloom-size: 80%;
-}
-
-/* ---------- the rail ---------- */
-
-.xc-nav {
-  position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--xc-nav);
-  padding: var(--sp-8) 0 var(--sp-8) var(--sp-8);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-8);
-  z-index: 50;
-  background: linear-gradient(90deg, var(--bg) 70%, transparent);
-}
-
-.xc-brand {
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--tx-dim);
-}
-.xc-brand b {
-  color: var(--tx);
-  font-weight: 600;
-}
-
-.xc-wordmark {
-  margin-top: var(--sp-3);
-  font-family: var(--disp);
-  font-size: var(--fs-mark);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-.xc-wordmark em {
-  font-style: normal;
-  color: var(--orange);
-}
-
-.xc-navlist {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-}
-.xc-navlist a {
-  display: block;
-  padding: 7px var(--sp-3) 7px 10px;
-  border-left: 2px solid transparent;
-  text-decoration: none;
-  color: var(--tx-dim);
-  transition: color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
-}
-.xc-navlist a:hover {
-  color: var(--tx);
-  border-left-color: var(--line-strong);
-}
-/* The rail lives inside `.iz`, where `.iz a { color: var(--orange-text) }`
-   applies at the same specificity as a bare `.xc-navlist a`. Both rules
-   name one class and one element, so source order would decide it — and
-   this sheet is imported after home2.css only by accident of the import
-   list. Two classes settles it for good. */
-.xc-navlist a.on,
-.xc-navlist a.on:hover {
-  color: var(--tx);
-  border-left-color: var(--orange);
-}
-.xc-navlist .n {
-  font-family: var(--mono);
-  font-size: var(--fs-mono-xs);
-  color: var(--tx-mute);
-  margin-right: 9px;
-}
-.xc-navlist .t {
-  font-size: 13.5px;
-  font-weight: 500;
-}
-.xc-navlist .s {
-  display: block;
-  font-family: var(--mono);
-  font-size: var(--fs-3xs);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--tx-mute);
-  margin-left: 27px;
-}
-
-.xc-navfoot {
-  margin-top: auto;
-  font-family: var(--mono);
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tx-mute);
+  --bloom-x: 84%;
+  --bloom-y: -12%;
+  --bloom-size: 46%;
+  --bloom-strength: 9%;
 }
 
 /* ---------- layout ---------- */
 
+/* NO RAIL OFFSET. The site nav is a sticky bar across the top and
+   IzSideNav floats, so the measure is centred in the viewport like
+   every other page rather than pushed off-centre by 252px. */
 .xc-main {
-  margin-left: var(--xc-nav);
-  padding: 0 var(--sp-12);
+  padding: var(--sp-10) var(--sp-12) 0;
 }
 
 .xc-sec {
@@ -653,12 +567,26 @@
 
 /* ---------- numbers, cards, rows ---------- */
 
+/* TWO ACROSS, AND FIXED AT TWO. At minmax(170px) these landed as four
+   175px cells on one row, each carrying a display numeral and three
+   lines of explanation at identical weight — the reader has nowhere to
+   start and skips the block. `auto-fit` at minmax(260px) was no better:
+   it fitted three and left the fourth alone beside an empty cell.
+
+   There are four numbers and there always will be, so the column count
+   is declared rather than negotiated: a 2x2 that balances, one column
+   on a phone. */
 .xc-nums {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
-  margin-top: var(--sp-5);
+  margin-top: var(--sp-6);
+}
+@media (max-width: 680px) {
+  .xc-nums {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .xc-num {
   background: var(--bg);
@@ -687,9 +615,11 @@
   line-height: 1.5;
 }
 
+/* Same reason as .xc-nums: three 233px columns of body copy is three
+   narrow newspaper columns, and the measure fights the reading. */
 .xc-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1px;
   background: var(--line);
   margin-top: var(--sp-8);
@@ -801,81 +731,67 @@
   padding: 15px var(--sp-5);
   font-size: var(--fs-body-sm);
 }
-.xc-src a {
-  text-decoration: none;
+/* AN OUTBOUND LINK SAYS SO, THREE WAYS. These were `text-decoration:
+   none` on body-coloured text — indistinguishable from the sentence
+   around them, with nothing to say they leave the site. Now: the title
+   is underlined, an arrow marks that it opens elsewhere, and the
+   publisher's host is printed in the line underneath, so the reader
+   knows where they are going before they go. */
+.xc-ext {
   color: var(--tx);
   font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--orange) 55%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
-.xc-src a:hover {
+.xc-ext:hover {
   color: var(--orange-text);
+  text-decoration-color: currentColor;
+}
+.xc-ext-mark {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 0.86em;
+  line-height: 1;
+  color: var(--orange-text);
+  text-decoration: none;
+  /* the arrow is a marker, not part of the title's underline */
+  vertical-align: 1px;
 }
 .xc-src .who {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--tx-mute);
-  display: block;
-  margin-top: 3px;
-}
-
-.xc-foot {
-  margin-left: var(--xc-nav);
-  padding: var(--sp-12) var(--sp-12) var(--sp-section);
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--tx-mute);
-  display: flex;
-  justify-content: space-between;
-  gap: var(--sp-5);
-  flex-wrap: wrap;
-}
-.xc-foot a {
+  /* --tx-mute does not clear AA at this size; the publisher line is
+     information, not decoration, so it takes --tx-dim */
   color: var(--tx-dim);
-  text-decoration: none;
-}
-.xc-foot a:hover {
-  color: var(--orange-text);
+  display: block;
+  margin-top: 5px;
 }
 
-/* ---------- the rail folds away ---------- */
+/* visually hidden, still announced */
+.xc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- narrow ---------- */
 
 @media (max-width: 1040px) {
-  .xc {
-    --xc-nav: 0px;
-  }
-  .xc-nav {
-    position: static;
-    width: auto;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--sp-5) var(--sp-5);
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
-    gap: var(--sp-4);
-  }
-  .xc-navlist,
-  .xc-navfoot,
-  .xc-brand {
-    display: none;
-  }
-  .xc-wordmark {
-    margin-top: 0;
-  }
   .xc-main {
-    margin-left: 0;
     /* 16px of gutter at phone width, and no horizontal scroll: the
        terminal body and the evidence column both hold `anywhere`
        wrapping so a long final URL cannot push the page wide. */
-    padding: 0 var(--sp-5);
-  }
-  .xc-foot {
-    margin-left: 0;
-    padding: var(--sp-10) var(--sp-5) var(--sp-12);
+    padding: var(--sp-8) var(--sp-5) 0;
   }
   .xc-sec {
     padding: var(--sp-section) 0;
@@ -888,7 +804,7 @@
 
 @media (max-width: 560px) {
   .xc-main {
-    padding: 0 var(--sp-4);
+    padding: var(--sp-6) var(--sp-4) 0;
   }
   .xc-field {
     flex-wrap: wrap;
@@ -912,4 +828,335 @@
   .xc-verdict-cta {
     margin-left: 0;
   }
+}
+
+/* ==================================================================
+   THE TECHNICAL REGISTER
+
+   Two registers on one page: the prose reads straight through for a
+   buyer who is not going to argue about DBIR denominators, and this
+   panel holds the figures, the dates and the engine ceilings for the
+   network lead who is. It has to look like the data layer rather than
+   like more marketing, so it borrows the terminal vocabulary: mono, a
+   bracketed tag, one hairline, no bloom.
+   ================================================================== */
+
+.xc-tech {
+  margin-top: var(--sp-6);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--line-strong);
+  background: var(--bg-2);
+}
+.xc-tech[open] {
+  border-left-color: var(--orange);
+}
+.xc-tech > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: var(--sp-4) var(--sp-5);
+  cursor: pointer;
+  list-style: none;
+  color: var(--tx-dim);
+  transition: color var(--dur-fast) var(--ease);
+}
+/* Safari still paints its own marker from the shadow tree. */
+.xc-tech > summary::-webkit-details-marker {
+  display: none;
+}
+.xc-tech > summary:hover {
+  color: var(--tx);
+}
+.xc-tech-tag {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  flex: none;
+}
+.xc-tech-tag::before {
+  content: "[ ";
+}
+.xc-tech-tag::after {
+  content: " ]";
+}
+.xc-tech-sum {
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+}
+/* The affordance is a sign, not a word: the word is already in the tag. */
+.xc-tech-sum::after {
+  content: " +";
+  font-family: var(--mono);
+  color: var(--tx-dim);
+}
+.xc-tech[open] .xc-tech-sum::after {
+  content: " −";
+}
+
+.xc-tech-rows {
+  margin: 0;
+  padding: 0 var(--sp-5) var(--sp-5);
+  border-top: 1px dashed var(--line-strong);
+}
+.xc-tech-row {
+  display: grid;
+  /* minmax(0) on the content column, or one long unbroken token in a dd
+     pushes the grid wider than its parent instead of wrapping. */
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+.xc-tech-row:last-child {
+  border-bottom: 0;
+}
+.xc-tech-row dt {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  padding-top: 3px;
+}
+.xc-tech-row dd {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--tx-dim);
+  line-height: 1.6;
+}
+.xc-tech-note {
+  margin: 0;
+  padding: 0 var(--sp-5) var(--sp-5);
+  font-size: var(--fs-sm);
+  color: var(--tx-dim);
+  max-width: 64ch;
+}
+
+/* One control for the whole page. A rep opening this before a call
+   wants every panel; a visitor reading down wants none until they do. */
+.xc-tech-all {
+  display: inline-block;
+  margin-top: var(--sp-6);
+  padding: 9px var(--sp-4);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--tx-dim);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+.xc-tech-all:hover,
+.xc-tech-all[aria-pressed="true"] {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+/* ==================================================================
+   THE KEV LISTINGS
+
+   Dates and product names as fact, and nothing else. Half the people
+   reading this page own one of these boxes, so the table carries no
+   adjectives about any vendor: "added to the catalogue on this date"
+   is publicly verifiable, and anything past it is a claim we would
+   have to defend.
+   ================================================================== */
+
+.xc-kev-wrap {
+  margin-top: var(--sp-6);
+  /* A table is the one block here that can genuinely exceed the measure
+     on a narrow phone. Let it scroll rather than let it push the page. */
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+.xc-kev {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.xc-kev caption {
+  caption-side: bottom;
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  text-align: left;
+}
+.xc-kev th {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: var(--fs-3xs);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--tx-dim);
+  text-align: left;
+}
+.xc-kev td {
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--tx-dim);
+  vertical-align: top;
+}
+.xc-kev tr:last-child td {
+  border-bottom: 0;
+}
+.xc-kev .when {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--orange);
+  white-space: nowrap;
+}
+.xc-kev .product {
+  color: var(--tx);
+  font-weight: 500;
+}
+
+@media (max-width: 560px) {
+  .xc-tech-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .xc-tech-row dt {
+    padding-top: 0;
+  }
+}
+
+/* On a phone the KEV table stops being a table.
+   Three columns inside 375px leaves the "what it is" column off-screen
+   behind a horizontal scroll nobody discovers, and that column is the
+   argument: every one of these products sits at the edge and accepts a
+   connection from anywhere. Stacked, each row reads as one fact. */
+@media (max-width: 560px) {
+  .xc-kev-wrap {
+    overflow-x: visible;
+  }
+  .xc-kev {
+    min-width: 0;
+  }
+  .xc-kev thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .xc-kev tr {
+    display: block;
+    padding: var(--sp-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .xc-kev tr:last-child {
+    border-bottom: 0;
+  }
+  .xc-kev td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .xc-kev .product {
+    margin-top: 3px;
+    font-size: var(--fs-body-sm);
+  }
+  .xc-kev .what {
+    margin-top: 6px;
+  }
+}
+
+/* ---------- clear-text warning on a finding ----------
+   Louder than .xc-find-ctx on purpose. A credential prompt on port 80
+   is the one thing on a finding card that a network lead should not be
+   able to skim past, so it takes the accent and full-strength ink
+   rather than --tx-mute, which does not clear AA at this size. */
+.xc-find-clear {
+  margin-top: 10px;
+  padding: 8px var(--sp-3);
+  border-left: 2px solid var(--orange);
+  background: color-mix(in oklab, var(--orange) 7%, transparent);
+  font-size: var(--fs-body-sm);
+  line-height: 1.45;
+  color: var(--tx);
+  max-width: 64ch;
+}
+
+/* ---------- the figure ----------
+   An opaque surface of its own, because the page carries the site's
+   macro lattice and an illustration laid straight on it gets grid
+   rails running through the drawing. The figure's own panels are
+   opaque too; this is the belt to that pair of braces, and it also
+   gives the drawing a margin that the lattice does not cross. */
+.xc-fig {
+  margin: var(--sp-8) 0 0;
+  padding: var(--sp-6);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .xc-fig {
+    padding: var(--sp-4);
+  }
+}
+
+/* ---------- the decision console ---------- */
+.xc-con { margin: var(--sp-6) 0 var(--sp-5); }
+.xc-con-body { font-family: var(--mono); font-size: var(--fs-xs); }
+.xc-con-row {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.xc-con-k { color: var(--tx-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+.xc-con-v { color: var(--tx); }
+.xc-con-verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  color: var(--tx-dim);
+}
+.xc-con-tag {
+  color: var(--allow);
+  background: var(--allow-bg);
+  padding: 2px var(--sp-2);
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .xc-con-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+/* ---------- the closing bands ----------
+   Heading, a line and two buttons used all of the measure and none of
+   the page: text to the left edge and nothing to the right. These two
+   blocks now run as a split with a line-art plate beside the copy,
+   which is what the rest of the site does with a closing band. */
+.xc-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--sp-8);
+  align-items: center;
+}
+.xc-split-t > :first-child { margin-top: 0; }
+.xc-split-a { min-width: 0; }
+.xc-split-a .izla { margin: 0; }
+@media (max-width: 860px) {
+  .xc-split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  /* the plate is support, not the message: on a phone the copy and the
+     buttons come first and it follows */
+  .xc-split-a { order: 2; }
 }

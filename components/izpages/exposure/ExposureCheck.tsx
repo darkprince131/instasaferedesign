@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { COPY, DEMO, headlineFor, type Headline } from "./exposure-copy";
+import { trackCta, trackRun, useDemoHref } from "./exposure-track";
 
 /* ============================================================
    THE CHECKER AND THE RESULT.
@@ -20,7 +21,7 @@ import { COPY, DEMO, headlineFor, type Headline } from "./exposure-copy";
    2. FINDINGS ARE GROUPED BY WHAT WE CAN CLAIM, not by severity. Only
       REMOVES gets the orange treatment; DEPENDS is neutral and NOT_OURS
       is muted, because we are not selling against either. The
-      "not ours to fix" group is the most persuasive thing on the page
+      "meant to be public" group is the most persuasive thing on the page
       precisely because it costs us something. Do not let anyone optimise
       it away.
 
@@ -53,6 +54,7 @@ interface Finding {
   evidence: string[];
   server: string | null;
   finalUrl: string;
+  scheme: "https" | "http";
 }
 
 interface CheckResult {
@@ -84,12 +86,26 @@ type State =
   | { phase: "done"; result: CheckResult; lines: string[] }
   | { phase: "error"; message: string; lines: string[] };
 
-export function ExposureCheck() {
+export function ExposureCheck({
+  onResult,
+}: {
+  /** Told the verdict the moment there is one, so the page around the
+      checker can label its own CTA clicks with the result the visitor
+      was looking at. The one number that proves or kills the
+      dual-outcome design is CTA clicks on the CLEAN path. */
+  onResult?: (verdict: CheckResult["verdict"]) => void;
+} = {}) {
   const [domain, setDomain] = useState("");
   const [state, setState] = useState<State>({ phase: "idle" });
   const running = state.phase === "running";
   const inputRef = useRef<HTMLInputElement>(null);
   const liveRef = useRef<HTMLDivElement>(null);
+
+  /* Held in a ref rather than named as a dependency of `run`, so a
+     caller that passes an inline function does not re-create the run
+     callback and, with it, the ?domain= auto-run effect below. */
+  const onResultRef = useRef(onResult);
+  onResultRef.current = onResult;
 
   const run = useCallback(
     async (raw: string) => {
@@ -130,6 +146,18 @@ export function ExposureCheck() {
 
       const result = data as CheckResult;
       setState({ phase: "done", result, lines: result.trace });
+      onResultRef.current?.(result.verdict);
+
+      /* Campaign attribution. The verdict and the bucket counts, never
+         the domain: that belongs to the visitor, and the weekly report
+         does not need it. See exposure-track.ts. */
+      trackRun({
+        verdict: result.verdict,
+        removes: result.headline.removes,
+        depends: result.headline.depends,
+        notOurs: result.headline.notOurs,
+        unidentified: result.headline.unidentified,
+      });
 
       /* A shareable URL, so a rep can paste the result into a thread and
          so a prospect can come back to it. The ?domain= form carries
@@ -321,6 +349,7 @@ function Verdict({
 
 function Result({ result }: { result: CheckResult }) {
   const { verdict, headline, findings, excluded, stats, checkedAt } = result;
+  const demo = useDemoHref(DEMO);
 
   /* UNIDENTIFIED lines exist in `findings` but are not counted anywhere,
      so a result that found nothing but a password box is `clean` and says
@@ -372,8 +401,9 @@ function Result({ result }: { result: CheckResult }) {
       {headline.removes > 0 && (
         <a
           className="iz-btn iz-btn-pri xc-verdict-cta"
-          href={DEMO}
+          href={demo}
           data-cta="exposure_check_result"
+          onClick={() => trackCta("result", verdict)}
         >
           Walk my result with an engineer
         </a>
@@ -393,6 +423,17 @@ function FindingCard({ f }: { f: Finding }) {
       <div className="xc-find-what">
         {f.vendor && <b>{f.vendor}</b>} {f.product}
       </div>
+
+      {/* CLEAR TEXT IS ITS OWN FINDING. A login page reached over plain
+          HTTP sends the password it asks for across the network
+          unencrypted, so it gets a line of its own rather than being
+          folded into the URL below, where nobody reads the scheme. */}
+      {f.scheme === "http" && (
+        <p className="xc-find-clear">
+          Answers on plain HTTP. Anything typed into this page crosses the
+          network unencrypted.
+        </p>
+      )}
 
       {/* THE EVIDENCE LINE IS NOT OPTIONAL. It is the whole reason a
           network lead believes the line above it. */}

@@ -2,35 +2,69 @@
 
 import { useEffect, useState } from "react";
 
+import { IzAnswerStrip } from "@/components/home2/IzAnswerStrip";
+import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
+import { IzNav } from "@/components/home2/IzNav";
+import { IzDocNav } from "@/components/izpages/solutions/IzDocNav";
+import { MechanismEmblem } from "@/components/dev/MechanismEmblem";
+import { IzWalkthroughDial } from "@/components/scaffold/IzWalkthroughDial";
+import { IzAnswerArt } from "@/components/izanswer/IzAnswerArt";
+import { AnswerPatchedDoor } from "@/components/izanswer/AnswerPatchedDoor";
 import { izFontVars } from "@/lib/iz-fonts";
 
 import { ExposureCheck } from "./ExposureCheck";
 import {
+  CAVEAT,
   DATA_PROMISE,
   DEMO,
+  DOOR,
   ENVELOPE,
   FIX,
-  LESSON,
   METHOD,
   NAV,
-  NUMBERS,
+  NOVEMBER,
+  OCTOBER,
+  RACE_NUMBERS,
   SOURCES,
+  SPINE,
+  TECH,
   VERDICT_CARDS,
 } from "./exposure-copy";
+import { trackCta, useDemoHref } from "./exposure-track";
 
 /* ============================================================
    /research/exposure-check — the page around the tool.
 
-   A RESEARCH PAGE, NOT A PRODUCT PAGE. It carries its own left rail and
-   a short footer rather than the site nav and footer grid: this is the
-   first of a series (see §12 of the brief — the next edge CVE gets a
-   copy of this page with the framing rewritten and the wordlist
-   narrowed), and a page that depends on the site's furniture cannot be
-   copied in two days.
+   IT IS A PAGE OF THE SITE. An earlier cut carried its own fixed left
+   rail, its own wordmark and a two-line footer, on the argument that a
+   research page copied to a new path in two days should not depend on
+   the site's furniture. On the screen that argument lost: with no nav
+   bar and a rail nobody else has, the page read as a different product
+   that happened to share a typeface. It now runs the real IzNav, the
+   real IzSideNav scroll rail and the real IzFooterGrid, which is both
+   the shorter file and the thing a visitor expects — the next edge CVE
+   copies the sections, which is where the work actually is.
 
-   DARK, FIXED. The design language here is near-black plus one orange,
-   which is `.iz[data-theme="dark"]` exactly. No theme toggle: the
-   terminal result is the centre of the page and it reads as a terminal.
+   THEME FOLLOWS THE SITE. `paper` by default, sharing Home2's
+   `is-theme` key, so arriving from any other page keeps the theme the
+   visitor already chose. The terminal result reads as a terminal in
+   either one: it is built from --bg-2, --line and the mono stack, not
+   from hardcoded near-black.
+
+   THE CAMPAIGN FRAME IS "A PATCHED DOOR IS STILL A DOOR."
+   Not "you cannot attack what you cannot see" — that sentence belongs
+   to Zscaler, whose CEO ran it verbatim a month ago, and running it now
+   would make us look derivative of the largest vendor in our own
+   category. The idea survives; the sentence is ours. The four-beat
+   argument and the caveat that has to travel with it are documented in
+   exposure-copy.ts.
+
+   TWO REGISTERS, PAIRED. Every section reads straight through in plain
+   English, and carries a collapsed technical panel with the figures,
+   the dates and the engine's real limits. The non-technical buyer is
+   not made to wade, and the sceptical network lead is one click from
+   everything they will want to argue with. A pre-sales rep has to be
+   able to read either register aloud and be right.
 
    WHAT THE COPY IS NOT ALLOWED TO DO. Call this attack-surface
    management, imply InstaSafe sells ASM, imply the tool demos the
@@ -39,85 +73,79 @@ import {
    sources says it once more in plain words.
    ============================================================ */
 
+type Verdict = "exposed" | "clean" | "unconfirmed";
+
+type Theme = "dark" | "paper";
+
+
+/* The rail takes the long label, not the short one: IzSideNav shows one
+   line per item, and "The tool" / "The numbers" alone say nothing about
+   which section they are. */
+const RAIL = NAV.map((n) => ({ id: n.id, label: n.t }));
+
 export function ExposurePage() {
-  const [active, setActive] = useState<string>(NAV[0].id);
-
-  /* Scrollspy. IntersectionObserver rather than a scroll handler reading
-     offsetTop: the sections here are tall enough that "whichever section
-     last crossed the line" is the behaviour wanted, and an observer gives
-     it without running on every frame. */
+  /* Page-scoped, sharing Home2's storage key. */
+  const [theme, setTheme] = useState<Theme>("paper");
   useEffect(() => {
-    const sections = NAV.map((n) => document.getElementById(n.id)).filter(
-      (el): el is HTMLElement => Boolean(el),
-    );
-    if (sections.length === 0) return;
-
-    const seen = new Map<string, number>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
-        }
-        let best = active;
-        let bestRatio = 0;
-        for (const n of NAV) {
-          const r = seen.get(n.id) ?? 0;
-          if (r > bestRatio) {
-            bestRatio = r;
-            best = n.id;
-          }
-        }
-        if (bestRatio > 0) setActive(best);
-      },
-      { rootMargin: "-15% 0px -70% 0px", threshold: [0, 0.2, 0.5, 1] },
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
-    /* `active` is read only as a fallback when nothing intersects, so it
-       deliberately does not re-create the observer. */
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    try {
+      const t = localStorage.getItem("is-theme");
+      if (t === "dark" || t === "paper") setTheme(t);
+    } catch {}
   }, []);
+  const onThemeChange = (t: Theme) => {
+    setTheme(t);
+    try {
+      localStorage.setItem("is-theme", t);
+    } catch {}
+  };
+
+  /* Which result the visitor is looking at when they click a CTA. The
+     one number that proves or kills the dual-outcome design is CTA
+     clicks on the CLEAN path: if checks run and nobody clicks after a
+     clean result, the honest copy is not persuading, and the answer is
+     to rewrite it rather than to make the result scarier. */
+  const [resultState, setResultState] = useState<Verdict | "none">("none");
+
+  /* The technical register, opened for every section at once. A rep
+     opening this before a call wants all of it; a visitor reading down
+     the page wants none of it until they do. `techOpen` is also part of
+     each panel's React key, so flipping it re-mounts the panels with a
+     new default and individual toggling still works afterwards. */
+  const [techOpen, setTechOpen] = useState(false);
+
+  /* Bare in the HTML, decorated with ?src= once the client is up. */
+  const demo = useDemoHref(DEMO);
+
+  /* The scrollspy that used to live here is gone: IzSideNav runs the
+     site's own, against the same section ids. Two observers watching one
+     set of sections is two chances to disagree about which one is
+     current. */
 
   return (
     <div
-      className={`iz xc iz-bd-macro ${izFontVars}`}
-      data-theme="dark"
+      className={`iz xc izso--tech ${izFontVars}`}
+      data-theme={theme}
       data-system="orange"
     >
-      <nav className="xc-nav" aria-label="On this page">
-        <div>
-          <div className="xc-brand">
-            <b>InstaSafe</b> · Research
-          </div>
-          <div className="xc-wordmark">
-            Exposure<em>Check</em>
-          </div>
-        </div>
-        <ul className="xc-navlist">
-          {NAV.map((n) => (
-            <li key={n.id}>
-              <a
-                href={`#${n.id}`}
-                className={active === n.id ? "on" : undefined}
-                aria-current={active === n.id ? "true" : undefined}
-              >
-                <span className="n">{n.n}</span>
-                <span className="t">{n.t}</span>
-                <span className="s">{n.s}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="xc-navfoot">Passive check · Nothing exploited</div>
-      </nav>
+      <IzNav theme={theme} onThemeChange={onThemeChange} />
+
+      {/* The contents rail from the technical solution pages
+          (/solutions/secure-access-for-gitlab), not the marketing
+          IzSideNav. Same reason those pages use it: somebody who
+          arrives at a research page has come for a particular part of
+          it — the method, the verdicts, the sources — and the
+          structure is the thing they want shown, not hidden behind a
+          column of dots. It is fed the same section ids the page's own
+          anchors use, so the list and the headings cannot drift. */}
+      <IzDocNav items={RAIL} />
 
       <main className="xc-main">
-        {/* 00 — the tool */}
+        {/* the tool */}
         <section id="check" className="xc-sec iz-bd-bloom">
           <div className="xc-tag">
             <span>
               <i />
-              Passive reconnaissance
+              One ordinary web request
             </span>
             <span>
               <i />
@@ -125,7 +153,7 @@ export function ExposurePage() {
             </span>
             <span>
               <i />
-              ~10 seconds
+              About ten seconds
             </span>
           </div>
 
@@ -133,33 +161,38 @@ export function ExposurePage() {
             What of yours is on the <em>public internet</em>?
           </h1>
           <p className="xc-lede">
-            Your VPN portal. Your webmail. Your admin console. If your staff can
-            reach them from a coffee shop, so can every scanner on earth — and
-            scanners never stop looking.
+            Your VPN portal. Your webmail. Your admin console. Patched or not,
+            each one answers anybody who knocks. This shows you which ones
+            answer.
           </p>
 
-          <ExposureCheck />
+          <ExposureCheck onResult={setResultState} />
 
           <p className="xc-note">
-            We resolve the hostnames remote-access infrastructure is
-            conventionally published under, drop anything that turns out to be
-            somebody else&rsquo;s SaaS, cross-check certificate transparency
-            logs, and send <strong>one ordinary GET request</strong> to each
-            live host — the same request your browser makes. {ENVELOPE}
+            We look up the names remote access is usually published under, drop
+            anything that turns out to be somebody else&rsquo;s SaaS, read the
+            public certificate logs, and send{" "}
+            <strong>one ordinary GET request</strong> to each live host — the
+            same request your browser makes. {ENVELOPE}
           </p>
+
+          <TechToggle open={techOpen} onToggle={setTechOpen} />
+          <TechPanel key={`check-${techOpen}`} id="check" open={techOpen} />
         </section>
 
-        {/* 01 — why this matters */}
-        <section id="numbers" className="xc-sec">
+        {/* the numbers */}
+        <section id="race" className="xc-sec">
           <div className="iz-ey">Why this matters</div>
-          <h2 className="xc-h2">Four numbers from one campaign.</h2>
+          <h2 className="xc-h2">Patching is losing the race.</h2>
           <p>
-            In June 2026, researchers published their findings on{" "}
-            <strong>FortiBleed</strong> — a credential-harvesting operation
-            against internet-facing Fortinet firewalls and SSL-VPN gateways.
+            The usual way into a company was a stolen password. This year that
+            changed. The most common way in is now a flaw in something the
+            company publishes to the internet — and that is usually the box
+            staff log in through. The fixing has not kept pace.
           </p>
+
           <div className="xc-nums">
-            {NUMBERS.map((n) => (
+            {RACE_NUMBERS.map((n) => (
               <div className="xc-num" key={n.k}>
                 <div className="k">{n.k}</div>
                 <div className="v">{n.v}</div>
@@ -167,55 +200,107 @@ export function ExposurePage() {
               </div>
             ))}
           </div>
+
           <div className="xc-callout">
             <p>
-              Fortinet&rsquo;s own position was that this was not a new
-              vulnerability in their product.{" "}
-              <strong>They were right — and that is exactly the problem.</strong>{" "}
-              Nothing was broken. The gateways did precisely what they were built
-              to do: accept a connection from anywhere and ask for a password.
+              <strong>One caveat that stays in.</strong> {CAVEAT}
             </p>
           </div>
+
+          <TechPanel key={`race-${techOpen}`} id="race" open={techOpen} />
         </section>
 
-        {/* 02 — the lesson */}
-        <section id="lesson" className="xc-sec">
-          <div className="iz-ey">The lesson</div>
-          <h2 className="xc-h2">Patching was never going to fix this.</h2>
+        {/* what got listed */}
+        <section id="october" className="xc-sec">
+          <div className="iz-ey">What got listed</div>
+          <h2 className="xc-h2">Three weeks in October.</h2>
           <p>
-            Every patch cycle assumes the same model: a flaw exists, a fix ships,
-            you apply it, you are safe until the next one. That model works for
-            software defects. It does nothing about the thing underneath.
+            Between 27 September and 16 October, CISA added seven
+            internet-facing products to its catalogue of flaws attackers are
+            already using. Not theoretical. In use. US federal agencies were
+            given three days to fix them.
           </p>
-          <p>
-            A VPN concentrator, an Exchange front-end, an RD Web portal — each
-            one is a door with a public address. Patching makes the door
-            stronger. It does not make the door <strong>invisible</strong>, and
-            it never stops the knocking.
-          </p>
-          <ul className="xc-plain">
-            {LESSON.map((l) => (
-              <li key={l.h}>
-                <strong>{l.h}</strong> {l.p}
-              </li>
-            ))}
-          </ul>
+
+          <Kev rows={OCTOBER} caption="Added between 27 September and 16 October 2026" />
+
+          <p>November did not slow down.</p>
+
+          <Kev rows={NOVEMBER} caption="Added during November 2026" />
+
           <div className="xc-callout">
             <p>
-              The organisations that came through FortiBleed intact were not the
-              ones that patched fastest. They were the ones with{" "}
-              <strong>nothing to find</strong>.
+              Three days to fix. <strong>Forty-three days is the median.</strong>{" "}
+              Every product on those two lists does the same job: it sits at the
+              edge of your network and accepts a connection from anywhere.
             </p>
           </div>
+
+          <TechPanel key={`october-${techOpen}`} id="october" open={techOpen} />
         </section>
 
-        {/* 03 — method */}
+        {/* the argument */}
+        <section id="door" className="xc-sec">
+          <div className="iz-ey">The argument</div>
+          <h2 className="xc-h2">{SPINE}</h2>
+          <p>
+            Patching is real work and you do it. It keeps the door strong. It
+            does not make the door <strong>invisible</strong>, and it does not
+            stop the knocking.
+          </p>
+          <p>
+            A VPN concentrator, an Exchange front-end, an RD Web portal: each
+            one is a door with a public address.
+          </p>
+          {/* THE SITE'S OWN EXPLAINER BLOCK, not a list unique to this
+              page. IzAnswerStrip is what every "what is X?" section on
+              the site is built from, and the drawing in its proof
+              column carries the argument the prose just made: one
+              gateway, three states, and the only thing that changes
+              between the first two is the lock. */}
+          {/* THE FIGURE IS FULL WIDTH, NOT IN THE PROOF COLUMN. The
+              strip's sticky art slot is 401px on this page's measure,
+              which is narrow enough to trip answers.css's phone floor
+              and far too narrow for three panels meant to be compared
+              side by side. The copy keeps the component; the drawing
+              gets the width it needs to be read. */}
+          <IzAnswerStrip
+            variant="band"
+            question="Why does patching not close it?"
+            answer="Because patching and reachability are two different properties of the same host. A patch changes what an attacker can do once they reach the door. It does not change who can reach it, and the next flaw starts the clock again."
+            points={DOOR.map((l) => ({ title: l.h, body: l.p }))}
+          />
+
+          {/* IzAnswerArt IS THE REVEAL SIGNAL, not decoration.
+              illustrations.css hides every `.iz-art` child by default
+              because the outcomes shell restores it with `.izo.in`; an
+              answer-art outside that shell needs `.izans-art.in` or it
+              renders as an empty box. A bare <figure> here shipped a
+              blank rectangle on desktop and only looked fine on a
+              phone, where the reduced-motion branch shows everything. */}
+          <figure className="xc-fig">
+            <IzAnswerArt>
+              <AnswerPatchedDoor />
+            </IzAnswerArt>
+          </figure>
+
+          <div className="xc-callout">
+            <p>
+              The organisations that sat out October&rsquo;s listings were not
+              the ones that patched fastest. They were the ones with{" "}
+              <strong>nothing listening on a public address</strong>.
+            </p>
+          </div>
+
+          <TechPanel key={`door-${techOpen}`} id="door" open={techOpen} />
+        </section>
+
+        {/* method */}
         <section id="method" className="xc-sec">
           <div className="iz-ey">Method</div>
           <h2 className="xc-h2">Exactly what this tool does.</h2>
           <p>
-            We publish the method in full, because a security tool that will not
-            explain itself should not be trusted with your domain.
+            A security tool that will not explain itself should not be trusted
+            with your domain. So here is all of it.
           </p>
           <dl className="xc-rows">
             {METHOD.map((m) => (
@@ -244,17 +329,19 @@ export function ExposurePage() {
             they only ever ask for the root path. Rate limited per visitor.{" "}
             {DATA_PROMISE}
           </p>
+
+          <TechPanel key={`method-${techOpen}`} id="method" open={techOpen} />
         </section>
 
-        {/* 04 — verdicts */}
+        {/* verdicts */}
         <section id="reading" className="xc-sec">
           <div className="iz-ey">Verdicts</div>
           <h2 className="xc-h2">Reading your result.</h2>
           <p>
-            Every finding also carries one more thing: what we can honestly claim
-            about it. Some of what this tool finds, Zero Trust access removes
-            outright. Some of it depends on who signs in there. And some of it
-            has to stay public to work at all — we say which is which, including
+            Every finding also carries one more thing: what we can honestly
+            claim about it. Some of what this tool finds can come off the
+            internet. Some depends on who signs in there. Some is meant to be
+            public and should stay that way. We say which is which, including
             the ones we cannot help with.
           </p>
           <div className="xc-cards">
@@ -268,29 +355,28 @@ export function ExposurePage() {
           </div>
           <div className="xc-callout">
             <p>
-              A clean result from a tool that sends one request per host is a
-              weak signal, and we would rather say so than sell you false
-              comfort. An attacker with a week and no rules will find things we
-              will not.
+              A clean result from one request per host is a weak signal, and we
+              would rather say so than sell you false comfort. An attacker with
+              a week and no rules will find things we will not.
             </p>
           </div>
+
+          <TechPanel key={`reading-${techOpen}`} id="reading" open={techOpen} />
         </section>
 
-        {/* 05 — the fix */}
+        {/* the fix */}
         <section id="fix" className="xc-sec">
-          <div className="iz-ey">The actual fix</div>
+          <div className="iz-ey">The fix</div>
           <h2 className="xc-h2">Make them unreachable.</h2>
           <p>
-            There is only one durable answer to a door with a public address, and
-            it is not a stronger door. It is <strong>no door</strong>.
+            The answer to a door with a public address is not a stronger door.
+            It is <strong>no door</strong>.
           </p>
           <p>
-            Zero Trust Network Access inverts the model. Instead of publishing a
-            gateway and letting the internet knock, nothing listens on a public
-            address at all. A lightweight connector sitting beside your
-            applications makes an <strong>outbound</strong> connection to the
-            control plane. There is no inbound port, so there is nothing to scan,
-            nothing to enumerate, and nothing to credential-stuff.
+            A connector sitting beside your applications dials{" "}
+            <strong>out</strong>. Nothing listens on a public address. There is
+            no inbound port to scan, nothing to enumerate, and nothing to
+            credential-stuff.
           </p>
           <ul className="xc-plain">
             {FIX.map((f) => (
@@ -299,32 +385,48 @@ export function ExposurePage() {
               </li>
             ))}
           </ul>
-          <div className="xc-cta">
-            <h3>The surfaces this tool just found can stop existing.</h3>
-            <p>
-              InstaSafe ZTNA has been replacing internet-facing VPN and
-              remote-access infrastructure for enterprises since 2012. We will
-              walk your result line by line and show you what each one looks like
-              once it is behind Zero Trust access.
-            </p>
-            <div className="xc-btns">
-              <a
-                className="iz-btn iz-btn-pri"
-                href={DEMO}
-                data-cta="exposure_check_fix"
-              >
-                Book a walkthrough
-              </a>
-              <a className="iz-btn iz-btn-ghost" href="#talk">
-                Ask a question first
-              </a>
+          {/* THE CLOSING BANDS GET THE ART, not another beige box.
+              These two blocks were a heading, a paragraph and two
+              buttons on an empty half-wrap — the plainest thing on the
+              page, closing it. Both take components the site already
+              ships rather than anything drawn for here: the stopwatch
+              face that every "book a walkthrough" band uses, and the
+              movement from the platform hub's engine band. */}
+          <div className="xc-cta xc-split">
+            <div className="xc-split-t">
+              <h3>Take what you just found off the internet.</h3>
+              <p>
+                InstaSafe has been replacing internet-facing VPN and
+                remote-access infrastructure for enterprises since 2012. We
+                will walk your result line by line and show you what each host
+                looks like behind Zero Trust access &mdash; and say plainly
+                which ones have to stay public.
+              </p>
+              <div className="xc-btns">
+                <a
+                  className="iz-btn iz-btn-pri"
+                  href={demo}
+                  data-cta="exposure_check_fix"
+                  onClick={() => trackCta("fix", resultState)}
+                >
+                  Book a walkthrough
+                </a>
+                <a className="iz-btn iz-btn-ghost" href="#talk">
+                  Ask a question first
+                </a>
+              </div>
+            </div>
+            <div className="xc-split-a">
+              <IzWalkthroughDial />
             </div>
           </div>
         </section>
 
-        {/* 06 — contact */}
+        {/* contact */}
         <section id="talk" className="xc-sec">
           <div className="iz-ey">Contact</div>
+          <div className="xc-split xc-split--bare">
+            <div className="xc-split-t">
           <h2 className="xc-h2">Map the whole estate.</h2>
           <p>
             This page checks one domain from the outside. Most organisations have
@@ -332,15 +434,16 @@ export function ExposurePage() {
             infrastructure that predates whoever is currently responsible for it.
           </p>
           <p>
-            If you want the full picture — every domain, every surface, and a
-            concrete migration path off the ones that should not be public — talk
-            to our team. We reply within one business day.
+            Want the full picture — every domain, every surface, and a route off
+            the ones that should not be public? Talk to our team. We reply
+            within one business day.
           </p>
           <div className="xc-btns">
             <a
               className="iz-btn iz-btn-pri"
-              href={DEMO}
+              href={demo}
               data-cta="exposure_check_talk"
+              onClick={() => trackCta("talk", resultState)}
             >
               Talk to our team
             </a>
@@ -348,41 +451,155 @@ export function ExposurePage() {
               Back to the checker
             </a>
           </div>
+            </div>
+            <div className="xc-split-a">
+              <MechanismEmblem size={400} beat={1.2} />
+            </div>
+          </div>
         </section>
 
-        {/* 07 — sources */}
+        {/* references */}
         <section id="sources" className="xc-sec">
           <div className="iz-ey">References</div>
           <h2 className="xc-h2">Sources.</h2>
           <p>
-            Figures on this page come from published research. Follow them and
-            check our reading of them.
+            Every figure on this page carries a source and a date. Follow them
+            and check our reading.
           </p>
           <ul className="xc-src">
             {SOURCES.map((s) => (
               <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener">
+                <a
+                  className="xc-ext"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {s.t}
+                  <span className="xc-ext-mark" aria-hidden="true">
+                    &#8599;
+                  </span>
+                  <span className="xc-sr">(opens on {hostOf(s.href)})</span>
                 </a>
-                <span className="who">{s.who}</span>
+                <span className="who">
+                  {hostOf(s.href)} &middot; {s.who}
+                </span>
               </li>
             ))}
           </ul>
           <p className="xc-fineprint">
             Vendor and product names are trademarks of their respective owners
-            and are used here to identify publicly reachable services. Nothing on
-            this page asserts that any named product is vulnerable.
+            and are used here to identify publicly reachable services. A product
+            named above was added to CISA&rsquo;s Known Exploited Vulnerabilities
+            catalogue on the date given, which is a matter of public record.
+            Nothing on this page asserts that any named product, or any host
+            belonging to anyone who uses this tool, is vulnerable.
           </p>
         </section>
       </main>
 
-      <footer className="xc-foot">
-        <span>InstaSafe · Zero Trust Network Access</span>
-        <span>
-          <a href="#check">Back to the checker</a> ·{" "}
-          <a href="https://www.instasafe.com/">instasafe.com</a>
-        </span>
-      </footer>
+      <IzFooterGrid />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------
+   THE TECHNICAL REGISTER.
+
+   Collapsed by design. The plain-English read has to be unbroken for
+   the buyer who is not going to argue about DBIR denominators, and the
+   detail has to be one click away for the network lead who is. A
+   <details> keeps the content in the DOM, so it is still on the page
+   for a crawler and for anyone searching the text.
+   ------------------------------------------------------------ */
+/* THE READER SHOULD KNOW WHERE A LINK GOES BEFORE THEY TAKE IT. Every
+   outbound link on this page is a citation, and a citation that does
+   not name its publisher is asking to be taken on trust — which is the
+   opposite of what the sources section is for. The host goes in the
+   visible line, the arrow marks that the link leaves the site, and the
+   screen-reader text says so in words. */
+function hostOf(href: string): string {
+  try {
+    return new URL(href).hostname.replace(/^www\./, "");
+  } catch {
+    return "external link";
+  }
+}
+
+function TechPanel({ id, open }: { id: string; open: boolean }) {
+  const t = TECH[id];
+  if (!t) return null;
+  return (
+    <details className="xc-tech" open={open}>
+      <summary>
+        <span className="xc-tech-tag">Technical</span>
+        <span className="xc-tech-sum">{t.sum}</span>
+      </summary>
+      <dl className="xc-tech-rows">
+        {t.rows.map((r) => (
+          <div className="xc-tech-row" key={r.dt}>
+            <dt>{r.dt}</dt>
+            <dd>{r.dd}</dd>
+          </div>
+        ))}
+      </dl>
+      {t.note && <p className="xc-tech-note">{t.note}</p>}
+    </details>
+  );
+}
+
+function TechToggle({
+  open,
+  onToggle,
+}: {
+  open: boolean;
+  onToggle: (next: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="xc-tech-all"
+      aria-pressed={open}
+      onClick={() => onToggle(!open)}
+    >
+      {open
+        ? "Hide the technical detail"
+        : "Show the technical detail on every section"}
+    </button>
+  );
+}
+
+/* The KEV listings. Dates and product names as fact, nothing about any
+   vendor beyond what the catalogue itself records: half the people
+   reading this own one of these boxes, and defensiveness loses them. */
+function Kev({
+  rows,
+  caption,
+}: {
+  rows: readonly { when: string; product: string; what: string }[];
+  caption: string;
+}) {
+  return (
+    <div className="xc-kev-wrap">
+      <table className="xc-kev">
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Listed</th>
+            <th scope="col">Product</th>
+            <th scope="col">What it is</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.product}>
+              <td className="when">{r.when}</td>
+              <td className="product">{r.product}</td>
+              <td className="what">{r.what}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

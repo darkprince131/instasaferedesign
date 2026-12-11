@@ -24,6 +24,15 @@ import { useEffect, useRef, useState } from "react";
    section is current once its top has passed a line near the top of
    the viewport, which is how a reader experiences "I am in this
    section" — ratios flicker on tall sections and on short ones.
+
+   ▸ IT STANDS DOWN AT THE FOOTER ◂ being fixed, it stayed on screen
+   after the article ended and sat on top of the footer's first
+   column — eleven footer links were underneath it on the GitLab page,
+   unreadable and unclickable. Worse at 110% browser zoom, where the
+   viewport is shorter in CSS pixels and the footer fills more of it,
+   which is how it was reported. A contents rail has nothing to say
+   once there are no more contents, so it fades out as the footer
+   arrives.
    ============================================================ */
 
 export type DocNavItem = { id: string; label: string };
@@ -33,7 +42,24 @@ const READ_LINE = 140;
 
 export function IzDocNav({ items, label = "Contents" }: { items: DocNavItem[]; label?: string }) {
   const [active, setActive] = useState(0);
+  const [atFooter, setAtFooter] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+
+  /* Watch the footer rather than measure the article's end: the footer
+     is one element, it is the thing being covered, and an observer on
+     it costs nothing on every frame of the scroll handler above. */
+  useEffect(() => {
+    const foot = document.querySelector("footer[role='contentinfo']");
+    if (!foot) return;
+    const io = new IntersectionObserver(
+      ([e]) => setAtFooter(e.isIntersecting),
+      /* a little early, so the rail is gone before the first footer
+         link reaches it rather than fading out underneath one */
+      { rootMargin: "0px 0px -56px 0px" },
+    );
+    io.observe(foot);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!items.length) return;
@@ -67,7 +93,15 @@ export function IzDocNav({ items, label = "Contents" }: { items: DocNavItem[]; l
   if (items.length < 2) return null;
 
   return (
-    <nav className="izdn" aria-label={label} ref={navRef}>
+    <nav
+      className={atFooter ? "izdn is-away" : "izdn"}
+      aria-label={label}
+      ref={navRef}
+      /* hidden from the reader AND from the accessibility tree: a rail
+         that cannot be seen or clicked should not be the next thing a
+         screen reader reaches while the user is in the footer. */
+      aria-hidden={atFooter || undefined}
+    >
       <span className="izdn-label">{label}</span>
       <ol className="izdn-list">
         {items.map((it, i) => (

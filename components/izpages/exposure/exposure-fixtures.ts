@@ -26,7 +26,7 @@ const CLAIM = {
   REMOVES:
     "Only your own people need to reach this. Behind ZTNA it stops having a public address at all.",
   DEPENDS:
-    "If only employees use this, ZTNA removes it. If customers or partners sign in here, it has to stay reachable, and that part is not ours to fix.",
+    "Staff only, and this can come off the internet too. If customers or partners sign in here, it stays public \u2014 that is the job it does.",
   NOT_OURS:
     "This has to be publicly reachable to do its job. We are flagging it for completeness, not selling against it.",
   UNIDENTIFIED:
@@ -34,10 +34,10 @@ const CLAIM = {
 };
 
 const LABEL = {
-  REMOVES: "InstaSafe removes this",
-  DEPENDS: "Depends who needs it",
-  NOT_OURS: "Not ours to fix",
-  UNIDENTIFIED: "Unidentified",
+  REMOVES: "Can come off the internet",
+  DEPENDS: "Depends who signs in",
+  NOT_OURS: "Meant to be public",
+  UNIDENTIFIED: "Not identified",
 };
 
 export const EXPOSED: ExposureCheckResult = {
@@ -69,6 +69,7 @@ export const EXPOSED: ExposureCheckResult = {
       evidence: ["set-cookie matches SVPNCOOKIE"],
       server: null,
       finalUrl: "https://vpn.acme.example/remote/login?lang=en",
+      scheme: "https",
     },
     {
       host: "remote.acme.example",
@@ -85,6 +86,7 @@ export const EXPOSED: ExposureCheckResult = {
       evidence: ["set-cookie matches ^NSC_"],
       server: "NetScaler",
       finalUrl: "https://remote.acme.example/vpn/index.html",
+      scheme: "https",
     },
     {
       host: "fw.acme.example",
@@ -101,6 +103,7 @@ export const EXPOSED: ExposureCheckResult = {
       evidence: ["set-cookie matches APSCOOKIE"],
       server: null,
       finalUrl: "https://fw.acme.example/ng/prompt?viewOnly&redir=%2Fng%2F",
+      scheme: "https",
     },
     {
       host: "rdweb.acme.example",
@@ -116,7 +119,8 @@ export const EXPOSED: ExposureCheckResult = {
         "RD Web Access publishes a Windows credential prompt to the open internet.",
       evidence: ["body matches RDWeb\\/Pages"],
       server: "Microsoft-IIS/10.0",
-      finalUrl: "https://rdweb.acme.example/RDWeb/Pages/en-US/login.aspx",
+      finalUrl: "http://rdweb.acme.example/RDWeb/Pages/en-US/login.aspx",
+      scheme: "http",
     },
     {
       host: "mail.acme.example",
@@ -133,6 +137,7 @@ export const EXPOSED: ExposureCheckResult = {
       evidence: ["x-owa-version: 15.2.1544.4"],
       server: "Microsoft-IIS/10.0",
       finalUrl: "https://mail.acme.example/owa/auth/logon.aspx",
+      scheme: "https",
     },
     {
       host: "adfs.acme.example",
@@ -149,6 +154,7 @@ export const EXPOSED: ExposureCheckResult = {
       evidence: ["body matches adfs\\/ls"],
       server: "Microsoft-IIS/10.0",
       finalUrl: "https://adfs.acme.example/adfs/ls/?wa=wsignin1.0",
+      scheme: "https",
     },
     {
       host: "portal.acme.example",
@@ -165,6 +171,7 @@ export const EXPOSED: ExposureCheckResult = {
       evidence: ['body matches <input[^>]+type=["\']password["\']'],
       server: "nginx",
       finalUrl: "https://portal.acme.example/login",
+      scheme: "https",
     },
     {
       host: "jump.acme.example",
@@ -181,6 +188,7 @@ export const EXPOSED: ExposureCheckResult = {
       evidence: ['body matches <input[^>]+type=["\']password["\']'],
       server: "Apache",
       finalUrl: "https://jump.acme.example/access/signin",
+      scheme: "https",
     },
   ],
   excluded: [
