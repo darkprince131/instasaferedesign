@@ -251,6 +251,15 @@ export const NEW_IA: PageDef[] = [
     sub: "Contractors reach exactly the systems in scope, clientless, time-boxed and recorded. Access ends when the contract does.",
   }),
   P({
+    path: "/solutions/usb-boot-client",
+    kind: "solution",
+    eyebrow: "Solutions",
+    title: "USB Boot Client for Unmanaged Laptops",
+    h1: "Boot into a clean machine.",
+    sub: "InstaSafe OS on a USB drive. The laptop boots from the drive instead of its own disk, so nothing installed on it runs. The agent, a remote desktop client, and nothing else.",
+    desc: "InstaSafe USB Boot Client: a hardened Linux workspace on a USB drive for laptops you do not manage. The host OS never starts. Carries the ZTNA agent and a remote desktop client, no browser.",
+  }),
+  P({
     path: "/solutions/vdi-alternative",
     kind: "solution",
     eyebrow: "Solutions",

@@ -108,7 +108,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   },
   {
     head: "Solutions",
-    /* the Solutions pane's fourteen cells, in its order */
+    /* the Solutions pane's cells, in its order */
     links: [
       { label: "VPN Alternative", href: "/solutions/vpn-alternative/" },
       { label: "VDI Alternative", href: "/solutions/vdi-alternative/" },
@@ -119,6 +119,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Hybrid & Work-From-Home", href: "/solutions/hybrid-work/" },
       { label: "BYOD Security", href: "/solutions/byod/" },
       { label: "Third-Party & Vendor Access", href: "/solutions/third-party-access/" },
+      { label: "USB Boot Client", href: "/solutions/usb-boot-client/" },
       { label: "M&A Access Integration", href: "/solutions/mergers-acquisitions/" },
       { label: "Privileged Access", href: "/solutions/privileged-access/" },
       { label: "DevOps Security", href: "/solutions/devops-security/" },

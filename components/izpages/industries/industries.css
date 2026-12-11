@@ -22,8 +22,21 @@
   color: var(--accent-text);
 }
 
+/* THE MEASURE IS ON THE HEADING'S OWN TYPE, NOT THE WRAPPER'S.
+
+   This was `max-width: 46ch` on the wrapper, and `ch` there resolves
+   against the WRAPPER's font-size (~17px), not the h2's (~32-52px).
+   So every section heading on the site was capped at about 518px
+   however big the display type got, and a two-word second line sat
+   beside half a column of white space. The cap now sits where the
+   reader can see it working: wide enough that a heading fills its
+   column and breaks where the words run out, narrow enough that it
+   never runs the full width of a 1920 monitor.
+
+   The lead paragraph keeps its own, much tighter measure below, so
+   widening the heading does not widen the prose. */
 .izin-head {
-  max-width: 46ch;
+  max-width: min(100%, 92ch);
   margin-bottom: clamp(var(--sp-8), 4vw, var(--sp-12));
 }
 
@@ -36,7 +49,14 @@
   line-height: var(--lh-h2);
   letter-spacing: var(--ls-h2);
   color: var(--tx);
-  text-wrap: balance;
+  /* `pretty`, NOT `balance`. Balance is for a SHORT, CENTRED heading:
+     it evens the lines out, which on a long left-aligned display
+     heading means a line breaks early and leaves white space beside
+     it even when the words would have fitted. `pretty` fills each
+     line and only guards the last one against an orphan, so the
+     heading runs to the edge of its measure and breaks where it runs
+     out of words. See the measure note above. */
+  text-wrap: pretty;
 }
 .izin-h2 em { font-style: normal; color: var(--accent-text); }
 

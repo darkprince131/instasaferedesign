@@ -5,6 +5,7 @@ import { BODIES_C } from "./data-c";
 import { BODIES_D } from "./data-d";
 import { BODIES_E } from "./data-e";
 import { BODIES_F } from "./data-f";
+import { BODIES_G } from "./data-g";
 
 /* One file per lane, one map: the fourteen original bodies were written
    in three parallel lanes (1–5, 6–10, 11–14 in the master's order) and
@@ -27,4 +28,7 @@ export const SOLUTION_BODY: SolutionBodies = {
      Moving this spread above BODIES_E would silently restore the old
      page. */
   ...BODIES_F,
+  /* LANE G — the USB Boot Client page. A new URL, not an inherited
+     one, and the only body here that owns exactly one route. */
+  ...BODIES_G,
 };

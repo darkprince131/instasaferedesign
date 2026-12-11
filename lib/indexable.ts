@@ -74,6 +74,10 @@ export const SHIPPED: ReadonlySet<string> = new Set([
   /* Promoted 2026-09-03: all fourteen solution pages carry their own
      hero and at least one built, interactive use-case scene, and they
      now hold the Solutions menu, so the nav audit needs them here. */
+  /* Promoted with its own build: the USB Boot Client page. A new URL
+     that never existed on the old site, carrying a full bespoke body
+     and its own hero figure. */
+  "/solutions/usb-boot-client",
   "/solutions/byod",
   "/solutions/compliance",
   "/solutions/database-access",

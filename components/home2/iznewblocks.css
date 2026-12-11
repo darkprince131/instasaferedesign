@@ -401,16 +401,22 @@
   grid-column: 1 / -1;
   order: -2;
   margin: 0 0 var(--sp-8);
-  max-width: 22ch;
+  /* 22ch and `balance` together kept this heading to about two-thirds
+     of its column and broke it early, so a short second line sat
+     beside a stretch of white space. Balance is for a SHORT, CENTRED
+     heading — it evens the lines out, which is the wrong instinct for
+     a long left-aligned one. `pretty` fills the line and only guards
+     the last one against an orphan. */
+  max-width: 30ch;
   font-family: var(--disp);
   font-weight: var(--fw-disp);
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
   letter-spacing: var(--ls-h2);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .izans-heading em { font-style: normal; color: var(--orange-text); }
-.izans-band .izans-heading { max-width: 26ch; }
+.izans-band .izans-heading { max-width: 34ch; }
 
 .izans-eyebrow {
   margin: 0 0 var(--sp-4);

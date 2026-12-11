@@ -1,0 +1,493 @@
+/* ============================================================
+   explodedusb.css — <ExplodedUsb />.
+
+   THE CAMERA IS THESE THREE LINES. One preserve-3d rig carrying
+
+     scale(--ux-k) translateY(--ux-dy) rotateX(--ux-tilt) rotateZ(spin)
+
+   and every part is a flat plane inside it at translateZ(--pz). Read
+   the list right to left: the part spins about the rig's own vertical,
+   the rig tips back, then the whole projected result is scaled. That
+   last scale is why the figure is width-responsive without a single
+   media query — --ux-k is a container query, so the explosion gaps,
+   the linework and the tilt all shrink together and the drawing never
+   re-composes itself at a breakpoint.
+
+   NOTHING ANIMATES BUT transform, opacity AND stroke-dashoffset.
+   ============================================================ */
+
+.uxp {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 660;
+  pointer-events: none;
+
+  /* ONE DESIGN PIXEL, as a length.
+
+     The rig is authored in a 560-wide box (usb-geometry.ts counts in
+     that box's px) and has to end up the width of its container at
+     every size. scale() cannot do it — scale() takes a NUMBER, and a
+     container query gives a LENGTH — so the conversion lives here
+     instead: --ux-u is what one design px is worth right now, and
+     every offset in the figure is `unitless design number x --ux-u`.
+     Number times length is legal, so the explosion gaps, the slice
+     thicknesses and the camera's drop all track the container with no
+     media query and no second source of truth. */
+  --ux-u: calc(100cqw / 560);
+  --ux-tilt: 58deg;
+  --ux-dy: 6;
+  /* THE TURN IS AN OSCILLATION, NOT A SPIN, and that is a brand
+     decision before it is an aesthetic one. A full 360 puts the
+     etched mark, the part legends and the pin numbers upside down for
+     half of every cycle. Swinging between these two angles shows the
+     object from both three-quarter sides, keeps every piece of type
+     the right way up throughout, and reads calmer than a turntable. */
+  --ux-spin-a: -44deg;
+  --ux-spin-b: 14deg;
+  --ux-spin0: -44deg;
+
+  --ux-line: #b9ae9c;
+  --ux-line-dim: rgba(185, 174, 156, 0.34);
+  --ux-fill: #15181d;
+  --ux-fill-2: #1e232a;
+  /* the components sitting ON the board read as a third value, not a
+     second: a chip the same grey as the board it is soldered to is a
+     chip nobody sees */
+  --ux-fill-3: #2b313a;
+  --ux-side: #0e1115;
+  --ux-ac: #ff5c1a;
+  --ux-gold: #e9b64a;
+  --ux-text: #b9ae9c;
+}
+
+.iz[data-theme="paper"] .uxp {
+  --ux-line: #4a4640;
+  --ux-line-dim: rgba(74, 70, 64, 0.38);
+  --ux-fill: #faf7f2;
+  --ux-fill-2: #efeae1;
+  --ux-fill-3: #e2dacc;
+  --ux-side: #d6cec0;
+  --ux-ac: #d9430a;
+  --ux-gold: #b07d12;
+  --ux-text: #4a4640;
+}
+
+/* ---------- the rig ---------- */
+
+.uxp-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 3800px;
+  perspective-origin: 50% 50%;
+}
+
+.uxp-rig {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100cqw;
+  height: calc(100cqw * 292 / 560);
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--ux-dy) * var(--ux-u))) rotateX(var(--ux-tilt))
+    rotateZ(var(--ux-spin0));
+  will-change: transform;
+}
+
+@keyframes uxp-spin {
+  0%,
+  100% {
+    transform: translateY(calc(var(--ux-dy) * var(--ux-u))) rotateX(var(--ux-tilt))
+      rotateZ(var(--ux-spin-a));
+  }
+  50% {
+    transform: translateY(calc(var(--ux-dy) * var(--ux-u))) rotateX(var(--ux-tilt))
+      rotateZ(var(--ux-spin-b));
+  }
+}
+
+.uxp[data-run] .uxp-rig {
+  animation: uxp-spin 26s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.uxp-part {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--z) * var(--ux-u)));
+}
+
+.uxp-slice {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--s) * var(--ux-u)));
+}
+
+.uxp-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The field is drawn OUTSIDE the drive's box in the same coordinate
+   space (overflow is visible above), rather than in a box of its own.
+   Its own box would need its own viewBox, and two viewBoxes meeting a
+   different aspect ratio put the socket in two places. */
+
+/* ---------- linework ----------
+   Filled, so an upper part occludes a lower one. A lineart figure
+   with transparent parts stops being an exploded view the moment two
+   outlines overlap. */
+
+.uxp-body,
+.uxp-chip,
+.uxp-port,
+.uxp-shield,
+.uxp-pcb,
+.uxp-tongue {
+  fill: var(--ux-fill);
+  stroke: var(--ux-line);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+/* Only the top slice carries the detail; the ones under it are the
+   silhouette. They are also DARKER than the face, which is the whole
+   trick: an unlit side wall is what tells the eye a flat plane is the
+   top of a solid. Without it the figure is a stack of decals, which
+   is exactly how the first pass looked. */
+.uxp-slice:not([data-top]) :is(.uxp-body, .uxp-chip, .uxp-port, .uxp-shield, .uxp-pcb, .uxp-tongue) {
+  fill: var(--ux-side);
+  stroke: var(--ux-line-dim);
+  stroke-width: 1.1;
+}
+
+.uxp-pcb {
+  fill: var(--ux-fill-2);
+}
+.uxp-chip {
+  fill: var(--ux-fill-3);
+}
+
+/* THE FLASH PACKAGE IS THE ONLY WARM COMPONENT, because it is the one
+   the page is about: the workspace is what is written to it. Everything
+   else on the board is linework. */
+.uxp-chip--hot {
+  fill: color-mix(in srgb, var(--ux-ac) 15%, var(--ux-fill-3));
+  stroke: color-mix(in srgb, var(--ux-ac) 62%, var(--ux-line));
+}
+.uxp-slice:not([data-top]) .uxp-chip--hot {
+  fill: color-mix(in srgb, var(--ux-ac) 22%, var(--ux-side));
+}
+.uxp-tongue {
+  fill: var(--ux-fill-2);
+}
+
+.uxp-ln {
+  fill: none;
+  stroke: var(--ux-line);
+  stroke-width: 1.4;
+}
+.uxp-ln--dim {
+  stroke: var(--ux-line-dim);
+  stroke-width: 1.1;
+}
+/* THE BOARD'S OWN COPPER. `fill: none` is not optional: an unfilled
+   <path> with a bend in it fills BLACK by default, which is what put a
+   black wedge across the board on the first build. */
+.uxp-tr {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ux-ac) 70%, var(--ux-line));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.62;
+}
+.uxp-tr--bus {
+  stroke-width: 1.2;
+  opacity: 0.4;
+}
+
+.uxp-pin {
+  stroke: var(--ux-line-dim);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.uxp-t {
+  fill: var(--ux-text);
+  font: 600 12px/1 var(--mono, ui-monospace, monospace);
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+  opacity: 0.95;
+}
+.uxp-t--sm {
+  font-size: 11px;
+}
+.uxp-t--xs {
+  font-size: 8.5px;
+  opacity: 0.6;
+}
+
+/* ---------- the socket ---------- */
+
+.uxp-port {
+  fill: var(--ux-fill-2);
+}
+.uxp-slot {
+  fill: color-mix(in srgb, var(--ux-line) 10%, transparent);
+  stroke: var(--ux-line);
+  stroke-width: 1.5;
+}
+
+/* ---------- the gold ----------
+   The one colour in the figure that is neither linework nor accent,
+   on the four contacts and nothing else. */
+
+.uxp-gold {
+  fill: var(--ux-gold);
+  stroke: color-mix(in srgb, var(--ux-gold) 60%, #000);
+  stroke-width: 0.9;
+}
+.uxp[data-run] .uxp-gold {
+  animation: uxp-contact 3.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes uxp-contact {
+  0%,
+  62%,
+  100% {
+    opacity: 0.82;
+  }
+  28% {
+    opacity: 1;
+  }
+}
+
+.uxp-led {
+  fill: var(--ux-ac);
+  stroke: none;
+}
+.uxp[data-run] .uxp-led {
+  animation: uxp-led 2.6s ease-in-out infinite;
+}
+@keyframes uxp-led {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  18% {
+    opacity: 1;
+  }
+}
+
+/* ---------- the etched mark ---------- */
+
+.uxp-etch-fg {
+  fill: var(--ux-ac);
+  opacity: 0.92;
+}
+.uxp-etch-sh {
+  fill: #000;
+  opacity: 0.35;
+}
+.iz[data-theme="paper"] .uxp-etch-sh {
+  fill: var(--ux-line);
+  opacity: 0.22;
+}
+
+/* ---------- the board under the drive ---------- */
+
+.uxp-field-grid line {
+  stroke: var(--ux-ac);
+  stroke-width: 0.8;
+  opacity: 0.06;
+}
+
+.uxp-run {
+  fill: none;
+  stroke: var(--ux-ac);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.16;
+}
+
+/* The light itself: a short dash chasing down a long gap, so one path
+   carries both the cold trace and the pulse running along it. */
+.uxp-run--hot {
+  stroke-width: 3;
+  opacity: 0.95;
+  stroke-dasharray: 60 560;
+  stroke-dashoffset: 620;
+  filter: drop-shadow(0 0 7px var(--ux-ac));
+}
+.uxp[data-run] .uxp-run--hot {
+  animation: uxp-flow 5.2s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes uxp-flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.uxp-pad {
+  fill: none;
+  stroke: var(--ux-ac);
+  stroke-width: 1.6;
+  opacity: 0.3;
+}
+
+/* ---------- callouts ----------
+   Parked outside the rig at the height of the part they name. The
+   rig spins about its vertical, so that height never moves and the
+   leader never has to chase anything. */
+
+.uxp-calls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.uxp-call {
+  position: absolute;
+  top: var(--at);
+  width: min(31%, 220px);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transform: translateY(-50%);
+}
+.uxp-call[data-side="l"] {
+  left: 0;
+  text-align: right;
+  align-items: flex-end;
+}
+.uxp-call[data-side="r"] {
+  right: 0;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.uxp-call-k {
+  position: relative;
+  font: 600 clamp(10px, 1.5cqw, 12.5px) / 1.2 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.12em;
+  color: var(--ux-ac);
+  white-space: nowrap;
+}
+.uxp-call-n {
+  font-size: clamp(11.5px, 1.75cqw, 13.5px);
+  line-height: 1.45;
+  color: var(--tx-2, var(--ux-text));
+}
+
+/* the leader: a rule running from the label toward the figure */
+.uxp-call-k::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: clamp(14px, 4cqw, 40px);
+  border-top: 1px dashed color-mix(in srgb, var(--ux-ac) 55%, transparent);
+}
+.uxp-call[data-side="l"] .uxp-call-k::after {
+  left: 100%;
+  margin-left: 8px;
+}
+.uxp-call[data-side="r"] .uxp-call-k::after {
+  right: 100%;
+  margin-right: 8px;
+}
+
+/* With callouts the drawing gives up the outer fifth of the box on
+   each side, because a leader that lands ON the object is not a
+   leader. --ux-u is the one dial that does it: the whole figure, its
+   explosion gaps and its linework shrink together. */
+.uxp[data-labels] {
+  --ux-u: calc(63cqw / 560);
+}
+.uxp[data-labels] .uxp-rig {
+  width: 63cqw;
+  height: calc(63cqw * 292 / 560);
+}
+
+/* On a phone the callouts have no room beside a 100cqw figure, so
+   they stop being callouts and become a list under it. */
+@container (max-width: 560px) {
+  .uxp {
+    aspect-ratio: 560 / 620;
+  }
+  .uxp[data-labels] {
+    --ux-u: calc(100cqw / 560);
+  }
+  .uxp[data-labels] .uxp-rig {
+    width: 100cqw;
+    height: calc(100cqw * 292 / 560);
+  }
+  .uxp[data-labels] .uxp-calls {
+    position: static;
+    display: grid;
+    gap: var(--sp-3, 10px);
+    padding-block-start: var(--sp-5, 20px);
+  }
+  .uxp[data-labels] {
+    aspect-ratio: auto;
+  }
+  .uxp[data-labels] .uxp-stage {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 560 / 620;
+  }
+  .uxp-call,
+  .uxp-call[data-side="l"],
+  .uxp-call[data-side="r"] {
+    position: static;
+    width: auto;
+    transform: none;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .uxp-call-k::after {
+    display: none;
+  }
+}
+
+/* ---------- reduced motion ----------
+   The figure is the thing, not the turning. Stopped, it is still an
+   exploded view at a readable three-quarter angle. */
+@media (prefers-reduced-motion: reduce) {
+  .uxp[data-run] .uxp-rig,
+  .uxp[data-run] .uxp-run--hot,
+  .uxp[data-run] .uxp-gold,
+  .uxp[data-run] .uxp-led {
+    animation: none;
+  }
+  .uxp-run--hot {
+    stroke-dashoffset: 300;
+    opacity: 0.5;
+  }
+  .uxp-led {
+    opacity: 0.9;
+  }
+}
+
+/* ---------- the socket's footprint and its vias ---------- */
+
+.uxp-pad--fill {
+  fill: var(--ux-ac);
+  stroke: none;
+  opacity: 0.55;
+}
+
+.uxp-seat {
+  fill: none;
+  stroke: var(--ux-ac);
+  stroke-width: 2;
+  opacity: 0.4;
+}
+.uxp-seat--out {
+  stroke-width: 1.2;
+  opacity: 0.2;
+  stroke-dasharray: 10 8;
+}
