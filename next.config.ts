@@ -132,6 +132,21 @@ const nextConfig: NextConfig = {
               has: [{ type: "query" as const, key: "domain" }],
               headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
             },
+            /* AND THE SAME FOR A CAMPAIGN LINK.
+               Every entry point into this campaign carries ?src= so the
+               weekly report can say which narrative actually moved
+               people: src=blog-patching, src=email-cold, src=linkedin,
+               src=webinar, src=partner. Those are the links that get
+               posted publicly, so they are the ones a crawler reaches
+               first, and one page per narrative is the same index bloat
+               as one page per domain. The canonical in page.tsx points
+               at the clean URL; this is the half a crawler obeys before
+               it has parsed any HTML. */
+            {
+              source: "/research/exposure-check/",
+              has: [{ type: "query" as const, key: "src" }],
+              headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+            },
           ];
         },
         /* NOT FOR TAKING. The illustration files under these folders are
