@@ -1,0 +1,1388 @@
+/* ============================================================
+   pqc.css — /post-quantum-cryptography.
+
+   Scoped `.izpq-*`. Everything structural comes from izgrid.css and
+   iz-system.css; this sheet only adds the five shapes the page needs
+   that the system has no name for: the keyed verdict table, the
+   algorithm cells, the two-column explainer, the honesty aside, the
+   dated events list and the numbered sequence.
+
+   EVERY TRACK IS minmax(0, ...). A `1fr` track will not shrink below
+   its content, and a row carrying a 14-character mono value is exactly
+   the content that then pushes the page sideways on a phone. See the
+   mobile pass notes.
+   ============================================================ */
+
+/* ---------------- hero ---------------- */
+
+.izpq-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  /* copy first and wider: the hero's job here is the sentence, and the
+     ornament is the thing that gets the leftover column */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+.izpq-hero-copy {
+  max-width: 56ch;
+}
+
+.izpq-h1 {
+  margin-bottom: var(--sp-6);
+}
+
+/* The deck restates the h1's term as the situation it describes, so
+   the page reads the same whether the reader knows the phrase or not. */
+.izpq-deck {
+  margin-bottom: var(--sp-4);
+}
+
+.izpq-def {
+  /* the definition line, which is the sentence an answer engine lifts */
+  margin-bottom: var(--sp-5);
+}
+
+.izpq-edge {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  max-width: 54ch;
+  margin-bottom: var(--sp-8);
+}
+
+.izpq-hero-visual {
+  min-width: 0;
+}
+
+/* ---------------- the keyed verdict table ---------------- */
+
+.izpq-table {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.izpq-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 7rem) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: baseline;
+  padding: var(--sp-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* THE DOC CHIP IS A LONG ONE ON THESE ROWS AND IT WAS RUNNING OVER
+   THE COLUMN NEXT TO IT. `.izpq-row-v` is `white-space: nowrap`,
+   which is right for "BREAKS" or "HOLDS" but not for "COORDINATED
+   PQC ROADMAP" — 23 characters of tracked mono is about 13rem, and
+   the track was 11, so the chip simply overflowed and printed across
+   the description's first line. The track now fits the longest chip,
+   and the chip may wrap if a longer one ever lands. */
+.izpq-row--wide {
+  grid-template-columns: minmax(0, 15rem) minmax(0, 13.5rem) minmax(0, 1fr);
+}
+
+.izpq-row--wide .izpq-row-v {
+  white-space: normal;
+  text-align: left;
+}
+
+/* Keyed-row keys are mono and name the subject — the house grammar
+   from docs/page-language-rule.md. Not uppercased here: these keys are
+   algorithm names and jurisdictions, and "ECDH, X25519, P-256" set in
+   caps stops reading as the identifiers they are. */
+.izpq-row-k {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--tx);
+  letter-spacing: 0.01em;
+}
+
+.izpq-row-v {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  justify-self: start;
+  white-space: nowrap;
+}
+
+/* The two verdicts the table can return. `no` is the accent, because on
+   this site the accent means "look here", and the thing to look at is
+   the row that breaks. `ok` is deliberately quiet: a reader who comes
+   away remembering that AES is fine has read the page correctly. */
+.izpq-row-v[data-tone="no"] {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.izpq-row-v[data-tone="ok"],
+.izpq-row-v[data-tone="doc"] {
+  color: var(--tx-dim);
+}
+
+.izpq-row-d {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  margin: 0;
+}
+
+.izpq-row-d strong {
+  color: var(--tx);
+  font-weight: 600;
+}
+
+/* ---------------- algorithm cells ---------------- */
+
+.izpq-algo h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+
+.izpq-algo-fips {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: 400;
+  color: var(--accent-text);
+  letter-spacing: 0.06em;
+}
+
+.izpq-algo-was {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-mute);
+  margin: calc(var(--sp-2) * -1) 0 var(--sp-3);
+}
+
+/* ---------------- two-column explainer ---------------- */
+
+.izpq-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-12);
+}
+
+.izpq-two-col h3 {
+  font-size: var(--fs-h3);
+  margin-bottom: var(--sp-4);
+}
+
+.izpq-two-col p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  margin: 0;
+}
+
+.izpq-two-col code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  color: var(--accent-text);
+  /* no background plate: these are identifiers inside a sentence, and a
+     tinted chip mid-paragraph breaks the line's rhythm for a string the
+     reader is only being shown so they recognise it in a log */
+  white-space: nowrap;
+}
+
+/* ---------------- the honesty aside ---------------- */
+
+/* The limits block. Bordered on the accent side only, because it is the
+   one part of the page a security reviewer is meant to stop at, and a
+   full panel would make it look like a callout for a feature. */
+.izpq-aside {
+  border-left: 2px solid color-mix(in srgb, var(--accent) 52%, transparent);
+  padding-left: var(--sp-8);
+  max-width: 78ch;
+  display: grid;
+  gap: var(--sp-5);
+}
+
+/* NOT THE CTA PARAGRAPH. `.iz a` is `color: inherit`, and at 0,2,0 it
+   beats `.iz-btn-pri`'s own 0,1,0 colour — so any dimmed prose colour
+   set on a wrapper lands on the button inside it and prints a grey
+   label on the orange fill. Prose colour belongs to prose only. */
+.izpq-aside p:not(.izpq-aside-cta) {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  margin: 0;
+}
+
+.izpq-aside p.izpq-aside-cta {
+  font-size: var(--fs-body);
+  margin: 0;
+}
+
+.izpq-aside-cta {
+  margin-top: var(--sp-3);
+}
+
+/* ============================================================
+   The three section diagrams (PqcDiagrams.tsx).
+
+   They paint entirely out of illustrations.css. Everything below is
+   either a size override for THESE figures, or the one shape that
+   sheet has no name for — a solid tunnel.
+   ============================================================ */
+
+/* ============================================================
+   THE THREE EXPLAINERS (PqcDiagrams.tsx) — FLAT, AND IN MARKUP.
+
+   Everything here is real text at real token sizes. There is no
+   viewBox, no shear, and no font-size that is a ratio of anything,
+   which is the whole reason these stopped being isometric: a label
+   on a projected face has to be re-measured against its box every
+   time a word changes, and it still cannot be selected or read
+   aloud. Nodes hold a title AND a line of detail, which a projected
+   box has no room for.
+
+   The vocabulary matches the architecture deck: a labelled BAND, a
+   row of NODES, dashed LINKS between them, a numbered badge on the
+   link. On a phone every row becomes a column and the links turn
+   with it, which costs one media query rather than a second drawing.
+   ============================================================ */
+
+.d2 {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+/* ---- the band: a named region, and what it is for ---- */
+
+.d2-band {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+}
+
+/* The accent band is the half that changes. It is marked with a
+   tinted surface rather than a coloured edge: a bar down one side of
+   a card is the most recognisable tell of a machine-made interface,
+   and this site has a rule against it. */
+.d2-band--accent {
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--line));
+}
+
+.d2-band--quiet {
+  background: var(--surface-2, var(--surface));
+}
+
+.d2-band-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.d2-band-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tx);
+}
+
+.d2-band--accent .d2-band-k {
+  color: var(--accent-text);
+}
+
+.d2-band-n {
+  font-size: var(--fs-body-sm);
+  color: var(--tx-mute);
+}
+
+/* ---- the flow: nodes and the links between them ---- */
+
+.d2-flow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-2);
+}
+
+.d2-node {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+  padding: var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xs);
+  background: var(--bg);
+}
+
+.d2-node--accent {
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+}
+
+.d2-node-ic {
+  display: block;
+  color: var(--tx-mute);
+  margin-bottom: var(--sp-1);
+}
+
+.d2-node--accent .d2-node-ic {
+  color: var(--accent-text);
+}
+
+.d2-node-t {
+  font-family: var(--mono);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+
+.d2-node-s {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---- the link ----
+
+   A link is narrower than a node and holds its label above the line,
+   so a long label never pushes the two nodes it joins apart. */
+.d2-link {
+  flex: 0 1 11rem;
+  min-width: 3rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-1);
+  text-align: center;
+}
+
+.d2-link-l {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.04em;
+  color: var(--tx-mute);
+  text-wrap: balance;
+}
+
+.d2-link-line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+}
+
+.d2-link--live .d2-link-line {
+  background-image: linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 12px);
+}
+
+.d2-link--live.d2-link--quiet .d2-link-line {
+  background-image: linear-gradient(90deg, var(--tx-mute) 0 6px, transparent 6px 12px);
+}
+
+/* THE DASHES TRAVEL, so a run carrying traffic is visibly carrying
+   it. Declared INSIDE the live state, never as a paused animation on
+   the resting rule — see useLiveWhenSeen's header. */
+.d2[data-live="1"] .d2-link--live .d2-link-line {
+  animation: d2-run 0.9s linear infinite;
+}
+
+.d2[data-live="1"] .d2-link--live.d2-link--quiet .d2-link-line {
+  animation-duration: 1.8s;
+}
+
+@keyframes d2-run {
+  to {
+    background-position-x: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d2[data-live="1"] .d2-link--live .d2-link-line {
+    animation: none;
+  }
+}
+
+/* ---- the numbered step badge ---- */
+
+.d2-step {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* ---- the drop between the two bands ---- */
+
+.d2-drop {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-left: var(--sp-5);
+}
+
+.d2-step--drop {
+  position: static;
+  translate: none;
+  flex: 0 0 auto;
+}
+
+.d2-drop-l {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.04em;
+  color: var(--tx-mute);
+}
+
+/* ---- figure two: one row, one seam ---- */
+
+.d2--split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.d2-side {
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  min-width: 0;
+}
+
+/* THE SEAM IS THE ARGUMENT, so it is a real divider and not a gap:
+   the near half is ours and the far half is yours. */
+.d2-side--yours {
+  border-left: 1px dashed var(--line-strong);
+  background: var(--surface-2, transparent);
+}
+
+.d2-foot {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* ---- figure three: six surfaces feeding one list ---- */
+
+.d2-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--sp-3);
+}
+
+.d2-card {
+  position: relative;
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.d2-card-ic {
+  display: block;
+  color: var(--tx-mute);
+  margin-bottom: var(--sp-1);
+}
+
+.d2-card-t {
+  font-family: var(--mono);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.d2-card-u {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* the bar they all feed, which is the figure's one claim */
+.d2-sum {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.d2-sum-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.d2-sum-v {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  max-width: 76ch;
+}
+
+/* ---- phones: every row becomes a column ---- */
+
+@media (max-width: 859px) {
+  .d2-flow {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  /* A LINK THAT HAS TURNED IS A SHORT VERTICAL RULE, not a wide
+     horizontal one. Without this the dashed line keeps its full-width
+     geometry and reads as a divider between unrelated rows. */
+  /* THE BADGE COLUMN IS 22px WIDE, THE WIDTH OF THE BADGE. The badge
+     is centred on the line, which is 2px, so it overhangs 10px either
+     side; with the line in an auto column that overhang ate the gap
+     and the badge sat on top of its own label. Give the line a column
+     as wide as the badge and the gap is a real gap again. */
+  .d2-link {
+    grid-template-columns: 22px minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-1) 0 var(--sp-1) var(--sp-5);
+    text-align: left;
+  }
+
+  .d2-link-l {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .d2-link-line {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: 2px;
+    height: 34px;
+    background-image: linear-gradient(180deg, var(--line-strong) 0 6px, transparent 6px 12px);
+    background-size: 2px 12px;
+    background-repeat: repeat-y;
+  }
+
+  .d2-link--live .d2-link-line {
+    background-image: linear-gradient(180deg, var(--accent) 0 6px, transparent 6px 12px);
+  }
+
+  .d2-link--live.d2-link--quiet .d2-link-line {
+    background-image: linear-gradient(180deg, var(--tx-mute) 0 6px, transparent 6px 12px);
+  }
+
+  @keyframes d2-run {
+    to {
+      background-position-y: 12px;
+    }
+  }
+
+  .d2--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .d2-side--yours {
+    border-left: 0;
+    border-top: 1px dashed var(--line-strong);
+  }
+}
+
+/* ============================================================
+   THE INDICATOR STRIP — the figure's facts, in markup.
+
+   Real text at a real size: selectable, searchable, reflowing, read
+   by a screen reader, and never a ratio of a viewBox. Everything
+   that used to be a sheared SVG table lives here instead.
+   ============================================================ */
+
+.izpq-chips {
+  list-style: none;
+  margin: 0 0 var(--sp-5);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--sp-3);
+}
+
+/* NO ACCENT BAR DOWN THE LEFT EDGE. The reference strip this was
+   drawn from used one, and it is the single most recognisable tell of
+   a machine-made interface — against docs/avoid-generic-ai-look. The
+   chip that matters is marked where a reader is already looking: the
+   key goes accent, and the value stays full-strength ink while the
+   quiet ones dim. */
+.izpq-chip {
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  padding: var(--sp-3) var(--sp-4);
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.izpq-chip--accent .izpq-chip-k {
+  color: var(--accent-text);
+}
+
+.izpq-chip-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tx-mute);
+}
+
+.izpq-chip-v {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx);
+}
+
+.izpq-chip--quiet .izpq-chip-v {
+  color: var(--tx-dim);
+}
+
+/* NO CARD AROUND THE DRAWING. It was a bordered, padded, 920-capped
+   panel, which put a margin of dead space between a wide isometric
+   scene and the column it sits in and then shrank the scene to pay
+   for it. The figure now takes the column exactly as a paragraph
+   does; the scene carries its own frame in its corner brackets. */
+.izpq-fig {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.izpq-fig-cap {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+  margin: var(--sp-6) 0 0;
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+/* On a desktop column the drawing fills the figure and the hint is
+   not there. See the phone block for what both of these become. */
+
+
+/* ---- PHONE ----
+
+   The figures reflow now, so there is no sideways scroller and no
+   swipe hint any more. Both existed because a fixed-aspect drawing
+   could not shrink below the width at which its labels stayed
+   legible; flat figures have no such width. */
+@media (max-width: 719px) {
+  .izpq-fig {
+    padding: 0;
+  }
+}
+
+/* ---------------- the membership line ---------------- */
+
+/* Not a logo wall. One keyed row, the same grammar as the verdict
+   table above it, because the claim is a fact about us and not a
+   badge. Bordered all round rather than on one side: the honesty
+   aside already owns the single-rule treatment on this page, and two
+   blocks with the same edge read as one block. */
+.izpq-member {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: baseline;
+  max-width: 82ch;
+  padding: var(--sp-6);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+}
+
+.izpq-member-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tx-mute);
+}
+
+.izpq-member p {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  margin: 0;
+}
+
+.izpq-member a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------------- the gated spec block ---------------- */
+
+.izpq-spec {
+  border-top: 1px solid var(--line-strong);
+  max-width: 82ch;
+}
+
+.izpq-spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.izpq-spec-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tx-mute);
+}
+
+.izpq-spec-v {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+.izpq-spec-note {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-mute);
+  margin-top: var(--sp-4);
+}
+
+/* ---------------- the December events ---------------- */
+
+.izpq-events {
+  margin-top: var(--sp-12);
+  max-width: 82ch;
+}
+
+.izpq-events-h {
+  font-size: var(--fs-h3);
+  margin-bottom: var(--sp-6);
+}
+
+.izpq-event {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--line);
+}
+
+.izpq-event-w {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.izpq-event p {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  margin: 0;
+}
+
+/* ---------------- the sequence ---------------- */
+
+.izpq-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-8);
+  max-width: 82ch;
+  counter-reset: none;
+}
+
+.izpq-step {
+  display: grid;
+  grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+  gap: var(--sp-6);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--line);
+}
+
+/* "First", "Second" — a word, not a numeral. docs/no-index-numbers-rule.md:
+   an index numeral set beside a heading that itself contains a number
+   reads as one number, and these headings carry years. */
+.izpq-step-n {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  padding-top: 0.35em;
+}
+
+.izpq-step h3 {
+  font-size: var(--fs-h3);
+  margin: 0 0 var(--sp-3);
+}
+
+.izpq-step p {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  margin: 0;
+}
+
+.izpq-start-cta {
+  margin-top: var(--sp-10);
+  font-size: var(--fs-body);
+  color: var(--tx-dim);
+}
+
+/* A SECTION THAT ENDS ON THIS ONE LINE NEEDS LESS FLOOR UNDER IT.
+
+   The section's 140px bottom padding is sized for a section ending in
+   a block — a figure, a table, a row of cards. When the last thing in
+   it is a single trailing sentence, that padding stacks with the next
+   section's own top padding and opens a dead band wide enough to read
+   as a rendering fault. Half the floor puts the next heading back
+   within sight of the line that sets it up. */
+.iz-section:has(.izpq-start-cta:last-child) {
+  padding-bottom: var(--sp-12);
+}
+
+.izpq-start-cta a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ============================================================
+   ShelfLife — the Mosca dial.
+   ============================================================ */
+
+.izpq-shelf {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--panel-sh);
+  padding: var(--pad-panel);
+}
+
+.izpq-shelf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: var(--sp-12);
+  align-items: start;
+}
+
+.izpq-shelf-controls {
+  display: grid;
+  gap: var(--sp-8);
+  min-width: 0;
+}
+
+.izpq-field {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.izpq-field label,
+.izpq-field legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  width: 100%;
+  margin-bottom: var(--sp-3);
+  padding: 0;
+}
+
+.izpq-field-k {
+  font-size: var(--fs-body-sm);
+  color: var(--tx);
+  font-weight: 500;
+}
+
+.izpq-field-v {
+  font-family: var(--mono);
+  font-size: var(--fs-num-sm);
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.izpq-field-h {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+  margin: var(--sp-3) 0 0;
+}
+
+/* The native range, restyled rather than replaced: a div with a drag
+   handler loses the keyboard, the screen reader and the value
+   announcement, all of which this control gets for free. */
+.izpq-field input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--line-strong);
+  border-radius: var(--r-pill);
+  outline-offset: 6px;
+}
+
+.izpq-field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+  cursor: grab;
+}
+
+.izpq-field input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+  cursor: grab;
+}
+
+.izpq-stance-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.izpq-stance-btn {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--tx-dim);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+
+.izpq-stance-btn[data-on] {
+  border-color: color-mix(in srgb, var(--accent) 58%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--tx);
+}
+
+.izpq-stance-l {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.izpq-stance-y {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-mute);
+}
+
+.izpq-stance-btn[data-on] .izpq-stance-y {
+  color: var(--accent-text);
+}
+
+/* ---------------- the plot ---------------- */
+
+.izpq-shelf-fig {
+  min-width: 0;
+}
+
+/* THE PLOT IS FOUR STACKED BANDS AND THEY ARE MEASURED, NOT GUESSED.
+
+   The first build anchored the bar and the overshoot from the TOP and
+   the axis from the BOTTOM, so the two systems met in the middle and
+   the hatched overshoot sat straight on top of the "+10" tick. The
+   four bands now come off one set of custom properties, in order, so
+   a change to any one of them moves everything below it instead of
+   running it over.
+
+     --plot-head   clearance for the marker's label
+     --plot-bar    the bar itself
+     --plot-gap    the band separation, used twice
+     --plot-over   the hatched overshoot strip
+     then the axis, then the padding that reserves its line */
+.izpq-plot {
+  position: relative;
+  --plot-head: var(--sp-12);
+  --plot-bar: 44px;
+  --plot-gap: 10px;
+  --plot-over: 10px;
+  --plot-axis: calc(var(--plot-head) + var(--plot-bar) + var(--plot-gap) * 2 + var(--plot-over));
+  padding: var(--plot-head) 0 calc(var(--plot-gap) * 2 + var(--plot-over) + 1.5em);
+}
+
+.izpq-bar {
+  display: flex;
+  height: var(--plot-bar);
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--tx) 5%, transparent);
+}
+
+.izpq-seg {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-3);
+  min-width: 0;
+  overflow: hidden;
+  /* NO TRANSITION, DELIBERATELY. The width is driven by a slider the
+     reader is dragging, and an ease on top of a drag is a bar that
+     lags the thumb — it reads as the control being slow rather than as
+     the figure being smooth. Dropping it also takes a layout animation
+     off the page, which is what it was. */
+}
+
+.izpq-seg-l {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The two parts of the sum read as one bar in two weights: the secrecy
+   the data needs, then the migration appended to it. Same hue, so the
+   eye adds them rather than comparing them. */
+.izpq-seg--shelf {
+  background: var(--accent);
+  /* NEAR-BLACK ON THE ORANGE, NOT WHITE. White on this accent measures
+     around 3:1, which fails AA for a 12px mono label; ink on the same
+     fill clears it comfortably. The same swap is why the primary
+     button's label is the colour it is. */
+  color: color-mix(in srgb, var(--accent) 18%, #000);
+}
+
+.izpq-seg--mig {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--tx);
+}
+
+/* The marker is the unknown in the inequality, so it is drawn as a
+   boundary and not as a value: a dashed vertical, same grammar as every
+   other rail on this site. */
+/* THE MARKER DOES NOT EASE, AND IT IS POSITIONED, NOT TRANSFORMED.
+
+   Both halves of that were learned the hard way. A `left` transition
+   is a layout animation, so it went; translateX looked like the clean
+   substitute and is not, because a PERCENTAGE translate resolves
+   against the element's OWN width and this element is a zero-width
+   rule — every position collapsed to 0 and the marker sat on the
+   plot's left edge.
+
+   So: a static `left`, no transition, nothing animated. The marker
+   moves only when the reader picks a different stance, and an instant
+   jump between three fixed positions is honest. --qc-at is the inline
+   position ShelfLife hands it. */
+.izpq-marker {
+  position: absolute;
+  left: var(--qc-at, 0);
+  top: var(--sp-5);
+  /* stops at the axis line rather than running through the ticks */
+  bottom: calc(var(--plot-gap) * 2 + var(--plot-over) + 1.5em);
+  width: 0;
+  border-left: 1px dashed var(--tx-mute);
+}
+
+.izpq-marker-l {
+  position: absolute;
+  top: calc(var(--sp-5) * -1);
+  left: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tx-mute);
+  white-space: nowrap;
+}
+
+/* The overshoot: the part of the bar that is past the marker. Drawn
+   under the bar as a hatched strip rather than recolouring the bar,
+   because the bar is the plan and this is what the plan misses by. */
+.izpq-over {
+  position: absolute;
+  top: calc(var(--plot-head) + var(--plot-bar) + var(--plot-gap));
+  height: var(--plot-over);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--accent) 0 3px,
+    transparent 3px 7px
+  );
+  /* same source as the bar above, so the same rule: it tracks the drag
+     exactly rather than easing after it */
+}
+
+.izpq-axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* top-anchored like the two bands above it, so the stack has one
+     origin and the ticks can never be reached by the overshoot */
+  top: var(--plot-axis);
+  height: 1.2em;
+}
+
+.izpq-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-mute);
+  white-space: nowrap;
+}
+
+.izpq-axis span:first-child {
+  transform: none;
+}
+
+/* The last tick sits at 100%, so centring it hangs half the label past
+   the plate's right edge and gives the section a horizontal scrollbar
+   that nothing else on the page has. Anchor it inward instead. */
+.izpq-axis span:last-child {
+  transform: translateX(-100%);
+}
+
+.izpq-verdict {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  margin: var(--sp-5) 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-5);
+  /* reserved so the figure does not jump a line when the verdict flips
+     between its two lengths */
+  min-height: 5.2em;
+}
+
+.izpq-verdict strong {
+  color: var(--tx);
+  font-weight: 600;
+}
+
+.izpq-verdict[data-risk] strong {
+  color: var(--accent-text);
+}
+
+/* ---------------- tablet ---------------- */
+
+@media (max-width: 1023px) {
+  .izpq-hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-10);
+  }
+  .izpq-hero-copy {
+    max-width: none;
+  }
+  /* The ornament keeps its square and stops taking a full screen of a
+     narrower layout.
+
+     `width: 100%` IS LOAD-BEARING. An auto inline margin on a grid item
+     overrides justify-self: stretch, so the item falls back to a
+     shrink-to-fit width — and its only child is a `width: 100%` square,
+     which resolves that to zero. The figure disappeared entirely at
+     every width under 1024 until this line went in. */
+  .izpq-hero-visual {
+    width: 100%;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+  .izpq-shelf-grid,
+  .izpq-two {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+}
+
+/* ---------------- phone ---------------- */
+
+@media (max-width: 719px) {
+  .izpq-row,
+  .izpq-row--wide,
+  .izpq-spec-row,
+  .izpq-event,
+  .izpq-member,
+  .izpq-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+  /* the verdict chip sits under its key rather than beside it, which is
+     the only way three columns of mono survive 360px */
+  .izpq-row-v {
+    justify-self: start;
+  }
+  .izpq-shelf {
+    padding: var(--sp-6);
+  }
+  .izpq-aside {
+    padding-left: var(--sp-5);
+  }
+  /* the button is the widest unbreakable thing in the block; let its
+     label wrap rather than let it push the section sideways */
+  .izpq-aside-cta .iz-btn {
+    white-space: normal;
+    text-align: left;
+  }
+  .izpq-stance-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .izpq-seg-l {
+    display: none;
+  }
+  .izpq-verdict {
+    min-height: 0;
+  }
+}
+
+/* No prefers-reduced-motion block for the figure: nothing in it
+   transitions or animates. The bar, the overshoot and the marker all
+   track their inputs directly. */
+
+/* ============================================================
+   FURTHER READING — three cards, one per post.
+
+   Card, not a button row: each one has to carry a kicker, a real
+   title and a sentence of deck, because a reader deciding whether to
+   leave this page for another one needs to know which of the three
+   answers their question. The whole card is the link.
+   ============================================================ */
+
+.izpq-reading {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--sp-4);
+}
+
+.izpq-read {
+  min-width: 0;
+}
+
+/* THE WHOLE CARD IS THE TARGET, so the anchor is the card and not a
+   word inside it — a 19rem hit area instead of a two-word one. */
+.izpq-read-a {
+  display: grid;
+  gap: var(--sp-3);
+  height: 100%;
+  align-content: start;
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.izpq-read-a:hover,
+.izpq-read-a:focus-visible {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .izpq-read-a {
+    transition: none;
+  }
+  .izpq-read-a:hover,
+  .izpq-read-a:focus-visible {
+    transform: none;
+  }
+}
+
+.izpq-read-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.izpq-read-t {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-tight);
+  font-weight: 600;
+  color: var(--tx);
+  text-wrap: balance;
+}
+
+.izpq-read-d {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+}
+
+/* the affordance, kept at the foot of the card whatever the deck's
+   length, so three cards of different depths still line up */
+.izpq-read-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tx);
+}
+
+.izpq-read-a:hover .izpq-read-go,
+.izpq-read-a:focus-visible .izpq-read-go {
+  color: var(--accent-text);
+}

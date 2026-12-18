@@ -136,6 +136,12 @@ export const SHIPPED: ReadonlySet<string> = new Set([
      between 2026-11-20 and 2026-12-04, while the route existed only in
      the working tree and production answered 404. */
   "/research/exposure-check",
+  /* Post-quantum cryptography, shipped 2026-12-17. A brand-new URL
+     with no history, linked from the Resources pane and the footer,
+     so the link audit needs it here. Finished rather than scaffolded:
+     the one block that is not finished (the product spec) does not
+     render at all while INSTASAFE_PQC.cleared is false. */
+  "/post-quantum-cryptography",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

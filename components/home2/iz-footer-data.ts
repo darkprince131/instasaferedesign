@@ -185,6 +185,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Glossary", href: "/glossary/" },
       { label: "What is Zero Trust?", href: "/what-is-zero-trust/" },
       { label: "Craft a Zero Trust strategy", href: "/craft-a-zero-trust-strategy/" },
+      { label: "Post-quantum cryptography", href: "/post-quantum-cryptography/" },
       { label: "Awards", href: "/awards/" },
       { label: "Newsroom", href: "/instasafe-newsroom/" },
       { label: "Events & Meetups", href: "https://meetups.instasafe.com/events" },

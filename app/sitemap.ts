@@ -108,6 +108,13 @@ const BESPOKE = [
      advertised like one. A nav link to a URL the sitemap withholds is
      the worst of both. */
   "/conditional-access",
+  /* Post-quantum cryptography. A new URL, advertised from day one:
+     "harvest now decrypt later" and "post quantum cryptography VPN"
+     are queries this site has never had a page for, and the readers
+     typing them are mid-evaluation rather than mid-purchase. Linked
+     from the Resources pane and the footer, so withholding it would
+     be the nav-link-to-an-unadvertised-URL trap recorded above. */
+  "/post-quantum-cryptography",
   /* Exposure Check. Pulled from this list on 2026-11-20 because the
      sitemap was advertising a URL production answered 404 for — the
      route was still untracked work. The route ships in the same commit

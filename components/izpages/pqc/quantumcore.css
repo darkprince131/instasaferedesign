@@ -1,0 +1,316 @@
+/* ============================================================
+   quantumcore.css — <IzQuantumCore />.
+
+   THE CAMERA IS TWO LINES. One preserve-3d rig carrying
+
+     rotateX(--qc-tilt) rotateY(spin)
+
+   and every ring is a flat plane inside it at
+   rotateZ(--qc-roll) rotateY(--qc-lay). Perspective does the
+   foreshortening; nothing here draws an ellipse.
+
+   NOTHING ANIMATES BUT transform AND opacity.
+
+   SIZE IS A CONTAINER QUERY, NOT A BREAKPOINT. The figure is square
+   and every length inside it is a share of 100cqw, so the rings, the
+   nucleus and the lattice shrink together and the drawing never
+   re-composes itself at a width.
+   ============================================================ */
+
+.izqc {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+
+  /* ---- the camera ---- */
+  /* A shallow tip. At 0 the three rings stack into something closer to
+     a flat mark than an object; past ~26deg the furthest ring passes
+     behind the nucleus often enough to read as a glitch, not depth. */
+  --qc-tilt: -17deg;
+  /* How far each ring is turned away from the camera before it is
+     rolled into place. 62deg gives an open ellipse about half as tall
+     as it is wide, which is the proportion the reference atom has;
+     past ~80 the three collapse towards a single stroke, and under
+     ~50 they overlap into a rosette with no centre. */
+  --qc-lay: 62deg;
+  --qc-spin: 26s;
+
+  /* ---- the palette ----
+     One accent, five jobs: the ring's glow, its body, its lit core,
+     the electrons and the nucleus. Everything is mixed off
+     var(--accent) so a design-system switch carries the whole figure
+     with it. */
+  --qc-ring-glow: color-mix(in srgb, var(--accent) 20%, transparent);
+  --qc-ring: color-mix(in srgb, var(--accent) 62%, transparent);
+  --qc-ring-core: color-mix(in srgb, var(--accent) 34%, #fff);
+  --qc-e: color-mix(in srgb, var(--accent) 16%, #fff);
+  --qc-e-edge: var(--accent);
+  --qc-e-glow: color-mix(in srgb, var(--accent) 40%, transparent);
+  --qc-core-hi: color-mix(in srgb, var(--accent) 30%, #fff);
+  --qc-core: var(--accent);
+  --qc-core-lo: color-mix(in srgb, var(--accent) 72%, #000);
+  --qc-glow: color-mix(in srgb, var(--accent) 46%, transparent);
+  --qc-grid: color-mix(in srgb, var(--accent) 11%, transparent);
+  --qc-node: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* PAPER IS NOT DARK WITH THE LIGHTS ON. On white, an additive glow has
+   nothing to add to: the same color-mix that reads as emission on
+   #0a0b0d reads as a smudge on #f9f9f7. So on paper the glows tighten
+   and the strokes darken towards ink instead of widening towards
+   white, and the ring keeps a defined edge rather than a halo. */
+.iz[data-theme="paper"] .izqc {
+  --qc-ring-glow: color-mix(in srgb, var(--accent) 13%, transparent);
+  --qc-ring: color-mix(in srgb, var(--accent) 78%, transparent);
+  --qc-ring-core: color-mix(in srgb, var(--accent) 58%, #fff);
+  --qc-e: color-mix(in srgb, var(--accent) 34%, #fff);
+  --qc-e-glow: color-mix(in srgb, var(--accent) 20%, transparent);
+  --qc-core-hi: color-mix(in srgb, var(--accent) 42%, #fff);
+  --qc-core-lo: color-mix(in srgb, var(--accent) 64%, #000);
+  --qc-glow: color-mix(in srgb, var(--accent) 22%, transparent);
+  --qc-grid: color-mix(in srgb, var(--accent) 13%, transparent);
+  --qc-node: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+/* ---------- the lattice plate ---------- */
+
+.izqc-lattice {
+  position: absolute;
+  /* inset past the stage so the grid runs out under the rings rather
+     than framing them — a lattice with a visible edge reads as a
+     picture of a grid, not as the field the object is in */
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  overflow: visible;
+}
+
+.izqc-lattice-g line {
+  stroke: var(--qc-grid);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 5;
+}
+
+.izqc-node {
+  fill: var(--qc-node);
+}
+
+/* ---------- the rig ---------- */
+
+.izqc-stage {
+  position: absolute;
+  inset: 0;
+  /* Long enough that the near ring does not balloon, short enough that
+     the far one still falls away. At 4000+ the figure flattens into
+     the orthographic look the exploded drawings use, which is right
+     for a blueprint and wrong for an object meant to feel lit. */
+  perspective: 1500px;
+  perspective-origin: 50% 46%;
+}
+
+.izqc-rig {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--qc-tilt)) rotateY(0deg);
+  will-change: transform;
+}
+
+/* ORDER IS THE WHOLE COMPONENT. Read right to left: the circle starts
+   facing the camera, `rotateY(--qc-lay)` turns it away so it projects
+   as an ellipse, and `rotateZ(--qc-roll)` then rolls that ellipse to
+   its share of the three.
+
+   THE OTHER ORDER DRAWS ONE RING. `rotateY(roll) rotateX(lay)` tips
+   the circle to near-horizontal FIRST and then spins it about the
+   vertical — and spinning a horizontal circle about its own axis
+   changes nothing, so all three land on top of each other. The first
+   build did exactly that and the figure showed a single ellipse. */
+.izqc-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--qc-roll)) rotateY(var(--qc-lay));
+  backface-visibility: visible;
+}
+
+.izqc-ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- the tube ----------
+   Three strokes on one circle. Widths are in the 200-unit box, so at
+   the hero's 420px one unit is about 2.1 real pixels: the body lands
+   near 8px and the lit core near 3px, which is the proportion that
+   reads as a pipe rather than as two rings. */
+
+.izqc-glowring {
+  stroke: var(--qc-ring-glow);
+  stroke-width: 9;
+}
+
+.izqc-tube {
+  stroke: var(--qc-ring);
+  stroke-width: 3.8;
+}
+
+.izqc-sheen {
+  stroke: var(--qc-ring-core);
+  stroke-width: 1.4;
+}
+
+/* ---------- the electrons ---------- */
+
+.izqc-orbiter {
+  /* the ring's own centre in the 200-unit box */
+  transform-origin: 100px 100px;
+  transform: rotate(var(--qc-start, 0deg));
+}
+
+.izqc-e {
+  fill: var(--qc-e);
+  stroke: var(--qc-e-edge);
+  stroke-width: 2;
+}
+
+.izqc-e-glow {
+  fill: var(--qc-e-glow);
+}
+
+/* ---------- the nucleus ---------- */
+
+.izqc-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 19cqw;
+  height: 19cqw;
+  margin: -9.5cqw 0 0 -9.5cqw;
+}
+
+.izqc-core span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: block;
+}
+
+.izqc-halo {
+  /* the breathing part. Scaled, not blurred: a transform animation
+     composites, a filter animation repaints. */
+  inset: -120%;
+  background: radial-gradient(circle at 50% 50%, var(--qc-glow) 0%, transparent 62%);
+  opacity: 0.85;
+}
+
+.izqc-ball {
+  background: radial-gradient(circle at 34% 30%, var(--qc-core-hi) 0%, var(--qc-core) 46%, var(--qc-core-lo) 100%);
+  box-shadow: 0 0 2.4cqw color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* THE LIGHT COMES FROM THE TOP LEFT, because it does everywhere else
+   on this site: --panel-sh and every plate shadow in the system fall
+   down-right. */
+.izqc-spec {
+  inset: 8% 48% 56% 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, color-mix(in srgb, #fff 62%, transparent) 0%, transparent 70%);
+}
+
+.iz[data-theme="paper"] .izqc-spec {
+  background: radial-gradient(circle at 40% 40%, color-mix(in srgb, #fff 74%, transparent) 0%, transparent 70%);
+}
+
+/* ---------- motion, declared inside the live state ----------
+
+   Not `animation-play-state: paused` outside it. A paused animation
+   freezes the object wherever the scroll left it; a removed one
+   returns it to the authored resting pose above, which is the same
+   pose the reduced-motion and no-JS paths render. */
+
+.izqc[data-live="1"] .izqc-rig {
+  animation: izqc-spin var(--qc-spin) linear infinite;
+}
+
+.izqc[data-live="1"] .izqc-orbiter {
+  animation-name: izqc-orbit;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.izqc[data-live="1"] .izqc-halo {
+  animation: izqc-breathe 5.2s ease-in-out infinite alternate;
+}
+
+.izqc[data-live="1"] .izqc-node {
+  animation: izqc-flicker 6.8s ease-in-out infinite alternate;
+}
+
+@keyframes izqc-spin {
+  from {
+    transform: rotateX(var(--qc-tilt)) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(var(--qc-tilt)) rotateY(360deg);
+  }
+}
+
+/* starts from the electron's authored angle, so arming the animation
+   never jumps the bead back to the top of its ring */
+@keyframes izqc-orbit {
+  from {
+    transform: rotate(var(--qc-start, 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--qc-start, 0deg) + 360deg));
+  }
+}
+
+@keyframes izqc-breathe {
+  from {
+    transform: scale(0.88);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes izqc-flicker {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- small screens ----------
+   The figure keeps its geometry and loses only its share of the
+   column; nothing re-composes. The tip flattens a little because at
+   phone width the far ring's foreshortening reads as a wobble. */
+@container (max-width: 360px) {
+  .izqc {
+    --qc-tilt: -13deg;
+  }
+  .izqc-glowring {
+    stroke-width: 11;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* belt and braces — the hook never sets data-live under reduced
+     motion, so this only catches a state left behind by a media query
+     that changed after the observer armed */
+  .izqc[data-live="1"] .izqc-rig,
+  .izqc[data-live="1"] .izqc-orbiter,
+  .izqc[data-live="1"] .izqc-halo,
+  .izqc[data-live="1"] .izqc-node {
+    animation: none;
+  }
+}
