@@ -17,13 +17,16 @@
       scary sentence first, and a page that over-claims loses them on
       that sentence rather than on its product.
 
-   2. PRODUCT CLAIMS ARE GATED. `INSTASAFE_PQC.cleared` is false. The
-      specifics below are what the tunnel stack this product is built
-      on supports; which of them OUR shipped gateway and OUR shipped
-      clients do, at which versions, has not been confirmed by
-      engineering. While the flag is false the page says what is
-      negotiable and invites the conversation; it states no version.
-      Same pattern as `cleared` on the case-study figures.
+   2. PRODUCT CLAIMS WERE GATED, AND ARE NOW CLEARED. User confirmed
+      on 19 Dec 2026 that the posture below is ours, so `cleared` is
+      true and the spec block renders — as does the stamp on the
+      homepage hero, which reads the same flag.
+
+      `confirmedAgainst` is still empty and the "Confirmed against …"
+      line is suppressed while it is. Fill it in with the gateway and
+      client build the posture was checked against; a named build is
+      what turns this from a claim into something a security reviewer
+      can hold us to.
 
    4. THE UNDERLYING PROTOCOL IS NOT NAMED. User call, 2026-12-17: we
       do not publish what the tunnel is built on. Everything this page
@@ -231,7 +234,7 @@ export type PqcSpec = { label: string; value: string };
  * minutes rather than a week.
  */
 export const INSTASAFE_PQC = {
-  cleared: false,
+  cleared: true,
   confirmedAgainst: "",
   specs: [
     { label: "Key agreement", value: "Negotiated per connection against a list the gateway accepts, not fixed in the transport." },

@@ -598,42 +598,164 @@
    It is a LINK, not a badge: a compliance stamp nobody can click is a
    claim with nowhere to check it, and the briefing page is the check.
    ============================================================ */
+
+/* ============================================================
+   PQC STAMP — a plate on the wall, not a chip in the UI
+
+   Positioned inside .ihp-frame, so its percentages are percentages of
+   the PHOTOGRAPH and it stays on the same piece of wall at every
+   crop. --st-x / --st-y are the only things the media queries change.
+
+   It is built to read as something fixed to the wall rather than
+   floating over it: a hairline plate, an engraved inner rule, a small
+   rotation off true, and multiply blending so the wall's own shading
+   and the shadow falling across it come through the plate. A
+   perfectly upright, perfectly opaque rectangle is the tell that an
+   element was pasted on top of a photo.
+   ============================================================ */
 .ihp-stamp {
+  --st-x: 10%;
+  --st-y: 22%;
+
+  position: absolute;
+  left: var(--st-x);
+  top: var(--st-y);
+  z-index: 2;
+
   display: inline-flex;
-  align-items: baseline;
-  gap: var(--sp-2);
-  align-self: start;
-  margin-bottom: var(--sp-4);
-  padding: 6px 12px;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 80%, transparent);
+  border-radius: 4px;
+  /* A SOLID PLAQUE, AND NOT A BLENDED ONE. Two earlier cuts tinted
+     the plate and multiplied it into the wall; both washed out,
+     because the wall here is pale AND a shaft of light crosses
+     exactly where the stamp sits, so there was nothing left to read
+     against. A plaque that is genuinely opaque, with a shadow cast
+     down-right to match the light in the photograph, reads as an
+     object fixed to the wall far better than a transparency does —
+     the shadow is what sells the attachment, not the blending. */
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  box-shadow:
+    /* the engraved second rule, inset from the border */
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent),
+    6px 8px 20px rgba(0, 0, 0, 0.22);
   text-decoration: none;
+  transform: rotate(-2.4deg);
+  transition: transform var(--dur, 0.18s) var(--ease-out, ease);
 }
 
-.ihp-stamp svg {
-  align-self: center;
+.ihp-stamp:hover {
+  transform: rotate(-2.4deg) translateY(-2px);
+}
+
+.ihp-stamp-ring {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 50%;
   color: var(--accent-text);
+}
+
+.ihp-stamp-txt {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
 .ihp-stamp-t {
   font-family: var(--mono);
   font-size: var(--fs-mono-xs);
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  line-height: 1.1;
   color: var(--accent-text);
 }
 
-/* the phrase it is really about, kept quiet so the stamp reads as one
-   object rather than two labels competing */
+/* What the stamp actually means. Without it "compliant" is a bare
+   word; with it the stamp states the mechanism and can be checked.
+
+   --fs-mono-xs, not --fs-3xs: 10.5px put a line a visitor is meant to
+   read under the floor in docs/loud-type-rule.md, and on a textured
+   wall it was the first thing to disappear. */
 .ihp-stamp-s {
+  font-family: var(--mono);
   font-size: var(--fs-mono-xs);
-  color: var(--tx-mute);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--tx);
 }
 
-@media (max-width: 719px) {
+/* The tablet crop pulls the door wider and eats the left wall. */
+@media (max-width: 1023px) {
+  .ihp-stamp {
+    --st-x: 4%;
+    --st-y: 24%;
+  }
+}
+
+/* ⚠ ON THE PHONE THE FRAME IS WIDER THAN THE SCREEN. The plate is
+   covered, not contained, so .ihp-frame overhangs the viewport on
+   both sides — which means a percentage of the frame is NOT a
+   percentage of what anybody can see. `left: 5%` put the stamp almost
+   entirely off the left edge, and `right: 5%` would have done the
+   same on the other side.
+
+   Centring is the one horizontal position that survives it: the frame
+   is centred on the viewport, so the middle of the frame is the
+   middle of the screen whatever the overhang.
+
+   VERTICALLY IT GOES TO THE FOOT, not the wall above the lintel.
+   Measured at 375x812: that upper strip is 38px between the
+   announcement bar and the eyebrow and the stamp is 46, so it tucked
+   under the bar. The floor below the doorway is the clear ground, but
+   not the very bottom of it either — .ihp-verdict, the "Access
+   granted" card, sits at 705-771 and the stamp landed straight on
+   top of it. So it is anchored above that card, on the strip of floor
+   between the threshold and the card. It also drops its second line,
+   because at that size two lines of mono read as a label rather than
+   a stamp. */
+@media (max-width: 767px) {
+  .ihp-stamp {
+    top: auto;
+    bottom: 16%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2.4deg);
+    padding: 7px 10px;
+    gap: 8px;
+  }
+
+  .ihp-stamp:hover {
+    transform: translateX(-50%) rotate(-2.4deg) translateY(-2px);
+  }
+
+  .ihp-stamp-ring {
+    width: 24px;
+    height: 24px;
+  }
+
   .ihp-stamp-s {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ihp-stamp,
+  .ihp-stamp:hover {
+    transition: none;
+    transform: rotate(-2.4deg);
+  }
+
+  /* the phone keeps its centring transform, which is layout, not motion */
+  @media (max-width: 767px) {
+    .ihp-stamp,
+    .ihp-stamp:hover {
+      transform: translateX(-50%) rotate(-2.4deg);
+    }
   }
 }

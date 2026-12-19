@@ -274,6 +274,35 @@ export function IzHeroPortal({ theme }: { theme: Theme }) {
           <path className="ihp-pulse" ref={pulseRef} d={PATH_D} fill="none" />
         </svg>
 
+        {/* ---- PQC STAMP, ON THE WALL ----
+
+            Inside .ihp-frame and not in the copy column, because the
+            frame IS the photograph's box: it is sized and offset to
+            match the plate exactly at every crop, which is why the
+            light path lives here too. A percentage inside it stays on
+            the same brick whatever the viewport does; the same
+            coordinates on the section would drift off the wall the
+            first time the image cropped differently.
+
+            It reads INSTASAFE_PQC.cleared, the same flag that governs
+            the briefing page's spec block, so the hero can never claim
+            something that page withholds. Cleared 19 Dec 2026.
+
+            Mobile uses the other plate, with the door much closer, so
+            the stamp has its own coordinates there rather than a
+            shared pair that would suit neither. */}
+        {INSTASAFE_PQC.cleared && (
+          <a className="ihp-stamp" href="/harvest-now-decrypt-later-protection/">
+            <span className="ihp-stamp-ring" aria-hidden="true">
+              <Atom size={18} weight="bold" />
+            </span>
+            <span className="ihp-stamp-txt">
+              <span className="ihp-stamp-t">PQC compliant</span>
+              <span className="ihp-stamp-s">ML-KEM hybrid key exchange</span>
+            </span>
+          </a>
+        )}
+
         {/* ---- content. The eyebrow is a sibling of the stack so mobile can
                 park it on the wall above the lintel while the whole stack
                 (h1 -> sub -> CTAs) sits inside the door's upper panel. On
@@ -288,28 +317,6 @@ export function IzHeroPortal({ theme }: { theme: Theme }) {
               InstaSafe checks who is asking, what device they are on, and what the rules allow. Every request, every
               time. Each decision goes into a log your auditor can actually read.
             </p>
-            {/* ---- PQC STAMP — GATED, AND DELIBERATELY INVISIBLE TODAY ----
-
-                `INSTASAFE_PQC.cleared` is false: engineering has not
-                confirmed our post-quantum posture against a shipped
-                build, which is why the briefing page's own spec block
-                does not render either. A "PQC compliant" stamp on the
-                homepage hero is the strongest version of exactly the
-                claim that gate withholds, so it is wired to the same
-                flag and shows nothing at all until the flag is flipped.
-
-                Flipping `cleared` in pqc-data.ts turns on the page's
-                spec block AND this stamp together, which is the point:
-                one switch, one decision, no chance of the hero claiming
-                something the page itself declines to. */}
-            {INSTASAFE_PQC.cleared && (
-              <a className="ihp-stamp" href="/harvest-now-decrypt-later-protection/">
-                <Atom size={16} weight="bold" aria-hidden="true" />
-                <span className="ihp-stamp-t">PQC compliant</span>
-                <span className="ihp-stamp-s">Harvest now, decrypt later</span>
-              </a>
-            )}
-
             <div className="ihp-ctas">
               <a href="/book-a-demo/" data-cta="hero" className="ihp-btn ihp-btn-pri">
                 Book a demo
