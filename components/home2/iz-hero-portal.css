@@ -587,3 +587,53 @@
   .ihp-console .ps-step2 .spin,
   .ihp-console .ps-step2 .chk { animation: none !important; }
 }
+
+/* ============================================================
+   THE PQC STAMP.
+
+   Gated on INSTASAFE_PQC.cleared, so today it never renders — see the
+   note at its call site in IzHeroPortal. The rules live here anyway so
+   that flipping the flag is a one-line change and not a design job.
+
+   It is a LINK, not a badge: a compliance stamp nobody can click is a
+   claim with nowhere to check it, and the briefing page is the check.
+   ============================================================ */
+.ihp-stamp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  align-self: start;
+  margin-bottom: var(--sp-4);
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  text-decoration: none;
+}
+
+.ihp-stamp svg {
+  align-self: center;
+  color: var(--accent-text);
+}
+
+.ihp-stamp-t {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* the phrase it is really about, kept quiet so the stamp reads as one
+   object rather than two labels competing */
+.ihp-stamp-s {
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-mute);
+}
+
+@media (max-width: 719px) {
+  .ihp-stamp-s {
+    display: none;
+  }
+}

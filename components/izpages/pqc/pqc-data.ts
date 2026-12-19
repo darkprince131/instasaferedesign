@@ -1,5 +1,5 @@
 /* ============================================================
-   pqc-data.ts — everything /post-quantum-cryptography asserts.
+   pqc-data.ts — everything /harvest-now-decrypt-later-protection asserts.
 
    The page body holds no facts of its own. Dates, algorithm names,
    standard numbers and product claims all live here so that one file

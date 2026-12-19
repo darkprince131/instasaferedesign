@@ -1,6 +1,6 @@
 import type { ArtifactProps } from "./types";
 
-/* T1 · Ledger plate — the /post-quantum-cryptography assignment.
+/* T1 · Ledger plate — the /harvest-now-decrypt-later-protection assignment.
 
    WHAT THE THREE OUTCOMES SHARE IS THE HANDSHAKE, so the picture is a
    log of handshakes: one row per live session, with the key-exchange

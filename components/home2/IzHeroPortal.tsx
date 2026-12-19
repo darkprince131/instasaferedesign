@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Atom } from "@phosphor-icons/react";
+import { INSTASAFE_PQC } from "@/components/izpages/pqc/pqc-data";
 import "./problemsolution.css";
 
 /* ============================================================
@@ -286,6 +288,28 @@ export function IzHeroPortal({ theme }: { theme: Theme }) {
               InstaSafe checks who is asking, what device they are on, and what the rules allow. Every request, every
               time. Each decision goes into a log your auditor can actually read.
             </p>
+            {/* ---- PQC STAMP — GATED, AND DELIBERATELY INVISIBLE TODAY ----
+
+                `INSTASAFE_PQC.cleared` is false: engineering has not
+                confirmed our post-quantum posture against a shipped
+                build, which is why the briefing page's own spec block
+                does not render either. A "PQC compliant" stamp on the
+                homepage hero is the strongest version of exactly the
+                claim that gate withholds, so it is wired to the same
+                flag and shows nothing at all until the flag is flipped.
+
+                Flipping `cleared` in pqc-data.ts turns on the page's
+                spec block AND this stamp together, which is the point:
+                one switch, one decision, no chance of the hero claiming
+                something the page itself declines to. */}
+            {INSTASAFE_PQC.cleared && (
+              <a className="ihp-stamp" href="/harvest-now-decrypt-later-protection/">
+                <Atom size={16} weight="bold" aria-hidden="true" />
+                <span className="ihp-stamp-t">PQC compliant</span>
+                <span className="ihp-stamp-s">Harvest now, decrypt later</span>
+              </a>
+            )}
+
             <div className="ihp-ctas">
               <a href="/book-a-demo/" data-cta="hero" className="ihp-btn ihp-btn-pri">
                 Book a demo

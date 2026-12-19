@@ -23,7 +23,7 @@ import { PQC_FAQ } from "@/components/izpages/pqc/pqc-data";
 import type { Metadata } from "next";
 
 /* ============================================================
-   /post-quantum-cryptography — the harvest-now-decrypt-later page.
+   /harvest-now-decrypt-later-protection — the harvest-now-decrypt-later page.
 
    A NEW URL, chosen over /harvest-now-decrypt-later. "Harvest now,
    decrypt later" is the better phrase and the smaller query; "post
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   title: "Harvest Now, Decrypt Later — Post-Quantum Cryptography (PQC)",
   description:
     "Harvest now, decrypt later: encrypted traffic recorded today can be opened once a quantum computer exists. What ML-KEM, ML-DSA and hybrid key exchange change, what the NIST and CNSA 2.0 dates require, and where to start on your own estate.",
-  alternates: { canonical: "/post-quantum-cryptography/" },
+  alternates: { canonical: "/harvest-now-decrypt-later-protection/" },
 };
 
 /* Built from the same array the page renders, so the markup and the

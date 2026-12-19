@@ -3,6 +3,7 @@ import "./globals.css";
 import "@/components/help/help-widget.css";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import { CONSENT_MODE_DEFAULT_SNIPPET } from "@/components/consent/consent-mode";
+import { IzAnnounceBar } from "@/components/home2/IzAnnounceBar";
 import { IzHelpWidget } from "@/components/help/IzHelpWidget";
 import { PageContext } from "@/components/analytics/PageContext";
 
@@ -308,6 +309,12 @@ export default function RootLayout({
               role when nested; `<footer>` does NOT — it silently drops to
               generic. That is why IzFooter and IzFooterGrid now carry an
               explicit `role="contentinfo"`. Do not remove it. */}
+          {/* THE ANNOUNCEMENT BAR IS ABOVE <main>, not inside a page.
+              Every page shell renders its own nav, so putting the strip
+              in one of them would put it on one page. Here it is sticky
+              above all of them, and it renders nothing at all while
+              lib/events.ts has no upcoming event. */}
+          <IzAnnounceBar />
           <main id="main">{children}</main>
           <IzHelpWidget />
         </ConsentProvider>

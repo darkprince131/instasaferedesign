@@ -230,6 +230,12 @@ export const PANES: Pane[] = [
         head: "Zero Trust access",
         items: [
           { t: "Zero Trust Network Access", d: "Users reach the app, never the network behind it", href: "/zero-trust-network-access/", Icon: Lock },
+          /* DIRECTLY UNDER ZTNA, not in Resources where it started. The
+             threat is to recorded traffic, and the tunnel is what carries
+             it, so a reader weighing our access layer is the reader who
+             needs this. Keeping it under "Learn" filed a buying question
+             as background reading. */
+          { t: "Harvest Now, Decrypt Later", d: "Traffic recorded today, opened once a quantum computer exists", href: "/harvest-now-decrypt-later-protection/", Icon: Atom },
           { t: "Zero Trust Application Access", d: "Web, SSH, RDP and thick clients under one policy", href: "/zero-trust-application-access/", Icon: AppWindow },
           { t: "Secure Enterprise Browser", d: "Chromium with the controls at the tab: DLP on any device", href: "/secure-enterprise-browser/", Icon: Browser },
           { t: "Endpoint Controls", d: "What the session allows after access is granted", href: "/platform/endpoint-controls/", Icon: ClipboardText },
@@ -394,12 +400,6 @@ export const PANES: Pane[] = [
           { t: "Glossary", d: "The vocabulary of zero trust, defined without jargon", href: "/glossary/", Icon: BookOpenText },
           { t: "What is Zero Trust?", d: "The model, the principles, the architecture", href: "/what-is-zero-trust/", Icon: ShieldCheck },
           { t: "Craft a Zero Trust strategy", d: "Five steps, in the order that works", href: "/craft-a-zero-trust-strategy/", Icon: MapTrifold },
-          /* SITS AT THE FOOT OF "Learn" because it is the newest
-             question in the pane and the only one with a date on it.
-             Not in the Platform pane: the page explains a threat and a
-             standard before it says anything about our build, and a
-             reader who opens Platform is looking for a capability. */
-          { t: "Post-quantum cryptography", d: "Traffic recorded today, the NIST dates, and where to start", href: "/post-quantum-cryptography/", Icon: Atom },
         ],
       },
       /* HEADED "Company", not "Company news". About Us and Partners are

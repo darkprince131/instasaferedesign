@@ -1,0 +1,71 @@
+/* ============================================================
+   The homepage's post-quantum band.
+
+   Two columns: the argument on the left, the quantum core on the
+   right. The core is the same ornament the briefing page opens with,
+   so clicking through lands somewhere that looks like where you came
+   from.
+
+   The art column is `aria-hidden` in the markup and carries no text,
+   so below the two-column breakpoint it goes UNDER the copy rather
+   than above it: a decorative object should not be the first thing
+   between a heading and the paragraph that explains it.
+   ============================================================ */
+
+.izpqb {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+.izpqb-copy {
+  min-width: 0;
+}
+
+.izpqb-copy .iz-lead {
+  margin-top: var(--sp-5);
+  max-width: 54ch;
+}
+
+.izpqb-sub {
+  margin-top: var(--sp-4);
+  max-width: 54ch;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-mute);
+}
+
+.izpqb-copy .iz-btn {
+  margin-top: var(--sp-8);
+}
+
+/* ---- the ornament ----
+
+   It is given a square-ish box and allowed to fill it. The core sizes
+   itself off its container, so a height here rather than a width is
+   what keeps it from collapsing in a grid cell that has no intrinsic
+   height of its own. */
+.izpqb-art {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+}
+
+@media (max-width: 959px) {
+  .izpqb {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+
+  /* copy first, ornament after — see the note at the top */
+  .izpqb-art {
+    order: 2;
+    min-height: 280px;
+  }
+
+  .izpqb-copy {
+    order: 1;
+  }
+}

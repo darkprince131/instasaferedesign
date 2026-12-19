@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   PqcDiagrams — the three explainers on /post-quantum-cryptography.
+   PqcDiagrams — the three explainers on /harvest-now-decrypt-later-protection.
 
    ---- FLAT, AND IN MARKUP ----
 

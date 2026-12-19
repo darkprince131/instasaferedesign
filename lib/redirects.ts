@@ -43,6 +43,15 @@ export const REDIRECTS: Redirect[] = [
   { source: "/instasafe-zero-trust-vs-zscaler-private-access", destination: "/why-instasafe-zero-trust/", permanent: true },
   { source: "/instasafe-zero-trust-vs-fortinet-vpn", destination: "/why-instasafe-zero-trust/", permanent: true },
   { source: "/solutions/data-loss-prevention", destination: "/platform/endpoint-controls/", permanent: true },
+
+  /* ▸ RENAMED 2026-12-19 ◂ The post-quantum page went live on 17 Dec at
+     /post-quantum-cryptography and moved two days later to the phrase
+     people actually search: "harvest now decrypt later". The old URL had
+     one day of life and almost certainly no inbound links, but it was in
+     the sitemap and the footer when it shipped, so it is redirected
+     rather than dropped — a URL we advertised ourselves is a URL we
+     answer for. 308, because the move is permanent. */
+  { source: "/post-quantum-cryptography", destination: "/harvest-now-decrypt-later-protection/", permanent: true },
   { source: "/solutions/instasafe-secure-web-gateway", destination: "/secure-enterprise-browser/", permanent: true },
   { source: "/solutions/documentation-secure-web-gateway", destination: "/secure-enterprise-browser/", permanent: true },
   { source: "/solutions/internet-access-control", destination: "/secure-enterprise-browser/", permanent: true },

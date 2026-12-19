@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { IzQuantumCore } from "@/components/izpages/pqc/IzQuantumCore";
+import "@/components/izpages/pqc/quantumcore.css";
+import "./izpqcband.css";
 import { IzAccessEngine } from "./IzAccessEngine";
 import { IzAccessFlow } from "./IzAccessFlow";
 import "./izaccessflow.css";
@@ -624,6 +627,51 @@ export function Home2() {
           </div>
           <div className="iz-reveal iz-block-top">
             <IzReviewWall />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- HARVEST NOW, DECRYPT LATER ----------------
+          Placed after the proof and before the closing Q&A, which is
+          where a reader has already accepted what the product does and
+          is weighing how long that answer lasts. Earlier it would read
+          as a digression from access; later it would be past the point
+          anyone is still reading.
+
+          The heading leads on the phrase people search — "harvest now,
+          decrypt later" — because this band is the homepage's only
+          entry to that query, and the deck under it carries the two
+          other terms the page ranks for without stuffing the h2.
+
+          THE CORE IS THE PAGE'S OWN ORNAMENT, re-used rather than
+          re-drawn. A second quantum drawing made for the homepage
+          would differ from the one on the page it links to, and a
+          reader who clicks through would arrive somewhere that looks
+          like a different subject. */}
+      <section className="iz-section alt" id="post-quantum">
+        <div className="iz-wrap">
+          <div className="izpqb">
+            <div className="izpqb-copy iz-reveal">
+              <span className="iz-ey">Post-quantum</span>
+              <h2 className="iz-h2">
+                Harvest now, <em>decrypt later</em>.
+              </h2>
+              <p className="iz-lead">
+                Encrypted traffic recorded today can be opened once a quantum computer exists. Nothing has to be
+                broken now for the recording to be worth making, which is why the decision is about how long your
+                data must stay secret rather than about when the machine arrives.
+              </p>
+              <p className="izpqb-sub">
+                NIST published the first post-quantum standards in August 2024. Work out what a captured session of
+                yours would still be worth on the day it opens, then move the key exchange before it does.
+              </p>
+              <a className="iz-btn iz-btn-pri" href="/harvest-now-decrypt-later-protection/">
+                Read the briefing <Arrow />
+              </a>
+            </div>
+            <div className="izpqb-art iz-reveal" aria-hidden="true">
+              <IzQuantumCore />
+            </div>
           </div>
         </div>
       </section>

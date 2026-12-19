@@ -29,7 +29,7 @@ import { ShelfLife } from "./ShelfLife";
 import { ALGOS, DECEMBER, EXPOSURE, INSTASAFE_PQC, MANDATES, PQC_FAQ, PQC_POSTS, STEPS } from "./pqc-data";
 
 /* ============================================================
-   PqcPage — /post-quantum-cryptography.
+   PqcPage — /harvest-now-decrypt-later-protection.
 
    WHAT THIS PAGE IS FOR. Somebody has been told to have an answer on
    post-quantum cryptography and does not yet have one. They need, in

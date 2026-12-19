@@ -114,7 +114,7 @@ const BESPOKE = [
      typing them are mid-evaluation rather than mid-purchase. Linked
      from the Resources pane and the footer, so withholding it would
      be the nav-link-to-an-unadvertised-URL trap recorded above. */
-  "/post-quantum-cryptography",
+  "/harvest-now-decrypt-later-protection",
   /* Exposure Check. Pulled from this list on 2026-11-20 because the
      sitemap was advertising a URL production answered 404 for — the
      route was still untracked work. The route ships in the same commit

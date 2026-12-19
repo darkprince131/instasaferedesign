@@ -5,6 +5,7 @@ import { ArrowUpRight, ClipboardText, MagnifyingGlass } from "@phosphor-icons/re
 import { IzNav } from "@/components/home2/IzNav";
 import { IzFooterGrid } from "@/components/home2/IzFooterGrid";
 import { BookCard } from "@/components/home2/BookCard";
+import { nextEvent, eventWhen } from "@/lib/events";
 import { izFontVars } from "@/lib/iz-fonts";
 import {
   BROCHURES,
@@ -132,6 +133,10 @@ export function IzResourceCenter() {
       ),
     [topic, q]
   );
+
+  /* build-time clock is fine: every page here is static, so the card
+     stops showing a finished event at the next deploy. */
+  const upcoming = nextEvent();
 
   const webinars = useMemo(() => WEBINARS.filter((v) => matches(q, v.title, v.blurb)), [q]);
   const videos = useMemo(() => PRODUCT_VIDEOS.filter((v) => matches(q, v.title, v.blurb)), [q]);
@@ -343,6 +348,30 @@ export function IzResourceCenter() {
               </h2>
               <p className="izrc-secnote">Full recorded sessions. They play here, not on YouTube.</p>
             </header>
+
+            {/* ---- THE UPCOMING ONE GOES FIRST ----
+
+                Everything under this is a recording, and a reader who
+                came looking for a webinar is at least as likely to want
+                the next one as the last one. It reads from lib/events.ts
+                — the same single source the announcement bar reads — so
+                the two can never disagree about what is next.
+
+                It renders nothing when there is no upcoming event, which
+                today is always: the list ships empty rather than carry
+                an invented event. No empty state, no "check back soon"
+                — an absent card says that better than a present one. */}
+            {upcoming && (
+              <a className="izrc-next" href={upcoming.href}>
+                <span className="izrc-next-k">Next live {upcoming.kind.toLowerCase()}</span>
+                <span className="izrc-next-t">{upcoming.title}</span>
+                {upcoming.blurb ? <span className="izrc-next-b">{upcoming.blurb}</span> : null}
+                <span className="izrc-next-f">
+                  <span className="izrc-next-w">{eventWhen(upcoming)}</span>
+                  <span className="izrc-next-go">{upcoming.cta ?? "Register now"} &rarr;</span>
+                </span>
+              </a>
+            )}
             {webinars.length > 0 ? (
               <ul className="izrc-grid izrc-grid--vid">
                 {webinars.map((v) => (

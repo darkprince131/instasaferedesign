@@ -93,6 +93,7 @@ export const SCENE_THUMB: Record<string, string> = {
   "/login": "/og/scenes/login.svg",
   "/partners": "/og/scenes/partners.svg",
   "/vpn-alternative": "/og/scenes/vpn-alternative.svg",
+  "/harvest-now-decrypt-later-protection": "/og/scenes/harvest-now-decrypt-later-protection.svg",
   "/case-studies/zero-trust-for-life-insurance": "/case-studies/life-insurance/hero-og.jpg",
   "/solutions/secure-access-for-github": "/og/scenes/gitlab-github.svg",
   "/solutions/secure-access-for-gitlab": "/og/scenes/gitlab-github.svg",

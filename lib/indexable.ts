@@ -141,7 +141,7 @@ export const SHIPPED: ReadonlySet<string> = new Set([
      so the link audit needs it here. Finished rather than scaffolded:
      the one block that is not finished (the product spec) does not
      render at all while INSTASAFE_PQC.cleared is false. */
-  "/post-quantum-cryptography",
+  "/harvest-now-decrypt-later-protection",
 ]);
 
 /** Every path on the live sitemap. Do not remove entries. */

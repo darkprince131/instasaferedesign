@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /* ============================================================
-   IzQuantumCore — the hero ornament for /post-quantum-cryptography.
+   IzQuantumCore — the hero ornament for /harvest-now-decrypt-later-protection.
 
    THE CLASSIC ATOM, TURNING. A lit nucleus, three crossing orbit
    rings drawn as tubes, and one electron riding each ring. That is the

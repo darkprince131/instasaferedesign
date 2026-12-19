@@ -1,0 +1,231 @@
+/* ============================================================
+   IzAnnounceBar — the sticky event strip above the nav.
+
+   HOW IT STACKS WITH THE NAV. `.iz-nav` is `position: sticky; top: 0;
+   z-index: 50`. This bar is sticky at the same top with a higher
+   z-index and comes FIRST in the document, so the two stack rather
+   than overlap: the bar pins at 0, and the nav pins underneath it
+   because the component sets `--ann-h` on <html> while it is visible.
+   See the `top` override at the foot of this file.
+
+   `--ann-h` is 0px by default, declared in iz-system.css, so every
+   page where the bar never mounts — which today is every page, the
+   list being empty — behaves exactly as it did before this file
+   existed. Nothing reserves space for an announcement that is not
+   there.
+   ============================================================ */
+
+/* ---- THE BAR CANNOT USE THE DESIGN TOKENS, AND HERE IS WHY ----
+
+   The whole system is declared on `.iz`, and its colours only exist
+   under `.iz[data-theme="dark"]` / `[data-theme="paper"]`. This bar is
+   mounted in app/layout.tsx, above <main> and outside every page's
+   `.iz` wrapper, so none of that reaches it: --accent, --mono and the
+   spacing scale all resolve to nothing.
+
+   Adding `.iz` to the element is not the fix either — it is a page
+   shell, not a token scope, and it stretched the strip to the full
+   viewport height. And it still would not pick a theme, because the
+   theme lives on a `data-theme` attribute that each page shell owns.
+
+   So the bar is self-contained: literal values, documented, and a
+   token read first where one might exist so that it follows the system
+   if it is ever mounted inside a shell.
+
+   --ann-height is on :root because BOTH sides need it — the bar for its
+   own height and `.iz-nav`, inside a shell, for its offset. */
+:root {
+  --ann-height: 38px;
+}
+
+.izann {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--ann-height);
+  display: flex;
+  align-items: center;
+  /* THE DEEP ACCENT, NOT THE BRAND ORANGE. White on the lighter brand
+     orange measures about 2.5:1, which fails WCAG AA for normal text —
+     the same shortfall the primary buttons carry site-wide. A strip of
+     small type is the worst place to repeat it, so the bar uses the
+     accent at the depth where white clears 4.5:1. */
+  background: #c43a06;
+  color: #fff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+}
+
+.izann-in {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ---- the sliding line ---- */
+
+/* THE VIEWPORT IS WHAT CLIPS, and it must be allowed to shrink: without
+   min-width:0 a flex item refuses to go below its content width, the
+   track never overflows, and the slide has nothing to slide inside. */
+.izann-vp {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
+.izann-track {
+  display: flex;
+  width: max-content;
+  animation: izann-slide 26s linear infinite;
+}
+
+/* -50% exactly, because the track holds the line twice: at half the
+   track the second copy sits where the first began, so the loop has no
+   seam and no jump. */
+@keyframes izann-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* WCAG 2.2.2 — moving text must be stoppable. Hover and keyboard focus
+   both pause it, so a reader can finish the sentence and reach the link. */
+.izann:hover .izann-track,
+.izann:focus-within .izann-track {
+  animation-play-state: paused;
+}
+
+.izann-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 40px;
+  white-space: nowrap;
+}
+
+.izann-kind {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, "JetBrains Mono", monospace);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  border-radius: 999px;
+}
+
+.izann-t {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.izann-when {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, "JetBrains Mono", monospace);
+  font-size: 12px;
+  color: color-mix(in srgb, #fff 82%, transparent);
+}
+
+/* ---- the two controls ---- */
+
+.izann-cta,
+.izann-x {
+  flex: 0 0 auto;
+}
+
+.izann-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  /* `.iz a { color: inherit }` sits at 0,2,0 and beats a single class,
+     so this is stated at the same weight rather than hoping to win. */
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.izann-x {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, #000 14%, transparent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.izann-x:hover {
+  background: color-mix(in srgb, #000 26%, transparent);
+}
+
+.izann-x:focus-visible,
+.izann-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---- the nav sits under the bar, not behind it ----
+
+   DRIVEN BY :has(), NOT BY A JS VARIABLE. The design tokens are
+   declared on `.iz`, not on :root, so a custom property set on <html>
+   is overridden by `.iz`'s own value before the nav ever reads it —
+   which is exactly how the first cut left both elements pinned at 0,
+   overlapping. A presence selector needs no plumbing: the bar is in
+   the document or it is not, and when it is dismissed it unmounts and
+   the nav returns to the top by itself. */
+body:has(.izann) .iz-nav {
+  top: var(--ann-height);
+}
+
+/* ---- phone ---- */
+@media (max-width: 719px) {
+  :root {
+    --ann-height: 34px;
+  }
+
+  .izann-in {
+    width: calc(100% - 20px);
+    gap: 8px;
+  }
+
+  /* The date is the first thing to go: on a 375px bar the title and the
+     Register now are what the strip is for, and a timestamp scrolling
+     past twice only slows the loop down. */
+  .izann-when {
+    display: none;
+  }
+}
+
+/* ---- reduced motion: it stops being a marquee ---- */
+@media (prefers-reduced-motion: reduce) {
+  .izann-track {
+    animation: none;
+    width: 100%;
+  }
+
+  /* With no slide there is no reason for a second copy, and a duplicate
+     line of text is worse than none. */
+  .izann-track .izann-line[aria-hidden="true"] {
+    display: none;
+  }
+
+  .izann-line {
+    padding-right: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+  }
+
+  .izann-t {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

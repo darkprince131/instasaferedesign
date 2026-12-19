@@ -165,6 +165,10 @@
      computes to 0 — it does NOT fall back to an earlier valid rule.
      That shipped as five components with no padding before it was
      caught. Round to a real step; don't invent one. */
+  /* Height the sticky announcement bar is currently taking. 0 unless
+     IzAnnounceBar has mounted, so `.iz-nav { top: var(--ann-h) }` is a
+     no-op on every page with no upcoming event. See izannounce.css. */
+
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;

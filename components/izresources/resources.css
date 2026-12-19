@@ -776,3 +776,69 @@
 /* a wordmark standing in for missing article art needs more air around
    it than a document scan does */
 .izth--logo img { padding: var(--sp-6); }
+
+/* ============================================================
+   THE NEXT LIVE SESSION, above the recordings.
+
+   Reads from lib/events.ts, the same source the announcement bar
+   reads, and renders only when something is actually upcoming. The
+   whole card is the anchor so the target is the card, not the few
+   words of the CTA at the bottom of it.
+   ============================================================ */
+.izrc-next {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  text-decoration: none;
+}
+
+.izrc-next:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+
+.izrc-next-k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.izrc-next-t {
+  font-size: var(--fs-h5, 20px);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--tx);
+}
+
+.izrc-next-b {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--tx-dim);
+  max-width: 68ch;
+}
+
+.izrc-next-f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+.izrc-next-w {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-mute);
+}
+
+.izrc-next-go {
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+}
