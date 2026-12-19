@@ -42,13 +42,21 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, X } from "@phosphor-icons/react";
 
-import { nextEvent, eventWhen, type IzEvent } from "@/lib/events";
+import {
+  announcement,
+  eventWhen,
+  isEvent,
+  type IzEvent,
+  type IzNotice,
+} from "@/lib/events";
 import "./izannounce.css";
 
 const KEY = "iz-ann-dismissed";
 
-export function IzAnnounceBar({ event }: { event?: IzEvent | null }) {
-  const ev = event ?? nextEvent();
+export function IzAnnounceBar({ item }: { item?: IzEvent | IzNotice | null }) {
+  /* The next real event when there is one, else the standing notice.
+     Only ever null if somebody sets STANDING_NOTICE to null too. */
+  const ev = item ?? announcement();
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -79,7 +87,9 @@ export function IzAnnounceBar({ event }: { event?: IzEvent | null }) {
     <span className="izann-line" key="l">
       <span className="izann-kind">{ev.kind}</span>
       <span className="izann-t">{ev.title}</span>
-      <span className="izann-when">{eventWhen(ev)}</span>
+      {/* a notice has no date, and an empty chip would still take its
+          gap, so the element is absent rather than blank */}
+      {isEvent(ev) ? <span className="izann-when">{eventWhen(ev)}</span> : null}
     </span>
   );
 
@@ -93,7 +103,9 @@ export function IzAnnounceBar({ event }: { event?: IzEvent | null }) {
             <span className="izann-line" aria-hidden="true">
               <span className="izann-kind">{ev.kind}</span>
               <span className="izann-t">{ev.title}</span>
-              <span className="izann-when">{eventWhen(ev)}</span>
+              {isEvent(ev) ? (
+                <span className="izann-when">{eventWhen(ev)}</span>
+              ) : null}
             </span>
           </div>
         </div>

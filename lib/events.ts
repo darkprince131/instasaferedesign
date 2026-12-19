@@ -10,19 +10,29 @@
    tell it that.
 
    WHO READS IT:
-     - IzAnnounceBar, the sticky strip above the nav.
+     - IzAnnounceBar, the strip under the nav. It falls back to
+       STANDING_NOTICE below when there is no upcoming event, so the
+       bar is never blank.
      - The Webinars section of /resource-center, which leads with the
        upcoming one when there is one.
 
-   ▸ IT IS EMPTY ON PURPOSE ◂
+   ▸ EVENTS IS EMPTY ON PURPOSE ◂
 
    An events banner is a public claim that a specific event is
    happening on a specific date and can be registered for. Inventing a
    plausible-looking one to make the component visible would put a
-   fabricated event on a live marketing site, so the list ships empty
-   and EVERY READER RENDERS NOTHING UNTIL A REAL EVENT IS ADDED. The
-   bar does not reserve space, shift the layout or appear in the DOM
-   while the list has no upcoming entry.
+   fabricated event on a live marketing site, so EVENTS ships empty and
+   nothing here asserts a date that nobody has confirmed.
+
+   That is why STANDING_NOTICE exists. The bar should not be blank
+   while we wait for the next event to be scheduled, so it falls back
+   to something that is true today and needs no date: a line pointing
+   at a page we have actually published. The moment a real event is
+   added to EVENTS it takes over, chip, date, Register now and all.
+
+   The Webinars block on /resource-center does NOT use the fallback —
+   it reads EVENTS only, because a notice is not a session and has no
+   business sitting above the recordings.
 
    TO PUBLISH ONE: add an entry below. It appears within one build.
 
@@ -63,6 +73,47 @@ export type IzEvent = {
 /** Upcoming events, newest first or not — order does not matter, the
  *  readers sort. Empty until somebody has a real one to announce. */
 export const EVENTS: IzEvent[] = [];
+
+/* ============================================================
+   THE FALLBACK
+
+   Not an event: no date, no registration, and it must stay that way.
+   Whatever goes here is on every page of the site, so it has to be
+   true without qualification and worth a reader's one glance.
+
+   Set it to null to have no bar at all when nothing is scheduled.
+   ============================================================ */
+
+export type IzNotice = {
+  slug: string;
+  /** the chip, e.g. "New" — keep it to a word */
+  kind: string;
+  title: string;
+  href: string;
+  cta: string;
+};
+
+export const STANDING_NOTICE: IzNotice | null = {
+  slug: "pqc-briefing",
+  kind: "New",
+  title:
+    "Harvest now, decrypt later: traffic recorded today, opened once a quantum computer exists",
+  href: "/harvest-now-decrypt-later-protection/",
+  cta: "Read the briefing",
+};
+
+/** What the bar shows: the next real event, else the standing notice,
+ *  else nothing. The event always wins — a dated session a reader can
+ *  register for beats a page they can read whenever. */
+export function announcement(now: number = Date.now()): IzEvent | IzNotice | null {
+  return nextEvent(now) ?? STANDING_NOTICE;
+}
+
+/** An event carries a date; a notice does not. The bar uses this to
+ *  decide whether to render the when-chip at all. */
+export function isEvent(a: IzEvent | IzNotice): a is IzEvent {
+  return "date" in a;
+}
 
 /** When the event is considered past: its end if it has one, else its
  *  start. An event without an end disappears the moment it begins,
