@@ -5,6 +5,7 @@ import { CaretDown, Compass } from "@phosphor-icons/react";
 import { Logo } from "@/components/brand/Logo";
 import { LOGIN_PORTALS, PANES, type Cell, type MenuKey, type Pane } from "./iz-nav-data";
 import "./iznav.css";
+import { IzAnnounceBar } from "./IzAnnounceBar";
 
 /* ============================================================
    IzNav — shared `.iz` nav. Home2 (or any consumer) owns the theme
@@ -329,6 +330,7 @@ export function IzNav({
   const active = PANES.find((p) => p.key === menu);
 
   return (
+    <>
     <header
       ref={headerRef}
       className={`iz-nav${overlay ? " iz-nav-overlay" : ""}${overlay && overlayInk === "light" ? " is-lightink" : ""}${solid || menu || login ? " is-solid" : ""}${open ? " is-open" : ""}`}
@@ -524,5 +526,19 @@ export function IzNav({
         </a>
       </div>
     </header>
+    {/* ---- THE ANNOUNCEMENT BAR LIVES HERE, NOT IN THE LAYOUT ----
+
+        It has to come AFTER the header in the document so it reads as
+        a strip under the navbar rather than a band above it, and it
+        has to be INSIDE the page's `.iz` wrapper or no design token
+        reaches it — the system is declared on `.iz`, and its colours
+        only under `.iz[data-theme]`. Mounting it here satisfies both,
+        and it still appears site-wide, because every page renders this
+        nav. Over a photographic hero the nav is `position: fixed` and
+        out of flow, so the bar floats under it there instead of
+        pushing the hero down; izannounce.css handles that case off
+        `.iz-nav-overlay + .izann`. */}
+    <IzAnnounceBar />
+    </>
   );
 }

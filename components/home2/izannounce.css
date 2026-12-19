@@ -1,58 +1,60 @@
 /* ============================================================
-   IzAnnounceBar — the sticky event strip above the nav.
+   IzAnnounceBar — the event strip UNDER the nav.
 
-   HOW IT STACKS WITH THE NAV. `.iz-nav` is `position: sticky; top: 0;
-   z-index: 50`. This bar is sticky at the same top with a higher
-   z-index and comes FIRST in the document, so the two stack rather
-   than overlap: the bar pins at 0, and the nav pins underneath it
-   because the component sets `--ann-h` on <html> while it is visible.
-   See the `top` override at the foot of this file.
+   WHERE IT SITS. Mounted inside IzNav, immediately after the <header>,
+   so it is after the nav in the document and inside the page's `.iz`
+   wrapper. Both matter: document order is what puts it under the bar
+   rather than above it, and the wrapper is what makes the design
+   tokens resolve at all — the system is declared on `.iz` and its
+   colours only under `.iz[data-theme]`, so anything mounted in the
+   layout gets none of them.
 
-   `--ann-h` is 0px by default, declared in iz-system.css, so every
-   page where the bar never mounts — which today is every page, the
-   list being empty — behaves exactly as it did before this file
-   existed. Nothing reserves space for an announcement that is not
-   there.
+   TWO POSITIONING CASES, because the nav has two modes:
+
+   1. Ordinary pages — `.iz-nav` is `position: sticky; top: 0` and
+      occupies 66px of flow. The bar follows it in flow and sticks at
+      `top: var(--nav-h)`, so it pins directly beneath the nav.
+
+   2. Photographic heroes — `.iz-nav-overlay` is `position: fixed` and
+      out of flow entirely, with the hero running up underneath it. A
+      bar in flow there would start at y=0, hidden behind the nav, and
+      giving it a margin would shove the hero down and destroy the
+      overlay. So on those pages the bar is fixed too, parked at
+      `top: var(--nav-h)`: it floats over the top of the hero, under
+      the nav, and the hero is untouched.
+
+   z-index is one BELOW the nav. The nav's menus drop over the bar,
+   which is the right order — an announcement must never cover a
+   navigation pane the reader has just opened.
    ============================================================ */
 
-/* ---- THE BAR CANNOT USE THE DESIGN TOKENS, AND HERE IS WHY ----
-
-   The whole system is declared on `.iz`, and its colours only exist
-   under `.iz[data-theme="dark"]` / `[data-theme="paper"]`. This bar is
-   mounted in app/layout.tsx, above <main> and outside every page's
-   `.iz` wrapper, so none of that reaches it: --accent, --mono and the
-   spacing scale all resolve to nothing.
-
-   Adding `.iz` to the element is not the fix either — it is a page
-   shell, not a token scope, and it stretched the strip to the full
-   viewport height. And it still would not pick a theme, because the
-   theme lives on a `data-theme` attribute that each page shell owns.
-
-   So the bar is self-contained: literal values, documented, and a
-   token read first where one might exist so that it follows the system
-   if it is ever mounted inside a shell.
-
-   --ann-height is on :root because BOTH sides need it — the bar for its
-   own height and `.iz-nav`, inside a shell, for its offset. */
 :root {
   --ann-height: 38px;
 }
 
 .izann {
   position: sticky;
-  top: 0;
-  z-index: 60;
+  top: var(--nav-h, 66px);
+  z-index: 49;
   height: var(--ann-height);
   display: flex;
   align-items: center;
-  /* THE DEEP ACCENT, NOT THE BRAND ORANGE. White on the lighter brand
-     orange measures about 2.5:1, which fails WCAG AA for normal text —
-     the same shortfall the primary buttons carry site-wide. A strip of
-     small type is the worst place to repeat it, so the bar uses the
-     accent at the depth where white clears 4.5:1. */
-  background: #c43a06;
-  color: #fff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+  /* BRAND ORANGE, BLACK TEXT. Black on the accent measures about 7.6:1
+     — far clearer than the white-on-orange this started as, which came
+     in at 2.5 and failed AA. The ink is a near-black rather than pure
+     #000 so it matches the type colour used across the site. */
+  background: var(--accent);
+  color: #111112;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.26);
+}
+
+/* Over a photographic hero the nav is fixed and out of flow, so the
+   bar has to be fixed as well or it hides behind the nav. */
+.iz-nav-overlay + .izann {
+  position: fixed;
+  top: var(--nav-h, 66px);
+  left: 0;
+  right: 0;
 }
 
 .izann-in {
@@ -124,7 +126,7 @@
 .izann-when {
   font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, "JetBrains Mono", monospace);
   font-size: 12px;
-  color: color-mix(in srgb, #fff 82%, transparent);
+  color: color-mix(in srgb, #111112 72%, transparent);
 }
 
 /* ---- the two controls ---- */
@@ -134,18 +136,33 @@
   flex: 0 0 auto;
 }
 
-.izann-cta {
+/* THE CTA FOLLOWS THE MODE. It is a solid pill in the page's own ink
+   on the page's own surface, so in paper it reads as a near-black
+   button with pale text and in dark it inverts to a pale button with
+   dark text. Either way it is the one element on an otherwise flat
+   orange strip that changes with the theme, which is what makes it
+   read as a control rather than as more sentence.
+
+   `.iz a { color: inherit }` sits at 0,2,0 and beats a single class,
+   so `.izann .izann-cta` states the colour at a weight that wins. */
+.izann .izann-cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 15px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
   font-weight: 600;
-  /* `.iz a { color: inherit }` sits at 0,2,0 and beats a single class,
-     so this is stated at the same weight rather than hoping to win. */
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 1;
+  background: var(--tx);
+  color: var(--bg);
+  text-decoration: none;
   white-space: nowrap;
+  transition: transform var(--dur, 0.18s) var(--ease-out, ease);
+}
+
+.izann .izann-cta:hover {
+  transform: translateY(-1px);
 }
 
 .izann-x {
@@ -155,8 +172,8 @@
   height: 24px;
   border: 0;
   border-radius: 50%;
-  background: color-mix(in srgb, #000 14%, transparent);
-  color: #fff;
+  background: color-mix(in srgb, #000 12%, transparent);
+  color: #111112;
   cursor: pointer;
 }
 
@@ -166,22 +183,14 @@
 
 .izann-x:focus-visible,
 .izann-cta:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #111112;
   outline-offset: 2px;
 }
 
-/* ---- the nav sits under the bar, not behind it ----
-
-   DRIVEN BY :has(), NOT BY A JS VARIABLE. The design tokens are
-   declared on `.iz`, not on :root, so a custom property set on <html>
-   is overridden by `.iz`'s own value before the nav ever reads it —
-   which is exactly how the first cut left both elements pinned at 0,
-   overlapping. A presence selector needs no plumbing: the bar is in
-   the document or it is not, and when it is dismissed it unmounts and
-   the nav returns to the top by itself. */
-body:has(.izann) .iz-nav {
-  top: var(--ann-height);
-}
+/* The nav does NOT move. It stays pinned at the top and the bar sits
+   beneath it, which is what the strip being an announcement rather
+   than a page-level banner implies: the navigation is the fixed thing
+   on the page and the announcement is the transient one. */
 
 /* ---- phone ---- */
 @media (max-width: 719px) {
@@ -227,5 +236,15 @@ body:has(.izann) .iz-nav {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+/* On a narrow phone the pill takes close to half the strip, so the
+   WEBINAR chip goes: it labels the sentence, and the sentence is
+   already the only thing in the bar. The date went at 719px for the
+   same reason. */
+@media (max-width: 479px) {
+  .izann-kind {
+    display: none;
   }
 }
