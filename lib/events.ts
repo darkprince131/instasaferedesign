@@ -1,6 +1,13 @@
 /* ============================================================
    events.ts — the one place an upcoming event is declared.
 
+   WHERE THE EVENTS COME FROM. They are not written here. The real
+   calendar lives in Zoho Backstage at meetups.instasafe.com, and
+   lib/scripts/fetch-events.mjs reads its public endpoint at build
+   time and writes events.generated.ts. Add or change an event in
+   Backstage and it reaches the site on the next deploy; nobody has to
+   remember to also edit the repository, and the two cannot drift.
+
    WHY THIS FILE EXISTS. Nothing in the repository knew what the next
    event was. `WEBINARS` in lib/resource-center.ts is a hand-kept list
    of YouTube ids for recordings that have already happened, and it
@@ -16,19 +23,16 @@
      - The Webinars section of /resource-center, which leads with the
        upcoming one when there is one.
 
-   ▸ EVENTS IS EMPTY ON PURPOSE ◂
+   STANDING_NOTICE is the fallback for the weeks with nothing booked.
+   The bar should not be blank then, so it shows something true that
+   needs no date — a line pointing at a page we have published — and
+   an event always takes over when there is one.
 
-   An events banner is a public claim that a specific event is
-   happening on a specific date and can be registered for. Inventing a
-   plausible-looking one to make the component visible would put a
-   fabricated event on a live marketing site, so EVENTS ships empty and
-   nothing here asserts a date that nobody has confirmed.
-
-   That is why STANDING_NOTICE exists. The bar should not be blank
-   while we wait for the next event to be scheduled, so it falls back
-   to something that is true today and needs no date: a line pointing
-   at a page we have actually published. The moment a real event is
-   added to EVENTS it takes over, chip, date, Register now and all.
+   EXTRA_EVENTS is for anything the portal does not carry. It is empty,
+   and it should stay that way while Backstage is the system of
+   record: an event written here by hand is an event nobody will
+   remember to delete. Add one only to announce something the portal
+   genuinely cannot hold.
 
    The Webinars block on /resource-center does NOT use the fallback —
    it reads EVENTS only, because a notice is not a session and has no
@@ -53,6 +57,8 @@
    early for the rest.
    ============================================================ */
 
+import { GENERATED_EVENTS } from "./events.generated";
+
 export type IzEvent = {
   /** stable id, used as the dismissal key for the banner */
   slug: string;
@@ -70,9 +76,12 @@ export type IzEvent = {
   cta?: string;
 };
 
-/** Upcoming events, newest first or not — order does not matter, the
- *  readers sort. Empty until somebody has a real one to announce. */
-export const EVENTS: IzEvent[] = [];
+/** Hand-written events, for anything Backstage does not carry. */
+export const EXTRA_EVENTS: IzEvent[] = [];
+
+/** Everything the readers see: the portal's calendar plus any manual
+ *  entry. Order does not matter, nextEvent() sorts. */
+export const EVENTS: IzEvent[] = [...GENERATED_EVENTS, ...EXTRA_EVENTS];
 
 /* ============================================================
    THE FALLBACK

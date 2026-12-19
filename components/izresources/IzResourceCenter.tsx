@@ -346,7 +346,14 @@ export function IzResourceCenter() {
               <h2 id="izrc-h-web" className="izrc-h2">
                 Webinars
               </h2>
-              <p className="izrc-secnote">Full recorded sessions. They play here, not on YouTube.</p>
+              <p className="izrc-secnote">
+                {/* the note has to follow the content: with a live session
+                    sitting above them, "full recorded sessions" describes
+                    the page wrongly the moment an event is on */}
+                {upcoming
+                  ? "One live session coming up, then the recordings. Those play here, not on YouTube."
+                  : "Full recorded sessions. They play here, not on YouTube."}
+              </p>
             </header>
 
             {/* ---- THE UPCOMING ONE GOES FIRST ----
