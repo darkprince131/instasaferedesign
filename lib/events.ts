@@ -79,9 +79,39 @@ export type IzEvent = {
 /** Hand-written events, for anything Backstage does not carry. */
 export const EXTRA_EVENTS: IzEvent[] = [];
 
+/* ============================================================
+   WHERE "REGISTER NOW" ACTUALLY GOES
+
+   Backstage gives each event a page on its own portal, and that is
+   what the generated file carries. Sometimes registration is not
+   taken there — Beyond Q-Day is run as a Zoho Meeting session and
+   signs people up on meeting.zoho.com — so the portal page is one
+   click away from the thing the button promises.
+
+   Keyed by slug, which is Backstage's `eventKey`. It lives HERE and
+   not in events.generated.ts because that file is rewritten by the
+   fetch script on every build: an override written there would last
+   until the next deploy and then quietly revert to the portal page,
+   which is the kind of regression nobody notices for weeks.
+
+   An entry for an unknown slug does nothing, so a stale one is
+   harmless — but delete it when its event is over, or it will be
+   waiting for a slug Backstage may one day reuse.
+   ============================================================ */
+export const REGISTRATION_OVERRIDES: Record<string, string> = {
+  PostQuantumCrypotgraphy:
+    "https://meeting.zoho.com/meeting/register?sessionId=1033711378",
+};
+
 /** Everything the readers see: the portal's calendar plus any manual
- *  entry. Order does not matter, nextEvent() sorts. */
-export const EVENTS: IzEvent[] = [...GENERATED_EVENTS, ...EXTRA_EVENTS];
+ *  entry, with registration links redirected where we hold a better
+ *  one. Order does not matter, nextEvent() sorts. */
+export const EVENTS: IzEvent[] = [...GENERATED_EVENTS, ...EXTRA_EVENTS].map(
+  (e) => {
+    const href = REGISTRATION_OVERRIDES[e.slug];
+    return href ? { ...e, href } : e;
+  },
+);
 
 /* ============================================================
    THE FALLBACK
