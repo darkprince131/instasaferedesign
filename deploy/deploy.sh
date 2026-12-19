@@ -56,10 +56,33 @@ AFTER=$(git rev-parse HEAD)
 echo "[deploy] $BEFORE -> $AFTER"
 
 # npm ci DELETES node_modules, and the live process is reading it. So it
-# runs only when the lockfile actually changed, and when it does, that
-# deploy is not a safe one to run in business hours. Most deploys touch
-# no dependencies and skip this entirely.
-if ! git diff --quiet "$BEFORE" "$AFTER" -- package-lock.json package.json; then
+# runs only when the installed dependencies actually changed, and when
+# they do, that deploy is not a safe one to run in business hours. Most
+# deploys touch no dependencies and skip this entirely.
+#
+# WHAT COUNTS AS A DEPENDENCY CHANGE. The lockfile, or one of the
+# dependency blocks in package.json. NOT package.json as a whole: this
+# check used to diff the whole file, so adding an npm SCRIPT refused the
+# deploy and the only way past was ALLOW_NPM_CI=1 — which runs the very
+# npm ci the guard exists to avoid, for a change that installs nothing.
+# A guard whose workaround is more dangerous than the thing it guards
+# gets taken off at the worst moment.
+deps_changed() {
+  node -e '
+    const { execSync } = require("child_process");
+    const FIELDS = ["dependencies", "devDependencies", "optionalDependencies",
+                    "peerDependencies", "overrides", "resolutions"];
+    const read = (ref) => {
+      try { return JSON.parse(execSync(`git show ${ref}:package.json`, { encoding: "utf8" })); }
+      catch { return {}; }
+    };
+    const pick = (o) => JSON.stringify(FIELDS.map((k) => o[k] ?? null));
+    const a = read(process.argv[1]), b = read(process.argv[2]);
+    process.exit(pick(a) === pick(b) ? 1 : 0);
+  ' "$BEFORE" "$AFTER"
+}
+
+if ! git diff --quiet "$BEFORE" "$AFTER" -- package-lock.json || deps_changed; then
   echo "[deploy] !! dependencies changed — npm ci will remove node_modules"
   echo "[deploy] !! the running app reads from it; expect errors until the build finishes"
   if [ "${ALLOW_NPM_CI:-0}" != "1" ]; then
