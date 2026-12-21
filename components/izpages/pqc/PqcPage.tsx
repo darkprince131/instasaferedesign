@@ -240,6 +240,16 @@ export function PqcPage() {
               },
             ]}
           />
+          {/* The reader who got this far and wants it in fewer technical
+              words — or who has to hand it to someone who will not read
+              a page about key exchange at all. */}
+          <p className="izpq-start-cta iz-reveal">
+            The same ground with none of the vocabulary:{" "}
+            <a href="/blog/what-organisations-should-do-about-post-quantum-cryptography/" data-cta="pqc_blog_inline">
+              what organisations should do about post-quantum cryptography
+            </a>
+            .
+          </p>
         </div>
       </section>
 
@@ -351,8 +361,15 @@ export function PqcPage() {
               2026-12-17: technicalities go to the blog and the page
               links them. */}
           <p className="izpq-start-cta iz-reveal">
-            Parameter sets, handshake sizes and what changes in a configuration are written up{" "}
-            <a href="/blog/">on the blog</a>.
+            The pairing above, the RFC that registers it and what crypto-agility means when NIST defines it are
+            written up in{" "}
+            <a
+              href="/blog/post-quantum-cryptography-readiness-for-zero-trust-access/"
+              data-cta="pqc_blog_inline"
+            >
+              post-quantum readiness for Zero Trust access
+            </a>
+            .
           </p>
         </div>
       </section>
@@ -471,6 +488,23 @@ export function PqcPage() {
               </p>
             </div>
           )}
+
+          {/* OUTSIDE THE FLAG, because it is true either way. What the
+              posture above describes is one gateway setting; turning it
+              into a programme across an estate — gateways, TLS
+              termination, IdP and device certificates, internal CAs —
+              is a different piece of work, and it is written down rather
+              than described on a call. This line sat inside the
+              uncleared branch at first and silently disappeared the
+              moment the posture was cleared; the conditional holds the
+              SPEC, not everything after it. */}
+          <p className="izpq-start-cta iz-reveal">
+            Across the whole access and identity estate rather than one gateway, the scope of the work is set out in{" "}
+            <a href="/blog/instasafe-crypto-agility-services/" data-cta="pqc_blog_inline">
+              InstaSafe Crypto-Agility Services
+            </a>
+            .
+          </p>
         </div>
       </section>
 
@@ -514,6 +548,25 @@ export function PqcPage() {
               </div>
             ))}
           </div>
+
+          {/* INDIA IS NOT IN THE TABLE ABOVE, AND THAT IS THE POINT.
+              The DST roadmap is advisory, with enforcement left to the
+              sector regulators — so it is not a date anyone is held to
+              in the sense this section means, and putting it in the
+              table would overstate it. It still governs what an Indian
+              buyer is asked for in a tender, which is why it gets a
+              line of its own and a post that reads it properly. */}
+          <p className="izpq-start-cta iz-reveal">
+            India sets its milestones through the Department of Science and Technology rather than through a binding
+            mandate, so it is read differently:{" "}
+            <a
+              href="/blog/indias-dst-quantum-safe-roadmap-what-the-2027-2033-milestones-mean-for-access-infrastructure/"
+              data-cta="pqc_blog_inline"
+            >
+              what the 2027 to 2033 milestones mean for access infrastructure
+            </a>
+            .
+          </p>
         </div>
       </section>
 
@@ -556,6 +609,16 @@ export function PqcPage() {
               easy part; finishing the list is the step programmes stall on.
             </figcaption>
           </figure>
+          <p className="izpq-start-cta iz-reveal">
+            What the inventory records, and what a machine-readable CBOM adds to it, is set out in{" "}
+            <a
+              href="/blog/cryptographic-inventory-and-the-cbom-the-practical-foundation-for-post-quantum-readiness/"
+              data-cta="pqc_blog_inline"
+            >
+              cryptographic inventory and the CBOM
+            </a>
+            .
+          </p>
           <p className="izpq-start-cta iz-reveal">
             Already want a reading on what of yours is reachable from the internet?{" "}
             <a href="/research/exposure-check/">Run the exposure check</a>, which looks at what a stranger can see of
@@ -607,19 +670,16 @@ export function PqcPage() {
 
       {/* ---------------- FURTHER READING ----------------
 
-          THREE POSTS, AND THE COUNT IS THE ARGUMENT. This page is the
-          pillar: it has to answer "what is harvest now, decrypt
-          later" and "what do we do about it" in one place, and every
-          extra paragraph of arithmetic or standards detail makes it
-          worse at that job. The three below are the three questions
-          that each deserve their own page and each pull a different
-          search: what changed recently, how to run the migration, and
-          what it means for the remote access you already have.
+          This page is the pillar: it has to answer "what is harvest
+          now, decrypt later" and "what do we do about it" in one
+          place, and every extra paragraph of arithmetic or standards
+          detail makes it worse at that job. Everything below is a
+          question that deserved its own page and pulls its own search.
 
-          THE LINKS ARE PLACEHOLDERS. They point at the blog index
-          until the posts are published, so nothing here 404s and the
-          prebuild link audit stays green; swap each href for its real
-          slug as it goes live. The intended slug is on each card. */}
+          LIVE SLUGS SINCE 21 DECEMBER 2026. The hrefs pointed at the
+          blog index while the posts were being written; they now point
+          at the posts. Each of these is also linked inline from the
+          section it belongs to — see PQC_POSTS in pqc-data.ts. */}
       <section className="iz-section iz-sec--railed" id="reading">
         <div className="iz-wrap">
           <div className="iz-headblock iz-reveal">
@@ -628,8 +688,9 @@ export function PqcPage() {
               The detail that does not belong <em>on this page</em>.
             </h2>
             <p className="iz-sub">
-              Three pieces go deeper than a page like this should: the news that moved the dates, the migration run as a
-              project, and what all of it means for the remote access you already have.
+              Written to go deeper than a page like this should: the ground in plain words, what it means for the
+              remote access you already have, the inventory the work starts with, how India sets its milestones, and
+              what we do about it with you.
             </p>
           </div>
           <ul className="izpq-reading iz-reveal iz-block-top">

@@ -306,26 +306,56 @@ export const PQC_FAQ = [
    green. `slug` is the URL each one is written for; move the href to
    it as the post goes live.
    ============================================================ */
+/* ---------------- further reading ----------------
+
+   PUBLISHED 21 DECEMBER 2026, and these are now real slugs rather than
+   the placeholders this list shipped with on the 17th. Each one is a
+   question the pillar page deliberately refuses to answer at length,
+   because answering it here would bury the two things the page exists
+   for: what harvest-now, decrypt-later is, and what to do about it.
+
+   The order is the order a reader needs them in, not the order they
+   were written: the plain-language ground first, then the application
+   to remote access, then the inventory the whole programme stalls on,
+   then the Indian timetable, then what we do about it with you.
+
+   Each one is ALSO linked inline from the section it belongs to. This
+   block is for the reader who scrolled to the bottom; the inline links
+   are for the reader who stopped at the part they came for. */
 export const PQC_POSTS = [
   {
-    slug: "/blog/ai-and-the-quantum-timeline/",
-    href: "/blog/",
-    kicker: "The news",
-    title: "What actually changed about the quantum timeline",
-    deck: "The estimates moved, and the reporting on them moved further. What the published work says, what it does not, and why the planning date is set by your data's secrecy lifetime rather than by anyone's forecast.",
+    slug: "/blog/what-organisations-should-do-about-post-quantum-cryptography/",
+    href: "/blog/what-organisations-should-do-about-post-quantum-cryptography/",
+    kicker: "In plain words",
+    title: "What organisations should do about post-quantum cryptography",
+    deck: "The same ground as this page with no cryptography vocabulary in the way: what the two developments of late 2026 actually were, which of your data is already exposed by being recorded, and the order the work goes in. The one to forward to someone who has to approve the budget.",
   },
   {
-    slug: "/blog/post-quantum-readiness-guide/",
-    href: "/blog/",
-    kicker: "The method",
-    title: "A post-quantum readiness guide you can run as a project",
-    deck: "Building the inventory, working out which systems carry long-lived secrets, sequencing hybrid key exchange ahead of signatures, and the handshake-size and MTU problems that surface the first time you turn it on.",
+    slug: "/blog/post-quantum-cryptography-readiness-for-zero-trust-access/",
+    href: "/blog/post-quantum-cryptography-readiness-for-zero-trust-access/",
+    kicker: "Remote access",
+    title: "Post-quantum cryptography readiness for Zero Trust access",
+    deck: "The two clocks that now run against a ZTNA tunnel \u2014 a quantum machine with a known target and an unknown date, and AI-assisted cryptanalysis with the reverse \u2014 and why both argue for the same answer. Hybrid key exchange, RFC 10024, and crypto-agility as NIST defines it in CSWP 39.",
   },
   {
-    slug: "/blog/post-quantum-cryptography-and-your-vpn/",
-    href: "/blog/",
-    kicker: "The application",
-    title: "Post-quantum cryptography and your VPN",
-    deck: "Remote access is where recorded traffic and long sessions meet. Which half of a tunnel a quantum computer threatens, why the bulk cipher stays put, and what to ask the vendor whose client your people already run.",
+    slug: "/blog/cryptographic-inventory-and-the-cbom-the-practical-foundation-for-post-quantum-readiness/",
+    href: "/blog/cryptographic-inventory-and-the-cbom-the-practical-foundation-for-post-quantum-readiness/",
+    kicker: "The inventory",
+    title: "Cryptographic inventory and the CBOM",
+    deck: "The step every roadmap puts first and every programme underestimates. What a cryptographic inventory records, what a machine-readable CBOM adds, the CycloneDX schema behind it, and why starting on a focused subset beats waiting for complete coverage.",
+  },
+  {
+    slug: "/blog/indias-dst-quantum-safe-roadmap-what-the-2027-2033-milestones-mean-for-access-infrastructure/",
+    href: "/blog/indias-dst-quantum-safe-roadmap-what-the-2027-2033-milestones-mean-for-access-infrastructure/",
+    kicker: "India",
+    title: "India\u2019s DST quantum-safe roadmap, read for access infrastructure",
+    deck: "The Quantum-Safe Ecosystem in India report, its two tracks and three milestones, and which sectors sit on the accelerated one. Advisory rather than binding, with enforcement left to sector regulators \u2014 which is exactly why it reaches you through procurement first.",
+  },
+  {
+    slug: "/blog/instasafe-crypto-agility-services/",
+    href: "/blog/instasafe-crypto-agility-services/",
+    kicker: "Working with us",
+    title: "InstaSafe Crypto-Agility Services",
+    deck: "Assessment, enablement and sustained transition support, scoped to the access and identity estate: gateways, TLS termination, IdP and device certificates, internal CAs, privileged keys. Modular, and written to produce evidence an auditor will accept.",
   },
 ] as const;

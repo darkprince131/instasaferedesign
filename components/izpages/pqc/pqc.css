@@ -890,6 +890,16 @@
   padding-bottom: var(--sp-12);
 }
 
+/* TWO TRAILING LINES, NOT TWO TRAILING BLOCKS. The 40px above a
+   closing sentence is the gap between it and the block it follows;
+   stacked under a second sentence it reads as a missing paragraph.
+   Adjacent ones close up to ordinary paragraph spacing. */
+.izpq-start-cta + .izpq-start-cta {
+  margin-top: var(--sp-4);
+}
+
+
+
 .izpq-start-cta a {
   color: var(--accent-text);
   text-decoration: underline;
