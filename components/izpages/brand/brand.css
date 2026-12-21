@@ -1,0 +1,532 @@
+/* ============================================================
+   /brand — the logo download page.
+
+   Scoped under `.iz` so it inherits the system's tokens and cannot leak.
+   Every size here is a token: the loud-type pass put a floor under
+   reading copy and this page has a lot of small chrome (file sizes, hex
+   values) that would happily drift under it.
+
+   THE ONE IDEA WORTH KNOWING. A logo tile has to carry its own
+   background rather than the page's, because half the artwork here is
+   white. `--izbr-tile` is set per tile, not per theme, so the white
+   logo sits on near-black in BOTH themes and the colour logo sits on
+   white in both. That is deliberate: the tile is showing you what the
+   file is for, not matching the page.
+   ============================================================ */
+
+.iz .izbr-stage {
+  padding: calc(var(--sp-section) * 0.72) 0 var(--sp-section);
+}
+
+.iz .izbr-stage-in {
+  max-width: 44rem;
+}
+
+.iz .izbr-eyebrow,
+.iz .izbr-secnote {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+.iz .izbr-h1 {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: var(--fs-hero);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--tx);
+}
+
+.iz .izbr-h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.iz .izbr-lede {
+  margin: var(--sp-6) 0 0;
+  max-width: 38rem;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--tx-dim);
+}
+
+.iz .izbr-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+
+.iz .izbr-cta-size {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+/* ---------- the hero pair ---------- */
+
+.iz .izbr-hero-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  margin-top: var(--sp-12);
+}
+
+/* ---------- tiles ---------- */
+
+.iz .izbr-tile {
+  display: grid;
+  place-items: center;
+  padding: var(--sp-8);
+  border: 1px solid var(--izbr-edge, var(--line));
+  border-radius: var(--r-lg);
+  background: var(--izbr-tile);
+}
+
+/* Fixed, theme-independent. See the header note. */
+.iz .izbr-tile--light {
+  --izbr-tile: #ffffff;
+  --izbr-edge: rgba(20, 18, 12, 0.14);
+}
+
+.iz .izbr-tile--dark {
+  --izbr-tile: #0e0f12;
+  --izbr-edge: rgba(255, 255, 255, 0.14);
+}
+
+.iz .izbr-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.iz .izbr-tile--hero img {
+  max-width: 300px;
+}
+
+/* A mark is square, so it needs a height cap rather than a width one or
+   it fills the card and dwarfs the lockups beside it. */
+.iz .izbr-tile--lockup img {
+  max-width: 260px;
+}
+
+.iz .izbr-tile--mark img {
+  max-width: 132px;
+}
+
+.iz .izbr-tile--mail {
+  padding: var(--sp-5);
+}
+
+.iz .izbr-tile--mail img {
+  max-width: 180px;
+}
+
+/* ---------- sections ---------- */
+
+.iz .izbr-sec {
+  padding: var(--sp-section) 0;
+}
+
+.iz .izbr-sec--alt {
+  background: var(--bg-2);
+}
+
+.iz .izbr-h2 {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--disp);
+  font-size: var(--fs-h2-col);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--tx);
+}
+
+.iz .izbr-h3 {
+  margin: var(--sp-12) 0 0;
+  font-family: var(--disp);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--tx);
+}
+
+.iz .izbr-sublede {
+  margin: var(--sp-4) 0 0;
+  max-width: 54ch;
+  font-size: var(--fs-prose);
+  line-height: 1.6;
+  color: var(--tx-dim);
+}
+
+/* ---------- the asset grid ---------- */
+
+.iz .izbr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-grid);
+  margin-top: var(--sp-10);
+}
+
+.iz .izbr-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.iz .izbr-cap-name {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tx);
+}
+
+.iz .izbr-cap-use {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--tx-mute);
+}
+
+/* ---------- download chips ---------- */
+
+.iz .izbr-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0 0;
+}
+
+/* `.iz a` carries a site-wide colour and underline. Both have to be
+   restated here, with the same specificity, or the chips inherit a link
+   look that fights the border. */
+.iz a.izbr-file {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: var(--tx-dim);
+  background: var(--surface);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.iz a.izbr-file:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.iz a.izbr-file--lead {
+  color: var(--tx);
+  border-color: var(--tx-dim);
+}
+
+.iz .izbr-file-unit {
+  font-size: var(--fs-micro);
+  opacity: 0.6;
+}
+
+.iz .izbr-file-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line-strong);
+  margin: 0 var(--sp-1);
+}
+
+/* ---------- email ---------- */
+
+.iz .izbr-mail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--sp-12);
+  align-items: start;
+  margin-top: var(--sp-10);
+}
+
+.iz .izbr-mail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-8);
+}
+
+.iz .izbr-mail-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+.iz .izbr-mail-head {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--disp);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tx);
+}
+
+.iz .izbr-mail-body p {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-body-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+/* ---------- the snippet ---------- */
+
+.iz .izbr-snip {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  position: sticky;
+  top: 96px;
+}
+
+.iz .izbr-snip-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.iz .izbr-snip-label {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx-mute);
+}
+
+.iz .izbr-snip-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: 0.04em;
+  color: var(--tx-dim);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.iz .izbr-snip-copy:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+/* WRAPS RATHER THAN SCROLLS. The src URL is longer than the column,
+   and a sideways scrollbar inside a snippet somebody is about to copy
+   hides the half of the line that proves it is the right file. Wrapping
+   costs nothing: the Copy button sends the element's text, not what is
+   on screen, so the pasted HTML keeps its real line breaks. */
+.iz .izbr-snip-code {
+  margin: 0;
+  padding: var(--sp-5);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  line-height: 1.7;
+  color: var(--tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.iz .izbr-snip-note {
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--tx-mute);
+}
+
+.iz .izbr-snip-note code {
+  font-family: var(--mono);
+  font-size: var(--fs-mono-xs);
+  color: var(--tx-dim);
+}
+
+/* ---------- colour ---------- */
+
+.iz .izbr-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-grid);
+  margin-top: var(--sp-10);
+  max-width: 44rem;
+}
+
+.iz .izbr-swatch {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.iz .izbr-swatch-chip {
+  height: 128px;
+}
+
+.iz .izbr-swatch-body {
+  padding: var(--sp-5);
+}
+
+.iz .izbr-swatch-name {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.iz .izbr-swatch-hex {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.06em;
+  color: var(--tx-dim);
+}
+
+.iz .izbr-swatch-note {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--tx-mute);
+}
+
+/* ---------- rules ---------- */
+
+.iz .izbr-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-8) var(--gap-grid);
+  margin: var(--sp-10) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iz .izbr-rule {
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.iz .izbr-rule h3 {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--disp);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tx);
+}
+
+.iz .izbr-rule p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+/* ---------- the ask ---------- */
+
+.iz .izbr-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-top: var(--sp-12);
+  padding: var(--sp-8);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+}
+
+.iz .izbr-ask p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: var(--fs-body-sm);
+  line-height: 1.55;
+  color: var(--tx-dim);
+}
+
+.iz a.izbr-ask-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.iz a.izbr-ask-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- narrower ---------- */
+
+@media (max-width: 1000px) {
+  .iz .izbr-mail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+  .iz .izbr-snip {
+    position: static;
+  }
+}
+
+@media (max-width: 860px) {
+  .iz .izbr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .iz .izbr-hero-pair,
+  .iz .izbr-grid,
+  .iz .izbr-swatches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .iz .izbr-mail-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+  .iz .izbr-tile {
+    padding: var(--sp-6);
+  }
+  .iz .izbr-tile--hero img,
+  .iz .izbr-tile--lockup img {
+    max-width: 240px;
+  }
+  .iz .izbr-ask {
+    padding: var(--sp-6);
+  }
+}

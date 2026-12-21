@@ -203,6 +203,12 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Why InstaSafe", href: "/why-instasafe-zero-trust/" },
       { label: "About Us", href: "/about-us/" },
       { label: "Partner Program", href: "/partners/" },
+      /* Added 2026-12-21 with /brand, directly under Partner Program
+         because partners are who asks for the logo most often — a
+         co-branded landing page or an event banner is the usual reason.
+         It sits in Company rather than in Resources on purpose:
+         Resources is things to READ, and this is a thing to take. */
+      { label: "Brand Assets", href: "/brand/" },
       /* Added 2026-11-18 with /academy, in Company at the user's
          direction: the Academy is a part of the company with its own
          credentials and its own audience, not another thing to read

@@ -23,6 +23,10 @@
 
 /** New URLs finished for version one. Add to this as pages are built. */
 export const SHIPPED: ReadonlySet<string> = new Set([
+  /* The logo download page. Added 2026-12-21: it is finished, it is the
+     answer to a real query ("InstaSafe logo"), and it is the page a
+     journalist or a partner lands on instead of mailing marketing. */
+  "/brand",
   "/platform",
   "/platform/contextual-access",
   "/platform/endpoint-controls",

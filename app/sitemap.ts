@@ -46,6 +46,7 @@ const BESPOKE = [
      dropping it from the sitemap would have been the worst possible
      outcome of de-duplicating the pair. */
   "/domain-joining",
+  "/brand",
   "/multifactor-authentication",
   "/multifactor-authentication/windows-login",
   "/zero-trust-network-access",
