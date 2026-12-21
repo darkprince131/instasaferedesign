@@ -623,6 +623,27 @@
   letter-spacing: var(--ls-h3);
   color: var(--tx);
 }
+
+/* A HEADING THAT IS A LINK HAS TO LOOK LIKE ONE. The aside's headings
+   are the links on this side of the page — the mailboxes, the portal,
+   and now the offices with a published address, which open in Maps.
+   They inherited the heading's own colour and no underline, so there
+   was nothing at all to distinguish them from "Mumbai · Delhi", which
+   is not a link. A faint rule under them is the cheapest fix that does
+   not turn the column into a list of blue text. */
+.izdm-step h3 a.izdm-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.izdm-step h3 a.izdm-link:hover {
+  color: var(--accent-text);
+  text-decoration-color: currentColor;
+}
 .izdm-step p {
   margin: 0;
   max-width: 54ch;

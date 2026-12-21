@@ -16,7 +16,7 @@ import "@/components/home2/izfootergrid.css";
 export const metadata: Metadata = {
   title: "Contact InstaSafe: Sales, Support, Marketing",
   description:
-    "Reach the InstaSafe team: sales@instasafe.com for a walkthrough or a quote, marketing@instasafe.com for media and events, support for existing customers, and our offices in Bengaluru, Walnut CA and Urbar.",
+    "Reach the InstaSafe team: sales@instasafe.com for a walkthrough or a quote, marketing@instasafe.com for media and events, support for existing customers, and our offices in Bengaluru, Bhubaneswar, Walnut CA and Urbar.",
   alternates: { canonical: "/contact-us" },
 };
 

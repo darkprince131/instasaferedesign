@@ -220,17 +220,70 @@ const CHANNELS = [
    regional presences. Only Bengaluru's postal address is published, so
    the others carry what they are instead of an address invented to fill
    the line. */
-const OFFICES = [
+/* An office carries `map` only when its postal address is published and
+   precise enough that Maps resolves to the building rather than to the
+   locality · Mumbai and Delhi have no published address, so they
+   get no pin rather than a pin that lands on the wrong side of the city. */
+const mapsHref = (q: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+const OFFICES: { n: string; h: string; p: string; map?: string }[] = [
   /* Matches the verified Google Business Profile and the registrar
      filings exactly, down to the floor. Changing it here without changing
      app/layout.tsx and the Business Profile together reintroduces the
      mismatch it was fixed for. */
-  { n: "IN", h: "Bengaluru", p: "Headquarters. InstaSafe Technologies, 2nd Floor, 194, Akruti Chambers, Paramahansa Yoganand Road, Stage 2, Hoysala Nagar, Indiranagar, Bengaluru, Karnataka 560038" },
-  { n: "IN", h: "Bhubaneswar", p: "Second office, covering the eastern region." },
+  {
+    n: "IN",
+    h: "Bengaluru",
+    p: "Headquarters. InstaSafe Technologies, 2nd Floor, 194, Akruti Chambers, Paramahansa Yoganand Road, Stage 2, Hoysala Nagar, Indiranagar, Bengaluru, Karnataka 560038",
+    map: mapsHref("InstaSafe Technologies, Akruti Chambers, Paramahansa Yoganand Road, Indiranagar, Bengaluru, Karnataka 560038"),
+  },
+  {
+    n: "IN",
+    h: "Bhubaneswar",
+    p: "Second office, covering the eastern region. InstaSafe Technologies, Suite No. 531, DLF Cyber City, Chandaka Industrial Estate, Patia, Bhubaneswar, Odisha 751024",
+    map: mapsHref("DLF Cyber City, Chandaka Industrial Estate, Patia, Bhubaneswar, Odisha 751024"),
+  },
   { n: "IN", h: "Mumbai · Delhi", p: "Regional presence for the western and northern markets." },
-  { n: "US", h: "Walnut, California", p: "InstaSafe Inc, 340 S Lemon Ave, #1364 Walnut, CA 91789, United States. +1 (408) 400-3673" },
-  { n: "DE", h: "Urbar, Germany", p: "InstaSafe Inc, Alte Strasse 6, 56182 Urbar, Germany" },
+  {
+    n: "US",
+    h: "Walnut, California",
+    p: "InstaSafe Inc, 340 S Lemon Ave, #1364 Walnut, CA 91789, United States. +1 (408) 400-3673",
+    map: mapsHref("340 S Lemon Ave, Walnut, CA 91789, United States"),
+  },
+  {
+    n: "DE",
+    h: "Urbar, Germany",
+    p: "InstaSafe Inc, Alte Strasse 6, 56182 Urbar, Germany",
+    map: mapsHref("Alte Strasse 6, 56182 Urbar, Germany"),
+  },
 ];
+
+/* One list, rendered in both variants. The heading is the map link when
+   there is an address to drop a pin on, plain text when there is not. */
+function OfficeList() {
+  return (
+    <ol className="izdm-steps izdm-steps--keyed">
+      {OFFICES.map((o) => (
+        <li key={o.h} className="izdm-step">
+          <span className="izdm-stepnum">{o.n}</span>
+          <div>
+            <h3>
+              {o.map ? (
+                <a className="izdm-link" href={o.map} target="_blank" rel="noreferrer">
+                  {o.h}
+                </a>
+              ) : (
+                o.h
+              )}
+            </h3>
+            <p>{o.p}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 function ContactAside() {
   return (
@@ -255,17 +308,7 @@ function ContactAside() {
         ))}
       </ol>
       <p className="izdm-secnote izdm-secnote--gap">Our offices</p>
-      <ol className="izdm-steps izdm-steps--keyed">
-        {OFFICES.map((o) => (
-          <li key={o.h} className="izdm-step">
-            <span className="izdm-stepnum">{o.n}</span>
-            <div>
-              <h3>{o.h}</h3>
-              <p>{o.p}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <OfficeList />
     </>
   );
 }
@@ -731,6 +774,12 @@ export function IzBookDemo({ variant = "demo" }: { variant?: "demo" | "contact" 
                   <li key={f}>{f}</li>
                 ))}
               </ul>
+
+              {/* The demo aside used to end at the facts, which left the
+                  page with no physical address at all. Same list as
+                  /contact-us, so the two can never drift apart. */}
+              <p className="izdm-secnote izdm-secnote--gap">Our offices</p>
+              <OfficeList />
             </>)}</aside>
           </div>
         </div>
