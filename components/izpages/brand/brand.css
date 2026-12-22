@@ -491,6 +491,83 @@
   text-underline-offset: 4px;
 }
 
+/* ---------- recognition marks ---------- */
+
+.iz .izbr-mgroup {
+  margin-top: var(--sp-12);
+}
+
+/* The group heads sit inside a section that already has one, so they
+   take the h3 step without its 48px lead-in — the group's own margin
+   provides that. */
+.iz .izbr-mgroup .izbr-h3 {
+  margin-top: 0;
+}
+
+.iz .izbr-marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--sp-8) var(--gap-grid);
+  margin: var(--sp-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iz .izbr-mark {
+  min-width: 0;
+}
+
+/* ONE TILE HEIGHT FOR THE WHOLE ROW. These marks arrive at wildly
+   different aspect ratios — a 4.4:1 Gartner wordmark beside a 0.62:1
+   DSCI badge — and letting each tile size itself produced a row that
+   looked like a mistake. A fixed box with the art contained inside it
+   lets them differ without the grid doing so. */
+.iz .izbr-tile--mark-art {
+  height: 124px;
+  padding: var(--sp-5);
+  /* Backstop. The cap below should make this unreachable, but a mark
+     added later with an extreme ratio should crop rather than land on
+     the caption underneath it. */
+  overflow: hidden;
+}
+
+/* THE CAP IS IN PIXELS, NOT PER CENT. `max-height: 100%` on a replaced
+   element centred in a grid area did not clamp: the tall marks (DSCI at
+   0.62:1, the round G2 at 1:1) took the full column width, computed a
+   height from it and overflowed the tile onto the caption below. The
+   tile is 124px with 20px of padding each side, so 84px is the content
+   box stated outright. Change both together. */
+.iz .izbr-tile--mark-art img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 84px;
+  object-fit: contain;
+}
+
+.iz .izbr-mark-name {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--disp);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  color: var(--tx);
+}
+
+.iz .izbr-mark-note {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--tx-mute);
+}
+
+/* The archive row. Same frame as the closing ask, but it holds a button
+   rather than a mail link, so the button keeps its own padding. */
+.iz .izbr-ask--split {
+  margin-top: var(--sp-12);
+}
+
 /* ---------- narrower ---------- */
 
 @media (max-width: 1000px) {

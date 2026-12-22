@@ -8,6 +8,8 @@ import { IzNav } from "@/components/home2/IzNav";
 import { IzSideNav } from "@/components/home2/IzSideNav";
 import { izFontVars } from "@/lib/iz-fonts";
 
+import { MARK_GROUPS } from "./marks";
+
 import "./brand.css";
 
 /* ============================================================
@@ -38,6 +40,7 @@ const ANCHORS = [
   { id: "email", label: "Email signature" },
   { id: "colour", label: "Colour" },
   { id: "using", label: "Using it" },
+  { id: "recognition", label: "Recognition" },
 ];
 
 /* The three inks, and the background each one is FOR. `tile` decides
@@ -354,11 +357,83 @@ export function IzBrand({ zipKb }: { zipKb: number }) {
             ))}
           </ul>
 
+        </div>
+      </section>
+
+      {/* ---------------- RECOGNITION ----------------
+
+          A DIFFERENT CLASS OF THING, AND IT SITS IN ITS OWN SECTION FOR
+          THAT REASON. Everything above is ours to give away. Nothing
+          here is: each mark belongs to the body that issued it, and the
+          page has to say so where somebody is about to download one,
+          not in a line at the bottom nobody reaches.
+
+          They are gathered because they were spread across four folders
+          with the Gartner wordmark duplicated three times, and "where
+          is the G2 badge" was being answered by digging. The files
+          themselves do not move — see marks.ts. */}
+      <section className="izbr-sec iz-railed" id="recognition">
+        <div className="iz-wrap">
+          <p className="izbr-secnote">Recognition</p>
+          <h2 className="izbr-h2">The certifications, analyst and review marks, in one place.</h2>
+          <p className="izbr-sublede">
+            These are not ours. Each one belongs to the body that issued it, and that body sets the
+            rules for showing it. An award badge names an award and a season, and means only that
+            — so keep the season on it, and keep a rating beside the score and the link it came
+            from.
+          </p>
+
+          {MARK_GROUPS.map((g) => (
+            <div className="izbr-mgroup" key={g.id}>
+              <h3 className="izbr-h3">{g.head}</h3>
+              <p className="izbr-sublede">{g.lede}</p>
+              <ul className="izbr-marks">
+                {g.marks.map((m) => (
+                  <li key={m.src} className="izbr-mark">
+                    <div
+                      className={`izbr-tile izbr-tile--${m.dark ? "dark" : "light"} izbr-tile--mark-art`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={m.src} alt={m.label} loading="lazy" decoding="async" />
+                    </div>
+                    <h4 className="izbr-mark-name">{m.label}</h4>
+                    {m.note && <p className="izbr-mark-note">{m.note}</p>}
+                    <p className="izbr-files">
+                      <a className="izbr-file izbr-file--lead" href={m.src} download>
+                        {m.src.split("/").pop()}
+                      </a>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {/* A SEPARATE ZIP, DELIBERATELY. These do not go in
+              instasafe-brand-kit.zip: that file is handed to partners as
+              "the InstaSafe logo", and bundling other companies'
+              trademarks into it is how one of them ends up on a page
+              nobody cleared. */}
+          <div className="izbr-ask izbr-ask--split">
+            <p>
+              All of the marks above in one archive, separate from the logo kit on purpose. Check
+              the issuing body&apos;s own rules before you publish one.
+            </p>
+            <a
+              className="iz-btn iz-btn-ghost"
+              href="/brand/instasafe-recognition-marks.zip"
+              download
+            >
+              <DownloadSimpleIcon size={16} weight="bold" />
+              Recognition marks
+            </a>
+          </div>
+
           <div className="izbr-ask">
             <p>
               Need something that is not here — a transparent EPS for a printer, artwork at a
-              particular size for an event, or permission in writing to use the logo in a case
-              study?
+              particular size for an event, an older G2 season, or permission in writing to use the
+              logo in a case study?
             </p>
             <a className="izbr-ask-link" href="mailto:marketing@instasafe.com">
               marketing@instasafe.com
